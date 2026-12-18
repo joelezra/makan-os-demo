@@ -22,5 +22,16 @@ const listener = booted.then(({ cloud, heldToken }) => {
 });
 
 export default async function handler(request: Parameters<Awaited<typeof listener>>[0], response: Parameters<Awaited<typeof listener>>[1]): Promise<void> {
-  await (await listener)(request, response);
+  try {
+    await (await listener)(request, response);
+  } catch (error) {
+    const text = error instanceof Error ? `${error.message}\n${error.stack ?? ''}` : String(error);
+    console.error('demo boot failed', text);
+    response.statusCode = 500;
+    response.setHeader('content-type', 'text/plain');
+    response.end(`demo boot failed\n${text}`);
+  }
 }
+
+process.on('unhandledRejection', (reason) => console.error('unhandled rejection', reason));
+process.on('uncaughtException', (error) => console.error('uncaught exception', error));

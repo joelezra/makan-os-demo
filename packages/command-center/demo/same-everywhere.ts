@@ -1,3 +1,4 @@
+import { AsyncLocalStorage } from 'node:async_hooks';
 import { createRequire, syncBuiltinESMExports } from 'node:module';
 
 type NodeCrypto = typeof import('node:crypto');
@@ -43,27 +44,30 @@ export async function sameOnEveryInstance<T>(seed: string, run: () => Promise<T>
   const startOfDay = myt - (myt % 86_400_000) - 8 * 3_600_000;
   let steps = 0;
   let fixed = true;
-  Date.now = () => (fixed ? startOfDay + (steps += 1) : realNow());
+  const scope = new AsyncLocalStorage<true>();
+  const inBoot = (): boolean => fixed && scope.getStore() === true;
+  Date.now = () => (inBoot() ? startOfDay + (steps += 1) : realNow());
 
   const held = { randomBytes: nodeCrypto.randomBytes, randomUUID: nodeCrypto.randomUUID, web: globalThis.crypto.getRandomValues.bind(globalThis.crypto), random: Math.random };
   nodeCrypto.randomBytes = ((size: number, callback?: (error: Error | null, buffer: Buffer) => void) => {
+    if (!inBoot()) return callback === undefined ? held.randomBytes(size) : held.randomBytes(size, callback);
     const buffer = bytes(size);
     if (callback === undefined) return buffer;
     queueMicrotask(() => callback(null, buffer));
     return undefined;
   }) as NodeCrypto['randomBytes'];
-  nodeCrypto.randomUUID = uuid as NodeCrypto['randomUUID'];
-  globalThis.crypto.getRandomValues = fill as Crypto['getRandomValues'];
-  Math.random = () => next() / 0x1_0000_0000;
+  nodeCrypto.randomUUID = ((options?: Parameters<NodeCrypto['randomUUID']>[0]) => (inBoot() ? uuid() : held.randomUUID(options))) as NodeCrypto['randomUUID'];
+  globalThis.crypto.getRandomValues = (<A extends ArrayBufferView | null>(view: A): A => (inBoot() ? fill(view) : (held.web(view as never) as A))) as Crypto['getRandomValues'];
+  Math.random = () => (inBoot() ? next() / 0x1_0000_0000 : held.random());
   syncBuiltinESMExports();
   try {
-    return await run();
+    return await scope.run(true, run);
   } finally {
+    fixed = false;
     nodeCrypto.randomBytes = held.randomBytes;
     nodeCrypto.randomUUID = held.randomUUID;
     globalThis.crypto.getRandomValues = held.web;
     Math.random = held.random;
-    fixed = false;
     syncBuiltinESMExports();
   }
 }

@@ -1,0 +1,28 @@
+node_modules/
+dist/
+.tsbuild/
+*.tsbuildinfo
+coverage/
+.DS_Store
+.pos/
+.data/
+test-results/
+playwright-report/
+# the serving image's assets, copied in by tools/deploy/previous-assets.sh for the image build
+.previous-build/
+# google-github-actions/auth writes it into the checkout
+gha-creds-*.json
+
+# the probe tree's fake package (R06 on a resolved path)
+!tools/boundaries/probes/repo/node_modules/
+# Gradle output of the station Kotlin modules (pnpm station apk)
+packages/hardware-android/android/build/
+
+# expo prebuild writes it for `pnpm station apk`; generated, never committed
+packages/station/android/
+packages/station/.expo/
+
+# the command center build's source maps, kept out of dist/ (vite.config.ts mapsBesideDist)
+packages/command-center/sourcemaps/
+# what each command center chunk holds, beside dist/ (vite.config.ts bundleStats), read by the site budget
+packages/command-center/bundle-stats.json

@@ -1,0 +1,25 @@
+{"step":1,"at":null,"kind":"command","line":"menu-item-list set-menu-item --name \"Signature mala\"","capture":{"baseId":"events.0.payload.itemId"}}
+{"step":2,"at":null,"kind":"command","line":"menu-catalogue set-listing --item-id {baseId} --from mala-soup.json"}
+{"step":3,"at":null,"kind":"command","line":"menu-item-list set-menu-item --name Medium","capture":{"spiceId":"events.0.payload.itemId"}}
+{"step":4,"at":null,"kind":"command","line":"menu-catalogue set-listing --item-id {spiceId} --from medium-spice.json"}
+{"step":5,"at":null,"kind":"command","line":"menu-item-list set-menu-item --name \"White rice\"","capture":{"riceId":"events.0.payload.itemId"}}
+{"step":6,"at":null,"kind":"command","line":"menu-catalogue set-listing --item-id {riceId} --from white-rice.json"}
+{"step":7,"at":null,"kind":"command","line":"menu-item-list set-menu-item --name \"Iced lemon tea\"","capture":{"teaId":"events.0.payload.itemId"}}
+{"step":8,"at":null,"kind":"command","line":"menu-catalogue set-listing --item-id {teaId} --from iced-lemon-tea.json"}
+{"step":9,"at":null,"kind":"command","line":"menu-item-list set-menu-item --name \"Collagen soup\"","capture":{"collagenId":"events.0.payload.itemId"}}
+{"step":10,"at":null,"kind":"command","line":"menu-catalogue set-listing --item-id {collagenId} --from collagen-soup.json"}
+{"step":11,"at":null,"kind":"command","line":"bill-and-receipt start-draft --station u1","capture":{"draftId":"events.0.payload.draftId"}}
+{"step":12,"at":null,"kind":"command","line":"bill-and-receipt pick-base --draft-id {draftId} --item-id {baseId} --station u1"}
+{"step":13,"at":null,"kind":"command","line":"bill-and-receipt pick-spice --draft-id {draftId} --item-id {spiceId} --station u1"}
+{"step":14,"at":null,"kind":"seam","line":"seam scale feed 486"}
+{"step":15,"at":null,"kind":"command","line":"bill-and-receipt weigh-bowl --draft-id {draftId} --station u1"}
+{"step":16,"at":null,"kind":"seam","line":"seam scale feed 380"}
+{"step":17,"at":null,"kind":"command","line":"bill-and-receipt weigh-bowl --draft-id {draftId} --station u1"}
+{"step":18,"at":null,"kind":"seam","line":"seam scale feed 0"}
+{"step":19,"at":null,"kind":"seam","line":"seam scale feed 380"}
+{"step":20,"at":null,"kind":"command","line":"bill-and-receipt weigh-bowl --draft-id {draftId} --station u1"}
+{"step":21,"at":null,"kind":"command","line":"bill-and-receipt pick-base --draft-id {draftId} --item-id {collagenId} --station u1"}
+{"step":22,"at":null,"kind":"command","line":"bill-and-receipt weigh-bowl --draft-id {draftId} --station u1"}
+{"step":23,"at":null,"kind":"seam","line":"seam scale feed 0"}
+{"step":24,"at":null,"kind":"command","line":"bill-and-receipt review-order --draft-id {draftId} --station u1"}
+{"step":25,"at":null,"kind":"read","line":"bill-and-receipt show drafts --station u1"}

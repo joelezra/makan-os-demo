@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Kiosk and kitchen</title>
+    <!--
+      Laptop browser only (pnpm station:web): kiosk u1 and the kitchen display
+      kds-1 side by side, each in its own frame at its own screen size, one shop
+      LAN between them (?lan=tab, src/demo-link.ts). Served from public/, which
+      only the web build reads: the installed app never holds this page.
+    -->
+    <style>
+      :root {
+        --ground: #faf6ef;
+        --ink: #161616;
+        --muted: #55575b;
+        --line: #d9d2c5;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        background: var(--ground);
+        color: var(--ink);
+        font: 500 14px/1.3 system-ui, -apple-system, 'Segoe UI', sans-serif;
+        overflow: hidden;
+      }
+      main {
+        display: flex;
+        gap: 16px;
+        height: 100%;
+        padding: 16px;
+        align-items: flex-start;
+        justify-content: center;
+      }
+      section {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      h2 {
+        margin: 0;
+        font-size: 13px;
+        font-weight: 600;
+        letter-spacing: 0.02em;
+        color: var(--muted);
+      }
+      .screen {
+        position: relative;
+        overflow: hidden;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: #fff;
+      }
+      iframe {
+        position: absolute;
+        top: 0;
+        left: 0;
+        border: 0;
+        transform-origin: 0 0;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <section>
+        <h2>Kiosk</h2>
+        <div class="screen" id="kiosk"><iframe title="Kiosk" src="/?station=u1&amp;lan=tab" width="1440" height="1920"></iframe></div>
+      </section>
+      <section>
+        <h2>Kitchen display</h2>
+        <div class="screen" id="kitchen"><iframe title="Kitchen display" src="/?station=kds-1&amp;lan=tab" width="1280" height="800"></iframe></div>
+      </section>
+    </main>
+    <script>
+      // The kiosk fills the window's height; the kitchen screen takes the width left beside it.
+      const GAP = 16;
+      const LABEL = 25;
+      function place(frame, scale) {
+        const iframe = frame.querySelector('iframe');
+        frame.style.width = `${Number(iframe.width) * scale}px`;
+        frame.style.height = `${Number(iframe.height) * scale}px`;
+        iframe.style.transform = `scale(${scale})`;
+      }
+      function fit() {
+        const kiosk = document.getElementById('kiosk');
+        const kitchen = document.getElementById('kitchen');
+        const height = window.innerHeight - GAP * 2 - LABEL;
+        const kioskScale = height / 1920;
+        place(kiosk, kioskScale);
+        const width = window.innerWidth - GAP * 3 - 1440 * kioskScale;
+        place(kitchen, Math.min(width / 1280, height / 800));
+      }
+      window.addEventListener('resize', fit);
+      fit();
+    </script>
+  </body>
+</html>

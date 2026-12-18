@@ -1,0 +1,142 @@
+{
+  "approvedBy": "the recipe as merged on integration",
+  "steps": [
+    {
+      "step": 1,
+      "expect": "accepted",
+      "events": [
+        "item created"
+      ]
+    },
+    {
+      "step": 2,
+      "expect": "accepted",
+      "events": [
+        "listing set"
+      ]
+    },
+    {
+      "step": 3,
+      "expect": "accepted",
+      "events": [
+        "item created"
+      ]
+    },
+    {
+      "step": 4,
+      "expect": "accepted",
+      "events": [
+        "listing set"
+      ]
+    },
+    {
+      "step": 5,
+      "expect": "accepted",
+      "events": [
+        "item created"
+      ]
+    },
+    {
+      "step": 6,
+      "expect": "accepted",
+      "events": [
+        "listing set"
+      ]
+    },
+    {
+      "step": 7,
+      "expect": "accepted",
+      "events": [
+        "item created"
+      ]
+    },
+    {
+      "step": 8,
+      "expect": "accepted",
+      "events": [
+        "listing set"
+      ]
+    },
+    {
+      "step": 9,
+      "expect": "accepted"
+    },
+    {
+      "step": 10,
+      "expect": "accepted",
+      "events": [
+        "base picked"
+      ]
+    },
+    {
+      "step": 11,
+      "expect": "accepted",
+      "events": [
+        "spice picked"
+      ]
+    },
+    {
+      "step": 12,
+      "expect": "accepted",
+      "events": [
+        "line added"
+      ]
+    },
+    {
+      "step": 13,
+      "expect": "accepted",
+      "events": [
+        "line quantity changed"
+      ]
+    },
+    {
+      "step": 14,
+      "expect": "accepted",
+      "events": [
+        "line added"
+      ]
+    },
+    {
+      "step": 16,
+      "expect": "accepted",
+      "events": [
+        "bowl added"
+      ]
+    },
+    {
+      "step": 17,
+      "expect": "accepted",
+      "events": [
+        "order reviewed"
+      ]
+    },
+    {
+      "step": 18,
+      "expect": "rows",
+      "row": {
+        "status": "locked",
+        "bowls": [
+          {
+            "netGrams": 486,
+            "menuAmount": 3402
+          }
+        ],
+        "subtotal": 4052
+      }
+    },
+    {
+      "step": 19,
+      "expect": "accepted",
+      "events": [
+        "weight lock lifted"
+      ]
+    },
+    {
+      "step": 20,
+      "expect": "accepted",
+      "events": [
+        "draft ended"
+      ]
+    }
+  ]
+}

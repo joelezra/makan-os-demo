@@ -1,0 +1,31 @@
+# gitleaks (https://github.com/gitleaks/gitleaks), run by the gate's secrets
+# step (tools/gate/src/secrets.ts) at the version it pins. Every default rule
+# applies. Each allowlist below names one made-up value, the folders it may
+# appear in, and why it is not a secret; a value is allowed only where both
+# match (condition AND), so the same string in shipped code is still a finding.
+# Add an entry only for a value that is made up; a real secret is removed and
+# rotated, never allowed.
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "A made-up station login (StationLogin) the station-login and station-event-store tests sign in and store with; no cloud ever issued it"
+condition = "AND"
+regexTarget = "secret"
+regexes = ['''^q3Xv7mJ0aB4cD8eF2gH6iK1lM5nP9rS3tU7wY0zA2bC$''']
+paths = ['''^seams/station-(login|event-store)/[a-z]+/tests/''']
+
+[[allowlists]]
+description = "A made-up set-up code claim secret (its tail spells aBcDeFgHiJkLm) the set-up code and cloud-link tests write into a QR text and read back"
+condition = "AND"
+regexTarget = "secret"
+regexes = ['''^q3J8Zx_\-0aBcDeFgHiJkLm$''']
+paths = ['''^(packages/contracts/src/tests|seams/cloud-link/device/tests)/''']
+
+[[allowlists]]
+description = "Known-answer pairing secrets for the claim codec test: base64url of fixed byte patterns ((at * 37 + 11) % 256, and 0..31), checked against Node's own base64url and sha256; no device ever held them"
+condition = "AND"
+regexTarget = "secret"
+regexes = ['''^CzBVep_E6Q4zWH2ix-wRNluApcrvFDleg6jN8hc8YYY$''', '''^AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8$''']
+paths = ['''^packages/contracts/src/tests/claim\.test\.ts$''']

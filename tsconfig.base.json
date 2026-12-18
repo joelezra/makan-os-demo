@@ -1,0 +1,27 @@
+{
+  "compilerOptions": {
+    "target": "ES2024",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "lib": ["ES2024"],
+    "strict": true,
+    "exactOptionalPropertyTypes": true,
+    "noUncheckedIndexedAccess": true,
+    "noImplicitOverride": true,
+    "noFallthroughCasesInSwitch": true,
+    "verbatimModuleSyntax": true,
+    "isolatedModules": true,
+    "composite": true,
+    "declaration": true,
+    "declarationMap": true,
+    // Packages run from their TypeScript sources (`exports` point at src/*.ts;
+    // vitest and `node --experimental-strip-types` load them as they are), so
+    // tsc only checks and emits the declarations project references read.
+    // `tsc -b --noEmit` is refused for referenced projects (TS6310).
+    "emitDeclarationOnly": true,
+    // Relative imports name the .ts file, so Node runs the sources as they are
+    // (type stripping does not rewrite a .js specifier to the .ts beside it).
+    "allowImportingTsExtensions": true,
+    "skipLibCheck": true
+  }
+}

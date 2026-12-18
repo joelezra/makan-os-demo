@@ -1,0 +1,67 @@
+# no-mistakes' repository config (https://github.com/kunchenguid/no-mistakes).
+# no-mistakes reads `commands` only from main's copy of this file, never from
+# a pushed branch, so a change here takes effect on runs after it merges.
+#
+# Each command runs in the shell environment of the user who runs the daemon.
+# On Joel's Mac that puts Homebrew's node@22 first, which the repository
+# refuses (package.json engines: node >=24.2), so each command puts
+# Homebrew's node@24 first when it exists; elsewhere that PATH entry is absent
+# and the shell's own node is used.
+commands:
+  # Each run works in a fresh checkout: install from the shared pnpm store first.
+  prepare: 'PATH="/opt/homebrew/opt/node@24/bin:$PATH" pnpm install --frozen-lockfile --prefer-offline'
+  # The test step's baseline is a quick check of the change, about 90 s:
+  # typecheck, then the vitest files whose imports reach a file the branch
+  # changed. The full gate (features check with its recipes, lint, every test,
+  # Playwright) runs in CI's required `check`, so repeating it here only
+  # doubled the wait and the load on Joel's Mac. The test agent then gathers
+  # its own live evidence.
+  test: 'export PATH="/opt/homebrew/opt/node@24/bin:$PATH"; pnpm run typecheck && pnpm exec vitest run --changed "$(git merge-base origin/main HEAD)"'
+  # The push step runs `prepare` and then this before it pushes to GitHub, on
+  # every run, even one that skips test, document and lint; without a format
+  # command it runs no prepare. `prepare`'s `pnpm install` wires
+  # .githooks/pre-push into the run's worktree (package.json `prepare`):
+  # without it that worktree keeps the gate's hooks folder, which has no
+  # pre-push, so the push ran no static tier. Format itself does nothing.
+  format: 'true'
+
+# Review rules for the parts of the tree where a review finding has repeated
+# across many runs (makan-os garden scope, 2026-11-24). no-mistakes adds a
+# block to the review prompt only when a changed file matches its path, and
+# reads these blocks only from main's copy, so a branch cannot weaken them.
+# Globs follow no-mistakes' matcher: a name without a slash matches at any
+# depth, `dir/**` covers a subtree, and `*` never crosses a `/`.
+review:
+  # At most three review rounds per PR (NOTES.md): the first review plus two
+  # fix rounds, each reviewed again. A run that is still not clean after that
+  # stops, and the agent reports what is left to Joel instead of starting a
+  # fourth round in a new run.
+  max_fix_rounds: 2
+  path_instructions:
+    - path: "features/bill-and-receipt/**"
+      instructions: |
+        Money invariants. M1: every `payment attempted` ends in `bill issued` or a void, sent or owed. M2: a terminal holds one sale at a time, and a sale is never sent twice; an at-most-once station effect never runs an event again. M3: a change that makes a refused settling command of a money effect count as settled, or widens where that already happens, is an error; packages/station/src/runtime/effects.ts still marks a refused settling command settled; that gap is tracked in issue #303 and is not a finding itself. Its fix records the refusal as an event, keeps the charge owing a bill or a void, and alerts the manager, so a change that closes the gap any other way is a finding. M4: of a card, only its type and last 4 digits are stored, in no event, row or receipt beyond that. M5: amounts are integer sen priced by the money engine; a second pricing of a draft is a finding. M6: only the kiosk holding the terminal decides a payment, and the cloud and staff are refused. For each changed tender command, effect, reaction or projection, name the invariant it touches and the path that keeps it.
+    - path: "features/money-engine/**"
+      instructions: |
+        M5 from features/bill-and-receipt: amounts are integer sen, and the money engine is the one place a bill is priced. A rule copied into another feature is a finding.
+    - path: "seams/card-terminal/**"
+      instructions: |
+        Money invariants. M2: a terminal holds one sale at a time, and a sale is never sent twice; an at-most-once station effect never runs an event again. M3: a change that makes a refused settling command of a money effect count as settled, or widens where that already happens, is an error; packages/station/src/runtime/effects.ts still marks a refused settling command settled; that gap is tracked in issue #303 and is not a finding itself. Its fix records the refusal as an event, keeps the charge owing a bill or a void, and alerts the manager, so a change that closes the gap any other way is a finding. M4: of a card, only its type and last 4 digits are stored, in no event, row or receipt beyond that. A corrupted, partial or late device answer reaches the effect as an answer; dropping it is an error.
+    - path: "seams/qr-payment/**"
+      instructions: |
+        Money invariants. M1: every `payment attempted` ends in `bill issued` or a void, sent or owed. M2: a terminal holds one sale at a time, and a sale is never sent twice; an at-most-once station effect never runs an event again. M4: of a card, only its type and last 4 digits are stored, in no event, row or receipt beyond that.
+    - path: "packages/station/src/runtime/**"
+      instructions: |
+        Offline invariants. O1: a station decides against its own event store, never the cloud (R25). O2: a live station never deletes an event (V11). O3: an effect hands its seam answer to one settling command, and that command's decider reads state when it decides; an effect or reaction that picks its command from state it read before a seam call or an await is an error on a money path and a warning elsewhere. On every at-most-once effect: M2: a terminal holds one sale at a time, and a sale is never sent twice; an at-most-once station effect never runs an event again. M3: a change that makes a refused settling command of a money effect count as settled, or widens where that already happens, is an error; packages/station/src/runtime/effects.ts still marks a refused settling command settled; that gap is tracked in issue #303 and is not a finding itself. Its fix records the refusal as an event, keeps the charge owing a bill or a void, and alerts the manager, so a change that closes the gap any other way is a finding.
+    - path: "station-effect.ts"
+      instructions: |
+        These apply to the effect kit's types. O3: an effect hands its seam answer to one settling command, and that command's decider reads state when it decides; an effect or reaction that picks its command from state it read before a seam call or an await is an error on a money path and a warning elsewhere. M2: a terminal holds one sale at a time, and a sale is never sent twice; an at-most-once station effect never runs an event again. M3: a change that makes a refused settling command of a money effect count as settled, or widens where that already happens, is an error; packages/station/src/runtime/effects.ts still marks a refused settling command settled; that gap is tracked in issue #303 and is not a finding itself. Its fix records the refusal as an event, keeps the charge owing a bill or a void, and alerts the manager, so a change that closes the gap any other way is a finding.
+    - path: "*recipes.ts"
+      instructions: |
+        A recipe proves only what its own steps assert. For each recipe with `journey:`, quote the journey's promise from tools/features/journeys.gen.json and point to the step that asserts each clause; a clause no step asserts is a warning. A step's `events` must be kinds its command's manifest lets it emit.
+    - path: "*.test.ts"
+      instructions: |
+        A test drives the code and asserts what its users observe. A test that reads source text, restates config or checks a stub of its own is a warning that names the rule row in tools/boundaries/rules.ts it should become. Tests on money, security, PDPA or e-invoice behaviour are kept; a change that deletes or weakens one is an error.
+    - path: "*.test.tsx"
+      instructions: |
+        A test drives the code and asserts what its users observe. A test that reads source text, restates config or checks a stub of its own is a warning that names the rule row in tools/boundaries/rules.ts it should become. Tests on money, security, PDPA or e-invoice behaviour are kept; a change that deletes or weakens one is an error.

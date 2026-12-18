@@ -1,0 +1,19 @@
+{
+  "name": "@makan/domain",
+  "version": "0.0.0",
+  "type": "module",
+  "description": "The domain shell: the registry of every features/<name>/domain (its only export), and the pure compiler profile for them and for every seam's port. Pure: no database, clock, network, hardware SDK or UI (dependency-cruiser and eslint in tools/boundaries).",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@makan/contracts": "workspace:*",
+    "@noble/hashes": "catalog:",
+    "libphonenumber-js": "catalog:",
+    "zod": "catalog:"
+  },
+  "//dependencies": "What the domain code this shell compiles imports (features/*/domain, seams/*/port); `pnpm features check` (F05) holds the list to those imports. R02 is the purity allowlist.",
+  "devDependencies": {
+    "vitest": "catalog:"
+  }
+}

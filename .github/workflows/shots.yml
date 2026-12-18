@@ -1,0 +1,53 @@
+# Screenshots and phone-size recordings of the product's flows, step by step,
+# for Joel to look at: each spec under features/<feature>/e2e/shots/
+# (Playwright project shots, which no gate job runs) writes numbered
+# screenshots and .webm recordings under
+# packages/command-center/test-results/shots/<feature>/, kept for 14 days in
+# the one artifact shots, a folder per feature. Never a check: nothing needs this job, it runs
+# only after a push to integration, on a pull request into integration that
+# changes a shots spec, this file or the Playwright config (so a spec runs
+# before it merges), or by hand (`gh workflow run shots.yml --ref
+# integration`), against the e2e server's
+# emulators and demo data, with no secret and a token that can only read the
+# code. The personal-data step of ci.yml's gate reads these specs as it reads
+# every file. Where it runs follows ci.yml's gate: CHECK_RUNS_ON, Ubicloud's 4
+# vCPUs for any Ubicloud label, and the Mac's runners when unset; off the Mac
+# it runs in Playwright's image (the version gate.test holds ci.yml to).
+name: shots
+on:
+  push:
+    branches: [integration]
+  pull_request:
+    branches: [integration]
+    paths:
+      - .github/workflows/shots.yml
+      - 'features/*/e2e/shots/**'
+      - packages/command-center/playwright.config.ts
+  workflow_dispatch:
+concurrency:
+  group: shots-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  shots:
+    runs-on: ${{ fromJSON(startsWith(vars.CHECK_RUNS_ON, '"ubicloud') && '"ubicloud-standard-4"' || vars.CHECK_RUNS_ON || '["self-hosted", "linux", "ARM64", "makan"]') }}
+    timeout-minutes: 30
+    container: ${{ fromJSON(vars.CHECK_RUNS_ON && '{"image":"mcr.microsoft.com/playwright:v1.64.1-noble","options":"--ipc=host"}' || '""') }}
+    permissions:
+      contents: read
+    env:
+      GIT_CONFIG_COUNT: '1'
+      GIT_CONFIG_KEY_0: safe.directory
+      GIT_CONFIG_VALUE_0: '*'
+      MAKAN_E2E_PROJECTS: shots
+    steps:
+      - uses: actions/checkout@v5
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v5
+        if: ${{ !startsWith(runner.name, 'makan-mac-') }}
+        with: { node-version: 24, cache: pnpm }
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm e2e:browsers
+      - run: pnpm e2e
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: shots, path: packages/command-center/test-results/shots/, retention-days: 14, if-no-files-found: warn }

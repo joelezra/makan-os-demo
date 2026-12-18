@@ -1,0 +1,7 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": { "rootDir": "../..", "outDir": ".tsbuild/test", "tsBuildInfoFile": ".tsbuild/test.tsbuildinfo", "types": [] },
+  "include": ["src/**/tests", "../../features/*/domain/tests", "../../seams/*/port/tests"],
+  // Domain tests drive processes against a seam's emulator (packages/emulators compiles it).
+  "references": [{ "path": "./tsconfig.json" }, { "path": "../contracts" }, { "path": "../emulators" }]
+}

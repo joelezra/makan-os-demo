@@ -1,0 +1,1709 @@
+{
+  "contract": 1,
+  "feature": "roster",
+  "title": "Roster",
+  "about": "Crew duties at each outlet: a manager plans and publishes the roster, crew clock in and out on their phones (late and away recorded, never refused), ask for leave and offer duties to colleagues, and a manager corrects attendance and decides leave and swaps.",
+  "journeys": [
+    {
+      "id": "roster.publish",
+      "title": "Publish",
+      "promises": [
+        {
+          "id": "roster.publish.p1",
+          "says": "An outlet manager plans next week's duties for their outlet's crew in the command center and publishes them; each crew member sees only their own duties in the staff app; a change to a published duty names who made it and shows to the crew member; a duty at another outlet is refused `outside your outlets`"
+        }
+      ],
+      "recipes": [
+        {
+          "name": "a manager plans duties as drafts and publishes the outlet's roster: crew see only their own published duties, a change after publishing reaches them with who made it, and another outlet's roster is refused",
+          "about": "KM Test's owner sets the roster settings and plans two kitchen duties for Aina, on 15 and 22 December, and one for Ben on the 15th. A duty for someone not on KM Test's crew is refused \"unknown crew member\", and an unknown role label \"unknown role label\". KM Test's outlet manager planning a duty at Orchard, another outlet of the group, is refused \"outside your outlets\". Aina sees no duty yet. The owner publishes 15 to 21 December: Aina sees her 15th's duty and not Ben's; her 22nd stays a draft. Publishing the same days again is refused \"no draft duties\". KM Test's outlet manager moves Aina's 15th to start at 11:00: Aina sees the new time and that the manager changed it. The owner ends it: Aina sees it ended.",
+          "steps": [
+            {
+              "who": "The manager",
+              "does": "adds a brand",
+              "records": [
+                "A brand was added"
+              ],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "adds an outlet, in the group's country or another",
+              "records": [
+                "An outlet was added"
+              ],
+              "promises": [
+                "An outlet was added"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "sets up a device at an outlet, or a stock phone at a stock location: a manager scans the device's QR onto a station, or a counter or voucher station signs in",
+              "records": [
+                "The device was set up at the outlet or stock location"
+              ],
+              "promises": [
+                "The device was set up at the outlet or stock location"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "sets up a device at an outlet, or a stock phone at a stock location: a manager scans the device's QR onto a station, or a counter or voucher station signs in",
+              "records": [
+                "The device was set up at the outlet or stock location"
+              ],
+              "promises": [
+                "The device was set up at the outlet or stock location"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "sets up a device at an outlet, or a stock phone at a stock location: a manager scans the device's QR onto a station, or a counter or voucher station signs in",
+              "records": [
+                "The device was set up at the outlet or stock location"
+              ],
+              "promises": [
+                "The device was set up at the outlet or stock location"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "sets up a device at an outlet, or a stock phone at a stock location: a manager scans the device's QR onto a station, or a counter or voucher station signs in",
+              "records": [
+                "The device was set up at the outlet or stock location"
+              ],
+              "promises": [
+                "The device was set up at the outlet or stock location"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "adds an outlet, in the group's country or another",
+              "records": [
+                "An outlet was added"
+              ],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "adds a staff account, as an owner, an operations manager, an outlet manager or a warehouse manager",
+              "records": [
+                "A staff account was added"
+              ],
+              "promises": [
+                "A staff account was added"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "adds a sign-up link for new crew",
+              "records": [
+                "A sign-up link was added"
+              ],
+              "promises": [
+                "A sign-up link was added"
+              ]
+            },
+            {
+              "who": "A customer",
+              "does": "signs up as crew through a link",
+              "records": [
+                "Someone signed up and waits for approval"
+              ],
+              "promises": [
+                "Someone signed up and waits for approval"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "lets a new crew member in",
+              "records": [
+                "A crew member was let in"
+              ],
+              "promises": [
+                "A crew member was let in"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "adds a sign-up link for new crew",
+              "records": [
+                "A sign-up link was added"
+              ],
+              "promises": [
+                "A sign-up link was added"
+              ]
+            },
+            {
+              "who": "A customer",
+              "does": "signs up as crew through a link",
+              "records": [
+                "Someone signed up and waits for approval",
+                "A wrong sign-up PIN was entered"
+              ],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "lets a new crew member in",
+              "records": [
+                "A crew member was let in"
+              ],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "sets the grace minutes, roles, kinds of leave, the longest leave and the reasons for correcting a clock time",
+              "records": [
+                "The roster settings changed"
+              ],
+              "promises": [
+                "The roster settings changed"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "plans a duty",
+              "records": [
+                "A duty was planned"
+              ],
+              "promises": [
+                "A duty was planned"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "plans a duty",
+              "records": [
+                "A duty was planned"
+              ],
+              "promises": [
+                "A duty was planned"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "plans a duty",
+              "records": [
+                "A duty was planned"
+              ],
+              "promises": [
+                "A duty was planned"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "plans a duty",
+              "records": [],
+              "promises": [
+                "Refused: unknown crew member"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "plans a duty",
+              "records": [],
+              "promises": [
+                "Refused: unknown role label"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "plans a duty",
+              "records": [],
+              "promises": [
+                "Refused: outside your outlets"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "looks at their duties",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "looks at the roster",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "publishes the roster to the crew",
+              "records": [
+                "A duty was published"
+              ],
+              "promises": [
+                "A duty was published"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "looks at their duties",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "looks at their duties",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "looks at their duties",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "looks at their duties",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "publishes the roster to the crew",
+              "records": [],
+              "promises": [
+                "Refused: no draft duties"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "changes a duty",
+              "records": [
+                "A duty changed"
+              ],
+              "promises": [
+                "A duty changed"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "looks at their duties",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "takes a duty off the roster",
+              "records": [
+                "A duty was taken off the roster"
+              ],
+              "promises": [
+                "A duty was taken off the roster"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "looks at their duties",
+              "records": [],
+              "promises": []
+            }
+          ],
+          "setup": 1,
+          "inputs": [
+            {
+              "file": "settings.json",
+              "title": "settings",
+              "value": {
+                "roleLabels": [
+                  {
+                    "label": "kitchen",
+                    "department": "Kitchen"
+                  },
+                  {
+                    "label": "counter",
+                    "department": null
+                  }
+                ],
+                "correctionReasons": [
+                  "forgot to clock out",
+                  "phone problem",
+                  "other"
+                ]
+              },
+              "fields": [
+                {
+                  "path": "roleLabels.0.label",
+                  "label": "the name of a kind of duty, such as kitchen or counter 1"
+                },
+                {
+                  "path": "roleLabels.0.department",
+                  "label": "the kitchen department this kind of duty works for, if any 1"
+                },
+                {
+                  "path": "roleLabels.1.label",
+                  "label": "the name of a kind of duty, such as kitchen or counter 2"
+                },
+                {
+                  "path": "correctionReasons.0",
+                  "label": "the reasons a manager picks from when correcting a clock time 1"
+                },
+                {
+                  "path": "correctionReasons.1",
+                  "label": "the reasons a manager picks from when correcting a clock time 2"
+                },
+                {
+                  "path": "correctionReasons.2",
+                  "label": "the reasons a manager picks from when correcting a clock time 3"
+                }
+              ]
+            }
+          ],
+          "diagram": "sequenceDiagram\n  actor A1 as The manager\n  participant S2 as Makan OS\n  actor A3 as A customer\n  rect rgba(0, 0, 0, 0.05)\n  A1->>S2: sets things up, 1 step\n  end\n  A1->>S2: adds an outlet, in the group's country or another\n  Note over S2: An outlet was added\n  A1->>S2: sets up a device at an outlet, or a stock phone at a stock location: a manager scans the device's QR onto a station, or a counter or voucher station signs in\n  Note over S2: The device was set up at the outlet or stock location\n  A1->>S2: sets up a device at an outlet, or a stock phone at a stock location: a manager scans the device's QR onto a station, or a counter or voucher station signs in\n  Note over S2: The device was set up at the outlet or stock location\n  A1->>S2: sets up a device at an outlet, or a stock phone at a stock location: a manager scans the device's QR onto a station, or a counter or voucher station signs in\n  Note over S2: The device was set up at the outlet or stock location\n  A1->>S2: sets up a device at an outlet, or a stock phone at a stock location: a manager scans the device's QR onto a station, or a counter or voucher station signs in\n  Note over S2: The device was set up at the outlet or stock location\n  A1->>S2: adds an outlet, in the group's country or another\n  Note over S2: An outlet was added\n  A1->>S2: adds a staff account, as an owner, an operations manager, an outlet manager or a warehouse manager\n  Note over S2: A staff account was added\n  A1->>S2: adds a sign-up link for new crew\n  Note over S2: A sign-up link was added\n  A3->>S2: signs up as crew through a link\n  Note over S2: Someone signed up and waits for approval\n  A1->>S2: lets a new crew member in\n  Note over S2: A crew member was let in\n  A1->>S2: adds a sign-up link for new crew\n  Note over S2: A sign-up link was added\n  A3->>S2: signs up as crew through a link\n  Note over S2: Someone signed up and waits for approval, A wrong sign-up PIN was entered\n  A1->>S2: lets a new crew member in\n  Note over S2: A crew member was let in\n  A1->>S2: sets the grace minutes, roles, kinds of leave, the longest leave and the reasons for correcting a clock time\n  Note over S2: The roster settings changed\n  A1->>S2: plans a duty\n  Note over S2: A duty was planned\n  A1->>S2: plans a duty\n  Note over S2: A duty was planned\n  A1->>S2: plans a duty\n  Note over S2: A duty was planned\n  A1->>S2: plans a duty\n  A1->>S2: plans a duty\n  A1->>S2: plans a duty\n  A1->>S2: looks at their duties\n  A1->>S2: looks at the roster\n  A1->>S2: publishes the roster to the crew\n  Note over S2: A duty was published\n  A1->>S2: looks at their duties\n  A1->>S2: looks at their duties\n  A1->>S2: looks at their duties\n  A1->>S2: looks at their duties\n  A1->>S2: publishes the roster to the crew\n  A1->>S2: changes a duty\n  Note over S2: A duty changed\n  A1->>S2: looks at their duties\n  A1->>S2: takes a duty off the roster\n  Note over S2: A duty was taken off the roster\n  A1->>S2: looks at their duties"
+        }
+      ],
+      "trace": {
+        "text": "roster.publish",
+        "paths": [
+          "features/roster/checks"
+        ]
+      },
+      "proposed": true
+    },
+    {
+      "id": "roster.clock-in-out",
+      "title": "Clock in out",
+      "promises": [
+        {
+          "id": "roster.clock-in-out.p1",
+          "says": "A crew member clocks in and out of their duty in the staff app at the outlet; a clock-in past the outlet's grace minutes is marked late, one away from the outlet is marked away and shown to the manager, never refused; a manager corrects a missed clock-out with a reason under their own name and the original stays"
+        }
+      ],
+      "recipes": [
+        {
+          "name": "crew clock in and out on their phones: late past the grace minutes and away from the outlet are recorded, never refused, and a manager corrects a time with one of the group's reasons and an explanation kept out of the log",
+          "about": "Aina has a published kitchen duty at KM Test on 15 December from 10:00, with 5 minutes' grace. She clocks in at 10:12 from inside the outlet's radius: late by 7 minutes, here. Clocking in again is refused \"crew member already clocked in\". She clocks out at 18:05 with no reading. The next day she clocks in with no duty from 2 km away: on time, away. Clocking out of someone else's attendance is refused \"unknown attendance\". She clocks out at 17:00 with a reading from the outlet's own point taken 10 minutes before, older than the 2 minutes a reading holds: away. The day after she clocks in with a reading at the outlet's own point but 500 m rough, wider than the 150 m radius: away, never refused. The owner corrects the first clock-in to 10:00: a reason KM Test did not set is refused \"unknown correction reason\"; with \"phone problem\" and an explanation it is accepted, the times first recorded stay beside it, and the row says only that it has an explanation. The owner reads the explanation, which records who read it, then erases it; reading it again is refused \"no attendance explanation\", and the correction and its reason stay.",
+          "steps": [
+            {
+              "who": "The manager",
+              "does": "adds a brand",
+              "records": [
+                "A brand was added"
+              ],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "adds an outlet, in the group's country or another",
+              "records": [
+                "An outlet was added"
+              ],
+              "promises": [
+                "An outlet was added"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "sets up a device at an outlet, or a stock phone at a stock location: a manager scans the device's QR onto a station, or a counter or voucher station signs in",
+              "records": [
+                "The device was set up at the outlet or stock location"
+              ],
+              "promises": [
+                "The device was set up at the outlet or stock location"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "sets up a device at an outlet, or a stock phone at a stock location: a manager scans the device's QR onto a station, or a counter or voucher station signs in",
+              "records": [
+                "The device was set up at the outlet or stock location"
+              ],
+              "promises": [
+                "The device was set up at the outlet or stock location"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "sets up a device at an outlet, or a stock phone at a stock location: a manager scans the device's QR onto a station, or a counter or voucher station signs in",
+              "records": [
+                "The device was set up at the outlet or stock location"
+              ],
+              "promises": [
+                "The device was set up at the outlet or stock location"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "sets up a device at an outlet, or a stock phone at a stock location: a manager scans the device's QR onto a station, or a counter or voucher station signs in",
+              "records": [
+                "The device was set up at the outlet or stock location"
+              ],
+              "promises": [
+                "The device was set up at the outlet or stock location"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "adds a sign-up link for new crew",
+              "records": [
+                "A sign-up link was added"
+              ],
+              "promises": [
+                "A sign-up link was added"
+              ]
+            },
+            {
+              "who": "A customer",
+              "does": "signs up as crew through a link",
+              "records": [
+                "Someone signed up and waits for approval"
+              ],
+              "promises": [
+                "Someone signed up and waits for approval"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "lets a new crew member in",
+              "records": [
+                "A crew member was let in"
+              ],
+              "promises": [
+                "A crew member was let in"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "sets the grace minutes, roles, kinds of leave, the longest leave and the reasons for correcting a clock time",
+              "records": [
+                "The roster settings changed"
+              ],
+              "promises": [
+                "The roster settings changed"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "sets where an outlet's crew clock in",
+              "records": [
+                "The clock-in place changed"
+              ],
+              "promises": [
+                "The clock-in place changed"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "plans a duty",
+              "records": [
+                "A duty was planned"
+              ],
+              "promises": [
+                "A duty was planned"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "publishes the roster to the crew",
+              "records": [
+                "A duty was published"
+              ],
+              "promises": [
+                "A duty was published"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "clocks in",
+              "records": [
+                "A crew member clocked in"
+              ],
+              "promises": [
+                "A crew member clocked in"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "looks at clock-ins and clock-outs",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "clocks in",
+              "records": [],
+              "promises": [
+                "Refused: crew member already clocked in"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "clocks out",
+              "records": [
+                "A crew member clocked out"
+              ],
+              "promises": [
+                "A crew member clocked out"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "looks at clock-ins and clock-outs",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "clocks in",
+              "records": [
+                "A crew member clocked in"
+              ],
+              "promises": [
+                "A crew member clocked in"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "looks at clock-ins and clock-outs",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "adds a sign-up link for new crew",
+              "records": [
+                "A sign-up link was added"
+              ],
+              "promises": [
+                "A sign-up link was added"
+              ]
+            },
+            {
+              "who": "A customer",
+              "does": "signs up as crew through a link",
+              "records": [
+                "Someone signed up and waits for approval",
+                "A wrong sign-up PIN was entered"
+              ],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "lets a new crew member in",
+              "records": [
+                "A crew member was let in"
+              ],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "clocks out",
+              "records": [],
+              "promises": [
+                "Refused: unknown attendance"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "clocks out",
+              "records": [
+                "A crew member clocked out"
+              ],
+              "promises": [
+                "A crew member clocked out"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "looks at clock-ins and clock-outs",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "clocks in",
+              "records": [
+                "A crew member clocked in"
+              ],
+              "promises": [
+                "A crew member clocked in"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "looks at clock-ins and clock-outs",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "corrects a clock-in or clock-out with a reason and an optional explanation",
+              "records": [],
+              "promises": [
+                "Refused: unknown correction reason"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "corrects a clock-in or clock-out with a reason and an optional explanation",
+              "records": [
+                "A clock time was corrected"
+              ],
+              "promises": [
+                "A clock time was corrected"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "looks at clock-ins and clock-outs",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "looks at clock-ins and clock-outs",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "reads the explanation given for a corrected clock time",
+              "records": [
+                "The explanation for a corrected clock time was read"
+              ],
+              "promises": [
+                "The explanation for a corrected clock time was read"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "erases the explanation given for a corrected clock time",
+              "records": [
+                "The explanation for a corrected clock time was erased"
+              ],
+              "promises": [
+                "The explanation for a corrected clock time was erased"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "looks at clock-ins and clock-outs",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "reads the explanation given for a corrected clock time",
+              "records": [],
+              "promises": [
+                "Refused: no attendance explanation"
+              ]
+            }
+          ],
+          "setup": 1,
+          "inputs": [
+            {
+              "file": "settings.json",
+              "title": "settings",
+              "value": {
+                "roleLabels": [
+                  {
+                    "label": "kitchen",
+                    "department": "Kitchen"
+                  },
+                  {
+                    "label": "counter",
+                    "department": null
+                  }
+                ],
+                "correctionReasons": [
+                  "forgot to clock out",
+                  "phone problem",
+                  "other"
+                ]
+              },
+              "fields": [
+                {
+                  "path": "roleLabels.0.label",
+                  "label": "the name of a kind of duty, such as kitchen or counter 1"
+                },
+                {
+                  "path": "roleLabels.0.department",
+                  "label": "the kitchen department this kind of duty works for, if any 1"
+                },
+                {
+                  "path": "roleLabels.1.label",
+                  "label": "the name of a kind of duty, such as kitchen or counter 2"
+                },
+                {
+                  "path": "correctionReasons.0",
+                  "label": "the reasons a manager picks from when correcting a clock time 1"
+                },
+                {
+                  "path": "correctionReasons.1",
+                  "label": "the reasons a manager picks from when correcting a clock time 2"
+                },
+                {
+                  "path": "correctionReasons.2",
+                  "label": "the reasons a manager picks from when correcting a clock time 3"
+                }
+              ]
+            },
+            {
+              "file": "place.json",
+              "title": "place",
+              "value": {
+                "point": {
+                  "latitude": 3.142,
+                  "longitude": 101.719
+                }
+              },
+              "fields": [
+                {
+                  "path": "point.latitude",
+                  "label": "the outlet's latitude on the map"
+                },
+                {
+                  "path": "point.longitude",
+                  "label": "the outlet's longitude on the map"
+                }
+              ]
+            },
+            {
+              "file": "reading-here.json",
+              "title": "reading-here",
+              "value": {
+                "reading": {
+                  "latitude": 3.1421,
+                  "longitude": 101.7191,
+                  "accuracyMetres": 20,
+                  "readAt": "2026-12-15T10:12:00+08:00"
+                }
+              },
+              "fields": [
+                {
+                  "path": "reading.latitude",
+                  "label": "the phone's latitude when clocking"
+                },
+                {
+                  "path": "reading.longitude",
+                  "label": "the phone's longitude when clocking"
+                },
+                {
+                  "path": "reading.accuracyMetres",
+                  "label": "how many metres the phone's reading may be off by"
+                },
+                {
+                  "path": "reading.readAt",
+                  "label": "when the phone took its reading"
+                }
+              ]
+            },
+            {
+              "file": "unplanned-away.json",
+              "title": "unplanned-away",
+              "value": {
+                "dutyId": null,
+                "reading": {
+                  "latitude": 3.16,
+                  "longitude": 101.719,
+                  "accuracyMetres": 30,
+                  "readAt": "2026-12-16T09:00:00+08:00"
+                }
+              },
+              "fields": [
+                {
+                  "path": "reading.latitude",
+                  "label": "the phone's latitude when clocking"
+                },
+                {
+                  "path": "reading.longitude",
+                  "label": "the phone's longitude when clocking"
+                },
+                {
+                  "path": "reading.accuracyMetres",
+                  "label": "how many metres the phone's reading may be off by"
+                },
+                {
+                  "path": "reading.readAt",
+                  "label": "when the phone took its reading"
+                }
+              ]
+            },
+            {
+              "file": "unplanned.json",
+              "title": "unplanned",
+              "value": {
+                "dutyId": null,
+                "reading": null
+              },
+              "fields": []
+            },
+            {
+              "file": "reading-stale.json",
+              "title": "reading-stale",
+              "value": {
+                "reading": {
+                  "latitude": 3.142,
+                  "longitude": 101.719,
+                  "accuracyMetres": 20,
+                  "readAt": "2026-12-16T16:50:00+08:00"
+                }
+              },
+              "fields": [
+                {
+                  "path": "reading.latitude",
+                  "label": "the phone's latitude when clocking"
+                },
+                {
+                  "path": "reading.longitude",
+                  "label": "the phone's longitude when clocking"
+                },
+                {
+                  "path": "reading.accuracyMetres",
+                  "label": "how many metres the phone's reading may be off by"
+                },
+                {
+                  "path": "reading.readAt",
+                  "label": "when the phone took its reading"
+                }
+              ]
+            },
+            {
+              "file": "rough-away.json",
+              "title": "rough-away",
+              "value": {
+                "dutyId": null,
+                "reading": {
+                  "latitude": 3.142,
+                  "longitude": 101.719,
+                  "accuracyMetres": 500,
+                  "readAt": "2026-12-17T10:00:00+08:00"
+                }
+              },
+              "fields": [
+                {
+                  "path": "reading.latitude",
+                  "label": "the phone's latitude when clocking"
+                },
+                {
+                  "path": "reading.longitude",
+                  "label": "the phone's longitude when clocking"
+                },
+                {
+                  "path": "reading.accuracyMetres",
+                  "label": "how many metres the phone's reading may be off by"
+                },
+                {
+                  "path": "reading.readAt",
+                  "label": "when the phone took its reading"
+                }
+              ]
+            },
+            {
+              "file": "no-reading.json",
+              "title": "no-reading",
+              "value": {
+                "reading": null
+              },
+              "fields": []
+            }
+          ],
+          "diagram": "sequenceDiagram\n  actor A1 as The manager\n  participant S2 as Makan OS\n  actor A3 as A customer\n  rect rgba(0, 0, 0, 0.05)\n  A1->>S2: sets things up, 1 step\n  end\n  A1->>S2: adds an outlet, in the group's country or another\n  Note over S2: An outlet was added\n  A1->>S2: sets up a device at an outlet, or a stock phone at a stock location: a manager scans the device's QR onto a station, or a counter or voucher station signs in\n  Note over S2: The device was set up at the outlet or stock location\n  A1->>S2: sets up a device at an outlet, or a stock phone at a stock location: a manager scans the device's QR onto a station, or a counter or voucher station signs in\n  Note over S2: The device was set up at the outlet or stock location\n  A1->>S2: sets up a device at an outlet, or a stock phone at a stock location: a manager scans the device's QR onto a station, or a counter or voucher station signs in\n  Note over S2: The device was set up at the outlet or stock location\n  A1->>S2: sets up a device at an outlet, or a stock phone at a stock location: a manager scans the device's QR onto a station, or a counter or voucher station signs in\n  Note over S2: The device was set up at the outlet or stock location\n  A1->>S2: adds a sign-up link for new crew\n  Note over S2: A sign-up link was added\n  A3->>S2: signs up as crew through a link\n  Note over S2: Someone signed up and waits for approval\n  A1->>S2: lets a new crew member in\n  Note over S2: A crew member was let in\n  A1->>S2: sets the grace minutes, roles, kinds of leave, the longest leave and the reasons for correcting a clock time\n  Note over S2: The roster settings changed\n  A1->>S2: sets where an outlet's crew clock in\n  Note over S2: The clock-in place changed\n  A1->>S2: plans a duty\n  Note over S2: A duty was planned\n  A1->>S2: publishes the roster to the crew\n  Note over S2: A duty was published\n  A1->>S2: clocks in\n  Note over S2: A crew member clocked in\n  A1->>S2: looks at clock-ins and clock-outs\n  A1->>S2: clocks in\n  A1->>S2: clocks out\n  Note over S2: A crew member clocked out\n  A1->>S2: looks at clock-ins and clock-outs\n  A1->>S2: clocks in\n  Note over S2: A crew member clocked in\n  A1->>S2: looks at clock-ins and clock-outs\n  A1->>S2: adds a sign-up link for new crew\n  Note over S2: A sign-up link was added\n  A3->>S2: signs up as crew through a link\n  Note over S2: Someone signed up and waits for approval, A wrong sign-up PIN was entered\n  A1->>S2: lets a new crew member in\n  Note over S2: A crew member was let in\n  A1->>S2: clocks out\n  A1->>S2: clocks out\n  Note over S2: A crew member clocked out\n  A1->>S2: looks at clock-ins and clock-outs\n  A1->>S2: clocks in\n  Note over S2: A crew member clocked in\n  A1->>S2: looks at clock-ins and clock-outs\n  A1->>S2: corrects a clock-in or clock-out with a reason and an optional explanation\n  A1->>S2: corrects a clock-in or clock-out with a reason and an optional explanation\n  Note over S2: A clock time was corrected\n  A1->>S2: looks at clock-ins and clock-outs\n  A1->>S2: looks at clock-ins and clock-outs\n  A1->>S2: reads the explanation given for a corrected clock time\n  Note over S2: The explanation for a corrected clock time was read\n  A1->>S2: erases the explanation given for a corrected clock time\n  Note over S2: The explanation for a corrected clock time was erased\n  A1->>S2: looks at clock-ins and clock-outs\n  A1->>S2: reads the explanation given for a corrected clock time"
+        }
+      ],
+      "trace": {
+        "text": "roster.clock-in-out",
+        "paths": [
+          "features/roster/checks"
+        ]
+      },
+      "proposed": true
+    },
+    {
+      "id": "roster.leave",
+      "title": "Leave",
+      "promises": [
+        {
+          "id": "roster.leave.p1",
+          "says": "A crew member asks for leave with a kind and a note; their outlet manager approves or declines; approved leave takes them off their duties on those days, which show as uncovered"
+        }
+      ],
+      "recipes": [
+        {
+          "name": "crew ask for leave of a kind the group set, with a note kept out of the log; a manager approves or declines it, and approved leave takes them off their duties on those days, which show as uncovered",
+          "about": "KM Test lets one leave request cover at most 14 days. Aina has published duties on 20 and 22 December, and has offered the 20th to Ben. She asks for annual leave on 20 and 21 December with a note: it waits on a manager, and its row says only that it has a note. A kind KM Test did not set is refused \"unknown leave kind\", and 15 days \"too many days\". The owner reads the note, which records who read it, and approves the leave: her 20th shows as uncovered, to the owner and to her, her offer of it to Ben lapses, and her 22nd stays covered. Deciding it again is refused \"leave already decided\". The owner erases the note; reading it again is refused \"no leave reason\". Her second request, medical on 28 December, is declined.",
+          "steps": [
+            {
+              "who": "The manager",
+              "does": "adds a brand",
+              "records": [
+                "A brand was added"
+              ],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "adds an outlet, in the group's country or another",
+              "records": [
+                "An outlet was added"
+              ],
+              "promises": [
+                "An outlet was added"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "sets up a device at an outlet, or a stock phone at a stock location: a manager scans the device's QR onto a station, or a counter or voucher station signs in",
+              "records": [
+                "The device was set up at the outlet or stock location"
+              ],
+              "promises": [
+                "The device was set up at the outlet or stock location"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "sets up a device at an outlet, or a stock phone at a stock location: a manager scans the device's QR onto a station, or a counter or voucher station signs in",
+              "records": [
+                "The device was set up at the outlet or stock location"
+              ],
+              "promises": [
+                "The device was set up at the outlet or stock location"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "sets up a device at an outlet, or a stock phone at a stock location: a manager scans the device's QR onto a station, or a counter or voucher station signs in",
+              "records": [
+                "The device was set up at the outlet or stock location"
+              ],
+              "promises": [
+                "The device was set up at the outlet or stock location"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "sets up a device at an outlet, or a stock phone at a stock location: a manager scans the device's QR onto a station, or a counter or voucher station signs in",
+              "records": [
+                "The device was set up at the outlet or stock location"
+              ],
+              "promises": [
+                "The device was set up at the outlet or stock location"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "adds a sign-up link for new crew",
+              "records": [
+                "A sign-up link was added"
+              ],
+              "promises": [
+                "A sign-up link was added"
+              ]
+            },
+            {
+              "who": "A customer",
+              "does": "signs up as crew through a link",
+              "records": [
+                "Someone signed up and waits for approval"
+              ],
+              "promises": [
+                "Someone signed up and waits for approval"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "lets a new crew member in",
+              "records": [
+                "A crew member was let in"
+              ],
+              "promises": [
+                "A crew member was let in"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "adds a sign-up link for new crew",
+              "records": [
+                "A sign-up link was added"
+              ],
+              "promises": [
+                "A sign-up link was added"
+              ]
+            },
+            {
+              "who": "A customer",
+              "does": "signs up as crew through a link",
+              "records": [
+                "Someone signed up and waits for approval",
+                "A wrong sign-up PIN was entered"
+              ],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "lets a new crew member in",
+              "records": [
+                "A crew member was let in"
+              ],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "sets the grace minutes, roles, kinds of leave, the longest leave and the reasons for correcting a clock time",
+              "records": [
+                "The roster settings changed"
+              ],
+              "promises": [
+                "The roster settings changed"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "plans a duty",
+              "records": [
+                "A duty was planned"
+              ],
+              "promises": [
+                "A duty was planned"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "plans a duty",
+              "records": [
+                "A duty was planned"
+              ],
+              "promises": [
+                "A duty was planned"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "publishes the roster to the crew",
+              "records": [
+                "A duty was published"
+              ],
+              "promises": [
+                "A duty was published"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "offers a duty to a colleague",
+              "records": [
+                "A duty was offered to a colleague"
+              ],
+              "promises": [
+                "A duty was offered to a colleague"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "asks for leave",
+              "records": [
+                "Leave was asked for"
+              ],
+              "promises": [
+                "Leave was asked for"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "asks for leave",
+              "records": [],
+              "promises": [
+                "Refused: unknown leave kind"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "asks for leave",
+              "records": [],
+              "promises": [
+                "Refused: too many days"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "looks at leave requests",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "reads the reason given on a leave request",
+              "records": [
+                "The reason given on a leave request was read"
+              ],
+              "promises": [
+                "The reason given on a leave request was read"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "approves leave",
+              "records": [
+                "Leave was approved",
+                "A duty lost its crew member and needs cover",
+                "A duty offer lapsed"
+              ],
+              "promises": [
+                "Leave was approved",
+                "A duty lost its crew member and needs cover",
+                "A duty offer lapsed"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "looks at the roster",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "looks at the roster",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "looks at their duties",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "looks at duty offers received",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "looks at the duties colleagues offered them",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "declines leave",
+              "records": [],
+              "promises": [
+                "Refused: leave already decided"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "looks at leave requests",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "erases the reason given on a leave request",
+              "records": [
+                "The reason given on a leave request was erased"
+              ],
+              "promises": [
+                "The reason given on a leave request was erased"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "looks at leave requests",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "reads the reason given on a leave request",
+              "records": [],
+              "promises": [
+                "Refused: no leave reason"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "asks for leave",
+              "records": [
+                "Leave was asked for"
+              ],
+              "promises": [
+                "Leave was asked for"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "declines leave",
+              "records": [
+                "Leave was declined"
+              ],
+              "promises": [
+                "Leave was declined"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "looks at leave requests",
+              "records": [],
+              "promises": []
+            }
+          ],
+          "setup": 1,
+          "inputs": [
+            {
+              "file": "settings.json",
+              "title": "settings",
+              "value": {
+                "roleLabels": [
+                  {
+                    "label": "kitchen",
+                    "department": "Kitchen"
+                  },
+                  {
+                    "label": "counter",
+                    "department": null
+                  }
+                ],
+                "correctionReasons": [
+                  "forgot to clock out",
+                  "phone problem",
+                  "other"
+                ]
+              },
+              "fields": [
+                {
+                  "path": "roleLabels.0.label",
+                  "label": "the name of a kind of duty, such as kitchen or counter 1"
+                },
+                {
+                  "path": "roleLabels.0.department",
+                  "label": "the kitchen department this kind of duty works for, if any 1"
+                },
+                {
+                  "path": "roleLabels.1.label",
+                  "label": "the name of a kind of duty, such as kitchen or counter 2"
+                },
+                {
+                  "path": "correctionReasons.0",
+                  "label": "the reasons a manager picks from when correcting a clock time 1"
+                },
+                {
+                  "path": "correctionReasons.1",
+                  "label": "the reasons a manager picks from when correcting a clock time 2"
+                },
+                {
+                  "path": "correctionReasons.2",
+                  "label": "the reasons a manager picks from when correcting a clock time 3"
+                }
+              ]
+            }
+          ],
+          "diagram": "sequenceDiagram\n  actor A1 as The manager\n  participant S2 as Makan OS\n  actor A3 as A customer\n  rect rgba(0, 0, 0, 0.05)\n  A1->>S2: sets things up, 1 step\n  end\n  A1->>S2: adds an outlet, in the group's country or another\n  Note over S2: An outlet was added\n  A1->>S2: sets up a device at an outlet, or a stock phone at a stock location: a manager scans the device's QR onto a station, or a counter or voucher station signs in\n  Note over S2: The device was set up at the outlet or stock location\n  A1->>S2: sets up a device at an outlet, or a stock phone at a stock location: a manager scans the device's QR onto a station, or a counter or voucher station signs in\n  Note over S2: The device was set up at the outlet or stock location\n  A1->>S2: sets up a device at an outlet, or a stock phone at a stock location: a manager scans the device's QR onto a station, or a counter or voucher station signs in\n  Note over S2: The device was set up at the outlet or stock location\n  A1->>S2: sets up a device at an outlet, or a stock phone at a stock location: a manager scans the device's QR onto a station, or a counter or voucher station signs in\n  Note over S2: The device was set up at the outlet or stock location\n  A1->>S2: adds a sign-up link for new crew\n  Note over S2: A sign-up link was added\n  A3->>S2: signs up as crew through a link\n  Note over S2: Someone signed up and waits for approval\n  A1->>S2: lets a new crew member in\n  Note over S2: A crew member was let in\n  A1->>S2: adds a sign-up link for new crew\n  Note over S2: A sign-up link was added\n  A3->>S2: signs up as crew through a link\n  Note over S2: Someone signed up and waits for approval, A wrong sign-up PIN was entered\n  A1->>S2: lets a new crew member in\n  Note over S2: A crew member was let in\n  A1->>S2: sets the grace minutes, roles, kinds of leave, the longest leave and the reasons for correcting a clock time\n  Note over S2: The roster settings changed\n  A1->>S2: plans a duty\n  Note over S2: A duty was planned\n  A1->>S2: plans a duty\n  Note over S2: A duty was planned\n  A1->>S2: publishes the roster to the crew\n  Note over S2: A duty was published\n  A1->>S2: offers a duty to a colleague\n  Note over S2: A duty was offered to a colleague\n  A1->>S2: asks for leave\n  Note over S2: Leave was asked for\n  A1->>S2: asks for leave\n  A1->>S2: asks for leave\n  A1->>S2: looks at leave requests\n  A1->>S2: reads the reason given on a leave request\n  Note over S2: The reason given on a leave request was read\n  A1->>S2: approves leave\n  Note over S2: Leave was approved, A duty lost its crew member and needs cover, A duty offer lapsed\n  A1->>S2: looks at the roster\n  A1->>S2: looks at the roster\n  A1->>S2: looks at their duties\n  A1->>S2: looks at duty offers received\n  A1->>S2: looks at the duties colleagues offered them\n  A1->>S2: declines leave\n  A1->>S2: looks at leave requests\n  A1->>S2: erases the reason given on a leave request\n  Note over S2: The reason given on a leave request was erased\n  A1->>S2: looks at leave requests\n  A1->>S2: reads the reason given on a leave request\n  A1->>S2: asks for leave\n  Note over S2: Leave was asked for\n  A1->>S2: declines leave\n  Note over S2: Leave was declined\n  A1->>S2: looks at leave requests"
+        }
+      ],
+      "trace": {
+        "text": "roster.leave",
+        "paths": [
+          "features/roster/checks"
+        ]
+      },
+      "proposed": true
+    },
+    {
+      "id": "roster.duty-swap",
+      "title": "Duty swap",
+      "promises": [
+        {
+          "id": "roster.duty-swap.p1",
+          "says": "A crew member offers a published duty to a colleague at the same outlet; the duty moves only once the colleague accepts and the outlet manager approves; a declined or lapsed offer changes nothing"
+        }
+      ],
+      "recipes": [
+        {
+          "name": "a crew member offers a duty to a colleague, who accepts, and a manager approves the swap: the duty moves to the colleague",
+          "about": "Aina has a published duty on 15 December. Offering it to herself is refused \"same crew member\". Ben sees no duty offered to him. She offers it to Ben and he accepts, but the owner then moves the duty to 11:00: the offer lapses, approving it is refused \"duty offer not taken\", and the duty stays hers. She offers it to Ben again: he sees the offer, with its day, and accepts it. The owner approves the swap: the duty is Ben's, he sees it and Aina no longer does, and it no longer shows as offered to him. Ben offers it back to Aina and she declines, and it no longer shows as offered to her; a second offer from Ben is withdrawn before Aina answers, and approving it is refused \"duty offer not taken\".",
+          "steps": [
+            {
+              "who": "The manager",
+              "does": "adds a brand",
+              "records": [
+                "A brand was added"
+              ],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "adds an outlet, in the group's country or another",
+              "records": [
+                "An outlet was added"
+              ],
+              "promises": [
+                "An outlet was added"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "sets up a device at an outlet, or a stock phone at a stock location: a manager scans the device's QR onto a station, or a counter or voucher station signs in",
+              "records": [
+                "The device was set up at the outlet or stock location"
+              ],
+              "promises": [
+                "The device was set up at the outlet or stock location"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "sets up a device at an outlet, or a stock phone at a stock location: a manager scans the device's QR onto a station, or a counter or voucher station signs in",
+              "records": [
+                "The device was set up at the outlet or stock location"
+              ],
+              "promises": [
+                "The device was set up at the outlet or stock location"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "sets up a device at an outlet, or a stock phone at a stock location: a manager scans the device's QR onto a station, or a counter or voucher station signs in",
+              "records": [
+                "The device was set up at the outlet or stock location"
+              ],
+              "promises": [
+                "The device was set up at the outlet or stock location"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "sets up a device at an outlet, or a stock phone at a stock location: a manager scans the device's QR onto a station, or a counter or voucher station signs in",
+              "records": [
+                "The device was set up at the outlet or stock location"
+              ],
+              "promises": [
+                "The device was set up at the outlet or stock location"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "adds a sign-up link for new crew",
+              "records": [
+                "A sign-up link was added"
+              ],
+              "promises": [
+                "A sign-up link was added"
+              ]
+            },
+            {
+              "who": "A customer",
+              "does": "signs up as crew through a link",
+              "records": [
+                "Someone signed up and waits for approval"
+              ],
+              "promises": [
+                "Someone signed up and waits for approval"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "lets a new crew member in",
+              "records": [
+                "A crew member was let in"
+              ],
+              "promises": [
+                "A crew member was let in"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "adds a sign-up link for new crew",
+              "records": [
+                "A sign-up link was added"
+              ],
+              "promises": [
+                "A sign-up link was added"
+              ]
+            },
+            {
+              "who": "A customer",
+              "does": "signs up as crew through a link",
+              "records": [
+                "Someone signed up and waits for approval",
+                "A wrong sign-up PIN was entered"
+              ],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "lets a new crew member in",
+              "records": [
+                "A crew member was let in"
+              ],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "sets the grace minutes, roles, kinds of leave, the longest leave and the reasons for correcting a clock time",
+              "records": [
+                "The roster settings changed"
+              ],
+              "promises": [
+                "The roster settings changed"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "plans a duty",
+              "records": [
+                "A duty was planned"
+              ],
+              "promises": [
+                "A duty was planned"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "publishes the roster to the crew",
+              "records": [
+                "A duty was published"
+              ],
+              "promises": [
+                "A duty was published"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "offers a duty to a colleague",
+              "records": [],
+              "promises": [
+                "Refused: same crew member"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "looks at the duties colleagues offered them",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "offers a duty to a colleague",
+              "records": [
+                "A duty was offered to a colleague"
+              ],
+              "promises": [
+                "A duty was offered to a colleague"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "takes a duty a colleague offered",
+              "records": [
+                "A colleague took the duty"
+              ],
+              "promises": [
+                "A colleague took the duty"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "changes a duty",
+              "records": [
+                "A duty changed",
+                "A duty offer lapsed"
+              ],
+              "promises": [
+                "A duty changed",
+                "A duty offer lapsed"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "looks at duty offers received",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "approves a swap of duties",
+              "records": [],
+              "promises": [
+                "Refused: duty offer not taken"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "looks at their duties",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "offers a duty to a colleague",
+              "records": [
+                "A duty was offered to a colleague"
+              ],
+              "promises": [
+                "A duty was offered to a colleague"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "looks at duty offers received",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "looks at the duties colleagues offered them",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "takes a duty a colleague offered",
+              "records": [
+                "A colleague took the duty"
+              ],
+              "promises": [
+                "A colleague took the duty"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "approves a swap of duties",
+              "records": [
+                "A duty moved to a colleague"
+              ],
+              "promises": [
+                "A duty moved to a colleague"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "looks at their duties",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "looks at their duties",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "looks at the duties colleagues offered them",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "offers a duty to a colleague",
+              "records": [
+                "A duty was offered to a colleague"
+              ],
+              "promises": [
+                "A duty was offered to a colleague"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "turns down a duty a colleague offered",
+              "records": [
+                "A colleague turned the duty down"
+              ],
+              "promises": [
+                "A colleague turned the duty down"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "looks at the duties colleagues offered them",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "offers a duty to a colleague",
+              "records": [
+                "A duty was offered to a colleague"
+              ],
+              "promises": [
+                "A duty was offered to a colleague"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "takes back a duty offer",
+              "records": [
+                "A duty offer was taken back"
+              ],
+              "promises": [
+                "A duty offer was taken back"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "approves a swap of duties",
+              "records": [],
+              "promises": [
+                "Refused: duty offer not taken"
+              ]
+            }
+          ],
+          "setup": 1,
+          "inputs": [
+            {
+              "file": "settings.json",
+              "title": "settings",
+              "value": {
+                "roleLabels": [
+                  {
+                    "label": "kitchen",
+                    "department": "Kitchen"
+                  },
+                  {
+                    "label": "counter",
+                    "department": null
+                  }
+                ],
+                "correctionReasons": [
+                  "forgot to clock out",
+                  "phone problem",
+                  "other"
+                ]
+              },
+              "fields": [
+                {
+                  "path": "roleLabels.0.label",
+                  "label": "the name of a kind of duty, such as kitchen or counter 1"
+                },
+                {
+                  "path": "roleLabels.0.department",
+                  "label": "the kitchen department this kind of duty works for, if any 1"
+                },
+                {
+                  "path": "roleLabels.1.label",
+                  "label": "the name of a kind of duty, such as kitchen or counter 2"
+                },
+                {
+                  "path": "correctionReasons.0",
+                  "label": "the reasons a manager picks from when correcting a clock time 1"
+                },
+                {
+                  "path": "correctionReasons.1",
+                  "label": "the reasons a manager picks from when correcting a clock time 2"
+                },
+                {
+                  "path": "correctionReasons.2",
+                  "label": "the reasons a manager picks from when correcting a clock time 3"
+                }
+              ]
+            }
+          ],
+          "diagram": "sequenceDiagram\n  actor A1 as The manager\n  participant S2 as Makan OS\n  actor A3 as A customer\n  rect rgba(0, 0, 0, 0.05)\n  A1->>S2: sets things up, 1 step\n  end\n  A1->>S2: adds an outlet, in the group's country or another\n  Note over S2: An outlet was added\n  A1->>S2: sets up a device at an outlet, or a stock phone at a stock location: a manager scans the device's QR onto a station, or a counter or voucher station signs in\n  Note over S2: The device was set up at the outlet or stock location\n  A1->>S2: sets up a device at an outlet, or a stock phone at a stock location: a manager scans the device's QR onto a station, or a counter or voucher station signs in\n  Note over S2: The device was set up at the outlet or stock location\n  A1->>S2: sets up a device at an outlet, or a stock phone at a stock location: a manager scans the device's QR onto a station, or a counter or voucher station signs in\n  Note over S2: The device was set up at the outlet or stock location\n  A1->>S2: sets up a device at an outlet, or a stock phone at a stock location: a manager scans the device's QR onto a station, or a counter or voucher station signs in\n  Note over S2: The device was set up at the outlet or stock location\n  A1->>S2: adds a sign-up link for new crew\n  Note over S2: A sign-up link was added\n  A3->>S2: signs up as crew through a link\n  Note over S2: Someone signed up and waits for approval\n  A1->>S2: lets a new crew member in\n  Note over S2: A crew member was let in\n  A1->>S2: adds a sign-up link for new crew\n  Note over S2: A sign-up link was added\n  A3->>S2: signs up as crew through a link\n  Note over S2: Someone signed up and waits for approval, A wrong sign-up PIN was entered\n  A1->>S2: lets a new crew member in\n  Note over S2: A crew member was let in\n  A1->>S2: sets the grace minutes, roles, kinds of leave, the longest leave and the reasons for correcting a clock time\n  Note over S2: The roster settings changed\n  A1->>S2: plans a duty\n  Note over S2: A duty was planned\n  A1->>S2: publishes the roster to the crew\n  Note over S2: A duty was published\n  A1->>S2: offers a duty to a colleague\n  A1->>S2: looks at the duties colleagues offered them\n  A1->>S2: offers a duty to a colleague\n  Note over S2: A duty was offered to a colleague\n  A1->>S2: takes a duty a colleague offered\n  Note over S2: A colleague took the duty\n  A1->>S2: changes a duty\n  Note over S2: A duty changed, A duty offer lapsed\n  A1->>S2: looks at duty offers received\n  A1->>S2: approves a swap of duties\n  A1->>S2: looks at their duties\n  A1->>S2: offers a duty to a colleague\n  Note over S2: A duty was offered to a colleague\n  A1->>S2: looks at duty offers received\n  A1->>S2: looks at the duties colleagues offered them\n  A1->>S2: takes a duty a colleague offered\n  Note over S2: A colleague took the duty\n  A1->>S2: approves a swap of duties\n  Note over S2: A duty moved to a colleague\n  A1->>S2: looks at their duties\n  A1->>S2: looks at their duties\n  A1->>S2: looks at the duties colleagues offered them\n  A1->>S2: offers a duty to a colleague\n  Note over S2: A duty was offered to a colleague\n  A1->>S2: turns down a duty a colleague offered\n  Note over S2: A colleague turned the duty down\n  A1->>S2: looks at the duties colleagues offered them\n  A1->>S2: offers a duty to a colleague\n  Note over S2: A duty was offered to a colleague\n  A1->>S2: takes back a duty offer\n  Note over S2: A duty offer was taken back\n  A1->>S2: approves a swap of duties"
+        }
+      ],
+      "trace": {
+        "text": "roster.duty-swap",
+        "paths": [
+          "features/roster/checks"
+        ]
+      },
+      "proposed": true
+    }
+  ]
+}

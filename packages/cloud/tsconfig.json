@@ -1,0 +1,6 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": { "rootDir": "../..", "outDir": "dist", "types": ["node"] },
+  "include": ["src", "tests", "../../features/*/cloud", "../../seams/*/adapters"],
+  "references": [{ "path": "../contracts" }, { "path": "../domain" }, { "path": "../emulators" }, { "path": "../domain/tsconfig.test.json" }]
+}

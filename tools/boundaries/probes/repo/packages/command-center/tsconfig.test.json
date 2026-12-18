@@ -1,0 +1,5 @@
+{
+  // The F03 probe's mistake: this shell project lost "../../features/*/e2e",
+  // so features/probe-a/e2e/journey.spec.ts compiles nowhere.
+  "include": ["e2e"]
+}

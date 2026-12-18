@@ -1,0 +1,12 @@
+{
+  "name": "@makan/boundaries",
+  "version": "0.0.0",
+  "type": "module",
+  "private": true,
+  "description": "The rule table (rules.ts) and the engines it drives: dependency-cruiser (import paths), eslint zones (ambient globals) and `pnpm features check` (feature folders, tools/features), each rule proven on a probe. Package exports maps do the rest.",
+  "exports": {
+    "./eslint": "./eslint.boundaries.js",
+    "./depcruise": "./dependency-cruiser.mjs"
+  },
+  "devDependencies": { "@makan/domain": "workspace:*", "@makan/features-tool": "workspace:*", "dependency-cruiser": "^17", "eslint": "^10", "minimatch": "^11.0.1", "typescript": "catalog:", "typescript-eslint": "^8", "vitest": "catalog:" }
+}

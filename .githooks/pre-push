@@ -1,0 +1,77 @@
+#!/bin/sh
+# The gate's static tier (tools/gate/src/steps.ts, R-021): the leak checks and
+# `features check --static`, about 10 s, scoped to what the pushed commit
+# changed against origin/main, on every push, by a person or an agent. CI's
+# `check` on the pull request, which merge requires, runs every step on
+# Ubicloud. The push tier (typecheck, lint, every unit test) runs only by hand:
+# `pnpm run ci --tier push --base origin/main`.
+# The hook runs on each pushed commit and never on the
+# folder `git push` runs in: that one may hold another
+# branch or uncommitted files. Git writes one line per pushed ref on stdin,
+# `<local ref> <local sha> <remote ref> <remote sha>`; a delete's local sha is
+# all zeros and gates nothing. Each distinct sha is checked out in a temporary
+# worktree, installed from the shared pnpm store, gated with `pnpm run ci --tier static --base origin/main`
+# (`pnpm ci` is pnpm's clean install, not the gate), and removed after, red or
+# green. `pnpm install` points core.hooksPath here (root `prepare`), in the
+# worktree's own config when it has one: a no-mistakes run's worktree starts
+# pinned to the gate's hooks folder, so without that its push to GitHub ran no
+# static tier (its `pnpm install` runs before the push: .no-mistakes.yaml
+# `format`). `axi run`'s push into the local gate skips hooks by design.
+# The static tier reads no cache (tools/gate/src/cache.ts holds typecheck's and
+# lint's), so the hook sets no MAKAN_CACHE.
+# The base is origin/main, unless the pushed commit holds a commit of
+# origin/integration that main lacks: a lane branch built on integration is
+# gated against integration, as CI's `check` gates its pull request (ci.yml
+# passes the PR's base), so integration's own changes are not its findings.
+# Everything the hook prints goes to stderr: git shows a hook's stdout on a
+# terminal, but a no-mistakes push step reports only the push's stderr, and the
+# gate prints its findings (and pnpm an install's failure) on stdout.
+set -u
+exec >&2
+
+shas=
+while read -r _ sha _ _; do
+  case $sha in *[!0]*) ;; *) continue ;; esac
+  case " $shas " in *" $sha "*) ;; *) shas="$shas $sha" ;; esac
+done
+
+tree=
+cleanup() {
+  if [ -n "$tree" ]; then
+    git worktree remove --force "$tree" 2>/dev/null || rm -rf "$tree"
+    git worktree prune
+    tree=
+  fi
+}
+trap cleanup EXIT
+trap 'exit 130' INT
+trap 'exit 143' TERM
+
+base_of() {
+  if git rev-parse -q --verify refs/remotes/origin/main >/dev/null && git rev-parse -q --verify refs/remotes/origin/integration >/dev/null; then
+    fork=$(git merge-base "$1" refs/remotes/origin/integration) || fork=
+    if [ -n "$fork" ] && ! git merge-base --is-ancestor "$fork" refs/remotes/origin/main; then
+      echo origin/integration
+      return
+    fi
+  fi
+  echo origin/main
+}
+
+scratch=${TMPDIR:-/tmp}
+for sha in $shas; do
+  base=$(base_of "$sha")
+  tree=$(mktemp -d "${scratch%/}/makan-gate.XXXXXX") || exit 1
+  git worktree add --quiet --detach "$tree" "$sha" || exit 1
+  echo "pre-push: gating $sha in $tree (static tier, base $base)"
+  (
+    for name in $(env | sed -n 's/^\(GIT_[A-Za-z0-9_]*\)=.*/\1/p'); do unset "$name"; done
+    cd "$tree" && pnpm install --frozen-lockfile --prefer-offline && pnpm run ci --tier static --base "$base"
+  )
+  status=$?
+  cleanup
+  if [ "$status" -ne 0 ]; then
+    echo "pre-push: the static tier is red; fix the findings above (\`pnpm features gen\` for F02), commit, push again"
+    exit "$status"
+  fi
+done

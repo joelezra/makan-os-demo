@@ -1,0 +1,7 @@
+{
+  "contract": 1,
+  "feature": "feedback",
+  "title": "Feedback",
+  "about": "Staff and testers send a bug, an idea or a blocker from any screen, with a marked-up screenshot or a recording and what the page knew; a manager reads, answers and sends it to GitHub.",
+  "journeys": []
+}

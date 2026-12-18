@@ -1,0 +1,3703 @@
+{
+  "contract": 1,
+  "feature": "organisation",
+  "title": "Brands, outlets, legal entities, devices and the country",
+  "about": "The group's brands and outlets, the reporting hour that closes each outlet's business day, the stations bound to each outlet, the country the group and each outlet trade in, the hosts of its own domain its customer pages open on, how the group's and each outlet's business days close, and the group's legal entities and which one each outlet trades under.",
+  "journeys": [
+    {
+      "id": "organisation.bind-station",
+      "title": "Bind station",
+      "promises": [
+        {
+          "id": "organisation.bind-station.p1",
+          "says": "A manager binds a device to an outlet once, as a voucher station or a cashier station; binding it again replaces the old binding, and its old token can no longer sell, and may only send the old kiosk's unsent sales for 7 days"
+        }
+      ],
+      "recipes": [
+        {
+          "name": "a manager binds a device to an outlet as a cashier station",
+          "about": "Bind the front cashier of TRX with the token its device holds; the device reads its own station through it. Binding it again with a new token replaces the old one, which no longer gets in.",
+          "steps": [
+            {
+              "who": "The manager",
+              "does": "adds a brand",
+              "records": [
+                "A brand was added"
+              ],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "adds an outlet, in the group's country or another",
+              "records": [
+                "An outlet was added"
+              ],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "sets up a device at an outlet, or a stock phone at a stock location: a manager scans the device's QR onto a station, or a counter or voucher station signs in",
+              "records": [
+                "The device was set up at the outlet or stock location"
+              ],
+              "promises": [
+                "The device was set up at the outlet or stock location"
+              ]
+            },
+            {
+              "who": "A customer",
+              "does": "looks at the devices at each outlet",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "sets up a device at an outlet, or a stock phone at a stock location: a manager scans the device's QR onto a station, or a counter or voucher station signs in",
+              "records": [
+                "The device was set up at the outlet or stock location"
+              ],
+              "promises": [
+                "The device was set up at the outlet or stock location"
+              ]
+            },
+            {
+              "who": "A customer",
+              "does": "looks at the devices at each outlet",
+              "records": [],
+              "promises": [
+                "Not let in"
+              ]
+            },
+            {
+              "who": "A customer",
+              "does": "looks at the devices at each outlet",
+              "records": [],
+              "promises": []
+            }
+          ],
+          "setup": 2,
+          "inputs": [],
+          "diagram": "sequenceDiagram\n  actor A1 as The manager\n  participant S2 as Makan OS\n  actor A3 as A customer\n  rect rgba(0, 0, 0, 0.05)\n  A1->>S2: sets things up, 2 steps\n  end\n  A1->>S2: sets up a device at an outlet, or a stock phone at a stock location: a manager scans the device's QR onto a station, or a counter or voucher station signs in\n  Note over S2: The device was set up at the outlet or stock location\n  A3->>S2: looks at the devices at each outlet\n  A1->>S2: sets up a device at an outlet, or a stock phone at a stock location: a manager scans the device's QR onto a station, or a counter or voucher station signs in\n  Note over S2: The device was set up at the outlet or stock location\n  A3->>S2: looks at the devices at each outlet\n  A3->>S2: looks at the devices at each outlet"
+        }
+      ],
+      "trace": {
+        "text": "organisation.bind-station",
+        "paths": [
+          "features/organisation/checks"
+        ]
+      }
+    },
+    {
+      "id": "organisation.kiosk-replaced",
+      "title": "Kiosk replaced",
+      "promises": [
+        {
+          "id": "organisation.kiosk-replaced.p1",
+          "says": "A kiosk that is reset or replaced is scanned onto its station again from the manager's phone, and the reset is in the log; it starts a new series, its small receipt number shows the kiosk code with the series (A2) and a counter from 1, and no event or receipt number the cloud or the KDS already holds is used again; the old kiosk can no longer sell and may send its unsent sales for 7 days"
+        }
+      ],
+      "recipes": [
+        {
+          "name": "a kiosk bound again starts a new series; its old login may only send its unsent sales; a rename is not a reset",
+          "about": "Kiosk u1 holds the menu, then loses the internet, so its sales stay on it. It took series 1 and sold a bill, receipt A-20261119-0001 (its receipt letters A). The manager binds it again (a reset): u1 takes series 2 with a new login, saying it still holds series 1 through its last sequence. The first login is upload only for 7 days: it signs in as nothing, so it is refused a sale and a pull; the second is current. Taking series 2 again is refused. Renaming u1 changes only its name: the series stays 2. u1 then boots on series 2: its store keeps u1@1 and writes u1@2 from sequence 1, with `series started` before any sale, and its next bill the same day is receipt A2-20261119-0001, its counter from 1, so no receipt number of series 1 is used again. A second reset two days later keeps both closed series, each until its own 7 days are up, so neither is cut off early (D-026 shape addendum 8). The internet comes back: on day 6 the first login still sends series 1's unsent bill, and the cloud holds it under A-20261119-0001, but not series 2's, which is not its own; on day 8 after the second reset the second login sends nothing more. The kiosk then sends series 2 on its current login, and the cloud holds each bill once under its own receipt number: nothing the cloud already held was written again.",
+          "steps": [
+            {
+              "who": "The manager",
+              "does": "adds a brand",
+              "records": [
+                "A brand was added"
+              ],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "adds an outlet, in the group's country or another",
+              "records": [
+                "An outlet was added"
+              ],
+              "promises": [
+                "An outlet was added"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "adds a station to an outlet's list, or a stock phone to a stock location's, with its receipt letters, ready for a device to be scanned onto it",
+              "records": [
+                "The station is on the outlet's list"
+              ],
+              "promises": [
+                "The station is on the outlet's list"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "sets up a device at an outlet, or a stock phone at a stock location: a manager scans the device's QR onto a station, or a counter or voucher station signs in",
+              "records": [
+                "The device was set up at the outlet or stock location"
+              ],
+              "promises": [
+                "The device was set up at the outlet or stock location"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "sets up a device at an outlet, or a stock phone at a stock location: a manager scans the device's QR onto a station, or a counter or voucher station signs in",
+              "records": [
+                "The device was set up at the outlet or stock location"
+              ],
+              "promises": [
+                "The device was set up at the outlet or stock location"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "sets up a device at an outlet, or a stock phone at a stock location: a manager scans the device's QR onto a station, or a counter or voucher station signs in",
+              "records": [
+                "The device was set up at the outlet or stock location"
+              ],
+              "promises": [
+                "The device was set up at the outlet or stock location"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "sets up a device at an outlet, or a stock phone at a stock location: a manager scans the device's QR onto a station, or a counter or voucher station signs in",
+              "records": [
+                "The device was set up at the outlet or stock location"
+              ],
+              "promises": [
+                "The device was set up at the outlet or stock location"
+              ]
+            },
+            {
+              "who": "Makan OS",
+              "does": "lets a device a manager scanned start selling",
+              "records": [
+                "The scanned device may sell"
+              ],
+              "promises": [
+                "The scanned device may sell"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "adds an item to the menu item list or changes one",
+              "records": [
+                "An item joined the menu item list"
+              ],
+              "promises": [
+                "An item joined the menu item list"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "puts an item on sale with its own listing, lists it in another menu section, or changes a listing",
+              "records": [
+                "An item's listing in a section changed"
+              ],
+              "promises": [
+                "An item's listing in a section changed"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "adds an item to the menu item list or changes one",
+              "records": [
+                "An item joined the menu item list"
+              ],
+              "promises": [
+                "An item joined the menu item list"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "puts an item on sale with its own listing, lists it in another menu section, or changes a listing",
+              "records": [
+                "An item's listing in a section changed"
+              ],
+              "promises": [
+                "An item's listing in a section changed"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "adds an item to the menu item list or changes one",
+              "records": [
+                "An item joined the menu item list"
+              ],
+              "promises": [
+                "An item joined the menu item list"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "puts an item on sale with its own listing, lists it in another menu section, or changes a listing",
+              "records": [
+                "An item's listing in a section changed"
+              ],
+              "promises": [
+                "An item's listing in a section changed"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "adds an item to the menu item list or changes one",
+              "records": [
+                "An item joined the menu item list"
+              ],
+              "promises": [
+                "An item joined the menu item list"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "puts an item on sale with its own listing, lists it in another menu section, or changes a listing",
+              "records": [
+                "An item's listing in a section changed"
+              ],
+              "promises": [
+                "An item's listing in a section changed"
+              ]
+            },
+            {
+              "who": "The station",
+              "does": "looks at the menu",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "The test system",
+              "does": "sets the cloud link to offline",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "A diner",
+              "does": "starts an order at the kiosk",
+              "records": [
+                "A diner started an order"
+              ],
+              "promises": [
+                "A diner started an order"
+              ]
+            },
+            {
+              "who": "A diner",
+              "does": "picks the soup or dry base",
+              "records": [
+                "A diner picked the base"
+              ],
+              "promises": []
+            },
+            {
+              "who": "A diner",
+              "does": "picks how spicy",
+              "records": [
+                "A diner picked the spice"
+              ],
+              "promises": []
+            },
+            {
+              "who": "The scale",
+              "does": "reads 0",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "The scale",
+              "does": "reads 486",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "A diner",
+              "does": "adds the bowl on the scale to the order, at its weight",
+              "records": [
+                "A bowl was weighed, priced and added to the order"
+              ],
+              "promises": []
+            },
+            {
+              "who": "A diner",
+              "does": "opens the bill on the order",
+              "records": [
+                "A diner opened the bill"
+              ],
+              "promises": []
+            },
+            {
+              "who": "The test system",
+              "does": "sets the card terminal to approve",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "A diner",
+              "does": "pays by card or QR",
+              "records": [
+                "A diner started paying"
+              ],
+              "promises": [
+                "A diner started paying"
+              ]
+            },
+            {
+              "who": "The station",
+              "does": "looks at the payments on each order",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "sets up a device at an outlet, or a stock phone at a stock location: a manager scans the device's QR onto a station, or a counter or voucher station signs in",
+              "records": [
+                "The device was set up at the outlet or stock location"
+              ],
+              "promises": [
+                "The device was set up at the outlet or stock location"
+              ]
+            },
+            {
+              "who": "Makan OS",
+              "does": "lets a device a manager scanned start selling",
+              "records": [
+                "The scanned device may sell"
+              ],
+              "promises": [
+                "The scanned device may sell"
+              ]
+            },
+            {
+              "who": "A customer",
+              "does": "looks at the devices at each outlet",
+              "records": [],
+              "promises": [
+                "Not let in"
+              ]
+            },
+            {
+              "who": "A customer",
+              "does": "looks at the devices at each outlet",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "looks at which kiosk each login belongs to, and until when an old one may send its sales",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "looks at which kiosk each login belongs to, and until when an old one may send its sales",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "looks at the devices at each outlet",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "Makan OS",
+              "does": "lets a device a manager scanned start selling",
+              "records": [],
+              "promises": [
+                "Refused: series already taken"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "changes the name a device shows",
+              "records": [
+                "The device has a new name"
+              ],
+              "promises": [
+                "The device has a new name"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "looks at the devices at each outlet",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "looks at which kiosk each login belongs to, and until when an old one may send its sales",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "A diner",
+              "does": "starts an order at the kiosk",
+              "records": [
+                "A diner started an order"
+              ],
+              "promises": [
+                "A diner started an order"
+              ]
+            },
+            {
+              "who": "A diner",
+              "does": "picks the soup or dry base",
+              "records": [
+                "A diner picked the base"
+              ],
+              "promises": []
+            },
+            {
+              "who": "A diner",
+              "does": "picks how spicy",
+              "records": [
+                "A diner picked the spice"
+              ],
+              "promises": []
+            },
+            {
+              "who": "The scale",
+              "does": "reads 0",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "The scale",
+              "does": "reads 486",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "A diner",
+              "does": "adds the bowl on the scale to the order, at its weight",
+              "records": [
+                "A bowl was weighed, priced and added to the order"
+              ],
+              "promises": []
+            },
+            {
+              "who": "A diner",
+              "does": "opens the bill on the order",
+              "records": [
+                "A diner opened the bill"
+              ],
+              "promises": []
+            },
+            {
+              "who": "The test system",
+              "does": "sets the card terminal to approve",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "A diner",
+              "does": "pays by card or QR",
+              "records": [
+                "A diner started paying"
+              ],
+              "promises": [
+                "A diner started paying"
+              ]
+            },
+            {
+              "who": "The station",
+              "does": "looks at the payments on each order",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "The customer's phone",
+              "does": "receives the code",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "The station",
+              "does": "looks at the KDS's board",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "sets up a device at an outlet, or a stock phone at a stock location: a manager scans the device's QR onto a station, or a counter or voucher station signs in",
+              "records": [
+                "The device was set up at the outlet or stock location"
+              ],
+              "promises": [
+                "The device was set up at the outlet or stock location"
+              ]
+            },
+            {
+              "who": "Makan OS",
+              "does": "lets a device a manager scanned start selling",
+              "records": [
+                "The scanned device may sell"
+              ],
+              "promises": [
+                "The scanned device may sell"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "looks at the devices at each outlet",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "The test system",
+              "does": "sets the cloud link to answers",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "looks at the payments on each order",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "Staff at the counter",
+              "does": "looks at the payments on each order",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "looks at the payments on each order",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "looks at the payments on each order",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "Staff at the counter",
+              "does": "looks at the payments on each order",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "looks at the payments on each order",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "The station",
+              "does": "looks at the payments on each order",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "looks at the payments on each order",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "looks at the payments on each order",
+              "records": [],
+              "promises": []
+            }
+          ],
+          "setup": 1,
+          "inputs": [
+            {
+              "file": "mala-soup.json",
+              "title": "mala-soup",
+              "value": {
+                "price": {
+                  "section": "base",
+                  "senPer100g": 700,
+                  "fixedAmount": 0,
+                  "spice": true
+                },
+                "position": 1,
+                "orderSources": [
+                  "unattended",
+                  "cashier"
+                ],
+                "optionGroups": []
+              },
+              "fields": [
+                {
+                  "path": "price.section",
+                  "label": "Section",
+                  "choices": [
+                    {
+                      "value": "base",
+                      "label": "a base, weighed"
+                    },
+                    {
+                      "value": "ingredient",
+                      "label": "an ingredient, for a bowl on the ordering site"
+                    },
+                    {
+                      "value": "spice",
+                      "label": "a spice level"
+                    },
+                    {
+                      "value": "add-on",
+                      "label": "an add-on"
+                    },
+                    {
+                      "value": "drink",
+                      "label": "a drink"
+                    }
+                  ]
+                },
+                {
+                  "path": "price.senPer100g",
+                  "label": "Price per 100 g, in sen"
+                },
+                {
+                  "path": "price.fixedAmount",
+                  "label": "Added to every bowl of this base, in sen"
+                },
+                {
+                  "path": "price.spice",
+                  "label": "Offers a spice level (a base)"
+                },
+                {
+                  "path": "position",
+                  "label": "Place in its section"
+                },
+                {
+                  "path": "orderSources.0",
+                  "label": "Where it is sold 1",
+                  "choices": [
+                    {
+                      "value": "unattended",
+                      "label": "the unattended station"
+                    },
+                    {
+                      "value": "cashier",
+                      "label": "the cashier"
+                    },
+                    {
+                      "value": "ordering site",
+                      "label": "the ordering site"
+                    }
+                  ]
+                },
+                {
+                  "path": "orderSources.1",
+                  "label": "Where it is sold 2",
+                  "choices": [
+                    {
+                      "value": "unattended",
+                      "label": "the unattended station"
+                    },
+                    {
+                      "value": "cashier",
+                      "label": "the cashier"
+                    },
+                    {
+                      "value": "ordering site",
+                      "label": "the ordering site"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "file": "medium-spice.json",
+              "title": "medium-spice",
+              "value": {
+                "price": {
+                  "section": "spice",
+                  "chillies": 2
+                },
+                "position": 3,
+                "orderSources": [
+                  "unattended",
+                  "cashier"
+                ],
+                "optionGroups": []
+              },
+              "fields": [
+                {
+                  "path": "price.section",
+                  "label": "Section",
+                  "choices": [
+                    {
+                      "value": "base",
+                      "label": "a base, weighed"
+                    },
+                    {
+                      "value": "ingredient",
+                      "label": "an ingredient, for a bowl on the ordering site"
+                    },
+                    {
+                      "value": "spice",
+                      "label": "a spice level"
+                    },
+                    {
+                      "value": "add-on",
+                      "label": "an add-on"
+                    },
+                    {
+                      "value": "drink",
+                      "label": "a drink"
+                    }
+                  ]
+                },
+                {
+                  "path": "price.chillies",
+                  "label": "Chillies shown on the tile"
+                },
+                {
+                  "path": "position",
+                  "label": "Place in its section"
+                },
+                {
+                  "path": "orderSources.0",
+                  "label": "Where it is sold 1",
+                  "choices": [
+                    {
+                      "value": "unattended",
+                      "label": "the unattended station"
+                    },
+                    {
+                      "value": "cashier",
+                      "label": "the cashier"
+                    },
+                    {
+                      "value": "ordering site",
+                      "label": "the ordering site"
+                    }
+                  ]
+                },
+                {
+                  "path": "orderSources.1",
+                  "label": "Where it is sold 2",
+                  "choices": [
+                    {
+                      "value": "unattended",
+                      "label": "the unattended station"
+                    },
+                    {
+                      "value": "cashier",
+                      "label": "the cashier"
+                    },
+                    {
+                      "value": "ordering site",
+                      "label": "the ordering site"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "file": "white-rice.json",
+              "title": "white-rice",
+              "value": {
+                "price": {
+                  "section": "add-on",
+                  "unitPrice": 150
+                },
+                "position": 1,
+                "orderSources": [
+                  "unattended",
+                  "cashier"
+                ],
+                "optionGroups": []
+              },
+              "fields": [
+                {
+                  "path": "price.section",
+                  "label": "Section",
+                  "choices": [
+                    {
+                      "value": "base",
+                      "label": "a base, weighed"
+                    },
+                    {
+                      "value": "ingredient",
+                      "label": "an ingredient, for a bowl on the ordering site"
+                    },
+                    {
+                      "value": "spice",
+                      "label": "a spice level"
+                    },
+                    {
+                      "value": "add-on",
+                      "label": "an add-on"
+                    },
+                    {
+                      "value": "drink",
+                      "label": "a drink"
+                    }
+                  ]
+                },
+                {
+                  "path": "price.unitPrice",
+                  "label": "Price each, in sen"
+                },
+                {
+                  "path": "position",
+                  "label": "Place in its section"
+                },
+                {
+                  "path": "orderSources.0",
+                  "label": "Where it is sold 1",
+                  "choices": [
+                    {
+                      "value": "unattended",
+                      "label": "the unattended station"
+                    },
+                    {
+                      "value": "cashier",
+                      "label": "the cashier"
+                    },
+                    {
+                      "value": "ordering site",
+                      "label": "the ordering site"
+                    }
+                  ]
+                },
+                {
+                  "path": "orderSources.1",
+                  "label": "Where it is sold 2",
+                  "choices": [
+                    {
+                      "value": "unattended",
+                      "label": "the unattended station"
+                    },
+                    {
+                      "value": "cashier",
+                      "label": "the cashier"
+                    },
+                    {
+                      "value": "ordering site",
+                      "label": "the ordering site"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "file": "iced-lemon-tea.json",
+              "title": "iced-lemon-tea",
+              "value": {
+                "price": {
+                  "section": "drink",
+                  "unitPrice": 350
+                },
+                "position": 1,
+                "orderSources": [
+                  "unattended",
+                  "cashier"
+                ],
+                "optionGroups": []
+              },
+              "fields": [
+                {
+                  "path": "price.section",
+                  "label": "Section",
+                  "choices": [
+                    {
+                      "value": "base",
+                      "label": "a base, weighed"
+                    },
+                    {
+                      "value": "ingredient",
+                      "label": "an ingredient, for a bowl on the ordering site"
+                    },
+                    {
+                      "value": "spice",
+                      "label": "a spice level"
+                    },
+                    {
+                      "value": "add-on",
+                      "label": "an add-on"
+                    },
+                    {
+                      "value": "drink",
+                      "label": "a drink"
+                    }
+                  ]
+                },
+                {
+                  "path": "price.unitPrice",
+                  "label": "Price each, in sen"
+                },
+                {
+                  "path": "position",
+                  "label": "Place in its section"
+                },
+                {
+                  "path": "orderSources.0",
+                  "label": "Where it is sold 1",
+                  "choices": [
+                    {
+                      "value": "unattended",
+                      "label": "the unattended station"
+                    },
+                    {
+                      "value": "cashier",
+                      "label": "the cashier"
+                    },
+                    {
+                      "value": "ordering site",
+                      "label": "the ordering site"
+                    }
+                  ]
+                },
+                {
+                  "path": "orderSources.1",
+                  "label": "Where it is sold 2",
+                  "choices": [
+                    {
+                      "value": "unattended",
+                      "label": "the unattended station"
+                    },
+                    {
+                      "value": "cashier",
+                      "label": "the cashier"
+                    },
+                    {
+                      "value": "ordering site",
+                      "label": "the ordering site"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "file": "service.json",
+              "title": "service",
+              "value": {
+                "service": {
+                  "buzzer": 12,
+                  "clips": [
+                    31
+                  ],
+                  "dining": "dine in"
+                }
+              },
+              "fields": [
+                {
+                  "path": "service.buzzer",
+                  "label": "Buzzer number"
+                },
+                {
+                  "path": "service.clips.0",
+                  "label": "Clip number on each bowl 1"
+                },
+                {
+                  "path": "service.dining",
+                  "label": "Dine in or takeaway",
+                  "choices": [
+                    {
+                      "value": "dine in",
+                      "label": "eat here"
+                    },
+                    {
+                      "value": "takeaway",
+                      "label": "take it away"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "diagram": "sequenceDiagram\n  actor A1 as The manager\n  participant S2 as Makan OS\n  actor A3 as The station\n  actor A4 as The test system\n  actor A5 as A diner\n  actor A6 as The scale\n  actor A7 as A customer\n  actor A8 as The customer's phone\n  actor A9 as Staff at the counter\n  rect rgba(0, 0, 0, 0.05)\n  A1->>S2: sets things up, 1 step\n  end\n  A1->>S2: adds an outlet, in the group's country or another\n  Note over S2: An outlet was added\n  A1->>S2: adds a station to an outlet's list, or a stock phone to a stock location's, with its receipt letters, ready for a device to be scanned onto it\n  Note over S2: The station is on the outlet's list\n  A1->>S2: sets up a device at an outlet, or a stock phone at a stock location: a manager scans the device's QR onto a station, or a counter or voucher station signs in\n  Note over S2: The device was set up at the outlet or stock location\n  A1->>S2: sets up a device at an outlet, or a stock phone at a stock location: a manager scans the device's QR onto a station, or a counter or voucher station signs in\n  Note over S2: The device was set up at the outlet or stock location\n  A1->>S2: sets up a device at an outlet, or a stock phone at a stock location: a manager scans the device's QR onto a station, or a counter or voucher station signs in\n  Note over S2: The device was set up at the outlet or stock location\n  A1->>S2: sets up a device at an outlet, or a stock phone at a stock location: a manager scans the device's QR onto a station, or a counter or voucher station signs in\n  Note over S2: The device was set up at the outlet or stock location\n  Note over S2: lets a device a manager scanned start selling\n  Note over S2: The scanned device may sell\n  A1->>S2: adds an item to the menu item list or changes one\n  Note over S2: An item joined the menu item list\n  A1->>S2: puts an item on sale with its own listing, lists it in another menu section, or changes a listing\n  Note over S2: An item's listing in a section changed\n  A1->>S2: adds an item to the menu item list or changes one\n  Note over S2: An item joined the menu item list\n  A1->>S2: puts an item on sale with its own listing, lists it in another menu section, or changes a listing\n  Note over S2: An item's listing in a section changed\n  A1->>S2: adds an item to the menu item list or changes one\n  Note over S2: An item joined the menu item list\n  A1->>S2: puts an item on sale with its own listing, lists it in another menu section, or changes a listing\n  Note over S2: An item's listing in a section changed\n  A1->>S2: adds an item to the menu item list or changes one\n  Note over S2: An item joined the menu item list\n  A1->>S2: puts an item on sale with its own listing, lists it in another menu section, or changes a listing\n  Note over S2: An item's listing in a section changed\n  A3->>S2: looks at the menu\n  A4->>S2: sets the cloud link to offline\n  A5->>S2: starts an order at the kiosk\n  Note over S2: A diner started an order\n  A5->>S2: picks the soup or dry base\n  Note over S2: A diner picked the base\n  A5->>S2: picks how spicy\n  Note over S2: A diner picked the spice\n  A6->>S2: reads 0\n  A6->>S2: reads 486\n  A5->>S2: adds the bowl on the scale to the order, at its weight\n  Note over S2: A bowl was weighed, priced and added to the order\n  A5->>S2: opens the bill on the order\n  Note over S2: A diner opened the bill\n  A4->>S2: sets the card terminal to approve\n  A5->>S2: pays by card or QR\n  Note over S2: A diner started paying\n  A3->>S2: looks at the payments on each order\n  A1->>S2: sets up a device at an outlet, or a stock phone at a stock location: a manager scans the device's QR onto a station, or a counter or voucher station signs in\n  Note over S2: The device was set up at the outlet or stock location\n  Note over S2: lets a device a manager scanned start selling\n  Note over S2: The scanned device may sell\n  A7->>S2: looks at the devices at each outlet\n  A7->>S2: looks at the devices at each outlet\n  A1->>S2: looks at which kiosk each login belongs to, and until when an old one may send its sales\n  A1->>S2: looks at which kiosk each login belongs to, and until when an old one may send its sales\n  A1->>S2: looks at the devices at each outlet\n  Note over S2: lets a device a manager scanned start selling\n  A1->>S2: changes the name a device shows\n  Note over S2: The device has a new name\n  A1->>S2: looks at the devices at each outlet\n  A1->>S2: looks at which kiosk each login belongs to, and until when an old one may send its sales\n  A5->>S2: starts an order at the kiosk\n  Note over S2: A diner started an order\n  A5->>S2: picks the soup or dry base\n  Note over S2: A diner picked the base\n  A5->>S2: picks how spicy\n  Note over S2: A diner picked the spice\n  A6->>S2: reads 0\n  A6->>S2: reads 486\n  A5->>S2: adds the bowl on the scale to the order, at its weight\n  Note over S2: A bowl was weighed, priced and added to the order\n  A5->>S2: opens the bill on the order\n  Note over S2: A diner opened the bill\n  A4->>S2: sets the card terminal to approve\n  A5->>S2: pays by card or QR\n  Note over S2: A diner started paying\n  A3->>S2: looks at the payments on each order\n  S2-->>A8: sends the code\n  A3->>S2: looks at the KDS's board\n  A1->>S2: sets up a device at an outlet, or a stock phone at a stock location: a manager scans the device's QR onto a station, or a counter or voucher station signs in\n  Note over S2: The device was set up at the outlet or stock location\n  Note over S2: lets a device a manager scanned start selling\n  Note over S2: The scanned device may sell\n  A1->>S2: looks at the devices at each outlet\n  A4->>S2: sets the cloud link to answers\n  A1->>S2: looks at the payments on each order\n  A9->>S2: looks at the payments on each order\n  A1->>S2: looks at the payments on each order\n  A1->>S2: looks at the payments on each order\n  A9->>S2: looks at the payments on each order\n  A1->>S2: looks at the payments on each order\n  A3->>S2: looks at the payments on each order\n  A1->>S2: looks at the payments on each order\n  A1->>S2: looks at the payments on each order"
+        }
+      ],
+      "trace": {
+        "text": "organisation.kiosk-replaced",
+        "paths": [
+          "features/organisation/checks"
+        ]
+      }
+    },
+    {
+      "id": "organisation.empty-kiosk-refused",
+      "title": "Empty kiosk refused",
+      "promises": [
+        {
+          "id": "organisation.empty-kiosk-refused.p1",
+          "says": "A kiosk whose storage was wiped but whose binding was already claimed opens no sales and shows its QR to be scanned again"
+        }
+      ],
+      "recipes": [],
+      "trace": {
+        "text": "organisation.empty-kiosk-refused",
+        "paths": [
+          "features/organisation/checks"
+        ]
+      }
+    },
+    {
+      "id": "organisation.kiosk-set-up",
+      "title": "Kiosk set up",
+      "promises": [
+        {
+          "id": "organisation.kiosk-set-up.p1",
+          "says": "The command center lists each outlet's stations; a kiosk or KDS with no binding shows its own QR, and a manager picks its station on a phone and scans it; the device takes its outlet's settings and menu and opens for sales; a scan not finished within 15 minutes is scanned again"
+        }
+      ],
+      "recipes": [],
+      "trace": {
+        "text": "organisation.kiosk-set-up",
+        "paths": [
+          "features/organisation/checks"
+        ]
+      }
+    },
+    {
+      "id": "organisation.unbind-station",
+      "title": "Unbind station",
+      "promises": [
+        {
+          "id": "organisation.unbind-station.p1",
+          "says": "A manager unbinds a lost or stolen kiosk or KDS from the command center with a reason, and the unbind is in the log; from that moment its login can neither sell nor send sales to the cloud, with no 7 days as after a reset, so sales it still holds never arrive and show as a gap in the nightly reconciliation; a scan onto the station that no device has claimed yet is cut too; unbinding it again changes nothing; the station stays on the outlet's list, and a new device scanned onto it starts the next series"
+        }
+      ],
+      "recipes": [],
+      "trace": {
+        "text": "organisation.unbind-station",
+        "paths": [
+          "features/organisation/checks"
+        ]
+      }
+    },
+    {
+      "id": "organisation.edition",
+      "title": "Edition",
+      "promises": [
+        {
+          "id": "organisation.edition.p1",
+          "says": "Our ops set which parts of Makan a group runs: WMS alone, POS with KDS and CRM, or the whole suite; a command outside the group's edition is refused `not in your edition`, while what every edition shares still works, such as the group's brands and its menu items, which WMS recipes point at; a manager cannot change the edition, and a group nobody has set runs the whole suite, so a group already live keeps working"
+        }
+      ],
+      "recipes": [
+        {
+          "name": "our ops set a group to run WMS alone, and a command of the POS pillar is refused until it runs the suite again",
+          "about": "Kampong Mala bought WMS alone: our ops set its edition, and the edition row shows it. A menu item is the kernel's, since WMS recipes point at it, so it is still added; putting it on sale, a POS command, is then refused 'not in your edition', while the group's own brand, the kernel, is still set. A manager may not change the edition. Once our ops set the whole suite again the same menu item goes on sale: a group nobody has set runs the suite, so a group already live keeps working.",
+          "steps": [
+            {
+              "who": "Makan OS",
+              "does": "sets which parts of Makan the group runs: WMS alone, POS with KDS and CRM, or the whole suite",
+              "records": [
+                "The group runs other parts of Makan: what it does not run is refused and its pages are hidden"
+              ],
+              "promises": [
+                "The group runs other parts of Makan: what it does not run is refused and its pages are hidden"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "looks at which parts of Makan the group runs, and since when",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "adds an item to the menu item list or changes one",
+              "records": [
+                "An item joined the menu item list"
+              ],
+              "promises": [
+                "An item joined the menu item list"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "puts an item on sale with its own listing, lists it in another menu section, or changes a listing",
+              "records": [],
+              "promises": [
+                "Refused: not in your edition"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "adds a brand",
+              "records": [
+                "A brand was added"
+              ],
+              "promises": [
+                "A brand was added"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "sets which parts of Makan the group runs: WMS alone, POS with KDS and CRM, or the whole suite",
+              "records": [],
+              "promises": [
+                "Not allowed for them"
+              ]
+            },
+            {
+              "who": "Makan OS",
+              "does": "sets which parts of Makan the group runs: WMS alone, POS with KDS and CRM, or the whole suite",
+              "records": [
+                "The group runs other parts of Makan: what it does not run is refused and its pages are hidden"
+              ],
+              "promises": [
+                "The group runs other parts of Makan: what it does not run is refused and its pages are hidden"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "puts an item on sale with its own listing, lists it in another menu section, or changes a listing",
+              "records": [
+                "An item's price changed",
+                "An item's listing in a section changed"
+              ],
+              "promises": []
+            }
+          ],
+          "setup": 0,
+          "inputs": [
+            {
+              "file": "mala-soup.json",
+              "title": "mala-soup",
+              "value": {
+                "price": {
+                  "section": "base",
+                  "senPer100g": 700,
+                  "fixedAmount": 0,
+                  "spice": true
+                },
+                "position": 1,
+                "orderSources": [
+                  "unattended",
+                  "cashier"
+                ],
+                "optionGroups": []
+              },
+              "fields": [
+                {
+                  "path": "price.section",
+                  "label": "Section",
+                  "choices": [
+                    {
+                      "value": "base",
+                      "label": "a base, weighed"
+                    },
+                    {
+                      "value": "ingredient",
+                      "label": "an ingredient, for a bowl on the ordering site"
+                    },
+                    {
+                      "value": "spice",
+                      "label": "a spice level"
+                    },
+                    {
+                      "value": "add-on",
+                      "label": "an add-on"
+                    },
+                    {
+                      "value": "drink",
+                      "label": "a drink"
+                    }
+                  ]
+                },
+                {
+                  "path": "price.senPer100g",
+                  "label": "Price per 100 g, in sen"
+                },
+                {
+                  "path": "price.fixedAmount",
+                  "label": "Added to every bowl of this base, in sen"
+                },
+                {
+                  "path": "price.spice",
+                  "label": "Offers a spice level (a base)"
+                },
+                {
+                  "path": "position",
+                  "label": "Place in its section"
+                },
+                {
+                  "path": "orderSources.0",
+                  "label": "Where it is sold 1",
+                  "choices": [
+                    {
+                      "value": "unattended",
+                      "label": "the unattended station"
+                    },
+                    {
+                      "value": "cashier",
+                      "label": "the cashier"
+                    },
+                    {
+                      "value": "ordering site",
+                      "label": "the ordering site"
+                    }
+                  ]
+                },
+                {
+                  "path": "orderSources.1",
+                  "label": "Where it is sold 2",
+                  "choices": [
+                    {
+                      "value": "unattended",
+                      "label": "the unattended station"
+                    },
+                    {
+                      "value": "cashier",
+                      "label": "the cashier"
+                    },
+                    {
+                      "value": "ordering site",
+                      "label": "the ordering site"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "diagram": "sequenceDiagram\n  participant S1 as Makan OS\n  actor A2 as The manager\n  Note over S1: sets which parts of Makan the group runs: WMS alone, POS with KDS and CRM, or the whole suite\n  Note over S1: The group runs other parts of Makan: what it does not run is refused and its pages are hidden\n  A2->>S1: looks at which parts of Makan the group runs, and since when\n  A2->>S1: adds an item to the menu item list or changes one\n  Note over S1: An item joined the menu item list\n  A2->>S1: puts an item on sale with its own listing, lists it in another menu section, or changes a listing\n  A2->>S1: adds a brand\n  Note over S1: A brand was added\n  A2->>S1: sets which parts of Makan the group runs: WMS alone, POS with KDS and CRM, or the whole suite\n  Note over S1: sets which parts of Makan the group runs: WMS alone, POS with KDS and CRM, or the whole suite\n  Note over S1: The group runs other parts of Makan: what it does not run is refused and its pages are hidden\n  A2->>S1: puts an item on sale with its own listing, lists it in another menu section, or changes a listing\n  Note over S1: An item's price changed, An item's listing in a section changed"
+        }
+      ],
+      "trace": {
+        "text": "organisation.edition",
+        "paths": [
+          "features/organisation/checks"
+        ]
+      }
+    },
+    {
+      "id": "organisation.stock-station",
+      "title": "Stock station",
+      "promises": [
+        {
+          "id": "organisation.stock-station.p1",
+          "says": "A manager sets a station at a stock location as a stock station and scans a phone's pairing QR onto it, as onto a kiosk; the phone itself then records at that one stock location, with no outlet, so a group with only a warehouse can use it; a scan naming another stock location is refused, and unbinding it stops its login at once, as `organisation.unbind-station` does for a kiosk"
+        }
+      ],
+      "recipes": [
+        {
+          "name": "a manager pairs a phone as a stock station to a warehouse stock location, in a group with no outlets, and unbinding it stops it at once",
+          "about": "A group with no outlets keeps stock in a warehouse. The owner sets station w1 at the warehouse's stock location as a stock station, scans the phone's pairing QR onto it as onto a kiosk, and the phone takes its series and signs in: its station names the stock location and no outlet. A scan naming another stock location is refused. The phone is lost: the owner unbinds w1 with a reason, and from that moment its login gets nothing. The stock location is WMS's: organisation records the binding without checking it.",
+          "steps": [
+            {
+              "who": "The manager",
+              "does": "adds a station to an outlet's list, or a stock phone to a stock location's, with its receipt letters, ready for a device to be scanned onto it",
+              "records": [
+                "The station is on the outlet's list"
+              ],
+              "promises": [
+                "The station is on the outlet's list"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "sets up a device at an outlet, or a stock phone at a stock location: a manager scans the device's QR onto a station, or a counter or voucher station signs in",
+              "records": [],
+              "promises": [
+                "Refused: station in another stock location"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "sets up a device at an outlet, or a stock phone at a stock location: a manager scans the device's QR onto a station, or a counter or voucher station signs in",
+              "records": [
+                "The device was set up at the outlet or stock location"
+              ],
+              "promises": [
+                "The device was set up at the outlet or stock location"
+              ]
+            },
+            {
+              "who": "Makan OS",
+              "does": "lets a device a manager scanned start selling",
+              "records": [
+                "The scanned device may sell"
+              ],
+              "promises": [
+                "The scanned device may sell"
+              ]
+            },
+            {
+              "who": "A customer",
+              "does": "looks at the devices at each outlet",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "cuts a lost or stolen device off its station at once: it can no longer sell or send its sales",
+              "records": [
+                "The device was cut off: it can no longer sell or send its sales"
+              ],
+              "promises": [
+                "The device was cut off: it can no longer sell or send its sales"
+              ]
+            },
+            {
+              "who": "A customer",
+              "does": "looks at the devices at each outlet",
+              "records": [],
+              "promises": [
+                "Not let in"
+              ]
+            }
+          ],
+          "setup": 0,
+          "inputs": [],
+          "diagram": "sequenceDiagram\n  actor A1 as The manager\n  participant S2 as Makan OS\n  actor A3 as A customer\n  A1->>S2: adds a station to an outlet's list, or a stock phone to a stock location's, with its receipt letters, ready for a device to be scanned onto it\n  Note over S2: The station is on the outlet's list\n  A1->>S2: sets up a device at an outlet, or a stock phone at a stock location: a manager scans the device's QR onto a station, or a counter or voucher station signs in\n  A1->>S2: sets up a device at an outlet, or a stock phone at a stock location: a manager scans the device's QR onto a station, or a counter or voucher station signs in\n  Note over S2: The device was set up at the outlet or stock location\n  Note over S2: lets a device a manager scanned start selling\n  Note over S2: The scanned device may sell\n  A3->>S2: looks at the devices at each outlet\n  A1->>S2: cuts a lost or stolen device off its station at once: it can no longer sell or send its sales\n  Note over S2: The device was cut off: it can no longer sell or send its sales\n  A3->>S2: looks at the devices at each outlet"
+        }
+      ],
+      "trace": {
+        "text": "organisation.stock-station",
+        "paths": [
+          "features/organisation/checks"
+        ]
+      }
+    },
+    {
+      "id": "organisation.custom-host",
+      "title": "Custom host",
+      "promises": [
+        {
+          "id": "organisation.custom-host.p1",
+          "says": "Our ops give the group a custom domain of its own (never a manager): its customer pages open there with no group id, a domain no group holds and a path naming another group are refused there, staff pages and the API stay on the product address, and the links and card QR codes made for the group carry its custom domain"
+        }
+      ],
+      "recipes": [
+        {
+          "name": "our ops give the group a host of its own domain for its customer pages",
+          "about": "Our ops add member.kampongmalamy.com for Kampong Mala: the hosts list shows it held, so its join and member pages open there with no group id and its card QR codes carry it. Adding it again records nothing; removing a host it never held is refused. A host another group holds is refused 'host taken', and a manager adding one is not allowed: the cloud tests and the browser test on a mapped host prove that part and the serving, since the emulator holds one group.",
+          "steps": [
+            {
+              "who": "Makan OS",
+              "does": "gives the group a web address of its own domain for its customer pages",
+              "records": [
+                "The group's customer pages open on its own web address"
+              ],
+              "promises": [
+                "The group's customer pages open on its own web address"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "looks at the group's own web addresses",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "Makan OS",
+              "does": "gives the group a web address of its own domain for its customer pages",
+              "records": [
+                "The group's customer pages open on its own web address"
+              ],
+              "promises": []
+            },
+            {
+              "who": "Makan OS",
+              "does": "takes a web address away from the group",
+              "records": [],
+              "promises": [
+                "Refused: unknown host"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "gives the group a web address of its own domain for its customer pages",
+              "records": [],
+              "promises": [
+                "Not allowed for them"
+              ]
+            }
+          ],
+          "setup": 0,
+          "inputs": [],
+          "diagram": "sequenceDiagram\n  participant S1 as Makan OS\n  actor A2 as The manager\n  Note over S1: gives the group a web address of its own domain for its customer pages\n  Note over S1: The group's customer pages open on its own web address\n  A2->>S1: looks at the group's own web addresses\n  Note over S1: gives the group a web address of its own domain for its customer pages\n  Note over S1: The group's customer pages open on its own web address\n  Note over S1: takes a web address away from the group\n  A2->>S1: gives the group a web address of its own domain for its customer pages"
+        }
+      ],
+      "trace": {
+        "text": "organisation.custom-host",
+        "paths": [
+          "features/organisation/checks"
+        ]
+      }
+    },
+    {
+      "id": "organisation.live-outlet-live-terminal",
+      "title": "Live outlet live terminal",
+      "promises": [
+        {
+          "id": "organisation.live-outlet-live-terminal.p1",
+          "says": "A kiosk of a live outlet whose card terminal adapter is a test or emulator one opens no sales and shows staff \"not set up\"; a test outlet may use any; the refusal is in the log"
+        }
+      ],
+      "recipes": [],
+      "trace": {
+        "text": "organisation.live-outlet-live-terminal",
+        "paths": [
+          "features/organisation/checks"
+        ]
+      }
+    },
+    {
+      "id": "organisation.kiosk-app-update",
+      "title": "Kiosk app update",
+      "promises": [
+        {
+          "id": "organisation.kiosk-app-update.p1",
+          "says": "A signed release of the kiosk or KDS app installs over the one on the device, keeps its binding, event store and unsent events, and a build signed by another key or of the other app is refused by the device"
+        }
+      ],
+      "recipes": [],
+      "trace": {
+        "text": "organisation.kiosk-app-update",
+        "paths": [
+          "features/organisation/checks"
+        ]
+      }
+    },
+    {
+      "id": "organisation.legal-entity",
+      "title": "Legal entity",
+      "promises": [
+        {
+          "id": "organisation.legal-entity.p1",
+          "says": "The owner records each company of the group (registered name, SSM number, TIN, SST registration and the dates it applies from and to, MSIC code, address) and which company each outlet trades under; every change is recorded with who and when; a company's first record, and an outlet's first, apply from the business day still open, and a later change from the next business day"
+        }
+      ],
+      "recipes": [
+        {
+          "name": "the owner records a legal entity of the group and the one an outlet trades under, the first from the business day open now and each change from the next",
+          "about": "Kampong Mala's owner records the legal entity behind TRX at 10:00 on 8 December: its registered name, SSM number in both forms, TIN, MSIC code, business activity, contact number and address, not yet registered for SST. TRX's business day 8 December is open, so the legal entity applies from it, and so does TRX's first legal entity, set the same morning. Its contact number is personal: the row never holds it, and the owner sees it whole only through a reveal, which is recorded, and no version of the row holds one. Each change is recorded with the owner and the time. At 15:00 on 10 December it registers for SST from 1 January and gives a new contact number: the change is a new version from TRX's next business day, 11 December, and the version before it stays for the days up to then. The same day TRX moves to a second legal entity, also from 11 December: the outlet keeps both, each with its first day, and the owner and the time are recorded. Another legal entity with TRX's SSM number, in either form, is refused, as is an id the group never set, a TIN not of a non-individual's form (an individual's IG TIN) and a Singapore outlet set to this Malaysian legal entity.",
+          "steps": [
+            {
+              "who": "The manager",
+              "does": "adds a brand",
+              "records": [
+                "A brand was added"
+              ],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "adds an outlet, in the group's country or another",
+              "records": [
+                "An outlet was added"
+              ],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "adds a legal entity of the group, from the business day open now, or changes its registered name, SSM numbers, TIN, SST registration, MSIC code, business activity, contact number or address: a change applies from the business day open now, or, while an outlet trades under it on a business day still open, from the day after",
+              "records": [
+                "A legal entity was added (from the business day open now) or changed (from the business day open now, or from the day after one still open at an outlet trading under it)"
+              ],
+              "promises": [
+                "A legal entity was added (from the business day open now) or changed (from the business day open now, or from the day after one still open at an outlet trading under it)"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "looks at the group's legal entities: registered name, SSM numbers, TIN, SST registration, MSIC code, business activity, address and the contact number masked, and the day they apply from",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "looks at the group's legal entities: registered name, SSM numbers, TIN, SST registration, MSIC code, business activity, address and the contact number masked, and the day they apply from",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "shows the owner a legal entity's whole contact number, and records that they saw it",
+              "records": [
+                "The owner saw a legal entity's whole contact number"
+              ],
+              "promises": [
+                "The owner saw a legal entity's whole contact number"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "says which legal entity an outlet trades under: its first from the outlet's business day open now, a change from its next",
+              "records": [
+                "The outlet trades under a legal entity: its first from the business day open now, a change from the next"
+              ],
+              "promises": [
+                "The outlet trades under a legal entity: its first from the business day open now, a change from the next"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "looks at the outlets",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "adds a legal entity of the group, from the business day open now, or changes its registered name, SSM numbers, TIN, SST registration, MSIC code, business activity, contact number or address: a change applies from the business day open now, or, while an outlet trades under it on a business day still open, from the day after",
+              "records": [
+                "A legal entity was added (from the business day open now) or changed (from the business day open now, or from the day after one still open at an outlet trading under it)"
+              ],
+              "promises": [
+                "A legal entity was added (from the business day open now) or changed (from the business day open now, or from the day after one still open at an outlet trading under it)"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "looks at the group's legal entities: registered name, SSM numbers, TIN, SST registration, MSIC code, business activity, address and the contact number masked, and the day they apply from",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "looks at the group's legal entities: registered name, SSM numbers, TIN, SST registration, MSIC code, business activity, address and the contact number masked, and the day they apply from",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "looks at the group's legal entities: registered name, SSM numbers, TIN, SST registration, MSIC code, business activity, address and the contact number masked, and the day they apply from",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "looks at the group's legal entities: registered name, SSM numbers, TIN, SST registration, MSIC code, business activity, address and the contact number masked, and the day they apply from",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "looks at the group's legal entities: registered name, SSM numbers, TIN, SST registration, MSIC code, business activity, address and the contact number masked, and the day they apply from",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "looks at the group's legal entities: registered name, SSM numbers, TIN, SST registration, MSIC code, business activity, address and the contact number masked, and the day they apply from",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "looks at the group's legal entities: registered name, SSM numbers, TIN, SST registration, MSIC code, business activity, address and the contact number masked, and the day they apply from",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "looks at the group's legal entities: registered name, SSM numbers, TIN, SST registration, MSIC code, business activity, address and the contact number masked, and the day they apply from",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "looks at the group's legal entities: registered name, SSM numbers, TIN, SST registration, MSIC code, business activity, address and the contact number masked, and the day they apply from",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "looks at the group's legal entities: registered name, SSM numbers, TIN, SST registration, MSIC code, business activity, address and the contact number masked, and the day they apply from",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "looks at the group's legal entities: registered name, SSM numbers, TIN, SST registration, MSIC code, business activity, address and the contact number masked, and the day they apply from",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "adds a legal entity of the group, from the business day open now, or changes its registered name, SSM numbers, TIN, SST registration, MSIC code, business activity, contact number or address: a change applies from the business day open now, or, while an outlet trades under it on a business day still open, from the day after",
+              "records": [
+                "A legal entity was added (from the business day open now) or changed (from the business day open now, or from the day after one still open at an outlet trading under it)"
+              ],
+              "promises": [
+                "A legal entity was added (from the business day open now) or changed (from the business day open now, or from the day after one still open at an outlet trading under it)"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "says which legal entity an outlet trades under: its first from the outlet's business day open now, a change from its next",
+              "records": [
+                "The outlet trades under a legal entity: its first from the business day open now, a change from the next"
+              ],
+              "promises": [
+                "The outlet trades under a legal entity: its first from the business day open now, a change from the next"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "looks at the outlets",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "adds a legal entity of the group, from the business day open now, or changes its registered name, SSM numbers, TIN, SST registration, MSIC code, business activity, contact number or address: a change applies from the business day open now, or, while an outlet trades under it on a business day still open, from the day after",
+              "records": [],
+              "promises": [
+                "Refused: legal entity already recorded"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "adds a legal entity of the group, from the business day open now, or changes its registered name, SSM numbers, TIN, SST registration, MSIC code, business activity, contact number or address: a change applies from the business day open now, or, while an outlet trades under it on a business day still open, from the day after",
+              "records": [],
+              "promises": [
+                "Refused: legal entity already recorded"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "adds a legal entity of the group, from the business day open now, or changes its registered name, SSM numbers, TIN, SST registration, MSIC code, business activity, contact number or address: a change applies from the business day open now, or, while an outlet trades under it on a business day still open, from the day after",
+              "records": [],
+              "promises": [
+                "Refused: unknown legal entity"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "says which legal entity an outlet trades under: its first from the outlet's business day open now, a change from its next",
+              "records": [],
+              "promises": [
+                "Refused: unknown legal entity"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "adds a legal entity of the group, from the business day open now, or changes its registered name, SSM numbers, TIN, SST registration, MSIC code, business activity, contact number or address: a change applies from the business day open now, or, while an outlet trades under it on a business day still open, from the day after",
+              "records": [],
+              "promises": [
+                "Refused: tin not valid"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "adds an outlet, in the group's country or another",
+              "records": [
+                "An outlet was added"
+              ],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "says which legal entity an outlet trades under: its first from the outlet's business day open now, a change from its next",
+              "records": [],
+              "promises": [
+                "Refused: legal entity in another market"
+              ]
+            }
+          ],
+          "setup": 2,
+          "inputs": [
+            {
+              "file": "km-legal-entity.json",
+              "title": "km-legal-entity",
+              "value": {
+                "registeredName": "KM Demo Sdn. Bhd.",
+                "ssmNumber": "202601000123",
+                "oldSsmNumber": "1478758-K",
+                "tin": "C1000000000",
+                "sst": null,
+                "msicCode": "56101",
+                "businessActivity": "Restaurant",
+                "address": {
+                  "lines": [
+                    "Lot 1, Jalan Contoh 1"
+                  ],
+                  "postcode": "50000",
+                  "city": "Kuala Lumpur",
+                  "state": "14",
+                  "country": "MY"
+                },
+                "contactNumber": "+60123450100"
+              },
+              "fields": [
+                {
+                  "path": "registeredName",
+                  "label": "Registered name (as with SSM)"
+                },
+                {
+                  "path": "ssmNumber",
+                  "label": "SSM number (12 digits)"
+                },
+                {
+                  "path": "oldSsmNumber",
+                  "label": "Old SSM number (like 1478758-K)"
+                },
+                {
+                  "path": "tin",
+                  "label": "TIN (tax number with LHDN)"
+                },
+                {
+                  "path": "msicCode",
+                  "label": "MSIC code"
+                },
+                {
+                  "path": "businessActivity",
+                  "label": "Business activity"
+                },
+                {
+                  "path": "address.lines.0",
+                  "label": "Address lines 1"
+                },
+                {
+                  "path": "address.postcode",
+                  "label": "Postcode"
+                },
+                {
+                  "path": "address.city",
+                  "label": "City"
+                },
+                {
+                  "path": "address.state",
+                  "label": "State",
+                  "choices": [
+                    {
+                      "value": "10",
+                      "label": "Selangor"
+                    },
+                    {
+                      "value": "11",
+                      "label": "Terengganu"
+                    },
+                    {
+                      "value": "12",
+                      "label": "Sabah"
+                    },
+                    {
+                      "value": "13",
+                      "label": "Sarawak"
+                    },
+                    {
+                      "value": "14",
+                      "label": "Wilayah Persekutuan Kuala Lumpur"
+                    },
+                    {
+                      "value": "15",
+                      "label": "Wilayah Persekutuan Labuan"
+                    },
+                    {
+                      "value": "16",
+                      "label": "Wilayah Persekutuan Putrajaya"
+                    },
+                    {
+                      "value": "01",
+                      "label": "Johor"
+                    },
+                    {
+                      "value": "02",
+                      "label": "Kedah"
+                    },
+                    {
+                      "value": "03",
+                      "label": "Kelantan"
+                    },
+                    {
+                      "value": "04",
+                      "label": "Melaka"
+                    },
+                    {
+                      "value": "05",
+                      "label": "Negeri Sembilan"
+                    },
+                    {
+                      "value": "06",
+                      "label": "Pahang"
+                    },
+                    {
+                      "value": "07",
+                      "label": "Pulau Pinang"
+                    },
+                    {
+                      "value": "08",
+                      "label": "Perak"
+                    },
+                    {
+                      "value": "09",
+                      "label": "Perlis"
+                    }
+                  ]
+                },
+                {
+                  "path": "address.country",
+                  "label": "Country"
+                },
+                {
+                  "path": "contactNumber",
+                  "label": "Contact number (printed on e-invoices)"
+                }
+              ]
+            },
+            {
+              "file": "km-legal-entity-sst.json",
+              "title": "km-legal-entity-sst",
+              "value": {
+                "registeredName": "KM Demo Sdn. Bhd.",
+                "ssmNumber": "202601000123",
+                "oldSsmNumber": "1478758-K",
+                "tin": "C1000000000",
+                "sst": {
+                  "number": "W10-2701-32000001",
+                  "from": "2027-01-01",
+                  "until": null
+                },
+                "msicCode": "56101",
+                "businessActivity": "Restaurant",
+                "address": {
+                  "lines": [
+                    "Lot 1, Jalan Contoh 1"
+                  ],
+                  "postcode": "50000",
+                  "city": "Kuala Lumpur",
+                  "state": "14",
+                  "country": "MY"
+                },
+                "contactNumber": "+60123450101"
+              },
+              "fields": [
+                {
+                  "path": "registeredName",
+                  "label": "Registered name (as with SSM)"
+                },
+                {
+                  "path": "ssmNumber",
+                  "label": "SSM number (12 digits)"
+                },
+                {
+                  "path": "oldSsmNumber",
+                  "label": "Old SSM number (like 1478758-K)"
+                },
+                {
+                  "path": "tin",
+                  "label": "TIN (tax number with LHDN)"
+                },
+                {
+                  "path": "sst.number",
+                  "label": "SST registration number"
+                },
+                {
+                  "path": "sst.from",
+                  "label": "SST registered from"
+                },
+                {
+                  "path": "msicCode",
+                  "label": "MSIC code"
+                },
+                {
+                  "path": "businessActivity",
+                  "label": "Business activity"
+                },
+                {
+                  "path": "address.lines.0",
+                  "label": "Address lines 1"
+                },
+                {
+                  "path": "address.postcode",
+                  "label": "Postcode"
+                },
+                {
+                  "path": "address.city",
+                  "label": "City"
+                },
+                {
+                  "path": "address.state",
+                  "label": "State",
+                  "choices": [
+                    {
+                      "value": "10",
+                      "label": "Selangor"
+                    },
+                    {
+                      "value": "11",
+                      "label": "Terengganu"
+                    },
+                    {
+                      "value": "12",
+                      "label": "Sabah"
+                    },
+                    {
+                      "value": "13",
+                      "label": "Sarawak"
+                    },
+                    {
+                      "value": "14",
+                      "label": "Wilayah Persekutuan Kuala Lumpur"
+                    },
+                    {
+                      "value": "15",
+                      "label": "Wilayah Persekutuan Labuan"
+                    },
+                    {
+                      "value": "16",
+                      "label": "Wilayah Persekutuan Putrajaya"
+                    },
+                    {
+                      "value": "01",
+                      "label": "Johor"
+                    },
+                    {
+                      "value": "02",
+                      "label": "Kedah"
+                    },
+                    {
+                      "value": "03",
+                      "label": "Kelantan"
+                    },
+                    {
+                      "value": "04",
+                      "label": "Melaka"
+                    },
+                    {
+                      "value": "05",
+                      "label": "Negeri Sembilan"
+                    },
+                    {
+                      "value": "06",
+                      "label": "Pahang"
+                    },
+                    {
+                      "value": "07",
+                      "label": "Pulau Pinang"
+                    },
+                    {
+                      "value": "08",
+                      "label": "Perak"
+                    },
+                    {
+                      "value": "09",
+                      "label": "Perlis"
+                    }
+                  ]
+                },
+                {
+                  "path": "address.country",
+                  "label": "Country"
+                },
+                {
+                  "path": "contactNumber",
+                  "label": "Contact number (printed on e-invoices)"
+                }
+              ]
+            },
+            {
+              "file": "km-same-ssm.json",
+              "title": "km-same-ssm",
+              "value": {
+                "registeredName": "KM Other Sdn. Bhd.",
+                "ssmNumber": "202601000123",
+                "oldSsmNumber": null,
+                "tin": "C1000000000",
+                "sst": null,
+                "msicCode": "56101",
+                "businessActivity": "Restaurant",
+                "address": {
+                  "lines": [
+                    "Lot 1, Jalan Contoh 1"
+                  ],
+                  "postcode": "50000",
+                  "city": "Kuala Lumpur",
+                  "state": "14",
+                  "country": "MY"
+                },
+                "contactNumber": "+60123450100"
+              },
+              "fields": [
+                {
+                  "path": "registeredName",
+                  "label": "Registered name (as with SSM)"
+                },
+                {
+                  "path": "ssmNumber",
+                  "label": "SSM number (12 digits)"
+                },
+                {
+                  "path": "tin",
+                  "label": "TIN (tax number with LHDN)"
+                },
+                {
+                  "path": "msicCode",
+                  "label": "MSIC code"
+                },
+                {
+                  "path": "businessActivity",
+                  "label": "Business activity"
+                },
+                {
+                  "path": "address.lines.0",
+                  "label": "Address lines 1"
+                },
+                {
+                  "path": "address.postcode",
+                  "label": "Postcode"
+                },
+                {
+                  "path": "address.city",
+                  "label": "City"
+                },
+                {
+                  "path": "address.state",
+                  "label": "State",
+                  "choices": [
+                    {
+                      "value": "10",
+                      "label": "Selangor"
+                    },
+                    {
+                      "value": "11",
+                      "label": "Terengganu"
+                    },
+                    {
+                      "value": "12",
+                      "label": "Sabah"
+                    },
+                    {
+                      "value": "13",
+                      "label": "Sarawak"
+                    },
+                    {
+                      "value": "14",
+                      "label": "Wilayah Persekutuan Kuala Lumpur"
+                    },
+                    {
+                      "value": "15",
+                      "label": "Wilayah Persekutuan Labuan"
+                    },
+                    {
+                      "value": "16",
+                      "label": "Wilayah Persekutuan Putrajaya"
+                    },
+                    {
+                      "value": "01",
+                      "label": "Johor"
+                    },
+                    {
+                      "value": "02",
+                      "label": "Kedah"
+                    },
+                    {
+                      "value": "03",
+                      "label": "Kelantan"
+                    },
+                    {
+                      "value": "04",
+                      "label": "Melaka"
+                    },
+                    {
+                      "value": "05",
+                      "label": "Negeri Sembilan"
+                    },
+                    {
+                      "value": "06",
+                      "label": "Pahang"
+                    },
+                    {
+                      "value": "07",
+                      "label": "Pulau Pinang"
+                    },
+                    {
+                      "value": "08",
+                      "label": "Perak"
+                    },
+                    {
+                      "value": "09",
+                      "label": "Perlis"
+                    }
+                  ]
+                },
+                {
+                  "path": "address.country",
+                  "label": "Country"
+                },
+                {
+                  "path": "contactNumber",
+                  "label": "Contact number (printed on e-invoices)"
+                }
+              ]
+            },
+            {
+              "file": "km-same-old-ssm.json",
+              "title": "km-same-old-ssm",
+              "value": {
+                "registeredName": "KM Other Sdn. Bhd.",
+                "ssmNumber": "202601000126",
+                "oldSsmNumber": "1478758-K",
+                "tin": "C1000000000",
+                "sst": null,
+                "msicCode": "56101",
+                "businessActivity": "Restaurant",
+                "address": {
+                  "lines": [
+                    "Lot 1, Jalan Contoh 1"
+                  ],
+                  "postcode": "50000",
+                  "city": "Kuala Lumpur",
+                  "state": "14",
+                  "country": "MY"
+                },
+                "contactNumber": "+60123450100"
+              },
+              "fields": [
+                {
+                  "path": "registeredName",
+                  "label": "Registered name (as with SSM)"
+                },
+                {
+                  "path": "ssmNumber",
+                  "label": "SSM number (12 digits)"
+                },
+                {
+                  "path": "oldSsmNumber",
+                  "label": "Old SSM number (like 1478758-K)"
+                },
+                {
+                  "path": "tin",
+                  "label": "TIN (tax number with LHDN)"
+                },
+                {
+                  "path": "msicCode",
+                  "label": "MSIC code"
+                },
+                {
+                  "path": "businessActivity",
+                  "label": "Business activity"
+                },
+                {
+                  "path": "address.lines.0",
+                  "label": "Address lines 1"
+                },
+                {
+                  "path": "address.postcode",
+                  "label": "Postcode"
+                },
+                {
+                  "path": "address.city",
+                  "label": "City"
+                },
+                {
+                  "path": "address.state",
+                  "label": "State",
+                  "choices": [
+                    {
+                      "value": "10",
+                      "label": "Selangor"
+                    },
+                    {
+                      "value": "11",
+                      "label": "Terengganu"
+                    },
+                    {
+                      "value": "12",
+                      "label": "Sabah"
+                    },
+                    {
+                      "value": "13",
+                      "label": "Sarawak"
+                    },
+                    {
+                      "value": "14",
+                      "label": "Wilayah Persekutuan Kuala Lumpur"
+                    },
+                    {
+                      "value": "15",
+                      "label": "Wilayah Persekutuan Labuan"
+                    },
+                    {
+                      "value": "16",
+                      "label": "Wilayah Persekutuan Putrajaya"
+                    },
+                    {
+                      "value": "01",
+                      "label": "Johor"
+                    },
+                    {
+                      "value": "02",
+                      "label": "Kedah"
+                    },
+                    {
+                      "value": "03",
+                      "label": "Kelantan"
+                    },
+                    {
+                      "value": "04",
+                      "label": "Melaka"
+                    },
+                    {
+                      "value": "05",
+                      "label": "Negeri Sembilan"
+                    },
+                    {
+                      "value": "06",
+                      "label": "Pahang"
+                    },
+                    {
+                      "value": "07",
+                      "label": "Pulau Pinang"
+                    },
+                    {
+                      "value": "08",
+                      "label": "Perak"
+                    },
+                    {
+                      "value": "09",
+                      "label": "Perlis"
+                    }
+                  ]
+                },
+                {
+                  "path": "address.country",
+                  "label": "Country"
+                },
+                {
+                  "path": "contactNumber",
+                  "label": "Contact number (printed on e-invoices)"
+                }
+              ]
+            },
+            {
+              "file": "km-second-legal-entity.json",
+              "title": "km-second-legal-entity",
+              "value": {
+                "registeredName": "KM Second Sdn. Bhd.",
+                "ssmNumber": "202601000125",
+                "oldSsmNumber": null,
+                "tin": "C1000000000",
+                "sst": null,
+                "msicCode": "56101",
+                "businessActivity": "Restaurant",
+                "address": {
+                  "lines": [
+                    "Lot 1, Jalan Contoh 1"
+                  ],
+                  "postcode": "50000",
+                  "city": "Kuala Lumpur",
+                  "state": "14",
+                  "country": "MY"
+                },
+                "contactNumber": "+60123450100"
+              },
+              "fields": [
+                {
+                  "path": "registeredName",
+                  "label": "Registered name (as with SSM)"
+                },
+                {
+                  "path": "ssmNumber",
+                  "label": "SSM number (12 digits)"
+                },
+                {
+                  "path": "tin",
+                  "label": "TIN (tax number with LHDN)"
+                },
+                {
+                  "path": "msicCode",
+                  "label": "MSIC code"
+                },
+                {
+                  "path": "businessActivity",
+                  "label": "Business activity"
+                },
+                {
+                  "path": "address.lines.0",
+                  "label": "Address lines 1"
+                },
+                {
+                  "path": "address.postcode",
+                  "label": "Postcode"
+                },
+                {
+                  "path": "address.city",
+                  "label": "City"
+                },
+                {
+                  "path": "address.state",
+                  "label": "State",
+                  "choices": [
+                    {
+                      "value": "10",
+                      "label": "Selangor"
+                    },
+                    {
+                      "value": "11",
+                      "label": "Terengganu"
+                    },
+                    {
+                      "value": "12",
+                      "label": "Sabah"
+                    },
+                    {
+                      "value": "13",
+                      "label": "Sarawak"
+                    },
+                    {
+                      "value": "14",
+                      "label": "Wilayah Persekutuan Kuala Lumpur"
+                    },
+                    {
+                      "value": "15",
+                      "label": "Wilayah Persekutuan Labuan"
+                    },
+                    {
+                      "value": "16",
+                      "label": "Wilayah Persekutuan Putrajaya"
+                    },
+                    {
+                      "value": "01",
+                      "label": "Johor"
+                    },
+                    {
+                      "value": "02",
+                      "label": "Kedah"
+                    },
+                    {
+                      "value": "03",
+                      "label": "Kelantan"
+                    },
+                    {
+                      "value": "04",
+                      "label": "Melaka"
+                    },
+                    {
+                      "value": "05",
+                      "label": "Negeri Sembilan"
+                    },
+                    {
+                      "value": "06",
+                      "label": "Pahang"
+                    },
+                    {
+                      "value": "07",
+                      "label": "Pulau Pinang"
+                    },
+                    {
+                      "value": "08",
+                      "label": "Perak"
+                    },
+                    {
+                      "value": "09",
+                      "label": "Perlis"
+                    }
+                  ]
+                },
+                {
+                  "path": "address.country",
+                  "label": "Country"
+                },
+                {
+                  "path": "contactNumber",
+                  "label": "Contact number (printed on e-invoices)"
+                }
+              ]
+            },
+            {
+              "file": "km-individual-tin.json",
+              "title": "km-individual-tin",
+              "value": {
+                "registeredName": "KM Demo Sdn. Bhd.",
+                "ssmNumber": "202601000124",
+                "oldSsmNumber": null,
+                "tin": "IG10000000000",
+                "sst": null,
+                "msicCode": "56101",
+                "businessActivity": "Restaurant",
+                "address": {
+                  "lines": [
+                    "Lot 1, Jalan Contoh 1"
+                  ],
+                  "postcode": "50000",
+                  "city": "Kuala Lumpur",
+                  "state": "14",
+                  "country": "MY"
+                },
+                "contactNumber": "+60123450100"
+              },
+              "fields": [
+                {
+                  "path": "registeredName",
+                  "label": "Registered name (as with SSM)"
+                },
+                {
+                  "path": "ssmNumber",
+                  "label": "SSM number (12 digits)"
+                },
+                {
+                  "path": "tin",
+                  "label": "TIN (tax number with LHDN)"
+                },
+                {
+                  "path": "msicCode",
+                  "label": "MSIC code"
+                },
+                {
+                  "path": "businessActivity",
+                  "label": "Business activity"
+                },
+                {
+                  "path": "address.lines.0",
+                  "label": "Address lines 1"
+                },
+                {
+                  "path": "address.postcode",
+                  "label": "Postcode"
+                },
+                {
+                  "path": "address.city",
+                  "label": "City"
+                },
+                {
+                  "path": "address.state",
+                  "label": "State",
+                  "choices": [
+                    {
+                      "value": "10",
+                      "label": "Selangor"
+                    },
+                    {
+                      "value": "11",
+                      "label": "Terengganu"
+                    },
+                    {
+                      "value": "12",
+                      "label": "Sabah"
+                    },
+                    {
+                      "value": "13",
+                      "label": "Sarawak"
+                    },
+                    {
+                      "value": "14",
+                      "label": "Wilayah Persekutuan Kuala Lumpur"
+                    },
+                    {
+                      "value": "15",
+                      "label": "Wilayah Persekutuan Labuan"
+                    },
+                    {
+                      "value": "16",
+                      "label": "Wilayah Persekutuan Putrajaya"
+                    },
+                    {
+                      "value": "01",
+                      "label": "Johor"
+                    },
+                    {
+                      "value": "02",
+                      "label": "Kedah"
+                    },
+                    {
+                      "value": "03",
+                      "label": "Kelantan"
+                    },
+                    {
+                      "value": "04",
+                      "label": "Melaka"
+                    },
+                    {
+                      "value": "05",
+                      "label": "Negeri Sembilan"
+                    },
+                    {
+                      "value": "06",
+                      "label": "Pahang"
+                    },
+                    {
+                      "value": "07",
+                      "label": "Pulau Pinang"
+                    },
+                    {
+                      "value": "08",
+                      "label": "Perak"
+                    },
+                    {
+                      "value": "09",
+                      "label": "Perlis"
+                    }
+                  ]
+                },
+                {
+                  "path": "address.country",
+                  "label": "Country"
+                },
+                {
+                  "path": "contactNumber",
+                  "label": "Contact number (printed on e-invoices)"
+                }
+              ]
+            }
+          ],
+          "diagram": "sequenceDiagram\n  actor A1 as The manager\n  participant S2 as Makan OS\n  rect rgba(0, 0, 0, 0.05)\n  A1->>S2: sets things up, 2 steps\n  end\n  A1->>S2: adds a legal entity of the group, from the business day open now, or changes its registered name, SSM numbers, TIN, SST registration, MSIC code, business activity, contact number or address: a change applies from the business day open now, or, while an outlet trades under it on a business day still open, from the day after\n  Note over S2: A legal entity was added (from the business day open now) or changed (from the business day open now, or from the day after one still open at an outlet trading under it)\n  A1->>S2: looks at the group's legal entities: registered name, SSM numbers, TIN, SST registration, MSIC code, business activity, address and the contact number masked, and the day they apply from\n  A1->>S2: looks at the group's legal entities: registered name, SSM numbers, TIN, SST registration, MSIC code, business activity, address and the contact number masked, and the day they apply from\n  A1->>S2: shows the owner a legal entity's whole contact number, and records that they saw it\n  Note over S2: The owner saw a legal entity's whole contact number\n  A1->>S2: says which legal entity an outlet trades under: its first from the outlet's business day open now, a change from its next\n  Note over S2: The outlet trades under a legal entity: its first from the business day open now, a change from the next\n  A1->>S2: looks at the outlets\n  A1->>S2: adds a legal entity of the group, from the business day open now, or changes its registered name, SSM numbers, TIN, SST registration, MSIC code, business activity, contact number or address: a change applies from the business day open now, or, while an outlet trades under it on a business day still open, from the day after\n  Note over S2: A legal entity was added (from the business day open now) or changed (from the business day open now, or from the day after one still open at an outlet trading under it)\n  A1->>S2: looks at the group's legal entities: registered name, SSM numbers, TIN, SST registration, MSIC code, business activity, address and the contact number masked, and the day they apply from\n  A1->>S2: looks at the group's legal entities: registered name, SSM numbers, TIN, SST registration, MSIC code, business activity, address and the contact number masked, and the day they apply from\n  A1->>S2: looks at the group's legal entities: registered name, SSM numbers, TIN, SST registration, MSIC code, business activity, address and the contact number masked, and the day they apply from\n  A1->>S2: looks at the group's legal entities: registered name, SSM numbers, TIN, SST registration, MSIC code, business activity, address and the contact number masked, and the day they apply from\n  A1->>S2: looks at the group's legal entities: registered name, SSM numbers, TIN, SST registration, MSIC code, business activity, address and the contact number masked, and the day they apply from\n  A1->>S2: looks at the group's legal entities: registered name, SSM numbers, TIN, SST registration, MSIC code, business activity, address and the contact number masked, and the day they apply from\n  A1->>S2: looks at the group's legal entities: registered name, SSM numbers, TIN, SST registration, MSIC code, business activity, address and the contact number masked, and the day they apply from\n  A1->>S2: looks at the group's legal entities: registered name, SSM numbers, TIN, SST registration, MSIC code, business activity, address and the contact number masked, and the day they apply from\n  A1->>S2: looks at the group's legal entities: registered name, SSM numbers, TIN, SST registration, MSIC code, business activity, address and the contact number masked, and the day they apply from\n  A1->>S2: looks at the group's legal entities: registered name, SSM numbers, TIN, SST registration, MSIC code, business activity, address and the contact number masked, and the day they apply from\n  A1->>S2: looks at the group's legal entities: registered name, SSM numbers, TIN, SST registration, MSIC code, business activity, address and the contact number masked, and the day they apply from\n  A1->>S2: adds a legal entity of the group, from the business day open now, or changes its registered name, SSM numbers, TIN, SST registration, MSIC code, business activity, contact number or address: a change applies from the business day open now, or, while an outlet trades under it on a business day still open, from the day after\n  Note over S2: A legal entity was added (from the business day open now) or changed (from the business day open now, or from the day after one still open at an outlet trading under it)\n  A1->>S2: says which legal entity an outlet trades under: its first from the outlet's business day open now, a change from its next\n  Note over S2: The outlet trades under a legal entity: its first from the business day open now, a change from the next\n  A1->>S2: looks at the outlets\n  A1->>S2: adds a legal entity of the group, from the business day open now, or changes its registered name, SSM numbers, TIN, SST registration, MSIC code, business activity, contact number or address: a change applies from the business day open now, or, while an outlet trades under it on a business day still open, from the day after\n  A1->>S2: adds a legal entity of the group, from the business day open now, or changes its registered name, SSM numbers, TIN, SST registration, MSIC code, business activity, contact number or address: a change applies from the business day open now, or, while an outlet trades under it on a business day still open, from the day after\n  A1->>S2: adds a legal entity of the group, from the business day open now, or changes its registered name, SSM numbers, TIN, SST registration, MSIC code, business activity, contact number or address: a change applies from the business day open now, or, while an outlet trades under it on a business day still open, from the day after\n  A1->>S2: says which legal entity an outlet trades under: its first from the outlet's business day open now, a change from its next\n  A1->>S2: adds a legal entity of the group, from the business day open now, or changes its registered name, SSM numbers, TIN, SST registration, MSIC code, business activity, contact number or address: a change applies from the business day open now, or, while an outlet trades under it on a business day still open, from the day after\n  A1->>S2: adds an outlet, in the group's country or another\n  Note over S2: An outlet was added\n  A1->>S2: says which legal entity an outlet trades under: its first from the outlet's business day open now, a change from its next"
+        }
+      ],
+      "trace": {
+        "text": "organisation.legal-entity",
+        "paths": [
+          "features/organisation/checks"
+        ]
+      }
+    },
+    {
+      "id": "organisation.legal-entity-on-bill",
+      "title": "Legal entity on bill",
+      "promises": [
+        {
+          "id": "organisation.legal-entity-on-bill.p1",
+          "says": "A bill keeps its company's name, SSM number, TIN and SST number as they stood when it was issued, and the receipt prints them from that copy; a later change to the company shows only on bills issued after it takes effect"
+        }
+      ],
+      "recipes": [
+        {
+          "name": "a bill keeps its company's name, SSM number, TIN and SST number as they stood when it was issued, and its receipt prints them from that copy",
+          "about": "At KM Test, the demo shop's test outlet, the owner records its legal entity, KM Test Sdn. Bhd., at 09:00 on 18 November, not registered for SST, and KM Test trades under it from that day. Kiosk u1 bills an order at 12:05: the bill holds the legal entity's name, SSM number in both forms and TIN, with no SST number. At 15:00 the owner renames it KM Test Holdings Sdn. Bhd. and registers it for SST from 19 November: the change applies from KM Test's next business day, so u1's next bill at 16:00 that day is still issued under the first. On the 19th u1's bill holds the new name and the SST number. A staff member then reprints both receipts: the first day's prints the first name and no SST number, from the bill's own copy, and the 19th's the new name and its SST number.",
+          "steps": [
+            {
+              "who": "The manager",
+              "does": "adds a brand",
+              "records": [
+                "A brand was added"
+              ],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "adds an outlet, in the group's country or another",
+              "records": [
+                "An outlet was added"
+              ],
+              "promises": [
+                "An outlet was added"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "sets up a device at an outlet, or a stock phone at a stock location: a manager scans the device's QR onto a station, or a counter or voucher station signs in",
+              "records": [
+                "The device was set up at the outlet or stock location"
+              ],
+              "promises": [
+                "The device was set up at the outlet or stock location"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "sets up a device at an outlet, or a stock phone at a stock location: a manager scans the device's QR onto a station, or a counter or voucher station signs in",
+              "records": [
+                "The device was set up at the outlet or stock location"
+              ],
+              "promises": [
+                "The device was set up at the outlet or stock location"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "sets up a device at an outlet, or a stock phone at a stock location: a manager scans the device's QR onto a station, or a counter or voucher station signs in",
+              "records": [
+                "The device was set up at the outlet or stock location"
+              ],
+              "promises": [
+                "The device was set up at the outlet or stock location"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "sets up a device at an outlet, or a stock phone at a stock location: a manager scans the device's QR onto a station, or a counter or voucher station signs in",
+              "records": [
+                "The device was set up at the outlet or stock location"
+              ],
+              "promises": [
+                "The device was set up at the outlet or stock location"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "adds an item to the menu item list or changes one",
+              "records": [
+                "An item joined the menu item list"
+              ],
+              "promises": [
+                "An item joined the menu item list"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "puts an item on sale with its own listing, lists it in another menu section, or changes a listing",
+              "records": [
+                "An item's listing in a section changed"
+              ],
+              "promises": [
+                "An item's listing in a section changed"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "adds an item to the menu item list or changes one",
+              "records": [
+                "An item joined the menu item list"
+              ],
+              "promises": [
+                "An item joined the menu item list"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "puts an item on sale with its own listing, lists it in another menu section, or changes a listing",
+              "records": [
+                "An item's listing in a section changed"
+              ],
+              "promises": [
+                "An item's listing in a section changed"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "adds an item to the menu item list or changes one",
+              "records": [
+                "An item joined the menu item list"
+              ],
+              "promises": [
+                "An item joined the menu item list"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "puts an item on sale with its own listing, lists it in another menu section, or changes a listing",
+              "records": [
+                "An item's listing in a section changed"
+              ],
+              "promises": [
+                "An item's listing in a section changed"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "adds an item to the menu item list or changes one",
+              "records": [
+                "An item joined the menu item list"
+              ],
+              "promises": [
+                "An item joined the menu item list"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "puts an item on sale with its own listing, lists it in another menu section, or changes a listing",
+              "records": [
+                "An item's listing in a section changed"
+              ],
+              "promises": [
+                "An item's listing in a section changed"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "adds a legal entity of the group, from the business day open now, or changes its registered name, SSM numbers, TIN, SST registration, MSIC code, business activity, contact number or address: a change applies from the business day open now, or, while an outlet trades under it on a business day still open, from the day after",
+              "records": [
+                "A legal entity was added (from the business day open now) or changed (from the business day open now, or from the day after one still open at an outlet trading under it)"
+              ],
+              "promises": [
+                "A legal entity was added (from the business day open now) or changed (from the business day open now, or from the day after one still open at an outlet trading under it)"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "says which legal entity an outlet trades under: its first from the outlet's business day open now, a change from its next",
+              "records": [
+                "The outlet trades under a legal entity: its first from the business day open now, a change from the next"
+              ],
+              "promises": [
+                "The outlet trades under a legal entity: its first from the business day open now, a change from the next"
+              ]
+            },
+            {
+              "who": "The test system",
+              "does": "sets the card terminal to approve",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "A diner",
+              "does": "starts an order at the kiosk",
+              "records": [
+                "A diner started an order"
+              ],
+              "promises": [
+                "A diner started an order"
+              ]
+            },
+            {
+              "who": "A diner",
+              "does": "picks the soup or dry base",
+              "records": [
+                "A diner picked the base"
+              ],
+              "promises": []
+            },
+            {
+              "who": "A diner",
+              "does": "picks how spicy",
+              "records": [
+                "A diner picked the spice"
+              ],
+              "promises": []
+            },
+            {
+              "who": "The scale",
+              "does": "reads 0",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "The scale",
+              "does": "reads 486",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "A diner",
+              "does": "adds the bowl on the scale to the order, at its weight",
+              "records": [
+                "A bowl was weighed, priced and added to the order"
+              ],
+              "promises": []
+            },
+            {
+              "who": "A diner",
+              "does": "opens the bill on the order",
+              "records": [
+                "A diner opened the bill"
+              ],
+              "promises": []
+            },
+            {
+              "who": "A diner",
+              "does": "pays by card or QR",
+              "records": [
+                "A diner started paying"
+              ],
+              "promises": [
+                "A diner started paying"
+              ]
+            },
+            {
+              "who": "The station",
+              "does": "looks at each paid order and whether its receipt printed",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "The station",
+              "does": "looks at each paid order and whether its receipt printed",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "adds a legal entity of the group, from the business day open now, or changes its registered name, SSM numbers, TIN, SST registration, MSIC code, business activity, contact number or address: a change applies from the business day open now, or, while an outlet trades under it on a business day still open, from the day after",
+              "records": [
+                "A legal entity was added (from the business day open now) or changed (from the business day open now, or from the day after one still open at an outlet trading under it)"
+              ],
+              "promises": [
+                "A legal entity was added (from the business day open now) or changed (from the business day open now, or from the day after one still open at an outlet trading under it)"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "looks at the group's legal entities: registered name, SSM numbers, TIN, SST registration, MSIC code, business activity, address and the contact number masked, and the day they apply from",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "A diner",
+              "does": "starts an order at the kiosk",
+              "records": [
+                "A diner started an order"
+              ],
+              "promises": [
+                "A diner started an order"
+              ]
+            },
+            {
+              "who": "A diner",
+              "does": "picks the soup or dry base",
+              "records": [
+                "A diner picked the base"
+              ],
+              "promises": []
+            },
+            {
+              "who": "A diner",
+              "does": "picks how spicy",
+              "records": [
+                "A diner picked the spice"
+              ],
+              "promises": []
+            },
+            {
+              "who": "The scale",
+              "does": "reads 0",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "The scale",
+              "does": "reads 486",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "A diner",
+              "does": "adds the bowl on the scale to the order, at its weight",
+              "records": [
+                "A bowl was weighed, priced and added to the order"
+              ],
+              "promises": []
+            },
+            {
+              "who": "A diner",
+              "does": "opens the bill on the order",
+              "records": [
+                "A diner opened the bill"
+              ],
+              "promises": []
+            },
+            {
+              "who": "A diner",
+              "does": "pays by card or QR",
+              "records": [
+                "A diner started paying"
+              ],
+              "promises": [
+                "A diner started paying"
+              ]
+            },
+            {
+              "who": "The station",
+              "does": "looks at each paid order and whether its receipt printed",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "A diner",
+              "does": "starts an order at the kiosk",
+              "records": [
+                "A diner started an order"
+              ],
+              "promises": [
+                "A diner started an order"
+              ]
+            },
+            {
+              "who": "A diner",
+              "does": "picks the soup or dry base",
+              "records": [
+                "A diner picked the base"
+              ],
+              "promises": []
+            },
+            {
+              "who": "A diner",
+              "does": "picks how spicy",
+              "records": [
+                "A diner picked the spice"
+              ],
+              "promises": []
+            },
+            {
+              "who": "The scale",
+              "does": "reads 0",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "The scale",
+              "does": "reads 486",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "A diner",
+              "does": "adds the bowl on the scale to the order, at its weight",
+              "records": [
+                "A bowl was weighed, priced and added to the order"
+              ],
+              "promises": []
+            },
+            {
+              "who": "A diner",
+              "does": "opens the bill on the order",
+              "records": [
+                "A diner opened the bill"
+              ],
+              "promises": []
+            },
+            {
+              "who": "A diner",
+              "does": "pays by card or QR",
+              "records": [
+                "A diner started paying"
+              ],
+              "promises": [
+                "A diner started paying"
+              ]
+            },
+            {
+              "who": "The station",
+              "does": "looks at each paid order and whether its receipt printed",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "The station",
+              "does": "looks at each paid order and whether its receipt printed",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "The station",
+              "does": "looks at each paid order and whether its receipt printed",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "prints a copy of a paid order's receipt, marked COPY",
+              "records": [
+                "A staff member asked for a copy of a receipt"
+              ],
+              "promises": [
+                "A staff member asked for a copy of a receipt"
+              ]
+            },
+            {
+              "who": "The printer",
+              "does": "shows what it printed",
+              "records": [],
+              "promises": [
+                "Prints a receipt holding, in order: COPY, KM Test Sdn. Bhd., SSM No. 202601000131 (1478761-A), TIN C1000000310, Receipt no. A-20261118-0001"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "prints a copy of a paid order's receipt, marked COPY",
+              "records": [
+                "A staff member asked for a copy of a receipt"
+              ],
+              "promises": [
+                "A staff member asked for a copy of a receipt"
+              ]
+            },
+            {
+              "who": "The printer",
+              "does": "shows what it printed",
+              "records": [],
+              "promises": [
+                "Prints a receipt holding, in order: COPY, KM Test Holdings Sdn. Bhd., SSM No. 202601000131 (1478761-A), TIN C1000000310, SST No. W10-2611-32000031, Receipt no. A-20261119-0001"
+              ]
+            }
+          ],
+          "setup": 1,
+          "inputs": [
+            {
+              "file": "mala-soup.json",
+              "title": "mala-soup",
+              "value": {
+                "price": {
+                  "section": "base",
+                  "senPer100g": 700,
+                  "fixedAmount": 0,
+                  "spice": true
+                },
+                "position": 1,
+                "orderSources": [
+                  "unattended",
+                  "cashier"
+                ],
+                "optionGroups": []
+              },
+              "fields": [
+                {
+                  "path": "price.section",
+                  "label": "Section",
+                  "choices": [
+                    {
+                      "value": "base",
+                      "label": "a base, weighed"
+                    },
+                    {
+                      "value": "ingredient",
+                      "label": "an ingredient, for a bowl on the ordering site"
+                    },
+                    {
+                      "value": "spice",
+                      "label": "a spice level"
+                    },
+                    {
+                      "value": "add-on",
+                      "label": "an add-on"
+                    },
+                    {
+                      "value": "drink",
+                      "label": "a drink"
+                    }
+                  ]
+                },
+                {
+                  "path": "price.senPer100g",
+                  "label": "Price per 100 g, in sen"
+                },
+                {
+                  "path": "price.fixedAmount",
+                  "label": "Added to every bowl of this base, in sen"
+                },
+                {
+                  "path": "price.spice",
+                  "label": "Offers a spice level (a base)"
+                },
+                {
+                  "path": "position",
+                  "label": "Place in its section"
+                },
+                {
+                  "path": "orderSources.0",
+                  "label": "Where it is sold 1",
+                  "choices": [
+                    {
+                      "value": "unattended",
+                      "label": "the unattended station"
+                    },
+                    {
+                      "value": "cashier",
+                      "label": "the cashier"
+                    },
+                    {
+                      "value": "ordering site",
+                      "label": "the ordering site"
+                    }
+                  ]
+                },
+                {
+                  "path": "orderSources.1",
+                  "label": "Where it is sold 2",
+                  "choices": [
+                    {
+                      "value": "unattended",
+                      "label": "the unattended station"
+                    },
+                    {
+                      "value": "cashier",
+                      "label": "the cashier"
+                    },
+                    {
+                      "value": "ordering site",
+                      "label": "the ordering site"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "file": "medium-spice.json",
+              "title": "medium-spice",
+              "value": {
+                "price": {
+                  "section": "spice",
+                  "chillies": 2
+                },
+                "position": 3,
+                "orderSources": [
+                  "unattended",
+                  "cashier"
+                ],
+                "optionGroups": []
+              },
+              "fields": [
+                {
+                  "path": "price.section",
+                  "label": "Section",
+                  "choices": [
+                    {
+                      "value": "base",
+                      "label": "a base, weighed"
+                    },
+                    {
+                      "value": "ingredient",
+                      "label": "an ingredient, for a bowl on the ordering site"
+                    },
+                    {
+                      "value": "spice",
+                      "label": "a spice level"
+                    },
+                    {
+                      "value": "add-on",
+                      "label": "an add-on"
+                    },
+                    {
+                      "value": "drink",
+                      "label": "a drink"
+                    }
+                  ]
+                },
+                {
+                  "path": "price.chillies",
+                  "label": "Chillies shown on the tile"
+                },
+                {
+                  "path": "position",
+                  "label": "Place in its section"
+                },
+                {
+                  "path": "orderSources.0",
+                  "label": "Where it is sold 1",
+                  "choices": [
+                    {
+                      "value": "unattended",
+                      "label": "the unattended station"
+                    },
+                    {
+                      "value": "cashier",
+                      "label": "the cashier"
+                    },
+                    {
+                      "value": "ordering site",
+                      "label": "the ordering site"
+                    }
+                  ]
+                },
+                {
+                  "path": "orderSources.1",
+                  "label": "Where it is sold 2",
+                  "choices": [
+                    {
+                      "value": "unattended",
+                      "label": "the unattended station"
+                    },
+                    {
+                      "value": "cashier",
+                      "label": "the cashier"
+                    },
+                    {
+                      "value": "ordering site",
+                      "label": "the ordering site"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "file": "white-rice.json",
+              "title": "white-rice",
+              "value": {
+                "price": {
+                  "section": "add-on",
+                  "unitPrice": 150
+                },
+                "position": 1,
+                "orderSources": [
+                  "unattended",
+                  "cashier"
+                ],
+                "optionGroups": []
+              },
+              "fields": [
+                {
+                  "path": "price.section",
+                  "label": "Section",
+                  "choices": [
+                    {
+                      "value": "base",
+                      "label": "a base, weighed"
+                    },
+                    {
+                      "value": "ingredient",
+                      "label": "an ingredient, for a bowl on the ordering site"
+                    },
+                    {
+                      "value": "spice",
+                      "label": "a spice level"
+                    },
+                    {
+                      "value": "add-on",
+                      "label": "an add-on"
+                    },
+                    {
+                      "value": "drink",
+                      "label": "a drink"
+                    }
+                  ]
+                },
+                {
+                  "path": "price.unitPrice",
+                  "label": "Price each, in sen"
+                },
+                {
+                  "path": "position",
+                  "label": "Place in its section"
+                },
+                {
+                  "path": "orderSources.0",
+                  "label": "Where it is sold 1",
+                  "choices": [
+                    {
+                      "value": "unattended",
+                      "label": "the unattended station"
+                    },
+                    {
+                      "value": "cashier",
+                      "label": "the cashier"
+                    },
+                    {
+                      "value": "ordering site",
+                      "label": "the ordering site"
+                    }
+                  ]
+                },
+                {
+                  "path": "orderSources.1",
+                  "label": "Where it is sold 2",
+                  "choices": [
+                    {
+                      "value": "unattended",
+                      "label": "the unattended station"
+                    },
+                    {
+                      "value": "cashier",
+                      "label": "the cashier"
+                    },
+                    {
+                      "value": "ordering site",
+                      "label": "the ordering site"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "file": "iced-lemon-tea.json",
+              "title": "iced-lemon-tea",
+              "value": {
+                "price": {
+                  "section": "drink",
+                  "unitPrice": 350
+                },
+                "position": 1,
+                "orderSources": [
+                  "unattended",
+                  "cashier"
+                ],
+                "optionGroups": []
+              },
+              "fields": [
+                {
+                  "path": "price.section",
+                  "label": "Section",
+                  "choices": [
+                    {
+                      "value": "base",
+                      "label": "a base, weighed"
+                    },
+                    {
+                      "value": "ingredient",
+                      "label": "an ingredient, for a bowl on the ordering site"
+                    },
+                    {
+                      "value": "spice",
+                      "label": "a spice level"
+                    },
+                    {
+                      "value": "add-on",
+                      "label": "an add-on"
+                    },
+                    {
+                      "value": "drink",
+                      "label": "a drink"
+                    }
+                  ]
+                },
+                {
+                  "path": "price.unitPrice",
+                  "label": "Price each, in sen"
+                },
+                {
+                  "path": "position",
+                  "label": "Place in its section"
+                },
+                {
+                  "path": "orderSources.0",
+                  "label": "Where it is sold 1",
+                  "choices": [
+                    {
+                      "value": "unattended",
+                      "label": "the unattended station"
+                    },
+                    {
+                      "value": "cashier",
+                      "label": "the cashier"
+                    },
+                    {
+                      "value": "ordering site",
+                      "label": "the ordering site"
+                    }
+                  ]
+                },
+                {
+                  "path": "orderSources.1",
+                  "label": "Where it is sold 2",
+                  "choices": [
+                    {
+                      "value": "unattended",
+                      "label": "the unattended station"
+                    },
+                    {
+                      "value": "cashier",
+                      "label": "the cashier"
+                    },
+                    {
+                      "value": "ordering site",
+                      "label": "the ordering site"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "file": "service.json",
+              "title": "service",
+              "value": {
+                "service": {
+                  "buzzer": 12,
+                  "clips": [
+                    31
+                  ],
+                  "dining": "dine in"
+                }
+              },
+              "fields": [
+                {
+                  "path": "service.buzzer",
+                  "label": "Buzzer number"
+                },
+                {
+                  "path": "service.clips.0",
+                  "label": "Clip number on each bowl 1"
+                },
+                {
+                  "path": "service.dining",
+                  "label": "Dine in or takeaway",
+                  "choices": [
+                    {
+                      "value": "dine in",
+                      "label": "eat here"
+                    },
+                    {
+                      "value": "takeaway",
+                      "label": "take it away"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "file": "km-test-entity.json",
+              "title": "km-test-entity",
+              "value": {
+                "registeredName": "KM Test Sdn. Bhd.",
+                "ssmNumber": "202601000131",
+                "oldSsmNumber": "1478761-A",
+                "tin": "C1000000310",
+                "sst": null,
+                "msicCode": "56101",
+                "businessActivity": "Restaurant",
+                "address": {
+                  "lines": [
+                    "Lot 1, Jalan Contoh 1"
+                  ],
+                  "postcode": "50000",
+                  "city": "Kuala Lumpur",
+                  "state": "14",
+                  "country": "MY"
+                },
+                "contactNumber": "+60123450100"
+              },
+              "fields": [
+                {
+                  "path": "registeredName",
+                  "label": "Registered name (as with SSM)"
+                },
+                {
+                  "path": "ssmNumber",
+                  "label": "SSM number (12 digits)"
+                },
+                {
+                  "path": "oldSsmNumber",
+                  "label": "Old SSM number (like 1478758-K)"
+                },
+                {
+                  "path": "tin",
+                  "label": "TIN (tax number with LHDN)"
+                },
+                {
+                  "path": "msicCode",
+                  "label": "MSIC code"
+                },
+                {
+                  "path": "businessActivity",
+                  "label": "Business activity"
+                },
+                {
+                  "path": "address.lines.0",
+                  "label": "Address lines 1"
+                },
+                {
+                  "path": "address.postcode",
+                  "label": "Postcode"
+                },
+                {
+                  "path": "address.city",
+                  "label": "City"
+                },
+                {
+                  "path": "address.state",
+                  "label": "State",
+                  "choices": [
+                    {
+                      "value": "10",
+                      "label": "Selangor"
+                    },
+                    {
+                      "value": "11",
+                      "label": "Terengganu"
+                    },
+                    {
+                      "value": "12",
+                      "label": "Sabah"
+                    },
+                    {
+                      "value": "13",
+                      "label": "Sarawak"
+                    },
+                    {
+                      "value": "14",
+                      "label": "Wilayah Persekutuan Kuala Lumpur"
+                    },
+                    {
+                      "value": "15",
+                      "label": "Wilayah Persekutuan Labuan"
+                    },
+                    {
+                      "value": "16",
+                      "label": "Wilayah Persekutuan Putrajaya"
+                    },
+                    {
+                      "value": "01",
+                      "label": "Johor"
+                    },
+                    {
+                      "value": "02",
+                      "label": "Kedah"
+                    },
+                    {
+                      "value": "03",
+                      "label": "Kelantan"
+                    },
+                    {
+                      "value": "04",
+                      "label": "Melaka"
+                    },
+                    {
+                      "value": "05",
+                      "label": "Negeri Sembilan"
+                    },
+                    {
+                      "value": "06",
+                      "label": "Pahang"
+                    },
+                    {
+                      "value": "07",
+                      "label": "Pulau Pinang"
+                    },
+                    {
+                      "value": "08",
+                      "label": "Perak"
+                    },
+                    {
+                      "value": "09",
+                      "label": "Perlis"
+                    }
+                  ]
+                },
+                {
+                  "path": "address.country",
+                  "label": "Country"
+                },
+                {
+                  "path": "contactNumber",
+                  "label": "Contact number (printed on e-invoices)"
+                }
+              ]
+            },
+            {
+              "file": "km-test-changed.json",
+              "title": "km-test-changed",
+              "value": {
+                "registeredName": "KM Test Holdings Sdn. Bhd.",
+                "ssmNumber": "202601000131",
+                "oldSsmNumber": "1478761-A",
+                "tin": "C1000000310",
+                "sst": {
+                  "number": "W10-2611-32000031",
+                  "from": "2026-11-19",
+                  "until": null
+                },
+                "msicCode": "56101",
+                "businessActivity": "Restaurant",
+                "address": {
+                  "lines": [
+                    "Lot 1, Jalan Contoh 1"
+                  ],
+                  "postcode": "50000",
+                  "city": "Kuala Lumpur",
+                  "state": "14",
+                  "country": "MY"
+                },
+                "contactNumber": "+60123450100"
+              },
+              "fields": [
+                {
+                  "path": "registeredName",
+                  "label": "Registered name (as with SSM)"
+                },
+                {
+                  "path": "ssmNumber",
+                  "label": "SSM number (12 digits)"
+                },
+                {
+                  "path": "oldSsmNumber",
+                  "label": "Old SSM number (like 1478758-K)"
+                },
+                {
+                  "path": "tin",
+                  "label": "TIN (tax number with LHDN)"
+                },
+                {
+                  "path": "sst.number",
+                  "label": "SST registration number"
+                },
+                {
+                  "path": "sst.from",
+                  "label": "SST registered from"
+                },
+                {
+                  "path": "msicCode",
+                  "label": "MSIC code"
+                },
+                {
+                  "path": "businessActivity",
+                  "label": "Business activity"
+                },
+                {
+                  "path": "address.lines.0",
+                  "label": "Address lines 1"
+                },
+                {
+                  "path": "address.postcode",
+                  "label": "Postcode"
+                },
+                {
+                  "path": "address.city",
+                  "label": "City"
+                },
+                {
+                  "path": "address.state",
+                  "label": "State",
+                  "choices": [
+                    {
+                      "value": "10",
+                      "label": "Selangor"
+                    },
+                    {
+                      "value": "11",
+                      "label": "Terengganu"
+                    },
+                    {
+                      "value": "12",
+                      "label": "Sabah"
+                    },
+                    {
+                      "value": "13",
+                      "label": "Sarawak"
+                    },
+                    {
+                      "value": "14",
+                      "label": "Wilayah Persekutuan Kuala Lumpur"
+                    },
+                    {
+                      "value": "15",
+                      "label": "Wilayah Persekutuan Labuan"
+                    },
+                    {
+                      "value": "16",
+                      "label": "Wilayah Persekutuan Putrajaya"
+                    },
+                    {
+                      "value": "01",
+                      "label": "Johor"
+                    },
+                    {
+                      "value": "02",
+                      "label": "Kedah"
+                    },
+                    {
+                      "value": "03",
+                      "label": "Kelantan"
+                    },
+                    {
+                      "value": "04",
+                      "label": "Melaka"
+                    },
+                    {
+                      "value": "05",
+                      "label": "Negeri Sembilan"
+                    },
+                    {
+                      "value": "06",
+                      "label": "Pahang"
+                    },
+                    {
+                      "value": "07",
+                      "label": "Pulau Pinang"
+                    },
+                    {
+                      "value": "08",
+                      "label": "Perak"
+                    },
+                    {
+                      "value": "09",
+                      "label": "Perlis"
+                    }
+                  ]
+                },
+                {
+                  "path": "address.country",
+                  "label": "Country"
+                },
+                {
+                  "path": "contactNumber",
+                  "label": "Contact number (printed on e-invoices)"
+                }
+              ]
+            }
+          ],
+          "diagram": "sequenceDiagram\n  actor A1 as The manager\n  participant S2 as Makan OS\n  actor A3 as The test system\n  actor A4 as A diner\n  actor A5 as The scale\n  actor A6 as The station\n  actor A7 as The printer\n  rect rgba(0, 0, 0, 0.05)\n  A1->>S2: sets things up, 1 step\n  end\n  A1->>S2: adds an outlet, in the group's country or another\n  Note over S2: An outlet was added\n  A1->>S2: sets up a device at an outlet, or a stock phone at a stock location: a manager scans the device's QR onto a station, or a counter or voucher station signs in\n  Note over S2: The device was set up at the outlet or stock location\n  A1->>S2: sets up a device at an outlet, or a stock phone at a stock location: a manager scans the device's QR onto a station, or a counter or voucher station signs in\n  Note over S2: The device was set up at the outlet or stock location\n  A1->>S2: sets up a device at an outlet, or a stock phone at a stock location: a manager scans the device's QR onto a station, or a counter or voucher station signs in\n  Note over S2: The device was set up at the outlet or stock location\n  A1->>S2: sets up a device at an outlet, or a stock phone at a stock location: a manager scans the device's QR onto a station, or a counter or voucher station signs in\n  Note over S2: The device was set up at the outlet or stock location\n  A1->>S2: adds an item to the menu item list or changes one\n  Note over S2: An item joined the menu item list\n  A1->>S2: puts an item on sale with its own listing, lists it in another menu section, or changes a listing\n  Note over S2: An item's listing in a section changed\n  A1->>S2: adds an item to the menu item list or changes one\n  Note over S2: An item joined the menu item list\n  A1->>S2: puts an item on sale with its own listing, lists it in another menu section, or changes a listing\n  Note over S2: An item's listing in a section changed\n  A1->>S2: adds an item to the menu item list or changes one\n  Note over S2: An item joined the menu item list\n  A1->>S2: puts an item on sale with its own listing, lists it in another menu section, or changes a listing\n  Note over S2: An item's listing in a section changed\n  A1->>S2: adds an item to the menu item list or changes one\n  Note over S2: An item joined the menu item list\n  A1->>S2: puts an item on sale with its own listing, lists it in another menu section, or changes a listing\n  Note over S2: An item's listing in a section changed\n  A1->>S2: adds a legal entity of the group, from the business day open now, or changes its registered name, SSM numbers, TIN, SST registration, MSIC code, business activity, contact number or address: a change applies from the business day open now, or, while an outlet trades under it on a business day still open, from the day after\n  Note over S2: A legal entity was added (from the business day open now) or changed (from the business day open now, or from the day after one still open at an outlet trading under it)\n  A1->>S2: says which legal entity an outlet trades under: its first from the outlet's business day open now, a change from its next\n  Note over S2: The outlet trades under a legal entity: its first from the business day open now, a change from the next\n  A3->>S2: sets the card terminal to approve\n  A4->>S2: starts an order at the kiosk\n  Note over S2: A diner started an order\n  A4->>S2: picks the soup or dry base\n  Note over S2: A diner picked the base\n  A4->>S2: picks how spicy\n  Note over S2: A diner picked the spice\n  A5->>S2: reads 0\n  A5->>S2: reads 486\n  A4->>S2: adds the bowl on the scale to the order, at its weight\n  Note over S2: A bowl was weighed, priced and added to the order\n  A4->>S2: opens the bill on the order\n  Note over S2: A diner opened the bill\n  A4->>S2: pays by card or QR\n  Note over S2: A diner started paying\n  A6->>S2: looks at each paid order and whether its receipt printed\n  A6->>S2: looks at each paid order and whether its receipt printed\n  A1->>S2: adds a legal entity of the group, from the business day open now, or changes its registered name, SSM numbers, TIN, SST registration, MSIC code, business activity, contact number or address: a change applies from the business day open now, or, while an outlet trades under it on a business day still open, from the day after\n  Note over S2: A legal entity was added (from the business day open now) or changed (from the business day open now, or from the day after one still open at an outlet trading under it)\n  A1->>S2: looks at the group's legal entities: registered name, SSM numbers, TIN, SST registration, MSIC code, business activity, address and the contact number masked, and the day they apply from\n  A4->>S2: starts an order at the kiosk\n  Note over S2: A diner started an order\n  A4->>S2: picks the soup or dry base\n  Note over S2: A diner picked the base\n  A4->>S2: picks how spicy\n  Note over S2: A diner picked the spice\n  A5->>S2: reads 0\n  A5->>S2: reads 486\n  A4->>S2: adds the bowl on the scale to the order, at its weight\n  Note over S2: A bowl was weighed, priced and added to the order\n  A4->>S2: opens the bill on the order\n  Note over S2: A diner opened the bill\n  A4->>S2: pays by card or QR\n  Note over S2: A diner started paying\n  A6->>S2: looks at each paid order and whether its receipt printed\n  A4->>S2: starts an order at the kiosk\n  Note over S2: A diner started an order\n  A4->>S2: picks the soup or dry base\n  Note over S2: A diner picked the base\n  A4->>S2: picks how spicy\n  Note over S2: A diner picked the spice\n  A5->>S2: reads 0\n  A5->>S2: reads 486\n  A4->>S2: adds the bowl on the scale to the order, at its weight\n  Note over S2: A bowl was weighed, priced and added to the order\n  A4->>S2: opens the bill on the order\n  Note over S2: A diner opened the bill\n  A4->>S2: pays by card or QR\n  Note over S2: A diner started paying\n  A6->>S2: looks at each paid order and whether its receipt printed\n  A6->>S2: looks at each paid order and whether its receipt printed\n  A6->>S2: looks at each paid order and whether its receipt printed\n  A1->>S2: prints a copy of a paid order's receipt, marked COPY\n  Note over S2: A staff member asked for a copy of a receipt\n  A7->>S2: shows what it printed\n  A1->>S2: prints a copy of a paid order's receipt, marked COPY\n  Note over S2: A staff member asked for a copy of a receipt\n  A7->>S2: shows what it printed"
+        }
+      ],
+      "trace": {
+        "text": "organisation.legal-entity-on-bill",
+        "paths": [
+          "features/organisation/checks"
+        ]
+      }
+    }
+  ]
+}

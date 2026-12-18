@@ -1,0 +1,12 @@
+{
+  "name": "@makan/gate",
+  "version": "0.0.0",
+  "type": "module",
+  "private": true,
+  "exports": {
+    "./lock": "./src/lock.ts",
+    "./runner": "./src/runner.ts"
+  },
+  "description": "The gate: one ordered list of steps that `pnpm run ci`, the pre-push hook and CI all run, and the throwaway Postgres `pnpm test:pg` starts unless TEST_PG_URL is set.",
+  "devDependencies": { "embedded-postgres": "17.10.0-beta.17", "eslint": "^10", "typescript": "catalog:", "vitest": "catalog:", "yaml": "^2.9.1" }
+}

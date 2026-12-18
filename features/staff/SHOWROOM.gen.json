@@ -1,0 +1,3191 @@
+{
+  "contract": 1,
+  "feature": "staff",
+  "title": "Staff",
+  "about": "The group's staff accounts and their roles: an owner holds the whole group, an operations manager runs every outlet of it without the owner's keys, an outlet manager only the outlets they were given, a warehouse manager only the warehouses they were given. An owner adds, changes, resets or ends any account, an operations manager only an outlet manager's or a warehouse manager's, each change an event naming who made it.",
+  "journeys": [
+    {
+      "id": "staff.owner-signs-in",
+      "title": "Owner signs in",
+      "promises": [
+        {
+          "id": "staff.owner-signs-in.p1",
+          "says": "An owner signs in and sees the whole group: every outlet, the group settings, CRM and the staff list; Joel's login is the owner of the group the day staff roles land"
+        }
+      ],
+      "recipes": [
+        {
+          "name": "the owner sees and runs the whole group: every outlet, every station, the staff list, and either outlet's day",
+          "about": "The group's first account is its owner (R13), as Joel's login becomes on the day roles land (section 4). The owner reads both outlets and both kiosks, reads the staff list with themself as owner and no outlet list (an owner holds every outlet), reads the members list and the CRM settings in full, and closes either outlet's day (6.1).",
+          "steps": [
+            {
+              "who": "The manager",
+              "does": "adds a brand",
+              "records": [
+                "A brand was added"
+              ],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "adds an outlet, in the group's country or another",
+              "records": [
+                "An outlet was added"
+              ],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "adds an outlet, in the group's country or another",
+              "records": [
+                "An outlet was added"
+              ],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "sets up a device at an outlet, or a stock phone at a stock location: a manager scans the device's QR onto a station, or a counter or voucher station signs in",
+              "records": [
+                "The device was set up at the outlet or stock location"
+              ],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "sets up a device at an outlet, or a stock phone at a stock location: a manager scans the device's QR onto a station, or a counter or voucher station signs in",
+              "records": [
+                "The device was set up at the outlet or stock location"
+              ],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "looks at the staff accounts and their roles",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "looks at the outlets",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "looks at the outlets",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "looks at the devices at each outlet",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "looks at the member list",
+              "records": [],
+              "promises": [],
+              "screen": "/crm/members",
+              "place": "members",
+              "one": "member",
+              "many": "members"
+            },
+            {
+              "who": "The manager",
+              "does": "looks at the sign-up settings",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "closes the business day",
+              "records": [
+                "The manager closed the day"
+              ],
+              "promises": [
+                "The manager closed the day"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "closes the business day",
+              "records": [
+                "The manager closed the day"
+              ],
+              "promises": [
+                "The manager closed the day"
+              ]
+            }
+          ],
+          "setup": 9,
+          "inputs": [],
+          "diagram": "sequenceDiagram\n  actor A1 as The manager\n  participant S2 as Makan OS\n  participant S3 as Members page\n  rect rgba(0, 0, 0, 0.05)\n  A1->>S2: sets things up, 9 steps\n  end\n  A1->>S3: looks at the member list\n  A1->>S2: looks at the sign-up settings\n  A1->>S2: closes the business day\n  Note over S2: The manager closed the day\n  A1->>S2: closes the business day\n  Note over S2: The manager closed the day"
+        }
+      ],
+      "trace": {
+        "text": "staff.owner-signs-in",
+        "paths": [
+          "features/staff/checks"
+        ]
+      }
+    },
+    {
+      "id": "staff.outlet-manager-scope",
+      "title": "Outlet manager scope",
+      "promises": [
+        {
+          "id": "staff.outlet-manager-scope.p1",
+          "says": "An outlet manager sees and runs only their outlets: they close and reopen their outlet's day and bind a kiosk there; another outlet's day, stations and tallies are hidden, and a command on it is refused `outside your outlets`"
+        }
+      ],
+      "recipes": [
+        {
+          "name": "isolation: an outlet manager closes and reopens their own outlet's day, and closing another outlet's is refused with no event",
+          "about": "KM Test's outlet manager closes KM Test's day and reopens it (6.2). Closing Outlet B's day is refused \"outside your outlets\" (R6, 6.3), before it is decided: the command outcome log keeps the refusal, naming the manager, and no event. Outlet B's day is still open, and the owner closes it.",
+          "steps": [
+            {
+              "who": "The manager",
+              "does": "adds a brand",
+              "records": [
+                "A brand was added"
+              ],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "adds an outlet, in the group's country or another",
+              "records": [
+                "An outlet was added"
+              ],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "adds an outlet, in the group's country or another",
+              "records": [
+                "An outlet was added"
+              ],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "sets up a device at an outlet, or a stock phone at a stock location: a manager scans the device's QR onto a station, or a counter or voucher station signs in",
+              "records": [
+                "The device was set up at the outlet or stock location"
+              ],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "sets up a device at an outlet, or a stock phone at a stock location: a manager scans the device's QR onto a station, or a counter or voucher station signs in",
+              "records": [
+                "The device was set up at the outlet or stock location"
+              ],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "adds a staff account, as an owner, an operations manager, an outlet manager or a warehouse manager",
+              "records": [
+                "A staff account was added"
+              ],
+              "promises": [
+                "A staff account was added"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "closes the business day",
+              "records": [
+                "The manager closed the day"
+              ],
+              "promises": [
+                "The manager closed the day"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "reopens the closed business day",
+              "records": [
+                "The manager reopened the day"
+              ],
+              "promises": [
+                "The manager reopened the day"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "closes the business day",
+              "records": [],
+              "promises": [
+                "Refused: outside your outlets"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "  outcome",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "closes the business day",
+              "records": [
+                "The manager closed the day"
+              ],
+              "promises": [
+                "The manager closed the day"
+              ]
+            }
+          ],
+          "setup": 5,
+          "inputs": [],
+          "diagram": "sequenceDiagram\n  actor A1 as The manager\n  participant S2 as Makan OS\n  rect rgba(0, 0, 0, 0.05)\n  A1->>S2: sets things up, 5 steps\n  end\n  A1->>S2: adds a staff account, as an owner, an operations manager, an outlet manager or a warehouse manager\n  Note over S2: A staff account was added\n  A1->>S2: closes the business day\n  Note over S2: The manager closed the day\n  A1->>S2: reopens the closed business day\n  Note over S2: The manager reopened the day\n  A1->>S2: closes the business day\n  A1->>S2: outcome\n  A1->>S2: closes the business day\n  Note over S2: The manager closed the day"
+        },
+        {
+          "name": "isolation: an outlet manager cannot take another outlet's kiosk for their own",
+          "about": "B kiosk is bound at Outlet B. KM Test's outlet manager binding it to KM Test is refused \"outside your outlets\": the station's current outlet, read from state, is not theirs (R6, section 3, 6.4). Binding it again at Outlet B is refused the same. The station stays at Outlet B. A brand-new kiosk bound at Outlet B is refused too, and is not bound: the outlet the command names is checked, not only the one a station comes from. Binding a new kiosk at KM Test is theirs to do.",
+          "steps": [
+            {
+              "who": "The manager",
+              "does": "adds a brand",
+              "records": [
+                "A brand was added"
+              ],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "adds an outlet, in the group's country or another",
+              "records": [
+                "An outlet was added"
+              ],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "adds an outlet, in the group's country or another",
+              "records": [
+                "An outlet was added"
+              ],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "sets up a device at an outlet, or a stock phone at a stock location: a manager scans the device's QR onto a station, or a counter or voucher station signs in",
+              "records": [
+                "The device was set up at the outlet or stock location"
+              ],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "sets up a device at an outlet, or a stock phone at a stock location: a manager scans the device's QR onto a station, or a counter or voucher station signs in",
+              "records": [
+                "The device was set up at the outlet or stock location"
+              ],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "adds a staff account, as an owner, an operations manager, an outlet manager or a warehouse manager",
+              "records": [
+                "A staff account was added"
+              ],
+              "promises": [
+                "A staff account was added"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "sets up a device at an outlet, or a stock phone at a stock location: a manager scans the device's QR onto a station, or a counter or voucher station signs in",
+              "records": [],
+              "promises": [
+                "Refused: outside your outlets"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "sets up a device at an outlet, or a stock phone at a stock location: a manager scans the device's QR onto a station, or a counter or voucher station signs in",
+              "records": [],
+              "promises": [
+                "Refused: outside your outlets"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "looks at the devices at each outlet",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "sets up a device at an outlet, or a stock phone at a stock location: a manager scans the device's QR onto a station, or a counter or voucher station signs in",
+              "records": [],
+              "promises": [
+                "Refused: outside your outlets"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "looks at the devices at each outlet",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "sets up a device at an outlet, or a stock phone at a stock location: a manager scans the device's QR onto a station, or a counter or voucher station signs in",
+              "records": [
+                "The device was set up at the outlet or stock location"
+              ],
+              "promises": [
+                "The device was set up at the outlet or stock location"
+              ]
+            }
+          ],
+          "setup": 5,
+          "inputs": [],
+          "diagram": "sequenceDiagram\n  actor A1 as The manager\n  participant S2 as Makan OS\n  rect rgba(0, 0, 0, 0.05)\n  A1->>S2: sets things up, 5 steps\n  end\n  A1->>S2: adds a staff account, as an owner, an operations manager, an outlet manager or a warehouse manager\n  Note over S2: A staff account was added\n  A1->>S2: sets up a device at an outlet, or a stock phone at a stock location: a manager scans the device's QR onto a station, or a counter or voucher station signs in\n  A1->>S2: sets up a device at an outlet, or a stock phone at a stock location: a manager scans the device's QR onto a station, or a counter or voucher station signs in\n  A1->>S2: looks at the devices at each outlet\n  A1->>S2: sets up a device at an outlet, or a stock phone at a stock location: a manager scans the device's QR onto a station, or a counter or voucher station signs in\n  A1->>S2: looks at the devices at each outlet\n  A1->>S2: sets up a device at an outlet, or a stock phone at a stock location: a manager scans the device's QR onto a station, or a counter or voucher station signs in\n  Note over S2: The device was set up at the outlet or stock location"
+        },
+        {
+          "name": "isolation: an outlet manager reads only their outlet's outlets, stations and day orders, whatever the query names",
+          "about": "Both outlets close their day. KM Test's outlet manager reads outlets, stations and the day orders with no query, then with a query naming Outlet B: only KM Test's rows both times (R7, 6.7); the store query filters, not the page. The menu, shared group data, they read in full; the members list is refused (R8, 6.8).",
+          "steps": [
+            {
+              "who": "The manager",
+              "does": "adds a brand",
+              "records": [
+                "A brand was added"
+              ],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "adds an outlet, in the group's country or another",
+              "records": [
+                "An outlet was added"
+              ],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "adds an outlet, in the group's country or another",
+              "records": [
+                "An outlet was added"
+              ],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "sets up a device at an outlet, or a stock phone at a stock location: a manager scans the device's QR onto a station, or a counter or voucher station signs in",
+              "records": [
+                "The device was set up at the outlet or stock location"
+              ],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "sets up a device at an outlet, or a stock phone at a stock location: a manager scans the device's QR onto a station, or a counter or voucher station signs in",
+              "records": [
+                "The device was set up at the outlet or stock location"
+              ],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "adds a staff account, as an owner, an operations manager, an outlet manager or a warehouse manager",
+              "records": [
+                "A staff account was added"
+              ],
+              "promises": [
+                "A staff account was added"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "closes the business day",
+              "records": [
+                "The manager closed the day"
+              ],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "closes the business day",
+              "records": [
+                "The manager closed the day"
+              ],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "looks at the outlets",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "looks at the outlets",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "looks at the devices at each outlet",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "looks at the devices at each outlet",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "looks at the outlet's days and the manager's closes and reopens",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "looks at the outlet's days and the manager's closes and reopens",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "looks at the member list",
+              "records": [],
+              "promises": [
+                "Not allowed for them"
+              ],
+              "screen": "/crm/members",
+              "place": "members",
+              "one": "member",
+              "many": "members"
+            }
+          ],
+          "setup": 5,
+          "inputs": [],
+          "diagram": "sequenceDiagram\n  actor A1 as The manager\n  participant S2 as Makan OS\n  participant S3 as Members page\n  rect rgba(0, 0, 0, 0.05)\n  A1->>S2: sets things up, 5 steps\n  end\n  A1->>S2: adds a staff account, as an owner, an operations manager, an outlet manager or a warehouse manager\n  Note over S2: A staff account was added\n  A1->>S2: closes the business day\n  Note over S2: The manager closed the day\n  A1->>S2: closes the business day\n  Note over S2: The manager closed the day\n  A1->>S2: looks at the outlets\n  A1->>S2: looks at the outlets\n  A1->>S2: looks at the devices at each outlet\n  A1->>S2: looks at the devices at each outlet\n  A1->>S2: looks at the outlet's days and the manager's closes and reopens\n  A1->>S2: looks at the outlet's days and the manager's closes and reopens\n  A1->>S3: looks at the member list"
+        },
+        {
+          "name": "isolation: an outlet manager identifies a member and redeems a voucher at their own outlet's counter, never at another outlet's",
+          "about": "Identifying a member and redeeming a voucher name no outlet: the outlet is the one of the cashier station the request comes through (spec Q3; `CommandOutlet` `fromStation`). At KM Test's counter, KM Test's outlet manager is let in: they identify Aina and redeem her opening voucher. At Outlet B's counter they are refused \"outside your outlets\" for both, before the member or the voucher is looked up, and nothing is recorded. A counter command with no station resolved is refused the same: the gate fails closed.",
+          "steps": [
+            {
+              "who": "The manager",
+              "does": "adds a brand",
+              "records": [
+                "A brand was added"
+              ],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "adds an outlet, in the group's country or another",
+              "records": [
+                "An outlet was added"
+              ],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "adds an outlet, in the group's country or another",
+              "records": [
+                "An outlet was added"
+              ],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "sets up a device at an outlet, or a stock phone at a stock location: a manager scans the device's QR onto a station, or a counter or voucher station signs in",
+              "records": [
+                "The device was set up at the outlet or stock location"
+              ],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "sets up a device at an outlet, or a stock phone at a stock location: a manager scans the device's QR onto a station, or a counter or voucher station signs in",
+              "records": [
+                "The device was set up at the outlet or stock location"
+              ],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "adds a staff account, as an owner, an operations manager, an outlet manager or a warehouse manager",
+              "records": [
+                "A staff account was added"
+              ],
+              "promises": [
+                "A staff account was added"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "adds an offer to the catalogue",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "sets up a campaign",
+              "records": [
+                "The campaign was set up"
+              ],
+              "promises": []
+            },
+            {
+              "who": "A customer",
+              "does": "asks for a sign-up code for their phone",
+              "records": [
+                "A sign-up code was asked for"
+              ],
+              "promises": []
+            },
+            {
+              "who": "The customer's phone",
+              "does": "receives the code",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "A customer",
+              "does": "types the code, chooses which messages to get, and joins",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "A member",
+              "does": "looks at the vouchers",
+              "records": [],
+              "promises": [],
+              "screen": "/m/:groupId",
+              "place": "member",
+              "phone": true,
+              "storage": {
+                "makan.member-pass.{group}": "staff-recipe-aina-pass-00000000000000"
+              },
+              "one": "voucher",
+              "many": "vouchers"
+            },
+            {
+              "who": "The manager",
+              "does": "sets up a device at an outlet, or a stock phone at a stock location: a manager scans the device's QR onto a station, or a counter or voucher station signs in",
+              "records": [
+                "The device was set up at the outlet or stock location"
+              ],
+              "promises": [
+                "The device was set up at the outlet or stock location"
+              ]
+            },
+            {
+              "who": "Staff at the counter",
+              "does": "scans a member's QR code at the counter",
+              "records": [
+                "The member was identified at the counter"
+              ],
+              "promises": [
+                "The member was identified at the counter"
+              ]
+            },
+            {
+              "who": "Staff at the counter",
+              "does": "uses one of the member's vouchers",
+              "records": [
+                "A voucher was used"
+              ],
+              "promises": [
+                "A voucher was used"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "sets up a device at an outlet, or a stock phone at a stock location: a manager scans the device's QR onto a station, or a counter or voucher station signs in",
+              "records": [
+                "The device was set up at the outlet or stock location"
+              ],
+              "promises": [
+                "The device was set up at the outlet or stock location"
+              ]
+            },
+            {
+              "who": "Staff at the counter",
+              "does": "scans a member's QR code at the counter",
+              "records": [],
+              "promises": [
+                "Refused: outside your outlets"
+              ]
+            },
+            {
+              "who": "Staff at the counter",
+              "does": "uses one of the member's vouchers",
+              "records": [],
+              "promises": [
+                "Refused: outside your outlets"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "scans a member's QR code at the counter",
+              "records": [],
+              "promises": [
+                "Refused: outside your outlets"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "  outcome",
+              "records": [],
+              "promises": []
+            }
+          ],
+          "setup": 5,
+          "inputs": [
+            {
+              "file": "consent.json",
+              "title": "Aina",
+              "value": {
+                "name": "Aina",
+                "gender": "female",
+                "birthday": {
+                  "day": 3,
+                  "month": 9
+                },
+                "yearOfBirth": 1996,
+                "language": "ms",
+                "consent": {
+                  "noticeVersion": "ngj-draft-2026-10",
+                  "channels": {
+                    "whatsapp": true,
+                    "sms": false
+                  }
+                }
+              },
+              "fields": [
+                {
+                  "path": "name",
+                  "label": "Name"
+                },
+                {
+                  "path": "gender",
+                  "label": "Gender",
+                  "choices": [
+                    {
+                      "value": "female",
+                      "label": "female"
+                    },
+                    {
+                      "value": "male",
+                      "label": "male"
+                    }
+                  ]
+                },
+                {
+                  "path": "birthday.day",
+                  "label": "Birthday (day)"
+                },
+                {
+                  "path": "birthday.month",
+                  "label": "Birthday (month)"
+                },
+                {
+                  "path": "yearOfBirth",
+                  "label": "Year of birth"
+                },
+                {
+                  "path": "language",
+                  "label": "Language of the page they joined on",
+                  "choices": [
+                    {
+                      "value": "en",
+                      "label": "English"
+                    },
+                    {
+                      "value": "zh",
+                      "label": "Chinese"
+                    },
+                    {
+                      "value": "ms",
+                      "label": "Bahasa Melayu"
+                    }
+                  ]
+                },
+                {
+                  "path": "consent.noticeVersion",
+                  "label": "Privacy notice they agreed to"
+                },
+                {
+                  "path": "consent.channels.whatsapp",
+                  "label": "Agrees to WhatsApp messages"
+                },
+                {
+                  "path": "consent.channels.sms",
+                  "label": "Agrees to SMS messages"
+                }
+              ]
+            },
+            {
+              "file": "opening-bowl.json",
+              "title": "Opening voucher",
+              "value": {
+                "name": "Opening voucher",
+                "terms": {
+                  "benefit": {
+                    "kind": "free grams",
+                    "grams": 100
+                  },
+                  "window": null,
+                  "minSpendSen": null,
+                  "foodOnly": true,
+                  "validity": {
+                    "kind": "no end"
+                  },
+                  "startsOn": null,
+                  "orderTypes": [
+                    "dine in",
+                    "takeaway"
+                  ]
+                }
+              },
+              "fields": [
+                {
+                  "path": "name",
+                  "label": "Name"
+                },
+                {
+                  "path": "terms.benefit.kind",
+                  "label": "What it gives",
+                  "choices": [
+                    {
+                      "value": "amount off",
+                      "label": "an amount off"
+                    },
+                    {
+                      "value": "percent off",
+                      "label": "a percent off"
+                    },
+                    {
+                      "value": "free item",
+                      "label": "a free item"
+                    },
+                    {
+                      "value": "free grams",
+                      "label": "free grams"
+                    }
+                  ]
+                },
+                {
+                  "path": "terms.benefit.grams",
+                  "label": "Free grams"
+                },
+                {
+                  "path": "terms.foodOnly",
+                  "label": "Food only"
+                },
+                {
+                  "path": "terms.validity.kind",
+                  "label": "How long it lasts",
+                  "choices": [
+                    {
+                      "value": "days",
+                      "label": "a number of days"
+                    },
+                    {
+                      "value": "until",
+                      "label": "until a date"
+                    },
+                    {
+                      "value": "no end",
+                      "label": "no end"
+                    }
+                  ]
+                },
+                {
+                  "path": "terms.orderTypes.0",
+                  "label": "Order types the vouchers work for 1",
+                  "choices": [
+                    {
+                      "value": "dine in",
+                      "label": "dine in"
+                    },
+                    {
+                      "value": "takeaway",
+                      "label": "takeaway"
+                    }
+                  ]
+                },
+                {
+                  "path": "terms.orderTypes.1",
+                  "label": "Order types the vouchers work for 2",
+                  "choices": [
+                    {
+                      "value": "dine in",
+                      "label": "dine in"
+                    },
+                    {
+                      "value": "takeaway",
+                      "label": "takeaway"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "file": "on-joining.json",
+              "title": "Opening voucher",
+              "value": {
+                "campaign": {
+                  "name": "Opening voucher",
+                  "distribution": {
+                    "kind": "on join"
+                  },
+                  "entry": {
+                    "from": "2026-01-01",
+                    "until": null,
+                    "window": null
+                  },
+                  "cap": null,
+                  "budgetSen": null
+                }
+              },
+              "fields": [
+                {
+                  "path": "campaign.name",
+                  "label": "Campaign name"
+                },
+                {
+                  "path": "campaign.distribution.kind",
+                  "label": "How members get it",
+                  "choices": [
+                    {
+                      "value": "on join",
+                      "label": "everyone who joins"
+                    },
+                    {
+                      "value": "by link",
+                      "label": "whoever opens its link"
+                    },
+                    {
+                      "value": "by draw",
+                      "label": "a lucky draw at a voucher station"
+                    },
+                    {
+                      "value": "by card",
+                      "label": "a printed card"
+                    },
+                    {
+                      "value": "by game",
+                      "label": "a member whose bowl weight guess reached a reward tier"
+                    },
+                    {
+                      "value": "referral",
+                      "label": "inviting a friend"
+                    },
+                    {
+                      "value": "to audience",
+                      "label": "a group of members"
+                    }
+                  ]
+                },
+                {
+                  "path": "campaign.entry.from",
+                  "label": "Starts on"
+                }
+              ]
+            }
+          ],
+          "diagram": "sequenceDiagram\n  actor A1 as The manager\n  participant S2 as Makan OS\n  actor A3 as A customer\n  actor A4 as The customer's phone\n  actor A5 as A member\n  participant S6 as Member page\n  actor A7 as Staff at the counter\n  rect rgba(0, 0, 0, 0.05)\n  A1->>S2: sets things up, 5 steps\n  end\n  A1->>S2: adds a staff account, as an owner, an operations manager, an outlet manager or a warehouse manager\n  Note over S2: A staff account was added\n  A1->>S2: adds an offer to the catalogue\n  A1->>S2: sets up a campaign\n  Note over S2: The campaign was set up\n  A3->>S2: asks for a sign-up code for their phone\n  Note over S2: A sign-up code was asked for\n  S2-->>A4: sends the code\n  A3->>S2: types the code, chooses which messages to get, and joins\n  A5->>S6: looks at the vouchers\n  A1->>S2: sets up a device at an outlet, or a stock phone at a stock location: a manager scans the device's QR onto a station, or a counter or voucher station signs in\n  Note over S2: The device was set up at the outlet or stock location\n  A7->>S2: scans a member's QR code at the counter\n  Note over S2: The member was identified at the counter\n  A7->>S2: uses one of the member's vouchers\n  Note over S2: A voucher was used\n  A1->>S2: sets up a device at an outlet, or a stock phone at a stock location: a manager scans the device's QR onto a station, or a counter or voucher station signs in\n  Note over S2: The device was set up at the outlet or stock location\n  A7->>S2: scans a member's QR code at the counter\n  A7->>S2: uses one of the member's vouchers\n  A1->>S2: scans a member's QR code at the counter\n  A1->>S2: outcome"
+        },
+        {
+          "name": "isolation: an outlet manager cannot read the command outcome log",
+          "about": "The command outcomes span every outlet, so they are the owner's (R8, 6.9): KM Test's outlet manager is not allowed to read them, the owner is. The event log, read only over HTTP, is held the same by the cloud's tests.",
+          "steps": [
+            {
+              "who": "The manager",
+              "does": "adds a brand",
+              "records": [
+                "A brand was added"
+              ],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "adds an outlet, in the group's country or another",
+              "records": [
+                "An outlet was added"
+              ],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "adds an outlet, in the group's country or another",
+              "records": [
+                "An outlet was added"
+              ],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "sets up a device at an outlet, or a stock phone at a stock location: a manager scans the device's QR onto a station, or a counter or voucher station signs in",
+              "records": [
+                "The device was set up at the outlet or stock location"
+              ],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "sets up a device at an outlet, or a stock phone at a stock location: a manager scans the device's QR onto a station, or a counter or voucher station signs in",
+              "records": [
+                "The device was set up at the outlet or stock location"
+              ],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "adds a staff account, as an owner, an operations manager, an outlet manager or a warehouse manager",
+              "records": [
+                "A staff account was added"
+              ],
+              "promises": [
+                "A staff account was added"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "closes the business day",
+              "records": [
+                "The manager closed the day"
+              ],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "  as",
+              "records": [],
+              "promises": [
+                "Not allowed for them"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "  outcome",
+              "records": [],
+              "promises": []
+            }
+          ],
+          "setup": 5,
+          "inputs": [],
+          "diagram": "sequenceDiagram\n  actor A1 as The manager\n  participant S2 as Makan OS\n  rect rgba(0, 0, 0, 0.05)\n  A1->>S2: sets things up, 5 steps\n  end\n  A1->>S2: adds a staff account, as an owner, an operations manager, an outlet manager or a warehouse manager\n  Note over S2: A staff account was added\n  A1->>S2: closes the business day\n  Note over S2: The manager closed the day\n  A1->>S2: as\n  A1->>S2: outcome"
+        }
+      ],
+      "trace": {
+        "text": "staff.outlet-manager-scope",
+        "paths": [
+          "features/staff/checks"
+        ]
+      }
+    },
+    {
+      "id": "staff.operations-manager-scope",
+      "title": "Operations manager scope",
+      "promises": [
+        {
+          "id": "staff.operations-manager-scope.p1",
+          "says": "An owner adds an operations manager, who holds every outlet and stock location with no outlet list: they set an outlet's minimum weight and close style and run what an outlet manager runs, at any outlet; they add and end an outlet manager and export members, each recorded under their name; adding an owner or an operations manager, or changing one, their own account included, is refused `owner only` and records nothing; an outlet manager is refused all of it"
+        }
+      ],
+      "recipes": [
+        {
+          "name": "an operations manager sets minimum weight and close style at every outlet, manages the accounts below their own and exports members under their own name; an owner's account is refused them, and an outlet manager all of it",
+          "about": "The owner adds an operations manager, who holds every outlet with no outlet list (D-086). B8: they set the minimum weight to 250 g at KM Test and at Outlet B and KM Test's close style, each accepted and logged under their role; KM Test's outlet manager is not allowed either at their own outlet. B9: the operations manager reads both outlets' settings and both outlets; the outlet manager reads only KM Test's. B5: the operations manager adds an outlet manager for Outlet B, reads the staff list and ends them. F3: adding an owner or an operations manager, making themselves an owner and ending their own account are each refused `owner only` with no event. F5: they withdraw Aina's consent and export her, each logged under their staff id and role; the outlet manager is not allowed the export. The owner still sets what they set.",
+          "steps": [
+            {
+              "who": "The manager",
+              "does": "adds a brand",
+              "records": [
+                "A brand was added"
+              ],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "adds an outlet, in the group's country or another",
+              "records": [
+                "An outlet was added"
+              ],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "adds an outlet, in the group's country or another",
+              "records": [
+                "An outlet was added"
+              ],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "sets up a device at an outlet, or a stock phone at a stock location: a manager scans the device's QR onto a station, or a counter or voucher station signs in",
+              "records": [
+                "The device was set up at the outlet or stock location"
+              ],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "adds a staff account, as an owner, an operations manager, an outlet manager or a warehouse manager",
+              "records": [
+                "A staff account was added"
+              ],
+              "promises": [
+                "A staff account was added"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "adds a staff account, as an owner, an operations manager, an outlet manager or a warehouse manager",
+              "records": [
+                "A staff account was added"
+              ],
+              "promises": [
+                "A staff account was added"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "adds an offer to the catalogue",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "sets up a campaign",
+              "records": [
+                "The campaign was set up"
+              ],
+              "promises": []
+            },
+            {
+              "who": "A customer",
+              "does": "asks for a sign-up code for their phone",
+              "records": [
+                "A sign-up code was asked for"
+              ],
+              "promises": []
+            },
+            {
+              "who": "The customer's phone",
+              "does": "receives the code",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "A customer",
+              "does": "types the code, chooses which messages to get, and joins",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "A member",
+              "does": "looks at the vouchers",
+              "records": [],
+              "promises": [],
+              "screen": "/m/:groupId",
+              "place": "member",
+              "phone": true,
+              "storage": {
+                "makan.member-pass.{group}": "ops-recipe-aina-pass-0000000000000000"
+              },
+              "one": "voucher",
+              "many": "vouchers"
+            },
+            {
+              "who": "The manager",
+              "does": "sets the lightest bowl the kiosk takes",
+              "records": [
+                "The lightest bowl changed"
+              ],
+              "promises": [
+                "The lightest bowl changed"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "sets the lightest bowl the kiosk takes",
+              "records": [
+                "The lightest bowl changed"
+              ],
+              "promises": [
+                "The lightest bowl changed"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "  kind",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "sets the lightest bowl the kiosk takes",
+              "records": [],
+              "promises": [
+                "Not allowed for them"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "sets one outlet's way of closing the day, or has it follow the group",
+              "records": [
+                "The outlet's way of closing the day changed, from tomorrow's business day"
+              ],
+              "promises": [
+                "The outlet's way of closing the day changed, from tomorrow's business day"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "sets one outlet's way of closing the day, or has it follow the group",
+              "records": [],
+              "promises": [
+                "Not allowed for them"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "looks at the lightest bowl per outlet",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "looks at the lightest bowl per outlet",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "looks at the outlets",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "looks at the outlets",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "adds a staff account, as an owner, an operations manager, an outlet manager or a warehouse manager",
+              "records": [
+                "A staff account was added"
+              ],
+              "promises": [
+                "A staff account was added"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "looks at the staff accounts and their roles",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "adds a staff account, as an owner, an operations manager, an outlet manager or a warehouse manager",
+              "records": [],
+              "promises": [
+                "Refused: owner only"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "adds a staff account, as an owner, an operations manager, an outlet manager or a warehouse manager",
+              "records": [],
+              "promises": [
+                "Refused: owner only"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "changes a staff account's role",
+              "records": [],
+              "promises": [
+                "Refused: owner only"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "ends a staff account",
+              "records": [],
+              "promises": [
+                "Refused: owner only"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "looks at the staff accounts and their roles",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "ends a staff account",
+              "records": [
+                "A staff account was ended"
+              ],
+              "promises": [
+                "A staff account was ended"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "adds a staff account, as an owner, an operations manager, an outlet manager or a warehouse manager",
+              "records": [],
+              "promises": [
+                "Not allowed for them"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "looks at the staff accounts and their roles",
+              "records": [],
+              "promises": [
+                "Not allowed for them"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "  kind",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "stops messages to a member on one channel",
+              "records": [
+                "Messages on one channel were stopped"
+              ],
+              "promises": [
+                "Messages on one channel were stopped"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "exports members to Excel, with full phone and birthday",
+              "records": [
+                "A manager exported members to Excel, with full phone and birthday"
+              ],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "  kind",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "exports members to Excel, with full phone and birthday",
+              "records": [],
+              "promises": [
+                "Not allowed for them"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "  as",
+              "records": [],
+              "promises": [
+                "Not allowed for them"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "sets the lightest bowl the kiosk takes",
+              "records": [
+                "The lightest bowl changed"
+              ],
+              "promises": [
+                "The lightest bowl changed"
+              ]
+            }
+          ],
+          "setup": 4,
+          "inputs": [
+            {
+              "file": "consent.json",
+              "title": "Aina",
+              "value": {
+                "name": "Aina",
+                "gender": "female",
+                "birthday": {
+                  "day": 3,
+                  "month": 9
+                },
+                "yearOfBirth": 1996,
+                "language": "ms",
+                "consent": {
+                  "noticeVersion": "ngj-draft-2026-10",
+                  "channels": {
+                    "whatsapp": true,
+                    "sms": false
+                  }
+                }
+              },
+              "fields": [
+                {
+                  "path": "name",
+                  "label": "Name"
+                },
+                {
+                  "path": "gender",
+                  "label": "Gender",
+                  "choices": [
+                    {
+                      "value": "female",
+                      "label": "female"
+                    },
+                    {
+                      "value": "male",
+                      "label": "male"
+                    }
+                  ]
+                },
+                {
+                  "path": "birthday.day",
+                  "label": "Birthday (day)"
+                },
+                {
+                  "path": "birthday.month",
+                  "label": "Birthday (month)"
+                },
+                {
+                  "path": "yearOfBirth",
+                  "label": "Year of birth"
+                },
+                {
+                  "path": "language",
+                  "label": "Language of the page they joined on",
+                  "choices": [
+                    {
+                      "value": "en",
+                      "label": "English"
+                    },
+                    {
+                      "value": "zh",
+                      "label": "Chinese"
+                    },
+                    {
+                      "value": "ms",
+                      "label": "Bahasa Melayu"
+                    }
+                  ]
+                },
+                {
+                  "path": "consent.noticeVersion",
+                  "label": "Privacy notice they agreed to"
+                },
+                {
+                  "path": "consent.channels.whatsapp",
+                  "label": "Agrees to WhatsApp messages"
+                },
+                {
+                  "path": "consent.channels.sms",
+                  "label": "Agrees to SMS messages"
+                }
+              ]
+            },
+            {
+              "file": "opening-bowl.json",
+              "title": "Opening voucher",
+              "value": {
+                "name": "Opening voucher",
+                "terms": {
+                  "benefit": {
+                    "kind": "free grams",
+                    "grams": 100
+                  },
+                  "window": null,
+                  "minSpendSen": null,
+                  "foodOnly": true,
+                  "validity": {
+                    "kind": "no end"
+                  },
+                  "startsOn": null,
+                  "orderTypes": [
+                    "dine in",
+                    "takeaway"
+                  ]
+                }
+              },
+              "fields": [
+                {
+                  "path": "name",
+                  "label": "Name"
+                },
+                {
+                  "path": "terms.benefit.kind",
+                  "label": "What it gives",
+                  "choices": [
+                    {
+                      "value": "amount off",
+                      "label": "an amount off"
+                    },
+                    {
+                      "value": "percent off",
+                      "label": "a percent off"
+                    },
+                    {
+                      "value": "free item",
+                      "label": "a free item"
+                    },
+                    {
+                      "value": "free grams",
+                      "label": "free grams"
+                    }
+                  ]
+                },
+                {
+                  "path": "terms.benefit.grams",
+                  "label": "Free grams"
+                },
+                {
+                  "path": "terms.foodOnly",
+                  "label": "Food only"
+                },
+                {
+                  "path": "terms.validity.kind",
+                  "label": "How long it lasts",
+                  "choices": [
+                    {
+                      "value": "days",
+                      "label": "a number of days"
+                    },
+                    {
+                      "value": "until",
+                      "label": "until a date"
+                    },
+                    {
+                      "value": "no end",
+                      "label": "no end"
+                    }
+                  ]
+                },
+                {
+                  "path": "terms.orderTypes.0",
+                  "label": "Order types the vouchers work for 1",
+                  "choices": [
+                    {
+                      "value": "dine in",
+                      "label": "dine in"
+                    },
+                    {
+                      "value": "takeaway",
+                      "label": "takeaway"
+                    }
+                  ]
+                },
+                {
+                  "path": "terms.orderTypes.1",
+                  "label": "Order types the vouchers work for 2",
+                  "choices": [
+                    {
+                      "value": "dine in",
+                      "label": "dine in"
+                    },
+                    {
+                      "value": "takeaway",
+                      "label": "takeaway"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "file": "on-joining.json",
+              "title": "Opening voucher",
+              "value": {
+                "campaign": {
+                  "name": "Opening voucher",
+                  "distribution": {
+                    "kind": "on join"
+                  },
+                  "entry": {
+                    "from": "2026-01-01",
+                    "until": null,
+                    "window": null
+                  },
+                  "cap": null,
+                  "budgetSen": null
+                }
+              },
+              "fields": [
+                {
+                  "path": "campaign.name",
+                  "label": "Campaign name"
+                },
+                {
+                  "path": "campaign.distribution.kind",
+                  "label": "How members get it",
+                  "choices": [
+                    {
+                      "value": "on join",
+                      "label": "everyone who joins"
+                    },
+                    {
+                      "value": "by link",
+                      "label": "whoever opens its link"
+                    },
+                    {
+                      "value": "by draw",
+                      "label": "a lucky draw at a voucher station"
+                    },
+                    {
+                      "value": "by card",
+                      "label": "a printed card"
+                    },
+                    {
+                      "value": "by game",
+                      "label": "a member whose bowl weight guess reached a reward tier"
+                    },
+                    {
+                      "value": "referral",
+                      "label": "inviting a friend"
+                    },
+                    {
+                      "value": "to audience",
+                      "label": "a group of members"
+                    }
+                  ]
+                },
+                {
+                  "path": "campaign.entry.from",
+                  "label": "Starts on"
+                }
+              ]
+            }
+          ],
+          "diagram": "sequenceDiagram\n  actor A1 as The manager\n  participant S2 as Makan OS\n  actor A3 as A customer\n  actor A4 as The customer's phone\n  actor A5 as A member\n  participant S6 as Member page\n  rect rgba(0, 0, 0, 0.05)\n  A1->>S2: sets things up, 4 steps\n  end\n  A1->>S2: adds a staff account, as an owner, an operations manager, an outlet manager or a warehouse manager\n  Note over S2: A staff account was added\n  A1->>S2: adds a staff account, as an owner, an operations manager, an outlet manager or a warehouse manager\n  Note over S2: A staff account was added\n  A1->>S2: adds an offer to the catalogue\n  A1->>S2: sets up a campaign\n  Note over S2: The campaign was set up\n  A3->>S2: asks for a sign-up code for their phone\n  Note over S2: A sign-up code was asked for\n  S2-->>A4: sends the code\n  A3->>S2: types the code, chooses which messages to get, and joins\n  A5->>S6: looks at the vouchers\n  A1->>S2: sets the lightest bowl the kiosk takes\n  Note over S2: The lightest bowl changed\n  A1->>S2: sets the lightest bowl the kiosk takes\n  Note over S2: The lightest bowl changed\n  A1->>S2: kind\n  A1->>S2: sets the lightest bowl the kiosk takes\n  A1->>S2: sets one outlet's way of closing the day, or has it follow the group\n  Note over S2: The outlet's way of closing the day changed, from tomorrow's business day\n  A1->>S2: sets one outlet's way of closing the day, or has it follow the group\n  A1->>S2: looks at the lightest bowl per outlet\n  A1->>S2: looks at the lightest bowl per outlet\n  A1->>S2: looks at the outlets\n  A1->>S2: looks at the outlets\n  A1->>S2: adds a staff account, as an owner, an operations manager, an outlet manager or a warehouse manager\n  Note over S2: A staff account was added\n  A1->>S2: looks at the staff accounts and their roles\n  A1->>S2: adds a staff account, as an owner, an operations manager, an outlet manager or a warehouse manager\n  A1->>S2: adds a staff account, as an owner, an operations manager, an outlet manager or a warehouse manager\n  A1->>S2: changes a staff account's role\n  A1->>S2: ends a staff account\n  A1->>S2: looks at the staff accounts and their roles\n  A1->>S2: ends a staff account\n  Note over S2: A staff account was ended\n  A1->>S2: adds a staff account, as an owner, an operations manager, an outlet manager or a warehouse manager\n  A1->>S2: looks at the staff accounts and their roles\n  A1->>S2: kind\n  A1->>S2: stops messages to a member on one channel\n  Note over S2: Messages on one channel were stopped\n  A1->>S2: exports members to Excel, with full phone and birthday\n  Note over S2: A manager exported members to Excel, with full phone and birthday\n  A1->>S2: kind\n  A1->>S2: exports members to Excel, with full phone and birthday\n  A1->>S2: as\n  A1->>S2: sets the lightest bowl the kiosk takes\n  Note over S2: The lightest bowl changed"
+        }
+      ],
+      "trace": {
+        "text": "staff.operations-manager-scope",
+        "paths": [
+          "features/staff/checks"
+        ]
+      }
+    },
+    {
+      "id": "staff.owner-only",
+      "title": "Owner only",
+      "promises": [
+        {
+          "id": "staff.owner-only.p1",
+          "says": "Close style, trading hours, the menu, CRM set-up and staff accounts are changed by an owner or an operations manager, who changes only an outlet manager's or a warehouse manager's account, and the reconciliation switch by an owner only; an outlet manager's change is refused and records nothing"
+        }
+      ],
+      "recipes": [
+        {
+          "name": "close style, the menu, CRM set-up and an outlet manager's account are an owner's or an operations manager's, an owner's account the owner's alone; an outlet manager's change is refused and records nothing",
+          "about": "KM Test's outlet manager sets the group's close style and KM Test's own: each not allowed, since close style is the owner's and the operations manager's (B15, 6.5, D-086). Adding a menu item, changing the CRM settings, exporting members and setting KM Test's minimum weight are not allowed (R5, R8, 6.6). Nothing about any account is theirs to change, their own included (R9, 6.11): adding an account, resetting their own password, changing their role, setting their own outlets to KM Test and Outlet B, and ending their own account are not allowed, and the staff list is not theirs to read. None records an event. The operations manager then sets the group's close style and KM Test's, the menu item and the CRM settings, and moves KM Test's outlet manager to Outlet B, each accepted; adding an owner and making the owner an outlet manager are each refused `owner only` with no event, and the owner stays owner. The owner then makes every one of these changes, each accepted: the close styles, the menu item, the CRM settings, the export, the minimum weight, adding the account, the outlets, the role and the end (a reset comes only with its new password's hash, from sign-in, so the cloud's tests hold the owner's). Every other owner-only command of spec section 2 is held by the cloud's 6.6 test.",
+          "steps": [
+            {
+              "who": "The manager",
+              "does": "adds a brand",
+              "records": [
+                "A brand was added"
+              ],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "adds an outlet, in the group's country or another",
+              "records": [
+                "An outlet was added"
+              ],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "adds an outlet, in the group's country or another",
+              "records": [
+                "An outlet was added"
+              ],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "sets up a device at an outlet, or a stock phone at a stock location: a manager scans the device's QR onto a station, or a counter or voucher station signs in",
+              "records": [
+                "The device was set up at the outlet or stock location"
+              ],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "sets up a device at an outlet, or a stock phone at a stock location: a manager scans the device's QR onto a station, or a counter or voucher station signs in",
+              "records": [
+                "The device was set up at the outlet or stock location"
+              ],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "adds a staff account, as an owner, an operations manager, an outlet manager or a warehouse manager",
+              "records": [
+                "A staff account was added"
+              ],
+              "promises": [
+                "A staff account was added"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "sets whether the group's managers close the day themselves or it closes itself at a set time",
+              "records": [],
+              "promises": [
+                "Not allowed for them"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "sets one outlet's way of closing the day, or has it follow the group",
+              "records": [],
+              "promises": [
+                "Not allowed for them"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "adds an item to the menu item list or changes one",
+              "records": [],
+              "promises": [
+                "Not allowed for them"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "changes the sign-up settings",
+              "records": [],
+              "promises": [
+                "Not allowed for them"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "exports members to Excel, with full phone and birthday",
+              "records": [],
+              "promises": [
+                "Not allowed for them"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "sets the lightest bowl the kiosk takes",
+              "records": [],
+              "promises": [
+                "Not allowed for them"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "adds a staff account, as an owner, an operations manager, an outlet manager or a warehouse manager",
+              "records": [],
+              "promises": [
+                "Not allowed for them"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "resets a staff account's password",
+              "records": [],
+              "promises": [
+                "Not allowed for them"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "changes a staff account's role",
+              "records": [],
+              "promises": [
+                "Not allowed for them"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "sets the outlets an outlet manager runs",
+              "records": [],
+              "promises": [
+                "Not allowed for them"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "ends a staff account",
+              "records": [],
+              "promises": [
+                "Not allowed for them"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "looks at the staff accounts and their roles",
+              "records": [],
+              "promises": [
+                "Not allowed for them"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "looks at the staff accounts and their roles",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "  outcome",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "adds a staff account, as an owner, an operations manager, an outlet manager or a warehouse manager",
+              "records": [
+                "A staff account was added"
+              ],
+              "promises": [
+                "A staff account was added"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "sets whether the group's managers close the day themselves or it closes itself at a set time",
+              "records": [
+                "The group's way of closing the day changed, from tomorrow's business day"
+              ],
+              "promises": [
+                "The group's way of closing the day changed, from tomorrow's business day"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "sets one outlet's way of closing the day, or has it follow the group",
+              "records": [
+                "The outlet's way of closing the day changed, from tomorrow's business day"
+              ],
+              "promises": [
+                "The outlet's way of closing the day changed, from tomorrow's business day"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "adds an item to the menu item list or changes one",
+              "records": [
+                "An item joined the menu item list",
+                "An item's name, code, category or piece weight changed"
+              ],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "changes the sign-up settings",
+              "records": [
+                "The sign-up settings changed"
+              ],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "sets the outlets an outlet manager runs",
+              "records": [
+                "An outlet manager's outlets changed"
+              ],
+              "promises": [
+                "An outlet manager's outlets changed"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "adds a staff account, as an owner, an operations manager, an outlet manager or a warehouse manager",
+              "records": [],
+              "promises": [
+                "Refused: owner only"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "changes a staff account's role",
+              "records": [],
+              "promises": [
+                "Refused: owner only"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "  kind",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "  kind",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "looks at the staff accounts and their roles",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "sets whether the group's managers close the day themselves or it closes itself at a set time",
+              "records": [
+                "The group's way of closing the day changed, from tomorrow's business day"
+              ],
+              "promises": [
+                "The group's way of closing the day changed, from tomorrow's business day"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "sets one outlet's way of closing the day, or has it follow the group",
+              "records": [
+                "The outlet's way of closing the day changed, from tomorrow's business day"
+              ],
+              "promises": [
+                "The outlet's way of closing the day changed, from tomorrow's business day"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "adds an item to the menu item list or changes one",
+              "records": [
+                "An item joined the menu item list",
+                "An item's name, code, category or piece weight changed"
+              ],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "changes the sign-up settings",
+              "records": [
+                "The sign-up settings changed"
+              ],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "exports members to Excel, with full phone and birthday",
+              "records": [
+                "A manager exported members to Excel, with full phone and birthday"
+              ],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "sets the lightest bowl the kiosk takes",
+              "records": [
+                "The lightest bowl changed"
+              ],
+              "promises": [
+                "The lightest bowl changed"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "adds a staff account, as an owner, an operations manager, an outlet manager or a warehouse manager",
+              "records": [
+                "A staff account was added"
+              ],
+              "promises": [
+                "A staff account was added"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "sets the outlets an outlet manager runs",
+              "records": [
+                "An outlet manager's outlets changed"
+              ],
+              "promises": [
+                "An outlet manager's outlets changed"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "changes a staff account's role",
+              "records": [
+                "A staff account's role changed"
+              ],
+              "promises": [
+                "A staff account's role changed"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "ends a staff account",
+              "records": [
+                "A staff account was ended"
+              ],
+              "promises": [
+                "A staff account was ended"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "looks at the staff accounts and their roles",
+              "records": [],
+              "promises": []
+            }
+          ],
+          "setup": 5,
+          "inputs": [
+            {
+              "file": "crm-settings.json",
+              "title": "crm-settings",
+              "value": {
+                "settings": {
+                  "channel": "sms",
+                  "codeTtlMinutes": 10,
+                  "maxAttempts": 5,
+                  "noticeVersion": "ngj-draft-2026-10"
+                }
+              },
+              "fields": [
+                {
+                  "path": "settings.channel",
+                  "label": "How sign-up codes are sent",
+                  "choices": [
+                    {
+                      "value": "whatsapp",
+                      "label": "WhatsApp"
+                    },
+                    {
+                      "value": "sms",
+                      "label": "SMS"
+                    }
+                  ]
+                },
+                {
+                  "path": "settings.codeTtlMinutes",
+                  "label": "Minutes a sign-up code stays valid"
+                },
+                {
+                  "path": "settings.maxAttempts",
+                  "label": "Wrong tries before a code stops working"
+                },
+                {
+                  "path": "settings.noticeVersion",
+                  "label": "Privacy notice in force"
+                }
+              ]
+            }
+          ],
+          "diagram": "sequenceDiagram\n  actor A1 as The manager\n  participant S2 as Makan OS\n  rect rgba(0, 0, 0, 0.05)\n  A1->>S2: sets things up, 5 steps\n  end\n  A1->>S2: adds a staff account, as an owner, an operations manager, an outlet manager or a warehouse manager\n  Note over S2: A staff account was added\n  A1->>S2: sets whether the group's managers close the day themselves or it closes itself at a set time\n  A1->>S2: sets one outlet's way of closing the day, or has it follow the group\n  A1->>S2: adds an item to the menu item list or changes one\n  A1->>S2: changes the sign-up settings\n  A1->>S2: exports members to Excel, with full phone and birthday\n  A1->>S2: sets the lightest bowl the kiosk takes\n  A1->>S2: adds a staff account, as an owner, an operations manager, an outlet manager or a warehouse manager\n  A1->>S2: resets a staff account's password\n  A1->>S2: changes a staff account's role\n  A1->>S2: sets the outlets an outlet manager runs\n  A1->>S2: ends a staff account\n  A1->>S2: looks at the staff accounts and their roles\n  A1->>S2: looks at the staff accounts and their roles\n  A1->>S2: outcome\n  A1->>S2: adds a staff account, as an owner, an operations manager, an outlet manager or a warehouse manager\n  Note over S2: A staff account was added\n  A1->>S2: sets whether the group's managers close the day themselves or it closes itself at a set time\n  Note over S2: The group's way of closing the day changed, from tomorrow's business day\n  A1->>S2: sets one outlet's way of closing the day, or has it follow the group\n  Note over S2: The outlet's way of closing the day changed, from tomorrow's business day\n  A1->>S2: adds an item to the menu item list or changes one\n  Note over S2: An item joined the menu item list, An item's name, code, category or piece weight changed\n  A1->>S2: changes the sign-up settings\n  Note over S2: The sign-up settings changed\n  A1->>S2: sets the outlets an outlet manager runs\n  Note over S2: An outlet manager's outlets changed\n  A1->>S2: adds a staff account, as an owner, an operations manager, an outlet manager or a warehouse manager\n  A1->>S2: changes a staff account's role\n  A1->>S2: kind\n  A1->>S2: kind\n  A1->>S2: looks at the staff accounts and their roles\n  A1->>S2: sets whether the group's managers close the day themselves or it closes itself at a set time\n  Note over S2: The group's way of closing the day changed, from tomorrow's business day\n  A1->>S2: sets one outlet's way of closing the day, or has it follow the group\n  Note over S2: The outlet's way of closing the day changed, from tomorrow's business day\n  A1->>S2: adds an item to the menu item list or changes one\n  Note over S2: An item joined the menu item list, An item's name, code, category or piece weight changed\n  A1->>S2: changes the sign-up settings\n  Note over S2: The sign-up settings changed\n  A1->>S2: exports members to Excel, with full phone and birthday\n  Note over S2: A manager exported members to Excel, with full phone and birthday\n  A1->>S2: sets the lightest bowl the kiosk takes\n  Note over S2: The lightest bowl changed\n  A1->>S2: adds a staff account, as an owner, an operations manager, an outlet manager or a warehouse manager\n  Note over S2: A staff account was added\n  A1->>S2: sets the outlets an outlet manager runs\n  Note over S2: An outlet manager's outlets changed\n  A1->>S2: changes a staff account's role\n  Note over S2: A staff account's role changed\n  A1->>S2: ends a staff account\n  Note over S2: A staff account was ended\n  A1->>S2: looks at the staff accounts and their roles"
+        }
+      ],
+      "trace": {
+        "text": "staff.owner-only",
+        "paths": [
+          "features/staff/checks"
+        ]
+      }
+    },
+    {
+      "id": "staff.manage-accounts",
+      "title": "Manage accounts",
+      "promises": [
+        {
+          "id": "staff.manage-accounts.p1",
+          "says": "An owner adds an outlet manager with their outlets, resets their password, moves them to another outlet and ends the account; each change takes effect at once and is in the log with who made it; the last owner cannot be removed"
+        }
+      ],
+      "recipes": [
+        {
+          "name": "isolation: an outlet taken from an outlet manager is refused on their next request, with no sign-out",
+          "about": "KM Test's outlet manager closes KM Test's day. The owner moves them to Outlet B (R9, 6.10). Their next command on KM Test, a reopen, is refused \"outside your outlets\" at once (R11), and KM Test's stations are no longer theirs to read; Outlet B's day is now theirs to reopen.",
+          "steps": [
+            {
+              "who": "The manager",
+              "does": "adds a brand",
+              "records": [
+                "A brand was added"
+              ],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "adds an outlet, in the group's country or another",
+              "records": [
+                "An outlet was added"
+              ],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "adds an outlet, in the group's country or another",
+              "records": [
+                "An outlet was added"
+              ],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "sets up a device at an outlet, or a stock phone at a stock location: a manager scans the device's QR onto a station, or a counter or voucher station signs in",
+              "records": [
+                "The device was set up at the outlet or stock location"
+              ],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "sets up a device at an outlet, or a stock phone at a stock location: a manager scans the device's QR onto a station, or a counter or voucher station signs in",
+              "records": [
+                "The device was set up at the outlet or stock location"
+              ],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "adds a staff account, as an owner, an operations manager, an outlet manager or a warehouse manager",
+              "records": [
+                "A staff account was added"
+              ],
+              "promises": [
+                "A staff account was added"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "closes the business day",
+              "records": [
+                "The manager closed the day"
+              ],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "closes the business day",
+              "records": [
+                "The manager closed the day"
+              ],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "sets the outlets an outlet manager runs",
+              "records": [
+                "An outlet manager's outlets changed"
+              ],
+              "promises": [
+                "An outlet manager's outlets changed"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "reopens the closed business day",
+              "records": [],
+              "promises": [
+                "Refused: outside your outlets"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "looks at the devices at each outlet",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "reopens the closed business day",
+              "records": [
+                "The manager reopened the day"
+              ],
+              "promises": [
+                "The manager reopened the day"
+              ]
+            }
+          ],
+          "setup": 5,
+          "inputs": [],
+          "diagram": "sequenceDiagram\n  actor A1 as The manager\n  participant S2 as Makan OS\n  rect rgba(0, 0, 0, 0.05)\n  A1->>S2: sets things up, 5 steps\n  end\n  A1->>S2: adds a staff account, as an owner, an operations manager, an outlet manager or a warehouse manager\n  Note over S2: A staff account was added\n  A1->>S2: closes the business day\n  Note over S2: The manager closed the day\n  A1->>S2: closes the business day\n  Note over S2: The manager closed the day\n  A1->>S2: sets the outlets an outlet manager runs\n  Note over S2: An outlet manager's outlets changed\n  A1->>S2: reopens the closed business day\n  A1->>S2: looks at the devices at each outlet\n  A1->>S2: reopens the closed business day\n  Note over S2: The manager reopened the day"
+        },
+        {
+          "name": "isolation: an owner cannot give an outlet manager an outlet the group does not have",
+          "about": "An outlet id the group does not have (another group's, or none at all: the group cannot tell them apart, and says nothing of other groups) is refused \"unknown outlet\" when set on KM Test's outlet manager, with no event (6.14), and so is adding an account with it. The manager still runs KM Test only.",
+          "steps": [
+            {
+              "who": "The manager",
+              "does": "adds a brand",
+              "records": [
+                "A brand was added"
+              ],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "adds an outlet, in the group's country or another",
+              "records": [
+                "An outlet was added"
+              ],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "adds an outlet, in the group's country or another",
+              "records": [
+                "An outlet was added"
+              ],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "sets up a device at an outlet, or a stock phone at a stock location: a manager scans the device's QR onto a station, or a counter or voucher station signs in",
+              "records": [
+                "The device was set up at the outlet or stock location"
+              ],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "sets up a device at an outlet, or a stock phone at a stock location: a manager scans the device's QR onto a station, or a counter or voucher station signs in",
+              "records": [
+                "The device was set up at the outlet or stock location"
+              ],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "adds a staff account, as an owner, an operations manager, an outlet manager or a warehouse manager",
+              "records": [
+                "A staff account was added"
+              ],
+              "promises": [
+                "A staff account was added"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "sets the outlets an outlet manager runs",
+              "records": [],
+              "promises": [
+                "Refused: unknown outlet"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "adds a staff account, as an owner, an operations manager, an outlet manager or a warehouse manager",
+              "records": [],
+              "promises": [
+                "Refused: unknown outlet"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "  kind",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "looks at the staff accounts and their roles",
+              "records": [],
+              "promises": []
+            }
+          ],
+          "setup": 5,
+          "inputs": [],
+          "diagram": "sequenceDiagram\n  actor A1 as The manager\n  participant S2 as Makan OS\n  rect rgba(0, 0, 0, 0.05)\n  A1->>S2: sets things up, 5 steps\n  end\n  A1->>S2: adds a staff account, as an owner, an operations manager, an outlet manager or a warehouse manager\n  Note over S2: A staff account was added\n  A1->>S2: sets the outlets an outlet manager runs\n  A1->>S2: adds a staff account, as an owner, an operations manager, an outlet manager or a warehouse manager\n  A1->>S2: kind\n  A1->>S2: looks at the staff accounts and their roles"
+        },
+        {
+          "name": "an owner adds an outlet manager, resets their password, moves them, makes them an owner and ends the account, each in the log; the last owner stays",
+          "about": "The owner adds an outlet manager of KM Test with their sign-in, resets their password through sign-in (the new password's hash is written beside the reset), moves them to Outlet B, makes them an owner, then ends the account: each an event naming the owner and the account, with no email or password in it (R12, 6.12): the log names the owner as the actor of every one. The ended account shows ended. The only owner left cannot make themself an outlet manager or end their own account: \"last owner\" (R10, 6.13).",
+          "steps": [
+            {
+              "who": "The manager",
+              "does": "adds a brand",
+              "records": [
+                "A brand was added"
+              ],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "adds an outlet, in the group's country or another",
+              "records": [
+                "An outlet was added"
+              ],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "adds an outlet, in the group's country or another",
+              "records": [
+                "An outlet was added"
+              ],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "sets up a device at an outlet, or a stock phone at a stock location: a manager scans the device's QR onto a station, or a counter or voucher station signs in",
+              "records": [
+                "The device was set up at the outlet or stock location"
+              ],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "sets up a device at an outlet, or a stock phone at a stock location: a manager scans the device's QR onto a station, or a counter or voucher station signs in",
+              "records": [
+                "The device was set up at the outlet or stock location"
+              ],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "add",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "set password",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "sets the outlets an outlet manager runs",
+              "records": [
+                "An outlet manager's outlets changed"
+              ],
+              "promises": [
+                "An outlet manager's outlets changed"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "changes a staff account's role",
+              "records": [
+                "A staff account's role changed"
+              ],
+              "promises": [
+                "A staff account's role changed"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "ends a staff account",
+              "records": [
+                "A staff account was ended"
+              ],
+              "promises": [
+                "A staff account was ended"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "looks at the staff accounts and their roles",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "  kind",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "  kind",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "  kind",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "  kind",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "  kind",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "changes a staff account's role",
+              "records": [],
+              "promises": [
+                "Refused: last owner"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "ends a staff account",
+              "records": [],
+              "promises": [
+                "Refused: last owner"
+              ]
+            }
+          ],
+          "setup": 7,
+          "inputs": [],
+          "diagram": "sequenceDiagram\n  actor A1 as The manager\n  participant S2 as Makan OS\n  rect rgba(0, 0, 0, 0.05)\n  A1->>S2: sets things up, 7 steps\n  end\n  A1->>S2: sets the outlets an outlet manager runs\n  Note over S2: An outlet manager's outlets changed\n  A1->>S2: changes a staff account's role\n  Note over S2: A staff account's role changed\n  A1->>S2: ends a staff account\n  Note over S2: A staff account was ended\n  A1->>S2: looks at the staff accounts and their roles\n  A1->>S2: kind\n  A1->>S2: kind\n  A1->>S2: kind\n  A1->>S2: kind\n  A1->>S2: kind\n  A1->>S2: changes a staff account's role\n  A1->>S2: ends a staff account"
+        }
+      ],
+      "trace": {
+        "text": "staff.manage-accounts",
+        "paths": [
+          "features/staff/checks"
+        ]
+      }
+    },
+    {
+      "id": "staff.warehouse-manager-scope",
+      "title": "Warehouse manager scope",
+      "promises": [
+        {
+          "id": "staff.warehouse-manager-scope.p1",
+          "says": "An owner adds a warehouse manager with their warehouses, changes them and ends the account; at those warehouses they record deliveries, transfers, waste and counts and see the outlet orders addressed to them; another location is hidden and a command on it is refused `outside your stock locations`; sales, members and settings are refused"
+        }
+      ],
+      "recipes": [
+        {
+          "name": "an owner adds a warehouse manager with their warehouses, changes them and ends the account; at their warehouse they record deliveries and see outlet orders, another warehouse's movement is refused, and sales, members and settings are not allowed",
+          "about": "The owner adds a warehouse manager holding the KM warehouse; the staff list shows the role and that one warehouse. Adding a warehouse manager with no warehouse is refused `no stock locations`, warehouses on an outlet manager `stock locations are for a warehouse manager`, outlets on a warehouse manager `outlets are for an outlet manager`, and setting warehouses on TRX's outlet manager `not a warehouse manager`. The warehouse manager records Ah Seng's DO-5103 at their warehouse and reads the outlet orders; DO-5104 at the north warehouse is refused `outside your stock locations`. Minimum weight, a member export, the business days and the staff list are not allowed them. Moved to the north warehouse, DO-5103 is refused and DO-5104 accepted. The owner ends the account, and the staff list shows it ended.",
+          "steps": [
+            {
+              "who": "The manager",
+              "does": "adds a brand",
+              "records": [
+                "A brand was added"
+              ],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "adds an outlet, in the group's country or another",
+              "records": [
+                "An outlet was added"
+              ],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "adds an outlet, in the group's country or another",
+              "records": [
+                "An outlet was added"
+              ],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "adds a legal entity of the group, from the business day open now, or changes its registered name, SSM numbers, TIN, SST registration, MSIC code, business activity, contact number or address: a change applies from the business day open now, or, while an outlet trades under it on a business day still open, from the day after",
+              "records": [
+                "A legal entity was added (from the business day open now) or changed (from the business day open now, or from the day after one still open at an outlet trading under it)"
+              ],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "says which legal entity an outlet trades under: its first from the outlet's business day open now, a change from its next",
+              "records": [
+                "The outlet trades under a legal entity: its first from the business day open now, a change from the next"
+              ],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "says which legal entity an outlet trades under: its first from the outlet's business day open now, a change from its next",
+              "records": [
+                "The outlet trades under a legal entity: its first from the business day open now, a change from the next"
+              ],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "adds an outlet's stock location",
+              "records": [
+                "A stock location was added"
+              ],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "adds an outlet's stock location",
+              "records": [
+                "A stock location was added"
+              ],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "adds a warehouse, with the legal entity that owns its stock",
+              "records": [
+                "A stock location was added"
+              ],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "adds a warehouse, with the legal entity that owns its stock",
+              "records": [
+                "A stock location was added"
+              ],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "adds a stock item",
+              "records": [
+                "A stock item was added"
+              ],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "adds a supplier",
+              "records": [
+                "A supplier was added"
+              ],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "records a stock location's starting stock",
+              "records": [
+                "A stock location's opening balance was recorded"
+              ],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "records a stock location's starting stock",
+              "records": [
+                "A stock location's opening balance was recorded"
+              ],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "records a stock location's starting stock",
+              "records": [
+                "A stock location's opening balance was recorded"
+              ],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "records a stock location's starting stock",
+              "records": [
+                "A stock location's opening balance was recorded"
+              ],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "adds a staff account, as an owner, an operations manager, an outlet manager or a warehouse manager",
+              "records": [
+                "A staff account was added"
+              ],
+              "promises": [
+                "A staff account was added"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "adds a staff account, as an owner, an operations manager, an outlet manager or a warehouse manager",
+              "records": [
+                "A staff account was added",
+                "A warehouse manager's warehouses changed"
+              ],
+              "promises": [
+                "A staff account was added",
+                "A warehouse manager's warehouses changed"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "looks at the staff accounts and their roles",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "adds a staff account, as an owner, an operations manager, an outlet manager or a warehouse manager",
+              "records": [],
+              "promises": [
+                "Refused: no stock locations"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "adds a staff account, as an owner, an operations manager, an outlet manager or a warehouse manager",
+              "records": [],
+              "promises": [
+                "Refused: stock locations are for a warehouse manager"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "adds a staff account, as an owner, an operations manager, an outlet manager or a warehouse manager",
+              "records": [],
+              "promises": [
+                "Refused: outlets are for an outlet manager"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "sets the warehouses a warehouse manager holds",
+              "records": [],
+              "promises": [
+                "Refused: not a warehouse manager"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "sets the warehouses a warehouse manager holds",
+              "records": [],
+              "promises": [
+                "Refused: no stock locations"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "records a supplier's delivery",
+              "records": [
+                "A supplier's delivery was recorded"
+              ],
+              "promises": [
+                "A supplier's delivery was recorded"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "records a supplier's delivery",
+              "records": [],
+              "promises": [
+                "Refused: outside your stock locations"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "looks at the outlet orders, what each asked for and what was sent",
+              "records": [],
+              "promises": [],
+              "one": "outlet order",
+              "many": "outlet orders"
+            },
+            {
+              "who": "The manager",
+              "does": "sets the lightest bowl the kiosk takes",
+              "records": [],
+              "promises": [
+                "Not allowed for them"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "exports members to Excel, with full phone and birthday",
+              "records": [],
+              "promises": [
+                "Not allowed for them"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "looks at the outlet's days and the manager's closes and reopens",
+              "records": [],
+              "promises": [
+                "Not allowed for them"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "looks at the staff accounts and their roles",
+              "records": [],
+              "promises": [
+                "Not allowed for them"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "sets the warehouses a warehouse manager holds",
+              "records": [
+                "A warehouse manager's warehouses changed"
+              ],
+              "promises": [
+                "A warehouse manager's warehouses changed"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "looks at the staff accounts and their roles",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "records a supplier's delivery",
+              "records": [],
+              "promises": [
+                "Refused: outside your stock locations"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "records a supplier's delivery",
+              "records": [
+                "A supplier's delivery was recorded"
+              ],
+              "promises": [
+                "A supplier's delivery was recorded"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "ends a staff account",
+              "records": [
+                "A staff account was ended"
+              ],
+              "promises": [
+                "A staff account was ended"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "looks at the staff accounts and their roles",
+              "records": [],
+              "promises": []
+            }
+          ],
+          "setup": 16,
+          "inputs": [
+            {
+              "file": "km-legal-entity.json",
+              "title": "km-legal-entity",
+              "value": {
+                "registeredName": "KM Demo Sdn. Bhd.",
+                "ssmNumber": "202601000123",
+                "oldSsmNumber": null,
+                "tin": "C1000000000",
+                "sst": null,
+                "msicCode": "56101",
+                "businessActivity": "Restaurant",
+                "address": {
+                  "lines": [
+                    "Lot 1, Jalan Contoh 1"
+                  ],
+                  "postcode": "50000",
+                  "city": "Kuala Lumpur",
+                  "state": "14",
+                  "country": "MY"
+                },
+                "contactNumber": "+60123450100"
+              },
+              "fields": [
+                {
+                  "path": "registeredName",
+                  "label": "Registered name (as with SSM)"
+                },
+                {
+                  "path": "ssmNumber",
+                  "label": "SSM number (12 digits)"
+                },
+                {
+                  "path": "tin",
+                  "label": "TIN (tax number with LHDN)"
+                },
+                {
+                  "path": "msicCode",
+                  "label": "MSIC code"
+                },
+                {
+                  "path": "businessActivity",
+                  "label": "Business activity"
+                },
+                {
+                  "path": "address.lines.0",
+                  "label": "Address lines 1"
+                },
+                {
+                  "path": "address.postcode",
+                  "label": "Postcode"
+                },
+                {
+                  "path": "address.city",
+                  "label": "City"
+                },
+                {
+                  "path": "address.state",
+                  "label": "State",
+                  "choices": [
+                    {
+                      "value": "10",
+                      "label": "Selangor"
+                    },
+                    {
+                      "value": "11",
+                      "label": "Terengganu"
+                    },
+                    {
+                      "value": "12",
+                      "label": "Sabah"
+                    },
+                    {
+                      "value": "13",
+                      "label": "Sarawak"
+                    },
+                    {
+                      "value": "14",
+                      "label": "Wilayah Persekutuan Kuala Lumpur"
+                    },
+                    {
+                      "value": "15",
+                      "label": "Wilayah Persekutuan Labuan"
+                    },
+                    {
+                      "value": "16",
+                      "label": "Wilayah Persekutuan Putrajaya"
+                    },
+                    {
+                      "value": "01",
+                      "label": "Johor"
+                    },
+                    {
+                      "value": "02",
+                      "label": "Kedah"
+                    },
+                    {
+                      "value": "03",
+                      "label": "Kelantan"
+                    },
+                    {
+                      "value": "04",
+                      "label": "Melaka"
+                    },
+                    {
+                      "value": "05",
+                      "label": "Negeri Sembilan"
+                    },
+                    {
+                      "value": "06",
+                      "label": "Pahang"
+                    },
+                    {
+                      "value": "07",
+                      "label": "Pulau Pinang"
+                    },
+                    {
+                      "value": "08",
+                      "label": "Perak"
+                    },
+                    {
+                      "value": "09",
+                      "label": "Perlis"
+                    }
+                  ]
+                },
+                {
+                  "path": "address.country",
+                  "label": "Country"
+                },
+                {
+                  "path": "contactNumber",
+                  "label": "Contact number (printed on e-invoices)"
+                }
+              ]
+            },
+            {
+              "file": "beef.json",
+              "title": "Beef slices",
+              "value": {
+                "code": "119",
+                "name": "Beef slices",
+                "baseUnit": "gram",
+                "category": "self-serve-counter",
+                "packSizes": [
+                  {
+                    "name": "carton",
+                    "baseUnits": 10000
+                  }
+                ],
+                "lotTracked": false
+              },
+              "fields": [
+                {
+                  "path": "code",
+                  "label": "Code"
+                },
+                {
+                  "path": "name",
+                  "label": "Name"
+                },
+                {
+                  "path": "baseUnit",
+                  "label": "Held and counted in",
+                  "choices": [
+                    {
+                      "value": "gram",
+                      "label": "grams"
+                    },
+                    {
+                      "value": "millilitre",
+                      "label": "millilitres"
+                    },
+                    {
+                      "value": "piece",
+                      "label": "pieces"
+                    }
+                  ]
+                },
+                {
+                  "path": "category",
+                  "label": "Stock category"
+                },
+                {
+                  "path": "packSizes.0.name",
+                  "label": "Pack 1"
+                },
+                {
+                  "path": "packSizes.0.baseUnits",
+                  "label": "How many units one pack holds 1"
+                },
+                {
+                  "path": "lotTracked",
+                  "label": "Lot and expiry kept when received"
+                }
+              ]
+            },
+            {
+              "file": "opening-trx.json",
+              "title": "opening-trx",
+              "value": {
+                "stockLocationId": "{trxId}",
+                "lines": [
+                  {
+                    "stockItemId": "{beefId}",
+                    "baseUnits": 40000,
+                    "costSen": 120000
+                  }
+                ]
+              },
+              "fields": [
+                {
+                  "path": "lines.0.baseUnits",
+                  "label": "Quantity, in its unit 1"
+                },
+                {
+                  "path": "lines.0.costSen",
+                  "label": "Cost of the line 1"
+                }
+              ]
+            },
+            {
+              "file": "opening-pavilion.json",
+              "title": "opening-pavilion",
+              "value": {
+                "stockLocationId": "{pavilionLocationId}",
+                "lines": [
+                  {
+                    "stockItemId": "{beefId}",
+                    "baseUnits": 40000,
+                    "costSen": 120000
+                  }
+                ]
+              },
+              "fields": [
+                {
+                  "path": "lines.0.baseUnits",
+                  "label": "Quantity, in its unit 1"
+                },
+                {
+                  "path": "lines.0.costSen",
+                  "label": "Cost of the line 1"
+                }
+              ]
+            },
+            {
+              "file": "opening-warehouse.json",
+              "title": "opening-warehouse",
+              "value": {
+                "stockLocationId": "{warehouseId}",
+                "lines": [
+                  {
+                    "stockItemId": "{beefId}",
+                    "baseUnits": 40000,
+                    "costSen": 120000
+                  }
+                ]
+              },
+              "fields": [
+                {
+                  "path": "lines.0.baseUnits",
+                  "label": "Quantity, in its unit 1"
+                },
+                {
+                  "path": "lines.0.costSen",
+                  "label": "Cost of the line 1"
+                }
+              ]
+            },
+            {
+              "file": "opening-north.json",
+              "title": "opening-north",
+              "value": {
+                "stockLocationId": "{northId}",
+                "lines": [
+                  {
+                    "stockItemId": "{beefId}",
+                    "baseUnits": 40000,
+                    "costSen": 120000
+                  }
+                ]
+              },
+              "fields": [
+                {
+                  "path": "lines.0.baseUnits",
+                  "label": "Quantity, in its unit 1"
+                },
+                {
+                  "path": "lines.0.costSen",
+                  "label": "Cost of the line 1"
+                }
+              ]
+            },
+            {
+              "file": "delivery-warehouse.json",
+              "title": "delivery-warehouse",
+              "value": {
+                "stockLocationId": "{warehouseId}",
+                "supplierId": "{supplierId}",
+                "documentKind": "delivery order",
+                "documentNumber": "DO-5103",
+                "documentDate": null,
+                "quantitiesFrom": "counted",
+                "lines": [
+                  {
+                    "stockItemId": "{beefId}",
+                    "baseUnits": 10000,
+                    "costSen": 32000,
+                    "pack": {
+                      "name": "carton",
+                      "count": 1
+                    }
+                  }
+                ]
+              },
+              "fields": [
+                {
+                  "path": "documentKind",
+                  "label": "Supplier's document",
+                  "choices": [
+                    {
+                      "value": "invoice",
+                      "label": "invoice"
+                    },
+                    {
+                      "value": "delivery order",
+                      "label": "delivery order"
+                    },
+                    {
+                      "value": "other",
+                      "label": "other"
+                    }
+                  ]
+                },
+                {
+                  "path": "documentNumber",
+                  "label": "Supplier's document number"
+                },
+                {
+                  "path": "quantitiesFrom",
+                  "label": "Quantities from",
+                  "choices": [
+                    {
+                      "value": "counted",
+                      "label": "counted at the door"
+                    },
+                    {
+                      "value": "document",
+                      "label": "the supplier's document"
+                    }
+                  ]
+                },
+                {
+                  "path": "lines.0.baseUnits",
+                  "label": "Quantity, in its unit 1"
+                },
+                {
+                  "path": "lines.0.costSen",
+                  "label": "Cost of the line 1"
+                },
+                {
+                  "path": "lines.0.pack.name",
+                  "label": "Pack keyed 1"
+                },
+                {
+                  "path": "lines.0.pack.count",
+                  "label": "Packs 1"
+                }
+              ]
+            },
+            {
+              "file": "delivery-north.json",
+              "title": "delivery-north",
+              "value": {
+                "stockLocationId": "{northId}",
+                "supplierId": "{supplierId}",
+                "documentKind": "delivery order",
+                "documentNumber": "DO-5104",
+                "documentDate": null,
+                "quantitiesFrom": "counted",
+                "lines": [
+                  {
+                    "stockItemId": "{beefId}",
+                    "baseUnits": 10000,
+                    "costSen": 32000,
+                    "pack": {
+                      "name": "carton",
+                      "count": 1
+                    }
+                  }
+                ]
+              },
+              "fields": [
+                {
+                  "path": "documentKind",
+                  "label": "Supplier's document",
+                  "choices": [
+                    {
+                      "value": "invoice",
+                      "label": "invoice"
+                    },
+                    {
+                      "value": "delivery order",
+                      "label": "delivery order"
+                    },
+                    {
+                      "value": "other",
+                      "label": "other"
+                    }
+                  ]
+                },
+                {
+                  "path": "documentNumber",
+                  "label": "Supplier's document number"
+                },
+                {
+                  "path": "quantitiesFrom",
+                  "label": "Quantities from",
+                  "choices": [
+                    {
+                      "value": "counted",
+                      "label": "counted at the door"
+                    },
+                    {
+                      "value": "document",
+                      "label": "the supplier's document"
+                    }
+                  ]
+                },
+                {
+                  "path": "lines.0.baseUnits",
+                  "label": "Quantity, in its unit 1"
+                },
+                {
+                  "path": "lines.0.costSen",
+                  "label": "Cost of the line 1"
+                },
+                {
+                  "path": "lines.0.pack.name",
+                  "label": "Pack keyed 1"
+                },
+                {
+                  "path": "lines.0.pack.count",
+                  "label": "Packs 1"
+                }
+              ]
+            }
+          ],
+          "diagram": "sequenceDiagram\n  actor A1 as The manager\n  participant S2 as Makan OS\n  rect rgba(0, 0, 0, 0.05)\n  A1->>S2: sets things up, 16 steps\n  end\n  A1->>S2: adds a staff account, as an owner, an operations manager, an outlet manager or a warehouse manager\n  Note over S2: A staff account was added\n  A1->>S2: adds a staff account, as an owner, an operations manager, an outlet manager or a warehouse manager\n  Note over S2: A staff account was added, A warehouse manager's warehouses changed\n  A1->>S2: looks at the staff accounts and their roles\n  A1->>S2: adds a staff account, as an owner, an operations manager, an outlet manager or a warehouse manager\n  A1->>S2: adds a staff account, as an owner, an operations manager, an outlet manager or a warehouse manager\n  A1->>S2: adds a staff account, as an owner, an operations manager, an outlet manager or a warehouse manager\n  A1->>S2: sets the warehouses a warehouse manager holds\n  A1->>S2: sets the warehouses a warehouse manager holds\n  A1->>S2: records a supplier's delivery\n  Note over S2: A supplier's delivery was recorded\n  A1->>S2: records a supplier's delivery\n  A1->>S2: looks at the outlet orders, what each asked for and what was sent\n  A1->>S2: sets the lightest bowl the kiosk takes\n  A1->>S2: exports members to Excel, with full phone and birthday\n  A1->>S2: looks at the outlet's days and the manager's closes and reopens\n  A1->>S2: looks at the staff accounts and their roles\n  A1->>S2: sets the warehouses a warehouse manager holds\n  Note over S2: A warehouse manager's warehouses changed\n  A1->>S2: looks at the staff accounts and their roles\n  A1->>S2: records a supplier's delivery\n  A1->>S2: records a supplier's delivery\n  Note over S2: A supplier's delivery was recorded\n  A1->>S2: ends a staff account\n  Note over S2: A staff account was ended\n  A1->>S2: looks at the staff accounts and their roles"
+        }
+      ],
+      "trace": {
+        "text": "staff.warehouse-manager-scope",
+        "paths": [
+          "features/staff/checks"
+        ]
+      }
+    },
+    {
+      "id": "staff.analyst-read-only",
+      "title": "Analyst read only",
+      "promises": [
+        {
+          "id": "staff.analyst-read-only.p1",
+          "says": "An owner adds an analyst and ends the account; who reads every report and export of the group and changes nothing: each command is refused `read only`, and members are refused except as counts and totals"
+        }
+      ],
+      "recipes": [],
+      "trace": {
+        "text": "staff.analyst-read-only",
+        "paths": [
+          "features/staff/checks"
+        ]
+      }
+    },
+    {
+      "id": "staff.finance-read-only",
+      "title": "Finance read only",
+      "promises": [
+        {
+          "id": "staff.finance-read-only.p1",
+          "says": "An owner adds a finance account and ends it; which reads sales reports, settlement and reconciliation results, stock value and the month-end pack and the AutoCount postings and their import files, receives finance alerts beside the owner, and changes nothing: each command is refused `read only`, a settlement exception is closed, a settlement file uploaded by hand and a held AutoCount day cleared by the owner, and members are refused"
+        }
+      ],
+      "recipes": [],
+      "trace": {
+        "text": "staff.finance-read-only",
+        "paths": [
+          "features/staff/checks"
+        ]
+      }
+    },
+    {
+      "id": "staff.read-only-fail-closed",
+      "title": "Read only fail closed",
+      "promises": [
+        {
+          "id": "staff.read-only-fail-closed.p1",
+          "says": "A page, list or export added without naming the analyst or finance is hidden from both, and a command that changes state is refused `read only` for both, however it is labelled"
+        }
+      ],
+      "recipes": [],
+      "trace": {
+        "text": "staff.read-only-fail-closed",
+        "paths": [
+          "features/staff/checks"
+        ]
+      }
+    }
+  ]
+}

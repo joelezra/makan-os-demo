@@ -1,0 +1,440 @@
+{
+ "steps": [
+  {
+   "feature": "organisation",
+   "command": "set-brand",
+   "data": {
+    "name": "Kampong Mala"
+   },
+   "capture": {
+    "brandId": "brandId"
+   }
+  },
+  {
+   "feature": "organisation",
+   "command": "set-outlet",
+   "data": {
+    "brandId": "{brandId}",
+    "name": "TRX",
+    "reportingHour": 4
+   },
+   "capture": {
+    "outletId": "outletId"
+   }
+  },
+  {
+   "feature": "organisation",
+   "command": "set-legal-entity",
+   "data": {
+    "registeredName": "KM Demo Sdn. Bhd.",
+    "ssmNumber": "202601000123",
+    "oldSsmNumber": null,
+    "tin": "C1000000000",
+    "sst": null,
+    "msicCode": "56101",
+    "businessActivity": "Restaurant",
+    "address": {
+     "lines": [
+      "Lot 1, Jalan Contoh 1"
+     ],
+     "postcode": "50000",
+     "city": "Kuala Lumpur",
+     "state": "14",
+     "country": "MY"
+    },
+    "contactNumber": "+60123450100"
+   },
+   "capture": {
+    "legalEntityId": "legalEntityId"
+   }
+  },
+  {
+   "feature": "organisation",
+   "command": "set-outlet-legal-entity",
+   "data": {
+    "outletId": "{outletId}",
+    "legalEntityId": "{legalEntityId}"
+   }
+  },
+  {
+   "feature": "wms",
+   "command": "add-warehouse",
+   "data": {
+    "legalEntityId": "{legalEntityId}",
+    "name": "KM central kitchen",
+    "address": "Lot 12, Jalan Utas 15/7, Shah Alam"
+   },
+   "capture": {
+    "warehouse": "stockLocationId"
+   }
+  },
+  {
+   "feature": "wms",
+   "command": "add-outlet-stock-location",
+   "data": {
+    "outletId": "{outletId}",
+    "name": "KM TRX",
+    "address": "TRX, Kuala Lumpur"
+   },
+   "capture": {
+    "trx": "stockLocationId"
+   }
+  },
+  {
+   "feature": "wms",
+   "command": "add-stock-item",
+   "data": {
+    "code": "MB-001",
+    "name": "Mala soup base",
+    "baseUnit": "gram",
+    "category": "soup-base",
+    "packSizes": []
+   },
+   "capture": {
+    "MB-001": "stockItemId"
+   }
+  },
+  {
+   "feature": "wms",
+   "command": "add-stock-item",
+   "data": {
+    "code": "SC-010",
+    "name": "Beef slices",
+    "baseUnit": "gram",
+    "category": "self-serve-counter",
+    "packSizes": []
+   },
+   "capture": {
+    "SC-010": "stockItemId"
+   }
+  },
+  {
+   "feature": "wms",
+   "command": "add-stock-item",
+   "data": {
+    "code": "SC-011",
+    "name": "Fish balls",
+    "baseUnit": "gram",
+    "category": "self-serve-counter",
+    "packSizes": []
+   },
+   "capture": {
+    "SC-011": "stockItemId"
+   }
+  },
+  {
+   "feature": "wms",
+   "command": "add-stock-item",
+   "data": {
+    "code": "SC-012",
+    "name": "Enoki mushroom",
+    "baseUnit": "gram",
+    "category": "self-serve-counter",
+    "packSizes": []
+   },
+   "capture": {
+    "SC-012": "stockItemId"
+   }
+  },
+  {
+   "feature": "wms",
+   "command": "add-stock-item",
+   "data": {
+    "code": "SC-013",
+    "name": "Tofu skin",
+    "baseUnit": "gram",
+    "category": "self-serve-counter",
+    "packSizes": []
+   },
+   "capture": {
+    "SC-013": "stockItemId"
+   }
+  },
+  {
+   "feature": "wms",
+   "command": "add-stock-item",
+   "data": {
+    "code": "SC-014",
+    "name": "Napa cabbage",
+    "baseUnit": "gram",
+    "category": "self-serve-counter",
+    "packSizes": []
+   },
+   "capture": {
+    "SC-014": "stockItemId"
+   }
+  },
+  {
+   "feature": "wms",
+   "command": "add-stock-item",
+   "data": {
+    "code": "SC-015",
+    "name": "Glass noodles",
+    "baseUnit": "gram",
+    "category": "self-serve-counter",
+    "packSizes": []
+   },
+   "capture": {
+    "SC-015": "stockItemId"
+   }
+  },
+  {
+   "feature": "wms",
+   "command": "add-stock-item",
+   "data": {
+    "code": "DR-020",
+    "name": "Soy milk 300 ml",
+    "baseUnit": "piece",
+    "category": "drinks-and-add-ons",
+    "packSizes": []
+   },
+   "capture": {
+    "DR-020": "stockItemId"
+   }
+  },
+  {
+   "feature": "wms",
+   "command": "add-supplier",
+   "data": {
+    "code": "SUP-FRESH",
+    "name": "Segar Fresh Produce"
+   },
+   "capture": {
+    "fresh": "supplierId"
+   }
+  },
+  {
+   "feature": "wms",
+   "command": "add-supplier",
+   "data": {
+    "code": "SUP-MEAT",
+    "name": "Ladang Meats Trading"
+   },
+   "capture": {
+    "meat": "supplierId"
+   }
+  },
+  {
+   "feature": "wms",
+   "command": "add-supplier",
+   "data": {
+    "code": "SUP-DRINK",
+    "name": "Kopi Kita Beverages"
+   }
+  },
+  {
+   "feature": "wms",
+   "command": "record-opening-balance",
+   "data": {
+    "stockLocationId": "{warehouse}",
+    "day": "{day-6}",
+    "lines": [
+     {
+      "stockItemId": "{MB-001}",
+      "baseUnits": 60000,
+      "costSen": 228000
+     },
+     {
+      "stockItemId": "{SC-010}",
+      "baseUnits": 25000,
+      "costSen": 155000
+     },
+     {
+      "stockItemId": "{SC-011}",
+      "baseUnits": 30000,
+      "costSen": 54000
+     },
+     {
+      "stockItemId": "{SC-012}",
+      "baseUnits": 20000,
+      "costSen": 24000
+     },
+     {
+      "stockItemId": "{SC-013}",
+      "baseUnits": 15000,
+      "costSen": 24000
+     },
+     {
+      "stockItemId": "{SC-014}",
+      "baseUnits": 40000,
+      "costSen": 24000
+     },
+     {
+      "stockItemId": "{SC-015}",
+      "baseUnits": 18000,
+      "costSen": 16200
+     },
+     {
+      "stockItemId": "{DR-020}",
+      "baseUnits": 240,
+      "costSen": 43200
+     }
+    ]
+   }
+  },
+  {
+   "feature": "wms",
+   "command": "record-opening-balance",
+   "data": {
+    "stockLocationId": "{trx}",
+    "lines": [
+     {
+      "stockItemId": "{MB-001}",
+      "baseUnits": 8000,
+      "costSen": 30400
+     },
+     {
+      "stockItemId": "{SC-010}",
+      "baseUnits": 4000,
+      "costSen": 24800
+     },
+     {
+      "stockItemId": "{SC-011}",
+      "baseUnits": 5000,
+      "costSen": 9000
+     }
+    ]
+   }
+  },
+  {
+   "feature": "wms",
+   "command": "record-supplier-delivery",
+   "data": {
+    "stockLocationId": "{warehouse}",
+    "supplierId": "{fresh}",
+    "documentKind": "delivery order",
+    "documentNumber": "DO-24117",
+    "quantitiesFrom": "counted",
+    "day": "{day-3}",
+    "lines": [
+     {
+      "stockItemId": "{SC-012}",
+      "baseUnits": 10000,
+      "costSen": 12000
+     },
+     {
+      "stockItemId": "{SC-014}",
+      "baseUnits": 20000,
+      "costSen": 12000
+     }
+    ]
+   }
+  },
+  {
+   "feature": "wms",
+   "command": "record-supplier-delivery",
+   "data": {
+    "stockLocationId": "{warehouse}",
+    "supplierId": "{meat}",
+    "documentKind": "invoice",
+    "documentNumber": "INV-8830",
+    "quantitiesFrom": "counted",
+    "day": "{day-1}",
+    "lines": [
+     {
+      "stockItemId": "{SC-010}",
+      "baseUnits": 15000,
+      "costSen": 93000
+     }
+    ]
+   }
+  },
+  {
+   "feature": "wms",
+   "command": "send-transfer",
+   "data": {
+    "stockLocationId": "{warehouse}",
+    "toStockLocationId": "{trx}",
+    "lines": [
+     {
+      "stockItemId": "{SC-010}",
+      "baseUnits": 6000
+     },
+     {
+      "stockItemId": "{SC-012}",
+      "baseUnits": 4000
+     },
+     {
+      "stockItemId": "{SC-014}",
+      "baseUnits": 8000
+     },
+     {
+      "stockItemId": "{DR-020}",
+      "baseUnits": 48
+     }
+    ]
+   },
+   "capture": {
+    "transfer": "transferId"
+   }
+  },
+  {
+   "feature": "wms",
+   "command": "receive-transfer",
+   "data": {
+    "stockLocationId": "{trx}",
+    "transferId": "{transfer}",
+    "lines": [
+     {
+      "lineNumber": 1,
+      "baseUnits": 6000
+     },
+     {
+      "lineNumber": 2,
+      "baseUnits": 4000
+     },
+     {
+      "lineNumber": 3,
+      "baseUnits": 8000
+     },
+     {
+      "lineNumber": 4,
+      "baseUnits": 48
+     }
+    ]
+   }
+  },
+  {
+   "feature": "wms",
+   "command": "send-transfer",
+   "data": {
+    "stockLocationId": "{warehouse}",
+    "toStockLocationId": "{trx}",
+    "lines": [
+     {
+      "stockItemId": "{MB-001}",
+      "baseUnits": 6000
+     },
+     {
+      "stockItemId": "{SC-011}",
+      "baseUnits": 5000
+     },
+     {
+      "stockItemId": "{SC-015}",
+      "baseUnits": 3000
+     }
+    ]
+   }
+  },
+  {
+   "feature": "wms",
+   "command": "record-waste",
+   "data": {
+    "stockLocationId": "{trx}",
+    "stockItemId": "{SC-014}",
+    "baseUnits": 650,
+    "reason": "spoiled"
+   }
+  },
+  {
+   "feature": "wms",
+   "command": "record-waste",
+   "data": {
+    "stockLocationId": "{trx}",
+    "stockItemId": "{SC-010}",
+    "baseUnits": 220,
+    "reason": "dropped"
+   }
+  }
+ ]
+}

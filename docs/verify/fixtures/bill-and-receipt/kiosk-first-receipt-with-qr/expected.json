@@ -1,0 +1,182 @@
+{
+  "approvedBy": "the recipe as merged on integration",
+  "steps": [
+    {
+      "step": 1,
+      "expect": "accepted"
+    },
+    {
+      "step": 2,
+      "expect": "accepted",
+      "events": [
+        "outlet set"
+      ]
+    },
+    {
+      "step": 3,
+      "expect": "accepted",
+      "events": [
+        "station bound"
+      ]
+    },
+    {
+      "step": 4,
+      "expect": "accepted",
+      "events": [
+        "station bound"
+      ]
+    },
+    {
+      "step": 5,
+      "expect": "accepted",
+      "events": [
+        "station bound"
+      ]
+    },
+    {
+      "step": 6,
+      "expect": "accepted",
+      "events": [
+        "station bound"
+      ]
+    },
+    {
+      "step": 7,
+      "expect": "accepted",
+      "events": [
+        "item created"
+      ]
+    },
+    {
+      "step": 8,
+      "expect": "accepted",
+      "events": [
+        "listing set"
+      ]
+    },
+    {
+      "step": 9,
+      "expect": "accepted",
+      "events": [
+        "item created"
+      ]
+    },
+    {
+      "step": 10,
+      "expect": "accepted",
+      "events": [
+        "listing set"
+      ]
+    },
+    {
+      "step": 11,
+      "expect": "accepted",
+      "events": [
+        "item created"
+      ]
+    },
+    {
+      "step": 12,
+      "expect": "accepted",
+      "events": [
+        "listing set"
+      ]
+    },
+    {
+      "step": 13,
+      "expect": "accepted",
+      "events": [
+        "item created"
+      ]
+    },
+    {
+      "step": 14,
+      "expect": "accepted",
+      "events": [
+        "listing set"
+      ]
+    },
+    {
+      "step": 15,
+      "expect": "accepted"
+    },
+    {
+      "step": 16,
+      "expect": "accepted"
+    },
+    {
+      "step": 17,
+      "expect": "accepted"
+    },
+    {
+      "step": 18,
+      "expect": "accepted"
+    },
+    {
+      "step": 20,
+      "expect": "accepted",
+      "events": [
+        "bowl added"
+      ]
+    },
+    {
+      "step": 21,
+      "expect": "accepted",
+      "events": [
+        "order reviewed"
+      ]
+    },
+    {
+      "step": 22,
+      "expect": "accepted",
+      "events": [
+        "programme published"
+      ]
+    },
+    {
+      "step": 24,
+      "expect": "accepted",
+      "events": [
+        "payment attempted"
+      ]
+    },
+    {
+      "step": 25,
+      "expect": "rows",
+      "row": {
+        "receiptNumber": "A-20261118-0001",
+        "printed": true,
+        "copies": 0
+      }
+    },
+    {
+      "step": 26,
+      "printed": {
+        "kind": "receipt",
+        "lines": [
+          {
+            "kind": "pair",
+            "left": "Receipt no.",
+            "right": "A-20261118-0001"
+          },
+          {
+            "kind": "text",
+            "text": "486 g at RM3.50/50g"
+          },
+          {
+            "kind": "pair",
+            "left": "Total",
+            "right": "RM37.50"
+          },
+          {
+            "kind": "text",
+            "text": "Earn RM0.19 cashback on this order"
+          },
+          {
+            "kind": "qr"
+          }
+        ]
+      }
+    }
+  ]
+}

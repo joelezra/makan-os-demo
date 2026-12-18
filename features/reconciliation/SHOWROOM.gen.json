@@ -1,0 +1,230 @@
+{
+  "contract": 1,
+  "feature": "reconciliation",
+  "title": "reconciliation",
+  "about": "Checks each station's business day against the cloud's copy, the KDS and the settlement file, and names the exact gaps (fnb-pos docs/spec/nightly-reconcile.md).",
+  "journeys": [
+    {
+      "id": "reconciliation.events-kept",
+      "title": "Events kept",
+      "promises": [
+        {
+          "id": "reconciliation.events-kept.p1",
+          "says": "A live kiosk keeps every event it wrote or received after the cloud and every peer acknowledged it, past 30 days; a full disk drops nothing"
+        }
+      ],
+      "recipes": [],
+      "trace": {
+        "text": "reconciliation.events-kept",
+        "paths": [
+          "features/reconciliation/checks"
+        ]
+      }
+    },
+    {
+      "id": "reconciliation.tally-at-close",
+      "title": "Tally at close",
+      "promises": [
+        {
+          "id": "reconciliation.tally-at-close.p1",
+          "says": "When the day closes, by a manager or at the auto-close time, each kiosk and the KDS send their tally at once; a close after a reopen sends a fresh tally that replaces the earlier one; a station off at the close sends its tally at next boot, and nobody is alerted before the next opening time"
+        }
+      ],
+      "recipes": [],
+      "trace": {
+        "text": "reconciliation.tally-at-close",
+        "paths": [
+          "features/reconciliation/checks"
+        ]
+      }
+    },
+    {
+      "id": "reconciliation.nightly-matched",
+      "title": "Nightly matched",
+      "promises": [
+        {
+          "id": "reconciliation.nightly-matched.p1",
+          "says": "After the business day closes, each station's day is checked against the cloud, the KDS and the day's settlement file, and recorded as matched"
+        }
+      ],
+      "recipes": [],
+      "trace": {
+        "text": "reconciliation.nightly-matched",
+        "paths": [
+          "features/reconciliation/checks"
+        ]
+      }
+    },
+    {
+      "id": "reconciliation.voucher-check",
+      "title": "Voucher check",
+      "promises": [
+        {
+          "id": "reconciliation.voucher-check.p1",
+          "says": "After the business day is reconciled, every voucher redeemed matches a bill's voucher discount by receipt number, on any day, and every voucher discount has its redeem once the kiosk's outbox is drained; a redeem the cloud refused, a discount over the voucher's terms, or a voucher redeemed twice alerts the outlet's manager the next morning, telling them to revoke a voucher that was not used up"
+        }
+      ],
+      "recipes": [],
+      "trace": {
+        "text": "reconciliation.voucher-check",
+        "paths": [
+          "features/reconciliation/checks"
+        ]
+      }
+    },
+    {
+      "id": "reconciliation.switched-off",
+      "title": "Switched off",
+      "promises": [
+        {
+          "id": "reconciliation.switched-off.p1",
+          "says": "Nightly reconciliation is on for a new group and its outlets; an owner turns it off for the group or for one outlet, and an outlet may override the group either way; no run or alert follows for the days that end while it is off; a gap or loss in those days is never looked for; a day already checked still clears its alert; only an owner can change it"
+        }
+      ],
+      "recipes": [],
+      "trace": {
+        "text": "reconciliation.switched-off",
+        "paths": [
+          "features/reconciliation/checks"
+        ]
+      }
+    },
+    {
+      "id": "reconciliation.gap-repaired",
+      "title": "Gap repaired",
+      "promises": [
+        {
+          "id": "reconciliation.gap-repaired.p1",
+          "says": "A kiosk whose day is missing at the KDS and in the cloud is reported with the exact gaps; the manager is alerted; the kiosk re-sends from its store; the next run matches and the alert clears"
+        }
+      ],
+      "recipes": [],
+      "trace": {
+        "text": "reconciliation.gap-repaired",
+        "paths": [
+          "features/reconciliation/checks"
+        ]
+      }
+    },
+    {
+      "id": "reconciliation.device-lost",
+      "title": "Device lost",
+      "promises": [
+        {
+          "id": "reconciliation.device-lost.p1",
+          "says": "A gap the kiosk can no longer re-send stays open until a named manager closes it with a reason"
+        }
+      ],
+      "recipes": [],
+      "trace": {
+        "text": "reconciliation.device-lost",
+        "paths": [
+          "features/reconciliation/checks"
+        ]
+      }
+    },
+    {
+      "id": "reconciliation.points-matched",
+      "title": "Points matched",
+      "promises": [
+        {
+          "id": "reconciliation.points-matched.p1",
+          "says": "After an outlet's day is reconciled, every member's points and cashback on that day's bills are recomputed from the bills and recorded as matched, with the run's time and cost"
+        }
+      ],
+      "recipes": [],
+      "trace": {
+        "text": "reconciliation.points-matched",
+        "paths": [
+          "features/reconciliation/checks"
+        ]
+      }
+    },
+    {
+      "id": "reconciliation.points-gap-repaired",
+      "title": "Points gap repaired",
+      "promises": [
+        {
+          "id": "reconciliation.points-gap-repaired.p1",
+          "says": "A bill CRM never applied is found, CRM is asked to apply it, and the next run matches; the alert clears"
+        }
+      ],
+      "recipes": [],
+      "trace": {
+        "text": "reconciliation.points-gap-repaired",
+        "paths": [
+          "features/reconciliation/checks"
+        ]
+      }
+    },
+    {
+      "id": "reconciliation.points-correction",
+      "title": "Points correction",
+      "promises": [
+        {
+          "id": "reconciliation.points-correction.p1",
+          "says": "A bill that earned the wrong points is shown to a manager with the correction in points and RM; the manager approves it; the next run matches"
+        }
+      ],
+      "recipes": [],
+      "trace": {
+        "text": "reconciliation.points-correction",
+        "paths": [
+          "features/reconciliation/checks"
+        ]
+      }
+    },
+    {
+      "id": "reconciliation.points-check-off",
+      "title": "Points check off",
+      "promises": [
+        {
+          "id": "reconciliation.points-check-off.p1",
+          "says": "The group owner turns the points check off with a reason; no run happens and none costs; turned on again, it checks from the next day"
+        }
+      ],
+      "recipes": [],
+      "trace": {
+        "text": "reconciliation.points-check-off",
+        "paths": [
+          "features/reconciliation/checks"
+        ]
+      }
+    },
+    {
+      "id": "reconciliation.settlement-file-imported",
+      "title": "Settlement file imported",
+      "promises": [
+        {
+          "id": "reconciliation.settlement-file-imported.p1",
+          "says": "Each business day's acquirer settlement file reaches the cloud, by fetch or by an owner's upload, is kept as received and read into one row per transaction; a file missing by its expected time (setting, default 12:00 the next day) alerts the owner and the outlet manager, a file read twice adds nothing; only the settlement part of `reconciliation.nightly-matched` waits on it, and the station, cloud and KDS checks and the daily accounts post never wait on it"
+        }
+      ],
+      "recipes": [],
+      "trace": {
+        "text": "reconciliation.settlement-file-imported",
+        "paths": [
+          "features/reconciliation/checks"
+        ]
+      }
+    },
+    {
+      "id": "reconciliation.payout-matched",
+      "title": "Payout matched",
+      "promises": [
+        {
+          "id": "reconciliation.payout-matched.p1",
+          "says": "Each bank deposit from the acquirer is matched to its settlement days net of fees, and a deposit short or late alerts the owner"
+        }
+      ],
+      "recipes": [],
+      "trace": {
+        "text": "reconciliation.payout-matched",
+        "paths": [
+          "features/reconciliation/checks"
+        ]
+      },
+      "proposed": true
+    }
+  ]
+}

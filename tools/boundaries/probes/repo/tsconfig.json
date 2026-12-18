@@ -1,0 +1,6 @@
+{
+  // Type information for the probes' type-aware ESLint rules. No build reads it.
+  "extends": "../../../../tsconfig.base.json",
+  "compilerOptions": { "composite": false, "declaration": false, "declarationMap": false, "emitDeclarationOnly": false, "noEmit": true, "lib": ["ES2024", "DOM"], "types": [], "jsx": "react-jsx" },
+  "include": ["**/*.ts", "**/*.tsx"]
+}

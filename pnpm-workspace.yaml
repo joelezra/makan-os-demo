@@ -1,0 +1,73 @@
+# One workspace, the layout of the stack proposal section 6.
+# Week 1 builds: contracts, domain, emulators, cloud, command-center, cli, tools/*.
+# Slots named, not built: packages/station, packages/hardware-android, packages/support,
+# packages/plugins, packages/manager, packages/cashier (see packages/SLOTS.md).
+packages:
+  - packages/*
+  - tools/*
+  # ONE package for every feature folder (features/package.json), not features/*:
+  # a feature is a source folder its shells compile, with no package of its own.
+  # The same for seams (seams/package.json).
+  - features
+  - seams
+
+# pnpm catalog pins one version of each shared dependency across packages,
+# so no two packages disagree on zod or vitest.
+catalog:
+  zod: ^4.6.7
+  "@noble/hashes": ^2
+  libphonenumber-js: ^1.12
+  hono: ^4.8
+  "@hono/node-server": ^2.1.5
+  "@hono/zod-validator": ^0.7
+  "@electric-sql/pglite": ^0.3
+  postgres: ^3.4
+  commander: ^14
+  ts-morph: ^26
+  react: ^19
+  react-dom: ^19
+  "@playwright/test": 1.64.1
+  vitest: ^5.0.5
+  # A DOM for the station kiosk's rendered tests (vitest, react-native-web).
+  happy-dom: ^21
+  typescript: ^5.9
+  # The sign-up link's QR code (crm pages) and its decoder in the browser tests; exact pins.
+  uqr: 0.1.3
+  jsqr: 1.4.0
+  fflate: 0.8.3
+  # The command center's kit (packages/command-center/src/kit): Radix primitives,
+  # Tailwind utilities themed by the MIX tokens, cva variant tables.
+  radix-ui: ^1.4
+  tailwindcss: ^4.1
+  "@tailwindcss/vite": ^4.1
+  class-variance-authority: ^0.7
+  # The kit's icons, drawn inside kit components only (features name an icon, never import one).
+  "@phosphor-icons/react": 2.1.10
+  # MIX faces, self-hosted (the kiosk and the cashier work offline; no third-party request).
+  "@fontsource-variable/inter": 5.3.2
+  "@fontsource-variable/noto-sans-sc": ^5
+  # The brand wordmark's face (the brand chip only).
+  "@fontsource/baloo-2": 5.3.0
+  # The media store seam's Google Cloud Storage adapter (seams/media-store/adapters/gcs.ts): uploads and V4 signed URLs.
+  "@google-cloud/storage": ^8.4
+  # The kit's page capture (command-center kit/capture.ts, the feedback toolkit's snip): DOM to PNG in the browser.
+  modern-screenshot: 4.7.0
+  # The members list's Excel export (the kit's saveXlsx), in the browser; exact pin.
+  write-excel-file: 4.1.1
+  # The kit's page reads (useShown, kit/shown.ts): cache, rereads, focus and interval refetch, inside the kit only (D-083); exact pin.
+  "@tanstack/react-query": 5.108.4
+
+# The dependencies whose install scripts may run: esbuild (under vitest), and
+# embedded-postgres's server binaries, which link their libraries on install
+# (the throwaway Postgres of `pnpm test:pg`, tools/gate).
+onlyBuiltDependencies:
+  - esbuild
+  - "@embedded-postgres/darwin-arm64"
+  - "@embedded-postgres/darwin-x64"
+  - "@embedded-postgres/linux-arm64"
+  - "@embedded-postgres/linux-x64"
+
+# postgres.js fixes not released upstream (porsager/postgres#1208, #1248): a connection that
+# drops mid-transaction neither crashes the process nor lets half the transaction commit.
+patchedDependencies:
+  postgres@3.4.9: patches/postgres@3.4.9.patch

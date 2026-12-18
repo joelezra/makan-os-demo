@@ -1,0 +1,17 @@
+{
+  // The browser app. Vite bundles it (vite.config.ts); tsc only checks it and
+  // emits the declarations project references need, outside dist/ (Vite's).
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "rootDir": "../..",
+    "outDir": ".tsbuild/app",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "lib": ["ES2024", "DOM", "DOM.Iterable"],
+    "jsx": "react-jsx",
+    "types": []
+  },
+  "include": ["src", "../../features/*/ui"],
+  // Types only: the wire outcome (cloud) and the declared refusals (domain).
+  "references": [{ "path": "../cloud" }, { "path": "../domain" }]
+}

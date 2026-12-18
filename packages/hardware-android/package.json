@@ -1,0 +1,15 @@
+{
+  "name": "@makan/hardware-android",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "The station's Kotlin hardware modules (Expo modules, autolinked into the station's Android build). Reached only through a seam's device adapter (R27).",
+  "main": "src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./app.plugin.cjs": "./app.plugin.cjs"
+  },
+  "devDependencies": {
+    "expo": "58.0.23"
+  }
+}

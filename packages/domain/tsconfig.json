@@ -1,0 +1,10 @@
+{
+  // The domain shell: compiles src, every feature's domain surface and every
+  // seam's port with the pure profile (no types, ES2024). tools/features/layout.json
+  // names this project for them; `pnpm features check` (F03) holds it to that.
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": { "rootDir": "../..", "outDir": "dist", "types": [] },
+  "include": ["src", "../../features/*/domain", "../../seams/*/port"],
+  "exclude": ["src/**/tests", "../../features/*/domain/tests", "../../seams/*/port/tests"],
+  "references": [{ "path": "../contracts" }]
+}

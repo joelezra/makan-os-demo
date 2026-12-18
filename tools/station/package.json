@@ -1,0 +1,11 @@
+{
+  "name": "@makan/station-emulator",
+  "version": "0.0.0",
+  "type": "module",
+  "private": true,
+  "description": "`pnpm station up|down|status|screenshot|walk`: the system on this Mac with a POS station on an Android emulator, the command center in its Chrome through 10.0.2.2.",
+  "devDependencies": {
+    "vitest": "catalog:",
+    "ws": "8.22.1"
+  }
+}

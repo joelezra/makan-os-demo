@@ -1,0 +1,16 @@
+{
+  "name": "@makan/removal",
+  "version": "0.0.0",
+  "type": "module",
+  "private": true,
+  "description": "`pnpm remove-members list|remove`: the one-off removal of members before launch (crm's memberRemoval plan, the store's purge), straight on the database.",
+  "exports": { ".": "./src/removal.ts" },
+  "dependencies": {
+    "@makan/cloud": "workspace:*",
+    "@makan/contracts": "workspace:*",
+    "@makan/domain": "workspace:*",
+    "@noble/hashes": "catalog:",
+    "zod": "catalog:"
+  },
+  "devDependencies": { "vitest": "catalog:" }
+}

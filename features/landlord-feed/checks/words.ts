@@ -1,0 +1,63 @@
+import { defineWords } from '@makan/cli/kit';
+import { feature } from '../domain/index.ts';
+import { routes } from '../domain/values.ts';
+
+export const words = defineWords(feature, routes, {
+  title: "Landlord sales feed",
+  commands: {
+    'set landlord': "sets a mall's terms: how its sales are reported, which payment goes in which column, and what counts as gross turnover",
+    'set landlord sales feed': "gives an outlet the machine id its mall issued, and the first day it reports",
+    'end landlord sales feed': "stops reporting an outlet's sales to its mall after a last day",
+  },
+  events: {
+    'landlord set': "The mall's terms were set",
+    'landlord sales feed set': 'The outlet reports its sales to the mall',
+    'landlord sales feed ended': 'The outlet stopped reporting its sales to the mall',
+  },
+  projections: {
+    landlords: { says: 'looks at the malls the group reports to', one: 'mall', many: 'malls' },
+    'landlord-sales-feeds': "looks at which outlets report to which mall, and under which machine id",
+    'landlord-days': { says: "looks at each outlet's days by hour, as the mall sees them", one: 'day', many: 'days' },
+  },
+  fields: {
+    name: "The mall's name",
+    protocol: "The mall's system",
+    'tenderCodes.cards.visa': 'Column for Visa',
+    'tenderCodes.cards.mastercard': 'Column for Mastercard',
+    'tenderCodes.cards.amex': 'Column for Amex',
+    'tenderCodes.cards.diners': 'Column for Diners',
+    'tenderCodes.cards.mydebit': 'Column for MyDebit',
+    'tenderCodes.cards.jcb': 'Column for JCB',
+    'tenderCodes.cards.unionpay': 'Column for UnionPay',
+    'tenderCodes.cards.unknown': 'Column for a card the terminal did not name',
+    'tenderCodes.wallets.walletName': 'E-wallet, as the terminal names it',
+    'tenderCodes.wallets.code': 'Column for that e-wallet',
+    'tenderCodes.anyOtherWallet': 'Column for any other e-wallet',
+    'tenderCodes.cashback': 'Column for cashback',
+    'grossTurnover.from': 'Gross turnover starts from',
+    'grossTurnover.serviceCharge': 'Service charge in gross turnover',
+    'grossTurnover.rounding': 'Cash rounding in gross turnover',
+    'grossTurnover.refunds': 'Refunds off gross turnover',
+    'machines.kind': 'One machine id for',
+    'machines.machineId': 'Machine id the mall gave',
+  },
+  values: {
+    tangent: 'Tangent (TRX)',
+    'net sales': 'net sales (after discounts, before SST)',
+    'total sales': 'total sales (after SST)',
+    collected: 'what was collected',
+    in: 'counts',
+    out: 'does not count',
+    deduct: 'come off',
+    keep: 'stay in',
+    outlet: 'the whole outlet',
+    'per station': 'each station',
+    cash: 'cash',
+    tng: "Touch 'n Go",
+    visa: 'Visa',
+    mastercard: 'Mastercard',
+    amex: 'Amex',
+    voucher: 'voucher',
+    othersamount: 'others',
+  },
+});

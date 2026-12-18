@@ -1,0 +1,7 @@
+{
+  // The station's tests (vitest, Node): the runtime, the kit's pure parts, and each surface's tests/.
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": { "rootDir": "../..", "outDir": ".tsbuild/test", "module": "ESNext", "moduleResolution": "Bundler", "lib": ["ES2024", "DOM"], "jsx": "react-jsx", "types": ["node"] },
+  "include": ["src/**/tests", "../../features/*/station/tests", "../../seams/*/device/tests"],
+  "references": [{ "path": "." }, { "path": "../contracts" }, { "path": "../domain" }, { "path": "../emulators" }, { "path": "../domain/tsconfig.test.json" }]
+}

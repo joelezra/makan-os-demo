@@ -1,0 +1,26 @@
+{
+  "name": "@makan/seams",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "The resolution root of seams/*: a seam is a capability (one-time code, later printer, scale, acquirer) with a port (the declaration, pure), an emulator and real adapters, each part compiled by one shell (tools/features/layout.json). No exports: the domain reaches a port by its entry, packages/emulators and packages/cloud reach the other parts through their generated src/seams.gen.ts, so no shell depends on this package. `imports` picks a device adapter's native library by platform: Metro on Android and iOS resolves the react-native condition (expo's metro config) and loads expo-sqlite and expo-secure-store; Node (the CLI), vitest and Metro on the web resolve default, a stand-in that says the adapter runs on the kiosk only and loads neither.",
+  "imports": {
+    "#_template/native": { "react-native": "./_template/device/native.ts", "default": "./_template/device/native.web.ts" },
+    "#station-event-store/sqlite": { "react-native": "./station-event-store/device/expo.ts", "default": "./station-event-store/device/expo.web.ts" },
+    "#station-login/keystore": { "react-native": "./station-login/device/keystore.ts", "default": "./station-login/device/keystore.web.ts" }
+  },
+  "dependencies": {
+    "@google-cloud/storage": "catalog:",
+    "@makan/contracts": "workspace:*",
+    "@makan/hardware-android": "workspace:*",
+    "@noble/hashes": "catalog:",
+    "expo-file-system": "~58.0.13",
+    "expo-secure-store": "~58.0.3",
+    "expo-sqlite": "~58.0.18",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "expo": "58.0.23",
+    "vitest": "catalog:"
+  }
+}

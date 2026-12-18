@@ -1,0 +1,537 @@
+{
+  "contract": 1,
+  "feature": "token-pool",
+  "title": "Buzzers and clips",
+  "about": "Each outlet's token pool: the buzzers and clips its kiosks accept. A manager makes them by how many, each with the lowest free number and a fresh QR code, deletes one, and prints their stickers.",
+  "journeys": [
+    {
+      "id": "token-pool.make-tokens",
+      "title": "Make tokens",
+      "promises": [
+        {
+          "id": "token-pool.make-tokens.p1",
+          "says": "A manager makes buzzers or clips for an outlet by how many: each takes the lowest free number of its kind there, the gaps a delete left first, nothing passes 999, and each gets a fresh code in its QR, never one a token had before; a cashier is refused"
+        }
+      ],
+      "recipes": [
+        {
+          "name": "an owner makes clips and buzzers for an outlet: each takes the lowest free number and a fresh code, nothing passes 999; the outlet's own manager makes clips too",
+          "about": "KM Test gets 3 clips: clips 1 to 3, each with its own code. Clip 2 is deleted, then 2 more are made: they are clip 2 again, with a new code, and clip 4. 201 buzzers at once is refused \"too many at once\". 900 buzzers go in as five runs (200, 200, 200, 200, 100); 150 more would pass 999: refused \"not enough numbers\" with 99 still free. KM Test's outlet manager makes a clip at their own outlet: clip 5.",
+          "steps": [
+            {
+              "who": "The manager",
+              "does": "adds a brand",
+              "records": [
+                "A brand was added"
+              ],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "adds an outlet, in the group's country or another",
+              "records": [
+                "An outlet was added"
+              ],
+              "promises": [
+                "An outlet was added"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "sets up a device at an outlet, or a stock phone at a stock location: a manager scans the device's QR onto a station, or a counter or voucher station signs in",
+              "records": [
+                "The device was set up at the outlet or stock location"
+              ],
+              "promises": [
+                "The device was set up at the outlet or stock location"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "sets up a device at an outlet, or a stock phone at a stock location: a manager scans the device's QR onto a station, or a counter or voucher station signs in",
+              "records": [
+                "The device was set up at the outlet or stock location"
+              ],
+              "promises": [
+                "The device was set up at the outlet or stock location"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "sets up a device at an outlet, or a stock phone at a stock location: a manager scans the device's QR onto a station, or a counter or voucher station signs in",
+              "records": [
+                "The device was set up at the outlet or stock location"
+              ],
+              "promises": [
+                "The device was set up at the outlet or stock location"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "sets up a device at an outlet, or a stock phone at a stock location: a manager scans the device's QR onto a station, or a counter or voucher station signs in",
+              "records": [
+                "The device was set up at the outlet or stock location"
+              ],
+              "promises": [
+                "The device was set up at the outlet or stock location"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "makes buzzers or clips for an outlet",
+              "records": [
+                "Buzzers or clips were made"
+              ],
+              "promises": [
+                "Buzzers or clips were made"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "looks at each outlet's buzzers and clips",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "deletes a buzzer or clip",
+              "records": [
+                "A buzzer or clip was deleted"
+              ],
+              "promises": [
+                "A buzzer or clip was deleted"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "makes buzzers or clips for an outlet",
+              "records": [
+                "Buzzers or clips were made"
+              ],
+              "promises": [
+                "Buzzers or clips were made"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "looks at each outlet's buzzers and clips",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "looks at each outlet's buzzers and clips",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "makes buzzers or clips for an outlet",
+              "records": [],
+              "promises": [
+                "Refused: too many at once"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "makes buzzers or clips for an outlet",
+              "records": [
+                "Buzzers or clips were made"
+              ],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "makes buzzers or clips for an outlet",
+              "records": [
+                "Buzzers or clips were made"
+              ],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "makes buzzers or clips for an outlet",
+              "records": [
+                "Buzzers or clips were made"
+              ],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "makes buzzers or clips for an outlet",
+              "records": [
+                "Buzzers or clips were made"
+              ],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "makes buzzers or clips for an outlet",
+              "records": [
+                "Buzzers or clips were made"
+              ],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "makes buzzers or clips for an outlet",
+              "records": [],
+              "promises": [
+                "Refused: not enough numbers"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "adds a staff account, as an owner, an operations manager, an outlet manager or a warehouse manager",
+              "records": [
+                "A staff account was added"
+              ],
+              "promises": [
+                "A staff account was added"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "makes buzzers or clips for an outlet",
+              "records": [
+                "Buzzers or clips were made"
+              ],
+              "promises": [
+                "Buzzers or clips were made"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "looks at each outlet's buzzers and clips",
+              "records": [],
+              "promises": []
+            }
+          ],
+          "setup": 1,
+          "inputs": [],
+          "diagram": "sequenceDiagram\n  actor A1 as The manager\n  participant S2 as Makan OS\n  rect rgba(0, 0, 0, 0.05)\n  A1->>S2: sets things up, 1 step\n  end\n  A1->>S2: adds an outlet, in the group's country or another\n  Note over S2: An outlet was added\n  A1->>S2: sets up a device at an outlet, or a stock phone at a stock location: a manager scans the device's QR onto a station, or a counter or voucher station signs in\n  Note over S2: The device was set up at the outlet or stock location\n  A1->>S2: sets up a device at an outlet, or a stock phone at a stock location: a manager scans the device's QR onto a station, or a counter or voucher station signs in\n  Note over S2: The device was set up at the outlet or stock location\n  A1->>S2: sets up a device at an outlet, or a stock phone at a stock location: a manager scans the device's QR onto a station, or a counter or voucher station signs in\n  Note over S2: The device was set up at the outlet or stock location\n  A1->>S2: sets up a device at an outlet, or a stock phone at a stock location: a manager scans the device's QR onto a station, or a counter or voucher station signs in\n  Note over S2: The device was set up at the outlet or stock location\n  A1->>S2: makes buzzers or clips for an outlet\n  Note over S2: Buzzers or clips were made\n  A1->>S2: looks at each outlet's buzzers and clips\n  A1->>S2: deletes a buzzer or clip\n  Note over S2: A buzzer or clip was deleted\n  A1->>S2: makes buzzers or clips for an outlet\n  Note over S2: Buzzers or clips were made\n  A1->>S2: looks at each outlet's buzzers and clips\n  A1->>S2: looks at each outlet's buzzers and clips\n  A1->>S2: makes buzzers or clips for an outlet\n  A1->>S2: makes buzzers or clips for an outlet\n  Note over S2: Buzzers or clips were made\n  A1->>S2: makes buzzers or clips for an outlet\n  Note over S2: Buzzers or clips were made\n  A1->>S2: makes buzzers or clips for an outlet\n  Note over S2: Buzzers or clips were made\n  A1->>S2: makes buzzers or clips for an outlet\n  Note over S2: Buzzers or clips were made\n  A1->>S2: makes buzzers or clips for an outlet\n  Note over S2: Buzzers or clips were made\n  A1->>S2: makes buzzers or clips for an outlet\n  A1->>S2: adds a staff account, as an owner, an operations manager, an outlet manager or a warehouse manager\n  Note over S2: A staff account was added\n  A1->>S2: makes buzzers or clips for an outlet\n  Note over S2: Buzzers or clips were made\n  A1->>S2: looks at each outlet's buzzers and clips"
+        }
+      ],
+      "trace": {
+        "text": "token-pool.make-tokens",
+        "paths": [
+          "features/token-pool/checks"
+        ]
+      }
+    },
+    {
+      "id": "token-pool.delete",
+      "title": "Delete",
+      "promises": [
+        {
+          "id": "token-pool.delete.p1",
+          "says": "A manager deletes a buzzer or clip, recorded with who and when: it is gone, its number is free for the next one made, and the kiosk refuses its old sticker, also after the number is made again; deleting one that is not there is refused in plain words"
+        }
+      ],
+      "recipes": [
+        {
+          "name": "an owner deletes a lost clip: it is gone and its number is free, and the clip made next under that number has a new code",
+          "about": "KM Test has clips 1 to 5. Clip 3 is lost: deleted at 10:00, by the owner. It is no longer listed, and deleting it again, or clip 6 that was never made, is refused \"no such token\". A new clip takes number 3 with a new code, so the lost clip's sticker matches no clip of the outlet.",
+          "steps": [
+            {
+              "who": "The manager",
+              "does": "adds a brand",
+              "records": [
+                "A brand was added"
+              ],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "adds an outlet, in the group's country or another",
+              "records": [
+                "An outlet was added"
+              ],
+              "promises": [
+                "An outlet was added"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "sets up a device at an outlet, or a stock phone at a stock location: a manager scans the device's QR onto a station, or a counter or voucher station signs in",
+              "records": [
+                "The device was set up at the outlet or stock location"
+              ],
+              "promises": [
+                "The device was set up at the outlet or stock location"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "sets up a device at an outlet, or a stock phone at a stock location: a manager scans the device's QR onto a station, or a counter or voucher station signs in",
+              "records": [
+                "The device was set up at the outlet or stock location"
+              ],
+              "promises": [
+                "The device was set up at the outlet or stock location"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "sets up a device at an outlet, or a stock phone at a stock location: a manager scans the device's QR onto a station, or a counter or voucher station signs in",
+              "records": [
+                "The device was set up at the outlet or stock location"
+              ],
+              "promises": [
+                "The device was set up at the outlet or stock location"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "sets up a device at an outlet, or a stock phone at a stock location: a manager scans the device's QR onto a station, or a counter or voucher station signs in",
+              "records": [
+                "The device was set up at the outlet or stock location"
+              ],
+              "promises": [
+                "The device was set up at the outlet or stock location"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "makes buzzers or clips for an outlet",
+              "records": [
+                "Buzzers or clips were made"
+              ],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "deletes a buzzer or clip",
+              "records": [
+                "A buzzer or clip was deleted"
+              ],
+              "promises": [
+                "A buzzer or clip was deleted"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "looks at each outlet's buzzers and clips",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "deletes a buzzer or clip",
+              "records": [],
+              "promises": [
+                "Refused: no such token"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "deletes a buzzer or clip",
+              "records": [],
+              "promises": [
+                "Refused: no such token"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "makes buzzers or clips for an outlet",
+              "records": [
+                "Buzzers or clips were made"
+              ],
+              "promises": [
+                "Buzzers or clips were made"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "looks at each outlet's buzzers and clips",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "looks at each outlet's buzzers and clips",
+              "records": [],
+              "promises": []
+            }
+          ],
+          "setup": 1,
+          "inputs": [],
+          "diagram": "sequenceDiagram\n  actor A1 as The manager\n  participant S2 as Makan OS\n  rect rgba(0, 0, 0, 0.05)\n  A1->>S2: sets things up, 1 step\n  end\n  A1->>S2: adds an outlet, in the group's country or another\n  Note over S2: An outlet was added\n  A1->>S2: sets up a device at an outlet, or a stock phone at a stock location: a manager scans the device's QR onto a station, or a counter or voucher station signs in\n  Note over S2: The device was set up at the outlet or stock location\n  A1->>S2: sets up a device at an outlet, or a stock phone at a stock location: a manager scans the device's QR onto a station, or a counter or voucher station signs in\n  Note over S2: The device was set up at the outlet or stock location\n  A1->>S2: sets up a device at an outlet, or a stock phone at a stock location: a manager scans the device's QR onto a station, or a counter or voucher station signs in\n  Note over S2: The device was set up at the outlet or stock location\n  A1->>S2: sets up a device at an outlet, or a stock phone at a stock location: a manager scans the device's QR onto a station, or a counter or voucher station signs in\n  Note over S2: The device was set up at the outlet or stock location\n  A1->>S2: makes buzzers or clips for an outlet\n  Note over S2: Buzzers or clips were made\n  A1->>S2: deletes a buzzer or clip\n  Note over S2: A buzzer or clip was deleted\n  A1->>S2: looks at each outlet's buzzers and clips\n  A1->>S2: deletes a buzzer or clip\n  A1->>S2: deletes a buzzer or clip\n  A1->>S2: makes buzzers or clips for an outlet\n  Note over S2: Buzzers or clips were made\n  A1->>S2: looks at each outlet's buzzers and clips\n  A1->>S2: looks at each outlet's buzzers and clips"
+        }
+      ],
+      "trace": {
+        "text": "token-pool.delete",
+        "paths": [
+          "features/token-pool/checks"
+        ]
+      }
+    },
+    {
+      "id": "token-pool.print-stickers",
+      "title": "Print stickers",
+      "promises": [
+        {
+          "id": "token-pool.print-stickers.p1",
+          "says": "A manager prints the stickers of the outlet's buzzers or clips, or a range of them, as an A4 sheet at the size picked and as PNG files; a deleted one is never printed"
+        }
+      ],
+      "recipes": [
+        {
+          "name": "an owner prints buzzers 1 to 3 with buzzer 2 deleted: the print names buzzers 1 and 3 by the codes the pool holds and never buzzer 2; the outlet's own manager prints buzzer 3 again as a PNG",
+          "about": "KM Test makes 3 buzzers; buzzer 2 is lost and deleted. The owner prints buzzers 1 to 3 on an A4 sheet at 40 mm: the print keeps the run asked, 1-3, and names two stickers drawn, buzzer 1 and buzzer 3, each with the code the pool holds for it, in number order, so buzzer 2 is skipped and its old code is never printed. Printing buzzer 2 alone is refused \"nothing to print\". KM Test's outlet manager prints buzzer 3 again, a replacement sticker, as a PNG at 25 mm: the print names buzzer 3's code and the manager is its actor.",
+          "steps": [
+            {
+              "who": "The manager",
+              "does": "adds a brand",
+              "records": [
+                "A brand was added"
+              ],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "adds an outlet, in the group's country or another",
+              "records": [
+                "An outlet was added"
+              ],
+              "promises": [
+                "An outlet was added"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "sets up a device at an outlet, or a stock phone at a stock location: a manager scans the device's QR onto a station, or a counter or voucher station signs in",
+              "records": [
+                "The device was set up at the outlet or stock location"
+              ],
+              "promises": [
+                "The device was set up at the outlet or stock location"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "sets up a device at an outlet, or a stock phone at a stock location: a manager scans the device's QR onto a station, or a counter or voucher station signs in",
+              "records": [
+                "The device was set up at the outlet or stock location"
+              ],
+              "promises": [
+                "The device was set up at the outlet or stock location"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "sets up a device at an outlet, or a stock phone at a stock location: a manager scans the device's QR onto a station, or a counter or voucher station signs in",
+              "records": [
+                "The device was set up at the outlet or stock location"
+              ],
+              "promises": [
+                "The device was set up at the outlet or stock location"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "sets up a device at an outlet, or a stock phone at a stock location: a manager scans the device's QR onto a station, or a counter or voucher station signs in",
+              "records": [
+                "The device was set up at the outlet or stock location"
+              ],
+              "promises": [
+                "The device was set up at the outlet or stock location"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "makes buzzers or clips for an outlet",
+              "records": [
+                "Buzzers or clips were made"
+              ],
+              "promises": [
+                "Buzzers or clips were made"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "deletes a buzzer or clip",
+              "records": [
+                "A buzzer or clip was deleted"
+              ],
+              "promises": [
+                "A buzzer or clip was deleted"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "makes the stickers of buzzers or clips ready to print",
+              "records": [
+                "Stickers of buzzers or clips were made ready to print"
+              ],
+              "promises": [
+                "Stickers of buzzers or clips were made ready to print"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "looks at each outlet's buzzers and clips",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "looks at which stickers were asked for and made ready to print, by whom and when",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "makes the stickers of buzzers or clips ready to print",
+              "records": [],
+              "promises": [
+                "Refused: nothing to print"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "adds a staff account, as an owner, an operations manager, an outlet manager or a warehouse manager",
+              "records": [
+                "A staff account was added"
+              ],
+              "promises": [
+                "A staff account was added"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "makes the stickers of buzzers or clips ready to print",
+              "records": [
+                "Stickers of buzzers or clips were made ready to print"
+              ],
+              "promises": [
+                "Stickers of buzzers or clips were made ready to print"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "looks at each outlet's buzzers and clips",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "looks at which stickers were asked for and made ready to print, by whom and when",
+              "records": [],
+              "promises": []
+            }
+          ],
+          "setup": 1,
+          "inputs": [],
+          "diagram": "sequenceDiagram\n  actor A1 as The manager\n  participant S2 as Makan OS\n  rect rgba(0, 0, 0, 0.05)\n  A1->>S2: sets things up, 1 step\n  end\n  A1->>S2: adds an outlet, in the group's country or another\n  Note over S2: An outlet was added\n  A1->>S2: sets up a device at an outlet, or a stock phone at a stock location: a manager scans the device's QR onto a station, or a counter or voucher station signs in\n  Note over S2: The device was set up at the outlet or stock location\n  A1->>S2: sets up a device at an outlet, or a stock phone at a stock location: a manager scans the device's QR onto a station, or a counter or voucher station signs in\n  Note over S2: The device was set up at the outlet or stock location\n  A1->>S2: sets up a device at an outlet, or a stock phone at a stock location: a manager scans the device's QR onto a station, or a counter or voucher station signs in\n  Note over S2: The device was set up at the outlet or stock location\n  A1->>S2: sets up a device at an outlet, or a stock phone at a stock location: a manager scans the device's QR onto a station, or a counter or voucher station signs in\n  Note over S2: The device was set up at the outlet or stock location\n  A1->>S2: makes buzzers or clips for an outlet\n  Note over S2: Buzzers or clips were made\n  A1->>S2: deletes a buzzer or clip\n  Note over S2: A buzzer or clip was deleted\n  A1->>S2: makes the stickers of buzzers or clips ready to print\n  Note over S2: Stickers of buzzers or clips were made ready to print\n  A1->>S2: looks at each outlet's buzzers and clips\n  A1->>S2: looks at which stickers were asked for and made ready to print, by whom and when\n  A1->>S2: makes the stickers of buzzers or clips ready to print\n  A1->>S2: adds a staff account, as an owner, an operations manager, an outlet manager or a warehouse manager\n  Note over S2: A staff account was added\n  A1->>S2: makes the stickers of buzzers or clips ready to print\n  Note over S2: Stickers of buzzers or clips were made ready to print\n  A1->>S2: looks at each outlet's buzzers and clips\n  A1->>S2: looks at which stickers were asked for and made ready to print, by whom and when"
+        }
+      ],
+      "trace": {
+        "text": "token-pool.print-stickers",
+        "paths": [
+          "features/token-pool/checks"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,976 @@
+/*
+ * The floating glass layer (glass.tsx, glass-sheet.tsx): Liquid Glass on the
+ * floating functional layer only (a pill, its panel, toolbars, a sheet's bar,
+ * hints), solid surfaces for the content inside it (a picture, a form, a
+ * list). A glass surface is a tinted translucent fill with a backdrop blur and
+ * saturation, a bright inner rim where light catches its edge, a hairline
+ * outer edge and a soft depth shadow. The tint is dense enough that ink stays
+ * above 4.5:1 over the brightest and the reddest grounds (the brand red, the
+ * cream ground, white). Corners are concentric: an inner control's radius is
+ * its container's minus the gap.
+ *
+ * Light over the cream and white command center; dark over a dark ground
+ * (useFrame sets data-ground on <html>), where the page itself is dark.
+ *
+ * Motion runs on transform, opacity and clip-path only. Reduced motion keeps
+ * the fades and drops the springs; reduced transparency, or a browser with
+ * no backdrop-filter, gets a frosted solid surface instead of glass.
+ */
+/* The kit's layer order (kit.css), stated again: this file can load before kit.css, and the first statement fixes the order. */
+@layer theme, base, legacy, components, utilities;
+
+@layer components {
+  .gl-layer {
+    --gl-fill: rgb(250 250 252 / 0.7);
+    --gl-fill-strong: rgb(255 255 255 / 0.86);
+    --gl-ink: #16171b;
+    --gl-ink-2: #3b3d45;
+    --gl-muted: #55565e;
+    --gl-rim: inset 0 1px 0 0 rgb(255 255 255 / 0.9), inset 0 -1px 0 0 rgb(255 255 255 / 0.25), inset 0 0 0 1px rgb(255 255 255 / 0.4);
+    --gl-edge: 0 0 0 1px rgb(17 20 28 / 0.14);
+    --gl-depth: 0 2px 6px rgb(17 20 28 / 0.1), 0 12px 32px rgb(17 20 28 / 0.22), 0 28px 64px rgb(17 20 28 / 0.12);
+    --gl-blur: blur(22px) saturate(170%);
+    --gl-hover: rgb(17 20 28 / 0.07);
+    --gl-press: rgb(17 20 28 / 0.12);
+    --gl-solid: #ffffff;
+    --gl-solid-2: #f4f1ed;
+    --gl-line: #e4e0da;
+    --gl-brand: #d7000f;
+    --gl-brand-press: #a3000b;
+    --gl-on-brand: #ffffff;
+    --gl-focus: var(--brand, #d7000f);
+    --gl-r-pill: 999px;
+    --gl-r-panel: 24px;
+    --gl-gap: 6px;
+    --gl-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    font-family: var(--font, system-ui, sans-serif);
+    color: var(--gl-ink);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Dark follows the page's own ground (a wall screen's), not the system's: the command center is light. */
+  :root[data-ground='dark'] .gl-layer {
+      --gl-fill: rgb(30 33 41 / 0.72);
+      --gl-fill-strong: rgb(30 33 41 / 0.86);
+      --gl-ink: #f4f5f8;
+      --gl-ink-2: #d5d9e2;
+      --gl-muted: #b4bac7;
+      --gl-rim: inset 0 1px 0 0 rgb(255 255 255 / 0.22), inset 0 0 0 1px rgb(255 255 255 / 0.1);
+      --gl-edge: 0 0 0 0.5px rgb(0 0 0 / 0.5);
+      --gl-depth: 0 1px 2px rgb(0 0 0 / 0.3), 0 10px 28px rgb(0 0 0 / 0.38);
+      --gl-hover: rgb(255 255 255 / 0.1);
+      --gl-press: rgb(255 255 255 / 0.16);
+      --gl-solid: #181c24;
+      --gl-solid-2: #222733;
+      --gl-line: #2f3542;
+      --gl-brand: #ff6b5e;
+      --gl-brand-press: #ff8a80;
+      --gl-on-brand: #11141c;
+      --gl-focus: #8ab4ff;
+    }
+
+  .gl-glass {
+    background: var(--gl-fill);
+    -webkit-backdrop-filter: var(--gl-blur);
+    backdrop-filter: var(--gl-blur);
+    box-shadow: var(--gl-rim), var(--gl-edge), var(--gl-depth);
+    color: var(--gl-ink);
+  }
+
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .gl-glass {
+      background: var(--gl-fill-strong);
+    }
+  }
+
+  @media (prefers-reduced-transparency: reduce) {
+    .gl-glass {
+      background: var(--gl-solid);
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+    }
+  }
+
+  @media (prefers-contrast: more) {
+    .gl-glass {
+      background: var(--gl-solid);
+      box-shadow: 0 0 0 1.5px var(--gl-ink), var(--gl-depth);
+    }
+  }
+
+  .gl-glyph {
+    flex: none;
+    width: 20px;
+    height: 20px;
+  }
+
+  :where(.gl-layer) button {
+    font: inherit;
+    color: inherit;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  :where(.gl-layer) :focus-visible {
+    outline: 2px solid var(--gl-focus);
+    outline-offset: 2px;
+  }
+
+  /* The pill. The dock holds its spot (a transform the spring writes); the pill is the button. */
+  .gl-dock {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 2147483000;
+    will-change: transform;
+    transition: opacity 160ms ease;
+  }
+
+  .gl-dock[data-hidden] {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition:
+      opacity 160ms ease,
+      visibility 0s linear 160ms;
+  }
+
+  .gl-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 44px;
+    padding: 0 16px 0 13px;
+    border: 0;
+    border-radius: var(--gl-r-pill);
+    font-size: 14px;
+    font-weight: 650;
+    letter-spacing: 0.01em;
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+    transition:
+      transform 140ms var(--gl-ease-out),
+      opacity 160ms ease;
+  }
+
+  .gl-pill:active {
+    cursor: grabbing;
+    transform: scale(0.96);
+  }
+
+  .gl-pill[data-open],
+  .gl-dock[data-capsule] .gl-pill {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .gl-dock[data-capsule] .gl-pill {
+    visibility: hidden;
+  }
+
+  /*
+   * The handle, on a page the dock tucks away on: 44 px square, before the
+   * pill, and its face a disc the edge of the screen cuts while the pill is
+   * away. The slide moves both, by what takes the pill off the screen
+   * (--gl-tuck, glass.tsx).
+   */
+  .gl-slide {
+    position: relative;
+    transition: transform 160ms var(--gl-ease-out);
+  }
+
+  .gl-dock[data-away] .gl-slide {
+    transform: translateX(var(--gl-tuck));
+  }
+
+  .gl-dock:not([data-away]) .gl-slide {
+    transition-duration: 200ms;
+  }
+
+  .gl-handle {
+    position: absolute;
+    top: 0;
+    right: 100%;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: var(--gl-r-pill);
+    background: transparent;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+
+  .gl-handle-face {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: var(--gl-r-pill);
+    transition: transform 160ms var(--gl-ease-out);
+  }
+
+  .gl-dock[data-away] .gl-handle-face {
+    transform: translateX(14px);
+  }
+
+  .gl-handle .gl-glyph {
+    transition: transform 160ms var(--gl-ease-out);
+  }
+
+  .gl-dock[data-away] .gl-handle .gl-glyph {
+    transform: translateX(-5px);
+  }
+
+  .gl-dock:not([data-away]) .gl-handle .gl-glyph {
+    transform: rotate(180deg);
+  }
+
+  .gl-handle:active .gl-handle-face {
+    background: var(--gl-fill-strong);
+  }
+
+  .gl-dock[data-away] .gl-pill {
+    visibility: hidden;
+    transition: visibility 0s linear 160ms;
+  }
+
+  .gl-dock[data-still] :is(.gl-slide, .gl-handle-face, .gl-handle .gl-glyph, .gl-pill) {
+    transition: none;
+  }
+
+  .gl-dock[data-capsule] .gl-handle,
+  .gl-dock:has(.gl-pill[data-open]) .gl-handle {
+    visibility: hidden;
+  }
+
+  /* The end of the page the handle has to itself (kit.css): the whole of it on a phone, what the 32 px gutter lacks on a wider screen. */
+  :root[data-dock-tab] {
+    --dock-room: 48px;
+  }
+
+  @media (width >= 640px) {
+    :root[data-dock-tab] {
+      --dock-edge: 12px;
+    }
+  }
+
+  /* The panel the pill opens into: same glass, its clip springs from the pill's rect to its own. */
+  .gl-panel {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 2147483001;
+    display: flex;
+    flex-direction: column;
+    gap: var(--gl-gap);
+    padding: var(--gl-gap);
+    width: max-content;
+    max-width: calc(100vw - 24px);
+    border-radius: var(--gl-r-panel);
+    opacity: 0;
+    pointer-events: none;
+    will-change: clip-path;
+  }
+
+  .gl-panel[data-open] {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .gl-panel-bar {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+  }
+
+  .gl-panel > *,
+  .gl-panel-sheet {
+    transition: opacity 180ms ease 40ms;
+  }
+
+  .gl-panel:not([data-open]) > * {
+    opacity: 0;
+    transition-delay: 0ms;
+  }
+
+  /* An action: icon over words, 18 px inside the 24 px panel radius with a 6 px gap. */
+  .gl-action {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    min-width: 76px;
+    min-height: 56px;
+    padding: 6px 10px;
+    border: 0;
+    border-radius: calc(var(--gl-r-panel) - var(--gl-gap));
+    background: transparent;
+    font-size: 12.5px;
+    font-weight: 650;
+    letter-spacing: 0.01em;
+    cursor: pointer;
+    transition:
+      background-color 120ms ease,
+      transform 120ms var(--gl-ease-out);
+  }
+
+  .gl-action:active,
+  .gl-action[aria-pressed='true'] {
+    background: var(--gl-press);
+  }
+
+  .gl-action:active {
+    transform: scale(0.96);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .gl-action:hover,
+    .gl-icon-button:hover:not(:disabled),
+    .gl-tool:hover:not(:disabled) {
+      background: var(--gl-hover);
+    }
+  }
+
+  .gl-icon-button {
+    display: inline-grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    flex: none;
+    border: 0;
+    border-radius: var(--gl-r-pill);
+    background: transparent;
+    cursor: pointer;
+    transition:
+      background-color 120ms ease,
+      transform 120ms var(--gl-ease-out);
+  }
+
+  .gl-icon-button:active:not(:disabled) {
+    transform: scale(0.94);
+    background: var(--gl-press);
+  }
+
+  .gl-icon-button:disabled {
+    opacity: 0.4;
+    cursor: default;
+  }
+
+  /* A list under the bar: solid content inside the glass. */
+  .gl-panel-sheet {
+    width: min(360px, calc(100vw - 36px));
+    max-height: min(56vh, 460px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border-radius: calc(var(--gl-r-panel) - var(--gl-gap));
+    background: var(--gl-solid);
+    color: var(--gl-ink);
+  }
+
+  .gl-entries {
+    margin: 0;
+    padding: 4px 0;
+    list-style: none;
+  }
+
+  .gl-entry {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 12px 14px;
+  }
+
+  .gl-entry + .gl-entry {
+    border-top: 1px solid var(--gl-line);
+  }
+
+  .gl-entry-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .gl-entry-when {
+    margin-left: auto;
+  }
+
+  .gl-entry-text {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.4;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .gl-sheet-note {
+    margin: 0;
+    padding: 16px;
+    font-size: 14px;
+    line-height: 1.45;
+  }
+
+  .gl-note {
+    margin: 0;
+    padding: 8px 10px;
+    border-radius: 10px;
+    background: var(--gl-solid-2);
+    font-size: 13.5px;
+    line-height: 1.4;
+  }
+
+  .gl-muted {
+    color: var(--gl-muted);
+  }
+
+  .gl-small {
+    font-size: 12.5px;
+    line-height: 1.4;
+  }
+
+  .gl-label {
+    font-size: 13px;
+    font-weight: 650;
+    color: var(--gl-ink-2);
+  }
+
+  .gl-error {
+    margin: 0;
+    color: #8a4500;
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  /* Snip: the page dims a little; the selection is clear, with a bright edge. */
+  .gl-snip {
+    position: fixed;
+    inset: 0;
+    z-index: 2147483002;
+    cursor: crosshair;
+    background: rgb(17 20 28 / 0.22);
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    animation: gl-fade 160ms ease;
+  }
+
+  .gl-snip[data-selecting] {
+    background: transparent;
+  }
+
+  .gl-snip-rect {
+    position: absolute;
+    top: 0;
+    left: 0;
+    border-radius: 4px;
+    box-shadow:
+      0 0 0 1.5px #ffffff,
+      0 0 0 3px rgb(17 20 28 / 0.6),
+      0 0 0 100vmax rgb(17 20 28 / 0.28);
+  }
+
+  .gl-snip-hint {
+    position: absolute;
+    top: 16px;
+    left: 50%;
+    translate: -50% 0;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: max-content;
+    max-width: calc(100vw - 32px);
+    padding: 6px 6px 6px 16px;
+    border-radius: var(--gl-r-pill);
+    font-size: 14px;
+    font-weight: 550;
+    line-height: 1.35;
+    cursor: default;
+  }
+
+  /* The countdown before a recording: centred glass, the number changes in place. */
+  .gl-countdown {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    z-index: 2147483002;
+    translate: -50% -50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    min-width: 168px;
+    padding: 18px 28px 14px;
+    border-radius: 28px;
+  }
+
+  .gl-countdown-number {
+    font-size: 64px;
+    font-weight: 750;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    font-variant-numeric: tabular-nums;
+    animation: gl-tick 420ms var(--gl-ease-out);
+  }
+
+  /* Recording: a dot, which opens into the time, pause and stop on hover or focus (always open on touch). */
+  .gl-recording {
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    height: 44px;
+    padding: 0 0 0 15px;
+    border-radius: var(--gl-r-pill);
+    width: 44px;
+    overflow: hidden;
+    position: absolute;
+    top: 0;
+  }
+
+  .gl-dock[data-side='end'] .gl-recording {
+    right: 0;
+  }
+
+  .gl-dock[data-side='start'] .gl-recording {
+    left: 0;
+  }
+
+  .gl-recording:hover,
+  .gl-recording:focus-within,
+  .gl-recording[data-paused] {
+    width: auto;
+    padding-right: 0;
+  }
+
+  @media (pointer: coarse) {
+    .gl-recording {
+      width: auto;
+    }
+  }
+
+  .gl-rec-dot {
+    width: 14px;
+    height: 14px;
+    flex: none;
+    border-radius: 50%;
+    background: #d7000f;
+    box-shadow: 0 0 0 3px rgb(215 0 15 / 0.25);
+    animation: gl-pulse 1.6s ease-in-out infinite;
+  }
+
+  .gl-recording[data-paused] .gl-rec-dot {
+    animation: none;
+    background: var(--gl-muted);
+    box-shadow: none;
+  }
+
+  .gl-rec-time {
+    margin: 0 6px 0 15px;
+    font-size: 14px;
+    font-weight: 650;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .gl-stop {
+    color: #d7000f;
+  }
+
+  .gl-notice {
+    position: fixed;
+    bottom: 120px;
+    left: 50%;
+    z-index: 2147483002;
+    translate: -50% 0;
+    max-width: calc(100vw - 32px);
+    margin: 0;
+    padding: 12px 18px;
+    border-radius: 18px;
+    font-size: 14px;
+    font-weight: 600;
+    animation: gl-rise 220ms var(--gl-ease-out);
+  }
+
+  /* The sheet: a native modal dialog. Glass bar, solid body. */
+  .gl-dialog {
+    width: min(1120px, calc(100vw - 16px));
+    max-width: none;
+    max-height: calc(100dvh - 32px);
+    margin: auto;
+    padding: 0;
+    border: 0;
+    border-radius: 28px;
+    background: transparent;
+    color: var(--gl-ink);
+    overflow: visible;
+  }
+
+  .gl-dialog[open] {
+    animation: gl-sheet-in var(--gl-sheet-ms, 380ms) var(--gl-sheet-ease, var(--gl-ease-out));
+  }
+
+  .gl-dialog::backdrop {
+    background: rgb(17 20 28 / 0.42);
+    -webkit-backdrop-filter: blur(3px);
+    backdrop-filter: blur(3px);
+    animation: gl-fade 200ms ease;
+  }
+
+  .gl-sheet {
+    display: flex;
+    flex-direction: column;
+    max-height: calc(100dvh - 32px);
+    overflow: hidden;
+    border-radius: 28px;
+    background: var(--gl-solid);
+    box-shadow: var(--gl-edge), 0 24px 80px rgb(17 20 28 / 0.32);
+    font-family: var(--font, system-ui, sans-serif);
+  }
+
+  .gl-sheet-bar {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 8px 8px 8px 22px;
+    border-radius: 28px 28px 0 0;
+    box-shadow: var(--gl-rim), 0 1px 0 var(--gl-line);
+  }
+
+  .gl-sheet-title {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 750;
+    letter-spacing: -0.01em;
+  }
+
+  .gl-sheet-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+    padding: 16px 20px 20px;
+    overflow-y: auto;
+  }
+
+  .gl-sheet-body[data-media] {
+    grid-template-columns: minmax(0, 1fr) 300px;
+  }
+
+  .gl-sheet-side {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    min-width: 0;
+  }
+
+  @media (max-width: 760px) {
+    .gl-sheet-body,
+    .gl-sheet-body[data-media] {
+      grid-template-columns: minmax(0, 1fr);
+      padding: 12px 14px 16px;
+    }
+  }
+
+  .gl-annotate {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+  }
+
+  .gl-tools {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 2px;
+    align-self: flex-start;
+    max-width: 100%;
+    padding: 4px;
+    border-radius: 26px;
+  }
+
+  .gl-tool-group {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+  }
+
+  /* On a phone the bar is two rows: the tools with undo beside them, the colours with redo, and no rules. */
+  @media (max-width: 560px) {
+    .gl-tools {
+      display: grid;
+      grid-template-columns: auto auto;
+      justify-content: space-between;
+      align-self: stretch;
+      row-gap: 2px;
+    }
+
+    .gl-tool-rule {
+      display: none;
+    }
+
+    .gl-history {
+      display: contents;
+    }
+
+    .gl-tool-kinds {
+      grid-area: 1 / 1;
+    }
+
+    .gl-tool-colours {
+      grid-area: 2 / 1;
+    }
+
+    .gl-history > :first-child {
+      grid-area: 1 / 2;
+    }
+
+    .gl-history > :last-child {
+      grid-area: 2 / 2;
+    }
+  }
+
+  .gl-tool-rule {
+    width: 1px;
+    height: 24px;
+    margin: 0 4px;
+    background: var(--gl-line);
+  }
+
+  .gl-tool,
+  .gl-swatch {
+    display: inline-grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: 22px;
+    background: transparent;
+    cursor: pointer;
+    transition:
+      background-color 120ms ease,
+      transform 120ms var(--gl-ease-out);
+  }
+
+  .gl-tool:active:not(:disabled),
+  .gl-swatch:active {
+    transform: scale(0.94);
+  }
+
+  .gl-tool[aria-checked='true'] {
+    background: var(--gl-ink);
+    color: var(--gl-solid);
+  }
+
+  .gl-tool:disabled {
+    opacity: 0.35;
+    cursor: default;
+  }
+
+  .gl-swatch > span {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    box-shadow: inset 0 0 0 1px rgb(17 20 28 / 0.2);
+    transition: transform 120ms var(--gl-ease-out);
+  }
+
+  .gl-swatch[aria-checked='true'] > span {
+    box-shadow:
+      0 0 0 2px var(--gl-solid),
+      0 0 0 4px var(--gl-ink);
+  }
+
+  .gl-stage {
+    position: relative;
+    display: grid;
+    place-items: center;
+    min-height: 0;
+    padding: 10px;
+    border-radius: 18px;
+    background: var(--gl-solid-2);
+  }
+
+  .gl-canvas {
+    display: block;
+    max-width: 100%;
+    max-height: min(58dvh, 620px);
+    width: auto;
+    height: auto;
+    border-radius: 8px;
+    box-shadow: 0 0 0 1px var(--gl-line), 0 2px 10px rgb(17 20 28 / 0.08);
+    touch-action: none;
+    cursor: crosshair;
+    background: #ffffff;
+  }
+
+  .gl-canvas[data-tool='text'] {
+    cursor: text;
+  }
+
+  .gl-text-entry {
+    position: absolute;
+    min-width: 160px;
+    margin: 10px 0 0 10px;
+    padding: 4px 8px;
+    border: 1.5px solid currentColor;
+    border-radius: 8px;
+    background: rgb(255 255 255 / 0.94);
+    font: 700 16px/1.2 var(--font, system-ui, sans-serif);
+    outline: none;
+  }
+
+  .gl-media {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 0;
+    padding: 10px;
+    border-radius: 18px;
+    background: var(--gl-solid-2);
+  }
+
+  .gl-media[data-kind='audio'] {
+    align-self: start;
+  }
+
+  .gl-image-link {
+    display: block;
+    overflow: hidden;
+    border-radius: 8px;
+  }
+
+  .gl-image {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .gl-media audio {
+    width: 100%;
+  }
+
+  .gl-video {
+    display: block;
+    width: 100%;
+    max-height: min(58dvh, 620px);
+    border-radius: 8px;
+    background: #000000;
+  }
+
+  .gl-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 18px;
+    border: 0;
+    border-radius: var(--gl-r-pill);
+    background: var(--gl-hover);
+    color: var(--gl-ink);
+    font-size: 15px;
+    font-weight: 650;
+    white-space: nowrap;
+    cursor: pointer;
+    transition:
+      background-color 120ms ease,
+      transform 120ms var(--gl-ease-out);
+  }
+
+  .gl-button:active:not(:disabled) {
+    transform: scale(0.97);
+  }
+
+  .gl-button-primary {
+    background: var(--gl-brand);
+    color: var(--gl-on-brand);
+  }
+
+  .gl-button-primary:active:not(:disabled) {
+    background: var(--gl-brand-press);
+  }
+
+  .gl-button:disabled {
+    opacity: 0.55;
+    cursor: default;
+  }
+
+  @keyframes gl-fade {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @keyframes gl-rise {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+  }
+
+  @keyframes gl-sheet-in {
+    from {
+      opacity: 0;
+      transform: scale(0.96) translateY(10px);
+    }
+  }
+
+  @keyframes gl-tick {
+    from {
+      opacity: 0;
+      transform: scale(1.25);
+    }
+  }
+
+  @keyframes gl-pulse {
+    50% {
+      opacity: 0.45;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .gl-pill,
+    .gl-action,
+    .gl-icon-button,
+    .gl-tool,
+    .gl-button {
+      transition: background-color 120ms ease;
+    }
+
+    .gl-slide,
+    .gl-handle-face,
+    .gl-handle .gl-glyph,
+    .gl-dock[data-away] .gl-pill {
+      transition: none;
+    }
+
+    .gl-pill:active,
+    .gl-action:active,
+    .gl-button:active:not(:disabled) {
+      transform: none;
+    }
+
+    .gl-dialog[open] {
+      animation: gl-fade 160ms ease;
+    }
+
+    .gl-countdown-number,
+    .gl-notice {
+      animation: gl-fade 160ms ease;
+    }
+
+    .gl-rec-dot {
+      animation: none;
+    }
+  }
+}

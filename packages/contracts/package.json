@@ -1,0 +1,21 @@
+{
+  "name": "@makan/contracts",
+  "version": "0.0.0",
+  "type": "module",
+  "description": "The contract kit: ids, actor, envelope, personal-data marker, and the define* functions every feature folder uses. Knows no feature. Pure.",
+  "exports": {
+    ".": "./src/index.ts",
+    "./kit": "./src/kit/index.ts",
+    "./client": "./src/client.ts",
+    "./reveal": "./src/reveal.ts",
+    "./testing": "./src/testing.ts",
+    "./testing/vitest": "./src/testing-vitest.ts"
+  },
+  "dependencies": {
+    "@noble/hashes": "catalog:",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "vitest": "catalog:"
+  }
+}

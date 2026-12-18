@@ -1,0 +1,32 @@
+{
+  "name": "@makan/features",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "The resolution root of features/*: Node, Vite, vitest, Playwright and dependency-cruiser resolve every bare import under features/ through this package's node_modules. No exports: a shell reaches its surface of every feature through its generated src/features.gen.ts (a relative import), so no shell depends on this package and the workspace graph has no cycle. Which surface may use which dependency is a path rule (tools/boundaries/rules.ts), not this list.",
+  "dependencies": {
+    "@makan/contracts": "workspace:*",
+    "@noble/hashes": "catalog:",
+    "libphonenumber-js": "catalog:",
+    "fflate": "catalog:",
+    "jsqr": "catalog:",
+    "react": "catalog:",
+    "uqr": "catalog:",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@hono/node-server": "catalog:",
+    "@makan/cli": "workspace:*",
+    "@makan/cloud": "workspace:*",
+    "@makan/command-center": "workspace:*",
+    "@makan/emulators": "workspace:*",
+    "@makan/removal": "workspace:*",
+    "@makan/station": "workspace:*",
+    "@playwright/test": "catalog:",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "happy-dom": "catalog:",
+    "react-dom": "catalog:",
+    "vitest": "catalog:"
+  }
+}

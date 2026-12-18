@@ -1,0 +1,7 @@
+{
+  "contract": 1,
+  "feature": "money-engine",
+  "title": "money-engine",
+  "about": "The money rules of a bill (fnb-pos ADR 0002, docs/spec/money-engine.md): line amounts, discounts, service charge, tax, bill rounding, cashback and refunds, in integer sen.",
+  "journeys": []
+}

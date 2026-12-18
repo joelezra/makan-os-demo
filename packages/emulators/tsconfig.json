@@ -1,0 +1,8 @@
+{
+  // The emulators shell: compiles src (the composition) and every seam's emulator.
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": { "rootDir": "../..", "outDir": "dist", "types": ["node"] },
+  "include": ["src", "../../seams/*/emulator"],
+  "exclude": ["src/**/tests", "../../seams/*/emulator/tests"],
+  "references": [{ "path": "../contracts" }, { "path": "../domain" }]
+}

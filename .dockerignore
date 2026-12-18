@@ -1,0 +1,15 @@
+**/node_modules
+**/dist
+**/.tsbuild
+**/*.tsbuildinfo
+**/.data
+**/.pos
+**/test-results
+**/playwright-report
+coverage
+.git
+.claude
+docs
+# google-github-actions/auth writes it into the checkout
+gha-creds-*.json
+packages/command-center/sourcemaps

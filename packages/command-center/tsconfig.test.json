@@ -1,0 +1,8 @@
+{
+  // Node side: the Playwright journeys, the server they run against, and the tool configs.
+  // DOM for the functions a journey runs in the page (`page.evaluate`).
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": { "rootDir": "../..", "outDir": ".tsbuild/test", "types": ["node"], "lib": ["ES2024", "DOM"] },
+  "include": ["e2e", "../../features/*/e2e", "playwright.config.ts", "vite.config.ts"],
+  "references": [{ "path": "../cli" }, { "path": "../cloud" }, { "path": "../contracts" }, { "path": "../emulators" }, { "path": "../../tools/showroom" }, { "path": "../../tools/gate" }]
+}

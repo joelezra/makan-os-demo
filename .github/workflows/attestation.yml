@@ -1,0 +1,81 @@
+# The attestation check: a pull request merges only when the no-mistakes run
+# that raised it ended clean (tools/gate/src/attestation.ts): no override, no
+# skipped intent, review, push or ci step (a review-only run skips test, document
+# and lint when it starts), no warning or error left open, and the PR head is the attested
+# commit or that commit plus merges of the base, each git's own merge or one
+# that differs from it only in derived files main's generator rewrites byte for
+# byte (tools/gate/src/derived.ts). The ruleset requires it and lets only Joel
+# merge past it (AGENTS.md, V12).
+# The judge posts the `attestation` check run as the makan-os-attest GitHub
+# App, with a token minted from the `attestation` environment's key, never as
+# this job: a workflow a PR adds can post a check of any name with its own
+# GITHUB_TOKEN, so the ruleset pins `attestation` to the app's integration.
+# The environment admits only main, and pull_request_target runs as main for a
+# PR into main. `deployment: false` keeps runs out of the deployment history.
+# The job is named `judge`, not `attestation`, so its own check never passes
+# for the app's. Neither token reaches the sandbox below.
+# pull_request_target: GitHub runs this file as it is on main, never the PR's
+# copy, and the job checks out main's judge (the default branch, not the PR's
+# base: a stacked PR's base branch may predate the judge, #295), so a PR can
+# loosen neither. It fetches the PR's commits for git to compare, with a
+# read-only token. Only to regenerate a merge's derived files does it run code
+# of the PR, and only for a PR from this repository (a fork's fails closed):
+# main's pnpm and generator over the merge's tree, with every derived file
+# deleted first and main's .npmrc. The runner does only git work on that tree;
+# pnpm install and gen run in docker containers over a volume holding it
+# (read-only root, no capabilities, no host folder but main's pnpm read-only,
+# gen with no network), so the PR's code and settings see no runner process,
+# no token, no runner file and no cache service. The token is also kept off the
+# disk (persist-credentials: false), and the job saves no cache a run on main
+# could restore.
+# `edited` reruns it when no-mistakes rewrites the PR body after a push. It has no `if:`: GitHub counts a skipped required
+# job as passed, so it runs on drafts too.
+# Only a PR into main runs it: the ruleset requires the check on main alone, and
+# the attestation environment admits only main, so a run on a PR into any other
+# branch (integration, a stacked branch) fails without judging anything and
+# spends GitHub-hosted minutes. A PR retargeted to main runs it on that `edited`.
+name: attestation
+on:
+  pull_request_target:
+    branches: [main]
+    types: [opened, edited, synchronize, reopened, ready_for_review]
+concurrency:
+  group: attestation-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+  pull-requests: read
+jobs:
+  judge:
+    runs-on: ubuntu-latest
+    environment:
+      name: attestation
+      deployment: false
+    # The judge alone takes seconds; a regeneration adds the sandbox image's
+    # pull, a pnpm install of the merge from an empty store and `pnpm features
+    # gen`.
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with: { ref: '${{ github.event.repository.default_branch }}', fetch-depth: 0, persist-credentials: false }
+      # No package manager cache: a cache saved here would be main's, and the
+      # judge's regeneration runs the merge's code. Node's corepack fetches
+      # main's pnpm for the regeneration.
+      - uses: actions/setup-node@v5
+        with: { node-version: 24, package-manager-cache: false }
+      # The token reaches git for this one fetch, as checkout passes it.
+      - run: |
+          git -c "http.extraheader=AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GITHUB_TOKEN" | base64 | tr -d '\n')" fetch --no-tags origin "+refs/pull/${{ github.event.pull_request.number }}/head:refs/remotes/pull/head"
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      # Pinned to a commit: this action holds the app's private key.
+      - id: app
+        uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
+        with:
+          app-id: ${{ vars.ATTEST_APP_ID }}
+          private-key: ${{ secrets.ATTEST_APP_KEY }}
+          permission-checks: write
+      - run: node tools/gate/src/attestation.ts
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          ATTEST_TOKEN: ${{ steps.app.outputs.token }}

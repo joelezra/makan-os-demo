@@ -1,0 +1,77 @@
+/*
+ * The stock station app's few looks beyond the ordering site's stylesheet
+ * (site.css), which it loads too: the pairing QR, held up to a manager's
+ * scanner, black on white whatever the screen's ground.
+ */
+.stock-station-qr {
+  display: block;
+  width: min(72vw, 320px);
+  height: auto;
+  margin: 8px auto;
+  padding: 12px;
+  border-radius: var(--km-radius-md);
+  background: var(--km-white);
+}
+
+.stock-station-place {
+  margin: 0;
+  color: var(--km-ink-soft);
+  font-size: var(--km-size-small);
+  font-weight: 600;
+}
+
+.stock-station-photos {
+  display: grid;
+  gap: 12px;
+}
+
+.stock-station-thumbs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stock-station-thumb {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  border-radius: var(--km-radius-md);
+  background: var(--km-ink-soft);
+}
+
+.stock-station-thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.stock-station-thumb-remove {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--km-white);
+  color: var(--km-ink);
+  font-size: 20px;
+  line-height: 1;
+}
+
+.stock-station-camera {
+  position: relative;
+  cursor: pointer;
+}
+
+.stock-station-camera-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}

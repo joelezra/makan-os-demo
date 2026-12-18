@@ -1,0 +1,22 @@
+{
+  "name": "@makan/features-tool",
+  "version": "0.0.0",
+  "type": "module",
+  "private": true,
+  "description": "`pnpm features gen|check|new`: the layout of features/ and seams/ (layout.json), the generated files (the shells' compositions, each feature's MAP.gen.md, the CLI's help snapshot), and the feature gate (the F rows of tools/boundaries/rules.ts).",
+  "exports": {
+    "./layout": "./src/layout.ts",
+    "./check": "./src/check.ts"
+  },
+  "dependencies": {
+    "@makan/cli": "workspace:*",
+    "@makan/contracts": "workspace:*",
+    "@makan/domain": "workspace:*",
+    "@makan/emulators": "workspace:*",
+    "@makan/gate": "workspace:*",
+    "ts-morph": "catalog:",
+    "typescript": "catalog:",
+    "zod": "catalog:"
+  },
+  "devDependencies": { "vitest": "catalog:" }
+}

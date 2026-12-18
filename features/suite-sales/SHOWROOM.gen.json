@@ -1,0 +1,26 @@
+{
+  "contract": 1,
+  "feature": "suite-sales",
+  "title": "Sales from our own POS",
+  "about": "Brings each outlet's sales on our own POS into stock: its issued bills folded by business day (a refund moves no stock), recorded at its stock location as each station closes the day. Runs only where both WMS and POS are on.",
+  "journeys": [
+    {
+      "id": "suite-sales.count-waits-for-close",
+      "title": "Count waits for close",
+      "promises": [
+        {
+          "id": "suite-sales.count-waits-for-close.p1",
+          "says": "A count cannot start at an outlet's stock location while a cashier or kiosk station of that outlet has the business day open and is inside that day's trading hours (opening to closing time) or has sold on that day: the command centre refuses it and names each such station; once each has closed that day, its closing time has passed with no sale, or the day's auto-close time has passed, the count starts, so a station that is switched off or offline holds a count back no later than its auto-close time; before opening time stations take no orders, so a station that has not sold holds no count back and staff count before opening (a kiosk on auto-close opens its next day at once); sales after a count still move stock at close; a count at a warehouse, or where WMS runs without our POS, never waits"
+        }
+      ],
+      "recipes": [],
+      "trace": {
+        "text": "suite-sales.count-waits-for-close",
+        "paths": [
+          "features/suite-sales/checks"
+        ]
+      },
+      "proposed": true
+    }
+  ]
+}

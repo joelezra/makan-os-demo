@@ -1,0 +1,631 @@
+/*
+ * The kit's stylesheet: the MIX tokens (makan-os-design/directions/MIX.md),
+ * the scopes that remap them, and the only names Tailwind utilities can
+ * spell. `--*: initial` wipes Tailwind's default theme, so `bg-red-500`,
+ * `p-4` and `rounded-lg` generate nothing; a kit class says `bg-surface`,
+ * `p-s4`, `rounded-card`. Tailwind scans this folder only (`source(none)`
+ * and `@source './'`): a utility written in a feature page generates no CSS.
+ *
+ * Layer order: the old stylesheet (src/styles.css) sits in `legacy` until
+ * the pages move to the kit, then it is deleted. The
+ * MIX tokens sit in `theme`. The faces are self-hosted: the kiosk and the
+ * cashier work offline, and a member page makes no third-party request.
+ */
+@layer theme, base, legacy, components, utilities;
+
+@import 'tailwindcss/utilities.css' layer(utilities) source(none);
+@import '@fontsource-variable/inter/index.css';
+@import '@fontsource-variable/noto-sans-sc/index.css';
+@import '@fontsource/baloo-2/latin-700.css';
+@import '@fontsource/baloo-2/latin-800.css';
+@source './';
+
+@layer theme {
+  :root {
+    --font: 'Inter Variable', 'Noto Sans SC Variable', system-ui, sans-serif;
+    --font-num: 'Inter Variable', 'Noto Sans SC Variable', system-ui, sans-serif;
+
+    --face-brand: 'Baloo 2', 'Inter Variable', 'Noto Sans SC Variable', system-ui, sans-serif;
+
+    /* Look J: a warm stone ground, white and glass cards, Kampong Mala red (#D7000F) as the one action colour, amber for what needs someone now, grey for a heads-up. A brand's kit overrides these names. */
+    --ground: #f4f1ed;
+    --surface: #ffffff;
+    --sunk: #ece8e3;
+    --ink: #16171b;
+    --ink-2: #3b3d45;
+    --muted: #55565e;
+    --line: #e4e0da;
+    --line-strong: #d6d1ca;
+    /* A field's edge (an input, a select, a choice): 3:1 on white and on the ground, so a box to fill stands out from a card's edge. */
+    --field-line: #8f8a84;
+
+    /* --brand-field fills large fields only (the active bar, the brand chip); --brand is the action and small red text. */
+    --brand-field: #d7000f;
+    --brand: #d7000f;
+    --brand-press: #a3000b;
+    --brand-soft: #fbe5e6;
+    --on-brand: #ffffff;
+
+    /* A code held up to a scanner (ScanCode's view): white and black in every look and ground, since a scanner reads contrast, not a theme. No scope remaps these. */
+    --scan-ground: #ffffff;
+    --scan-ink: #000000;
+
+    /* The wordmark's two inks (the demo brand: Kampong green, Mala red). */
+    --wordmark-1: #1f8a3b;
+    --wordmark-2: #d7000f;
+
+    --ok: #1c7a30;
+    --ok-soft: #e8f4ec;
+    --warn: #5b6170;
+    --on-warn: #ffffff;
+    --warn-ink: #4b5563;
+    --warn-soft: #eef0f3;
+    --warn-line: #d5d9e0;
+    --late: #a85300;
+    --on-late: #ffffff;
+    --late-ink: #8a4500;
+    --late-soft: #fff0db;
+    /* The middle step of a severity scale (a kitchen's "under pressure"): yellow, between ok's green and late's amber. */
+    --level-mid: #e0a100;
+
+    /* A chart's series, one per voucher of a campaign, in the kiosk's palette: red and its tint, green and its tint, then amber and its tint. */
+    --series-1: #d7000f;
+    --series-2: #f2858c;
+    --series-3: #1f8a3b;
+    --series-4: #8fcb9f;
+    --series-5: #e0a100;
+    --series-6: #f3c969;
+
+    /* The status bar at the foot of every staff page. */
+    --status-ground: #16171b;
+    --on-status: #f2f4f8;
+    --status-muted: #a2a9b8;
+
+    /* What sits behind a sheet or a dialog, and the one shadow (a sheet's, a menu's). */
+    --overlay: rgb(22 23 27 / 0.4);
+    /* Behind a bubble that hangs from its button (the cashback terms): the page stays readable, and the bubble's deeper shadow. */
+    --overlay-light: rgb(28 25 23 / 0.18);
+    --elevation-bubble: 0 2px 6px rgb(0 0 0 / 0.08), 0 12px 40px rgb(0 0 0 / 0.22);
+    --elevation-float: 0 1px 2px rgb(22 23 27 / 0.06), 0 16px 48px rgb(22 23 27 / 0.14);
+    /* A section's glass box: a light rim along its top edge and a soft fall below, so it sits a little above the page. */
+    --elevation-panel: inset 0 1px 0 rgb(255 255 255 / 0.9), 0 1px 2px rgb(20 10 5 / 0.04), 0 12px 32px -18px rgb(20 10 5 / 0.18);
+    /* The kiosk's selected state: a 3 px action-red edge on the soft ground. */
+    --edge-selected: inset 3px 0 0 var(--brand);
+
+    /* Look J's glass: the staff frame's sidebar and top bar float over a colour field. Solid where the browser draws no backdrop blur (the @supports below). */
+    --glass: #faf9f7;
+    --glass-blur: blur(22px) saturate(170%);
+    --field: radial-gradient(60% 50% at 0% 0%, rgb(215 0 15 / 0.1), transparent 65%), radial-gradient(50% 45% at 100% 8%, rgb(245 168 0 / 0.12), transparent 65%), radial-gradient(70% 50% at 50% 100%, rgb(255 214 200 / 0.4), transparent 65%);
+
+    --d-ground: #0e1116;
+    --d-surface: #181c24;
+    --d-raise: #222733;
+    --d-line: #2a303b;
+    --d-ink: #f2f4f8;
+    --d-muted: #a2a9b8;
+    --d-brand: #ff5a63;
+
+    --s1: 4px;
+    --s2: 8px;
+    --s3: 12px;
+    --s4: 16px;
+    --s5: 24px;
+    --s6: 32px;
+    --s7: 48px;
+    --s8: 64px;
+    /* Room by level, all from the scale above: inside a box 24 px (32 px on a desk), so a list's rows and the box's title line up on one edge; a finger's smallest target 44 px. */
+    --pad-box: var(--s5);
+    --tap: 44px;
+
+    /* The staff frame: sidebar, top bar, phone tab bar, status bar, and a sheet's width. */
+    --icon: 20px;
+    --sidebar-w: 248px;
+    --topbar-h: 64px;
+    --tabbar-h: 60px;
+    --statusbar-h: 32px;
+    --sheet-w: 480px;
+    --dialog-w: 560px;
+    /* A list's cells on a desk: the first column (a name and the line under it), and a column whose text wraps (a place's name). */
+    --cell-label-w: 120px;
+    --cell-name-w: 216px;
+    --cell-wrap-w: 160px;
+    /* A masked value with its eye (a phone), wide enough for the value shown, so showing it moves no column. */
+    --cell-masked-w: 192px;
+    /* The value inside it, at least as wide as the longest shown phone in bold (+60 11 2345 6789, 142 px in Inter at 16 px), so the eye beside it never moves between masked and shown. */
+    --masked-text-w: 152px;
+    /* A heat map's square (15 minutes of a day) at its smallest, the gap between squares and its corner. */
+    --heat-w: 14px;
+    --heat-gap: 2px;
+    --r-heat: 3px;
+
+    /* Corners by level: a box 20 px, what sits inside a box (a field, a button, a preview) 12 px, a pill round. */
+    --r-control: 12px;
+    --r-card: 20px;
+    --r-chip: 999px;
+  }
+
+  @media (width >= 760px) {
+    :root {
+      --pad-box: var(--s6);
+    }
+  }
+
+  /* CALM (command center, member page): MIX's calm type scale and 40 px controls. */
+  :root,
+  [data-density='calm'] {
+    --fs-caption: 13px;
+    --fs-body: 15px;
+    /* A field's text: iPhone browsers zoom the page into any field under 16 px when it is tapped, and leave it zoomed. */
+    --fs-field: 16px;
+    --fs-strong: 16px;
+    --fs-heading: 20px;
+    --fs-title: 24px;
+    --fs-page: 32px;
+    --fs-figure: 40px;
+    --control-h: 40px;
+    --control-main: 40px;
+  }
+
+  /* RUSH (cashier, KDS): the bigger end of the scale, 56 px controls, 72 px for the one main action. */
+  [data-density='rush'] {
+    --fs-caption: 16px;
+    --fs-body: 16px;
+    --fs-field: 16px;
+    --fs-strong: 20px;
+    --fs-heading: 24px;
+    --fs-title: 32px;
+    --fs-page: 48px;
+    --fs-figure: 64px;
+    --control-h: 56px;
+    --control-main: 72px;
+  }
+
+  /* On the narrowest phones a card's labels leave its buttons their whole width. */
+  @media (width < 340px) {
+    :root {
+      --cell-label-w: 72px;
+    }
+  }
+
+  /* MIX says calm controls are 40 px; SPEC asks 48 px targets for a finger. On touch, 48 wins (never on RUSH, already 56). */
+  @media (pointer: coarse) {
+    :root:not([data-density='rush']) {
+      --control-h: 48px;
+      --control-main: 48px;
+    }
+  }
+
+  /* Dark ground (KDS, status bar): the same names point at MIX's --d-* values, so no component reads --d-*. */
+  [data-ground='dark'] {
+    --ground: var(--d-ground);
+    --surface: var(--d-surface);
+    --sunk: var(--d-raise);
+    --ink: var(--d-ink);
+    --ink-2: var(--d-ink);
+    --muted: var(--d-muted);
+    --line: var(--d-line);
+    --line-strong: var(--d-line);
+    --field-line: #5a6273;
+    --brand: var(--d-brand);
+    --on-brand: var(--d-ground);
+    --brand-field: var(--d-brand);
+    --glass: var(--d-surface);
+    color-scheme: dark;
+  }
+
+  /*
+   * A member's own page (useFrame's look 'member', from a Screen with a
+   * MemberHero): look J on a member page: the stone ground, warm greys, the
+   * red band, and the glows that give the band and the invite card depth. Its dialogs read the same tokens.
+   * --muted stays 4.5:1 on the ground; white on --brand-field and on
+   * --brand-field-top is 4.5:1 or more.
+   */
+  [data-look='member'] {
+    --ground: #f4f1ed;
+    --sunk: #ece8e3;
+    --ink: #16171b;
+    --ink-2: #3b3d45;
+    --muted: #55565e;
+    --line: #e4e0da;
+    --brand-field: #d7000f;
+    --brand-field-top: #e0141f;
+    --brand: #d7000f;
+    --brand-press: #a3000b;
+    --brand-soft: #fbe5e6;
+    --ok: #1e6b45;
+    --ok-soft: #e6f2eb;
+    --r-card: 20px;
+    --elevation-float: 0 1px 2px rgb(20 10 5 / 0.05), 0 10px 28px -12px rgb(20 10 5 / 0.16);
+    --elevation-brand: 0 10px 24px -12px rgb(163 0 11 / 0.55);
+    --glow-light: rgb(255 255 255 / 0.16);
+    --glow-dark: rgb(0 0 0 / 0.12);
+    --glow-brand: rgb(215 0 15 / 0.5);
+    /* The dark tint over a header photo (MemberHero): white words on it stay 4.5:1 over the photo's brightest part under them. */
+    --photo-tint: linear-gradient(180deg, rgb(24 8 4 / 0.5) 0%, rgb(24 8 4 / 0.62) 55%, rgb(24 8 4 / 0.45) 100%);
+  }
+
+  /* 中文 puts Noto Sans SC first, and wraps so no line ends on one lone character (Chinese breaks between any two). */
+  :root:lang(zh-Hans),
+  :root:lang(zh) {
+    --font: 'Noto Sans SC Variable', 'Inter Variable', system-ui, sans-serif;
+    text-wrap: pretty;
+  }
+}
+
+@theme inline {
+  --*: initial;
+
+  --spacing-0: 0px;
+
+  --font-sans: var(--font);
+  --font-figures: var(--font-num);
+  /* A person's name: Inter first in every language, so a Latin name is as wide on a Chinese page as on an English one (Chinese glyphs fall through to Noto Sans SC). */
+  --font-name: var(--font-num);
+  --font-brand: var(--face-brand);
+  /* The toggle's "中文" on an English page: the system's CJK face, so an English page downloads no Noto Sans SC slice. */
+  --font-system: system-ui, sans-serif;
+
+  --color-ground: var(--ground);
+  --color-surface: var(--surface);
+  --color-glass: var(--glass);
+  --color-sunk: var(--sunk);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-field-line: var(--field-line);
+  --color-brand: var(--brand);
+  --color-brand-field: var(--brand-field);
+  --color-wordmark-1: var(--wordmark-1);
+  --color-wordmark-2: var(--wordmark-2);
+  --color-brand-press: var(--brand-press);
+  --color-brand-soft: var(--brand-soft);
+  --color-on-brand: var(--on-brand);
+  --color-scan-ground: var(--scan-ground);
+  --color-scan-ink: var(--scan-ink);
+  --color-ok: var(--ok);
+  --color-ok-soft: var(--ok-soft);
+  --color-warn: var(--warn);
+  --color-on-warn: var(--on-warn);
+  --color-warn-ink: var(--warn-ink);
+  --color-warn-soft: var(--warn-soft);
+  --color-warn-line: var(--warn-line);
+  --color-late: var(--late);
+  --color-on-late: var(--on-late);
+  --color-late-ink: var(--late-ink);
+  --color-late-soft: var(--late-soft);
+  --color-level-mid: var(--level-mid);
+  --color-status-ground: var(--status-ground);
+  --color-on-status: var(--on-status);
+  --color-status-muted: var(--status-muted);
+  --color-overlay: var(--overlay);
+  --color-overlay-light: var(--overlay-light);
+
+  --shadow-float: var(--elevation-float);
+  --shadow-panel: var(--elevation-panel);
+  --shadow-bubble: var(--elevation-bubble);
+  --shadow-selected: var(--edge-selected);
+  /* Words drawn on a picture (the invite card's art): a soft shadow keeps them readable on its light spots. */
+  --text-shadow-art: 0 1px 4px rgb(0 0 0 / 0.25);
+
+  --spacing-s1: var(--s1);
+  --spacing-s2: var(--s2);
+  --spacing-s3: var(--s3);
+  --spacing-s4: var(--s4);
+  --spacing-s5: var(--s5);
+  --spacing-s6: var(--s6);
+  --spacing-s7: var(--s7);
+  --spacing-s8: var(--s8);
+  --spacing-control: var(--control-h);
+  --spacing-box: var(--pad-box);
+  --spacing-tap: var(--tap);
+  --spacing-main: var(--control-main);
+  --spacing-icon: var(--icon);
+  --spacing-sidebar: var(--sidebar-w);
+  --spacing-topbar: var(--topbar-h);
+  --spacing-tabbar: var(--tabbar-h);
+  --spacing-statusbar: var(--statusbar-h);
+  /* A page's end keeps the room of the dock's tab free, on a page that has one (--dock-room, --dock-edge: glass.css). */
+  --container-page: min(52rem, calc(100% - var(--dock-edge, 0px)));
+  --container-page-wide: min(96rem, calc(100% - var(--dock-edge, 0px)));
+  --spacing-page-end: max(var(--s4), var(--dock-room, 0px));
+  --spacing-strip-end: max(0px, calc(var(--s4) - var(--dock-room, 0px)));
+  --spacing-strip-end-tablet: max(0px, calc(var(--s6) - var(--dock-room, 0px)));
+  --spacing-sheet: var(--sheet-w);
+  --spacing-dialog: var(--dialog-w);
+  --spacing-cell-label: var(--cell-label-w);
+  --spacing-cell-name: var(--cell-name-w);
+  --spacing-cell-wrap: var(--cell-wrap-w);
+  --spacing-cell-masked: var(--cell-masked-w);
+  --spacing-masked-text: var(--masked-text-w);
+  --spacing-heat: var(--heat-w);
+  --spacing-heat-gap: var(--heat-gap);
+
+  --radius-control: var(--r-control);
+  --radius-card: var(--r-card);
+  --radius-chip: var(--r-chip);
+  --radius-heat: var(--r-heat);
+
+  --text-caption: var(--fs-caption);
+  --text-body: var(--fs-body);
+  --text-field: var(--fs-field);
+  --text-strong: var(--fs-strong);
+  --text-heading: var(--fs-heading);
+  --text-title: var(--fs-title);
+  --text-page: var(--fs-page);
+  --text-figure: var(--fs-figure);
+
+  --default-transition-duration: 150ms;
+  --default-transition-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
+  /* Motion (docs/design/2026-12-15-ui-rules, after Emil Kowalski): ease-out for what enters or leaves, ease-in-out for what moves on screen, the drawer curve for sheets; never ease-in. */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --font-weight-extrabold: 800;
+  --font-weight-black: 900;
+
+  /* MIX C Pass: one centred column on a desk; two columns of cards from 760 px. */
+  --breakpoint-wide: 560px;
+  --breakpoint-desk: 760px;
+  /* Under it, the narrowest phones: a long button wraps its words rather than run past its card. */
+  --breakpoint-narrow: 340px;
+  /* The staff frame: a bottom tab bar under `tablet`, a drawer under `side`, the sidebar from it. */
+  --breakpoint-tablet: 640px;
+  --breakpoint-side: 1024px;
+
+  /* A spinner is a status, not decoration: it turns on every screen. */
+  --animate-spin: spin 1s linear infinite;
+  /* Sheets and dialogs: in fast and out faster, on the strong ease-out curve. */
+  --animate-fade-in: fade-in 160ms cubic-bezier(0.23, 1, 0.32, 1);
+  --animate-fade-out: fade-out 120ms cubic-bezier(0.23, 1, 0.32, 1);
+  --animate-sheet-in: sheet-in 240ms cubic-bezier(0.32, 0.72, 0, 1);
+  --animate-sheet-out: sheet-out 180ms cubic-bezier(0.23, 1, 0.32, 1);
+  --animate-drawer-in: drawer-in 240ms cubic-bezier(0.32, 0.72, 0, 1);
+  --animate-rise-in: rise-in 280ms cubic-bezier(0.32, 0.72, 0, 1);
+  --animate-rise-out: rise-out 180ms cubic-bezier(0.23, 1, 0.32, 1);
+  --animate-drawer-out: drawer-out 180ms cubic-bezier(0.23, 1, 0.32, 1);
+  /* A bubble grows out of its button and shrinks back into it (its transform-origin is the button). */
+  --animate-grow-in: grow-in 180ms cubic-bezier(0.23, 1, 0.32, 1);
+  --animate-grow-out: grow-out 150ms cubic-bezier(0.23, 1, 0.32, 1);
+  --animate-pop-in: pop-in 200ms cubic-bezier(0.23, 1, 0.32, 1);
+  --animate-toast-in: toast-in 240ms cubic-bezier(0.23, 1, 0.32, 1);
+  /* The caret in a one-time code's lit box: on and off like a text caret. */
+  --animate-caret: caret 1s steps(1) infinite;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes fade-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes sheet-in {
+  from {
+    transform: translateX(100%);
+  }
+}
+@keyframes sheet-out {
+  to {
+    transform: translateX(100%);
+  }
+}
+@keyframes rise-in {
+  from {
+    transform: translateY(100%);
+  }
+}
+@keyframes rise-out {
+  to {
+    transform: translateY(100%);
+  }
+}
+@keyframes drawer-in {
+  from {
+    transform: translateX(-100%);
+  }
+}
+@keyframes drawer-out {
+  to {
+    transform: translateX(-100%);
+  }
+}
+@keyframes grow-in {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+}
+@keyframes grow-out {
+  to {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+}
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--s2)) scale(0.98);
+  }
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--s4));
+  }
+}
+
+/* Reduced motion (ui-rules M5): every move and scale becomes a fade in place; opacity and colour changes stay. */
+/* A section that opens ("More options", the kit's Disclosure): its content's height eases open in 200 ms where the browser can size to auto, and simply shows where it cannot. */
+@layer components {
+  :root[data-density] {
+    interpolate-size: allow-keywords;
+  }
+  :root[data-density] details::details-content {
+    height: 0;
+    overflow: clip;
+    transition:
+      height 200ms var(--ease-out),
+      content-visibility 200ms allow-discrete;
+  }
+  :root[data-density] details[open]::details-content {
+    height: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root[data-density] details::details-content {
+    transition: none;
+  }
+  @keyframes sheet-in {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes sheet-out {
+    to {
+      opacity: 0;
+    }
+  }
+  @keyframes rise-in {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes rise-out {
+    to {
+      opacity: 0;
+    }
+  }
+  @keyframes drawer-in {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes drawer-out {
+    to {
+      opacity: 0;
+    }
+  }
+  @keyframes grow-in {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes grow-out {
+    to {
+      opacity: 0;
+    }
+  }
+  @keyframes pop-in {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes toast-in {
+    from {
+      opacity: 0;
+    }
+  }
+}
+
+@keyframes caret {
+  50% {
+    opacity: 0;
+  }
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/*
+ * The reset Tailwind's preflight would give, on kit screens only: Screen
+ * sets data-density on <html>, a page not moved yet does not, so its old
+ * look stays untouched. Overlays render under <html> too, so they get it.
+ */
+@layer base {
+  :root[data-density] :where(*, ::before, ::after) {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    border: 0 solid;
+  }
+  :root[data-density] :where(a) {
+    color: inherit;
+    text-decoration: inherit;
+  }
+  :root[data-density] :where(button, input, select, textarea) {
+    font: inherit;
+    color: inherit;
+    background-color: transparent;
+  }
+  :root[data-density] :where(ol, ul) {
+    list-style: none;
+  }
+  :root[data-density] :where(h1, h2, h3, h4) {
+    font-size: inherit;
+    font-weight: inherit;
+  }
+  /* A figure in a sentence ("12 taken"): MIX numbers are tabular. */
+  :root[data-density] :where(strong) {
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* The page behind a member's own page (an iPhone's overscroll shows it): its ground, not the old cream. Over `legacy`, which colours body. */
+@layer components {
+  :root[data-look='member'] body {
+    background: var(--ground);
+  }
+}
+
+/* Look J on the staff frame: the colour field behind every page, glass on the sidebar, the top bar and the tab bar. */
+@layer components {
+  @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+    :root:not([data-ground='dark']) {
+      --glass: rgb(250 249 247 / 0.72);
+    }
+  }
+
+  [data-staff-frame] {
+    isolation: isolate;
+  }
+
+  [data-staff-frame]::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image: var(--field);
+  }
+
+  [data-staff-frame] [data-glass] {
+    -webkit-backdrop-filter: var(--glass-blur);
+    backdrop-filter: var(--glass-blur);
+  }
+
+  :root[data-ground='dark'] [data-staff-frame]::before {
+    display: none;
+  }
+}
+
+/* While a LabelSheet is on the page, paper gets the sheet alone. */
+@media print {
+  body:has(> [data-print-sheet]) > :not([data-print-sheet]) {
+    display: none;
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "contract": 1,
+  "feature": "menu-item-list",
+  "title": "Menu items",
+  "about": "The group's menu item list, shared by every edition (decision D4, Joel 2026-12-11): each menu item with its name, PLU code (the client's PLU, case aside), category, piece weight, its own Malay and Chinese names, and its id in FeedMe and StoreHub; and each category's own Malay and Chinese names. The POS menu sells these items at its listings' prices; a WMS recipe points at one; a sales import from an outside POS finds one by its id there.",
+  "journeys": []
+}

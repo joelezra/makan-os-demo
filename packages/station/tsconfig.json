@@ -1,0 +1,20 @@
+{
+  // The station app (Expo, React Native; react-native-web in a laptop browser).
+  // Metro bundles it; tsc only checks it and emits the declarations project
+  // references need. Compiles the shell and every feature's station surface
+  // and every seam's device surface (tools/features/layout.json), and the JS side of
+  // packages/hardware-android (its Kotlin modules), which only a device surface imports (R27).
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "rootDir": "../..",
+    "outDir": ".tsbuild/app",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "lib": ["ES2024", "DOM"],
+    "jsx": "react-jsx",
+    "types": []
+  },
+  "include": ["src", "../../features/*/station", "../../seams/*/device", "../hardware-android/src"],
+  "exclude": ["src/**/tests", "../../features/*/station/tests", "../../seams/*/device/tests"],
+  "references": [{ "path": "../contracts" }, { "path": "../domain" }, { "path": "../emulators" }]
+}

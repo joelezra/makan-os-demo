@@ -1,0 +1,234 @@
+# The gate (tools/gate/src/steps.ts) is the one list of checks. CI runs it as
+# parallel jobs that fan in to `check`, the status main requires before merge:
+# each `gate` matrix entry runs `pnpm run ci --job <job>`, the steps of one
+# Job (steps.ts JOBS) on a runner sized for them, and `check` passes only when
+# every entry did. tools/gate/src/gate.test.ts holds the matrix to JOBS
+# (every job exactly once) and fails if a
+# run step other than the install and the gate appears in a gate job. It runs
+# the merge tier, every step (R-021). On a pull request the steps are scoped to
+# the files changed against the base branch; on main every step runs in full.
+# The deploys run only after `check` passes: deploy-staging on a push to main
+# (staging, made-up data), deploy-live only on a push to the live branch (live,
+# real members), which Joel moves by hand (docs/deploy.md).
+# The store contract wipes its database, so `pnpm test:pg` runs it on a
+# throwaway Postgres 17 it starts itself (tools/gate/src/postgres.ts): no
+# service container, so the job needs no Docker.
+# Where the jobs run: CHECK_RUNS_ON (a repository variable, as JSON) or a
+# manual run's runs_on input. Any Ubicloud label ('"ubicloud-standard-8"')
+# means Ubicloud with each gate job on the size its matrix entry names (Ubicloud
+# bills per minute per vCPU; the matrix says why each size) and `check` on
+# GitHub's ubuntu-latest; any
+# other value runs every job there ('"ubuntu-latest"' for GitHub's runners);
+# no value runs them on the self-hosted runners on Joel's Mac
+# (tools/ci-runner/README.md), which take one job per free slot. A manual run
+# (`gh workflow run ci.yml --ref <branch> -f runs_on='"ubuntu-latest"'`) picks
+# for that one run.
+# A pull request from a fork never reaches the Mac: it runs on ubuntu-latest.
+# The Mac's runners share one pnpm store that outlives each job, so untrusted
+# code running there could poison it for every later job on main.
+# On the Mac, Node 24, Playwright's chromium with its system libraries and the
+# pnpm store are already in the container (tools/ci-runner/Dockerfile). Its
+# runners are named makan-mac-<slot>-<time> (tools/ci-runner/runner.sh), so
+# setup-node and the GitHub caches skip only there. Every other runner,
+# GitHub's or Ubicloud's (both Ubuntu 24.04 VMs with passwordless sudo; Ubicloud
+# counts as self-hosted, so runner.environment cannot tell them from the Mac),
+# gets Node 24 and the pnpm store from setup-node, and runs the browser jobs in
+# Playwright's image (the gate job's `container`), which holds chromium and its
+# system libraries.
+# On Ubicloud actions/cache is served by its transparent cache, unchanged.
+# Postgres 17 for `pnpm test:pg` comes from embedded-postgres's binary for the
+# runner's platform on every runner.
+# The gate's cache (tools/gate/src/cache.ts: tsc -b build state) lives in
+# MAKAN_CACHE. The Mac's image sets it to a volume per runner slot; elsewhere
+# the gate puts it in the job's temp folder (runner.ts rentedCache), which the
+# job holding typecheck restores from its pull request's last run, else main's
+# last green run (keyed by the lockfile and the tsconfigs), and a run on main or
+# on this repository's pull request saves. A run on main
+# starts cold anyway, so what main ships was checked from nothing. Lint on CI
+# is always full and uncached (tools/gate/src/lint.ts): this is the check main
+# requires.
+# A draft pull request runs nothing: GitHub never merges a draft, and marking
+# it ready for review runs the check.
+name: ci
+on:
+  push:
+    branches: [main, live]
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+  workflow_dispatch:
+    inputs:
+      runs_on:
+        description: The runner for this run, as JSON, for example "ubicloud-standard-8" in double quotes. Empty runs where CHECK_RUNS_ON says.
+        required: false
+        default: ''
+# A newer push to the same branch or PR cancels the run still going on it.
+concurrency:
+  group: ci-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  gate:
+    if: github.event_name != 'pull_request' || !github.event.pull_request.draft
+    name: gate ${{ matrix.job }}
+    runs-on: ${{ fromJSON(github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository && '"ubuntu-latest"' || startsWith(inputs.runs_on || vars.CHECK_RUNS_ON, '"ubicloud') && matrix.ubicloud || inputs.runs_on || vars.CHECK_RUNS_ON || '["self-hosted", "linux", "ARM64", "makan"]') }}
+    strategy:
+      # Every job runs to its own verdict: one red job (a shape PR's F15 in
+      # features, by design: R-020) must not cancel the rest, or they never
+      # report and builders rerun them by hand. `check` still needs them all.
+      fail-fast: false
+      matrix:
+        # Sized by measured step times. Ubicloud bills per minute per vCPU, so
+        # halving a job's cores bills less whenever its time less than
+        # doubles. On 4 vCPUs against 8 (runs 45769389061, 45803230098,
+        # 45804934915): features check 340 s against 273 and Playwright 543 s
+        # against 389, so 4 bills less; vitest 293 s against 142, the same
+        # minutes either way. vitest has since grown to 389 s on 4 (median of
+        # 17 green PR runs, 27-28 Nov) and set the run's time, so unit runs on
+        # 8. features then set the run (418 s from push on main, run
+        # 47761354137), so it runs on 8 too, its recipe lanes weighted by each
+        # feature's recipes (tools/features/src/verify.ts runVerify) so crm's
+        # 63 do not run on one lane. lint, 224 s of static's 311 (median of 23
+        # PR runs, 7 Dec), is a job of its own so the rest of static runs
+        # beside it. lint runs two ESLint lanes, one holding `eslint
+        # features/*/domain`'s 7.3 GB of heap, so it needs 4 (16 GB; lint.ts
+        # runHeaps). The rest of static (typecheck, test:pg) uses about one
+        # core: cold, as on main, it took 131 s on 2, inside the 136-161 s of
+        # main's last five runs on 4, with at most 2.9 GB in use and both
+        # cores busy 1 s of 103 (run 47802265712, sampled each second), so it
+        # runs on 2. browser-serial runs one Playwright worker, but with its
+        # server and browser it keeps 2.6 of 4 cores busy on average: on 2 it
+        # took 273 s against 193, later than the slowest job, so it stays on 4
+        # (run 47801184117). Playwright is split in six jobs (steps.ts
+        # BROWSER_JOBS):
+        # the run is as long as its slowest job, and phone-360 and desktop,
+        # each about 240 s of tests on 3 workers saturating one server, set it,
+        # so each runs in two shards, every shard with its own server.
+        include:
+          - { job: static, ubicloud: '"ubicloud-standard-2"' }
+          - { job: lint, ubicloud: '"ubicloud-standard-4"' }
+          - { job: features, ubicloud: '"ubicloud-standard-8"' }
+          - { job: unit, ubicloud: '"ubicloud-standard-8"' }
+          - { job: browser-phone-1, ubicloud: '"ubicloud-standard-4"' }
+          - { job: browser-phone-2, ubicloud: '"ubicloud-standard-4"' }
+          - { job: browser-desktop-1, ubicloud: '"ubicloud-standard-4"' }
+          - { job: browser-desktop-2, ubicloud: '"ubicloud-standard-4"' }
+          - { job: browser-journeys, ubicloud: '"ubicloud-standard-4"' }
+          - { job: browser-serial, ubicloud: '"ubicloud-standard-4"' }
+    # A hung job would hold a runner (one of the Mac's slots, or a billed VM)
+    # for GitHub's 6 hours. The whole gate in one job took up to 27 minutes;
+    # vitest and Playwright already time out a hung test, so this only catches
+    # a hang outside them.
+    timeout-minutes: 30
+    # The browser jobs run in Playwright's image, which holds chromium and its
+    # system libraries at the version the lockfile installs (gate.test holds the
+    # tag to it), so no run downloads OS packages: apt reaching Ubuntu's mirrors
+    # failed main twice in 40 minutes (runs 47588955391, 47592324115). Every
+    # runner but the Mac's has Docker; the Mac's runner is itself a container
+    # with no Docker socket, and its image holds the same libraries, so there
+    # the expression gives '' and the job runs on the runner. --ipc=host is
+    # Playwright's advice for Chromium in Docker; the hosts are the browser
+    # tests' (the Mac's runner.sh adds the same), which an Ubuntu VM resolves
+    # through systemd-resolved and a container does not.
+    container: ${{ fromJSON(startsWith(matrix.job, 'browser') && (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository || inputs.runs_on || vars.CHECK_RUNS_ON) && '{"image":"mcr.microsoft.com/playwright:v1.64.1-noble","options":"--ipc=host --add-host member.km.localhost:127.0.0.1 --add-host unmapped.km.localhost:127.0.0.1"}' || '""') }}
+    # The runner (the Mac's, GitHub's or Ubicloud's) gets the checkout and this
+    # job's GITHUB_TOKEN, and no secret: the token can only read the code, and
+    # gate.test holds this job to no `secrets.` reference.
+    permissions:
+      contents: read
+    # In Playwright's image the job runs as root over a checkout the runner's
+    # user owns, and git refuses such a repository after the checkout step,
+    # so the gate could not diff against the base and ran every feature's
+    # browser tests: command-scope config trusts it for every git call.
+    env:
+      GIT_CONFIG_COUNT: '1'
+      GIT_CONFIG_KEY_0: safe.directory
+      GIT_CONFIG_VALUE_0: '*'
+    steps:
+      - uses: actions/checkout@v5
+        with: { fetch-depth: 0 }
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v5
+        if: ${{ !startsWith(runner.name, 'makan-mac-') }}
+        with: { node-version: 24, cache: pnpm }
+      - uses: actions/cache/restore@v4
+        id: gate-cache
+        if: ${{ !startsWith(runner.name, 'makan-mac-') && matrix.job == 'static' }}
+        with:
+          path: ${{ runner.temp }}/makan-gate-cache
+          key: gate-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml', '**/tsconfig*.json', '!**/node_modules/**') }}-${{ github.sha }}
+          restore-keys: gate-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml', '**/tsconfig*.json', '!**/node_modules/**') }}-
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm run ci --job ${{ matrix.job }} ${{ github.event_name == 'pull_request' && format('--base origin/{0}', github.base_ref) || '' }}
+      # Main writes the cache every branch restores. A pull request from this
+      # repository writes one too, which GitHub scopes to that pull request's
+      # own ref: its next push starts warm (a lane's pull request into
+      # integration matched no key of main's, 2,784 commits behind, so every
+      # push ran tsc cold), and it never seeds main, another branch or another
+      # pull request. A fork's never writes. A re-run that restored this
+      # commit's own entry has nothing new to save.
+      - uses: actions/cache/save@v4
+        if: ${{ !startsWith(runner.name, 'makan-mac-') && matrix.job == 'static' && steps.gate-cache.outputs.cache-hit != 'true' && (github.event_name == 'push' && github.ref == 'refs/heads/main' || github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository) }}
+        with:
+          path: ${{ runner.temp }}/makan-gate-cache
+          key: ${{ steps.gate-cache.outputs.cache-primary-key }}
+      - uses: actions/upload-artifact@v4
+        if: failure() && startsWith(matrix.job, 'browser')
+        with: { name: 'playwright-report-${{ matrix.job }}', path: packages/command-center/playwright-report, retention-days: 7 }
+  # The status main requires: green only when every gate job was. It runs even
+  # when one failed or was cancelled (always()), so a red or missing job is a
+  # red check, never a skipped one, which GitHub would count as passing.
+  # Where the gate runs on Ubicloud, `check` runs on GitHub's ubuntu-latest:
+  # it only reads the gate's result, and GitHub's runner starts it in about
+  # 2 s against Ubicloud's 18 s median wait for a VM (7 Dec 2026).
+  check:
+    needs: gate
+    if: always() && (github.event_name != 'pull_request' || !github.event.pull_request.draft)
+    runs-on: ${{ fromJSON(github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository && '"ubuntu-latest"' || startsWith(inputs.runs_on || vars.CHECK_RUNS_ON, '"ubicloud') && '"ubuntu-latest"' || inputs.runs_on || vars.CHECK_RUNS_ON || '["self-hosted", "linux", "ARM64", "makan"]') }}
+    timeout-minutes: 5
+    permissions: {}
+    steps:
+      - run: test "$GATE" = success
+        env: { GATE: '${{ needs.gate.result }}' }
+  # Each deploy job runs tools/deploy/deploy.sh for its one environment
+  # (docs/deploy.md). GitHub signs in to that environment's GCP project through
+  # Workload Identity Federation as its makan-deployer, which the project's pool
+  # admits only from this repo's one branch for it: no key. Live's pool admits
+  # only refs/heads/live and staging's only refs/heads/main, so neither job can
+  # reach the other's project even if its condition here were wrong.
+  deploy-staging:
+    needs: check
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    concurrency:
+      group: deploy-staging
+      cancel-in-progress: true
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v5
+      - uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: projects/830483758977/locations/global/workloadIdentityPools/github/providers/makan-os
+          service_account: makan-deployer@makan-os-test.iam.gserviceaccount.com
+      - uses: google-github-actions/setup-gcloud@v2
+      - run: gcloud auth configure-docker asia-southeast1-docker.pkg.dev --quiet
+      - run: tools/deploy/deploy.sh staging
+  deploy-live:
+    needs: check
+    if: github.event_name == 'push' && github.ref == 'refs/heads/live'
+    runs-on: ubuntu-latest
+    concurrency:
+      group: deploy-live
+      cancel-in-progress: true
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v5
+      - uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: projects/144423876113/locations/global/workloadIdentityPools/github/providers/makan-os
+          service_account: makan-deployer@makan-os-staging.iam.gserviceaccount.com
+      - uses: google-github-actions/setup-gcloud@v2
+      - run: gcloud auth configure-docker asia-southeast1-docker.pkg.dev --quiet
+      - run: tools/deploy/deploy.sh live

@@ -1,0 +1,59 @@
+{
+  "name": "@makan/command-center",
+  "version": "0.0.0",
+  "type": "module",
+  "private": true,
+  "exports": {
+    "./kit": "./src/kit/index.ts",
+    "./kit/site": "./src/kit/site/index.ts",
+    "./kit/site/game": "./src/kit/site/game/index.tsx",
+    "./kit/stock-station": "./src/kit/stock-station/index.ts",
+    "./styles.css": "./src/styles.css",
+    "./e2e": "./e2e/fixture.ts",
+    "./e2e/dev": "./e2e/dev-process.ts",
+    "./e2e/station": "./e2e/station.ts"
+  },
+  "description": "The one React web app, a shell with three entries: index.html, the staff app (sign-in, the `/` redirect and every feature's pages, features/<f>/ui, composed through the generated src/features.gen.ts), and site.html, the customer ordering site (the `entry: 'site'` routes, composed through the generated src/site.gen.ts), and stock-station.html, the app a phone runs as a stock station (the `entry: 'stock-station'` routes, composed through the generated src/stock-station.gen.ts). `@makan/command-center/kit` is what staff and member pages import, `@makan/command-center/kit/site` what site pages import, `@makan/command-center/kit/stock-station` what stock station pages import, `/e2e` what features' journeys share. Reads cloud projections only; writes through the derived command routes. Built by Vite into dist/, which the cloud serves.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "e2e": "playwright test"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "catalog:",
+    "@fontsource-variable/noto-sans-sc": "catalog:",
+    "@fontsource/baloo-2": "catalog:",
+    "@makan/contracts": "workspace:*",
+    "@phosphor-icons/react": "catalog:",
+    "@tanstack/react-query": "catalog:",
+    "class-variance-authority": "catalog:",
+    "fflate": "catalog:",
+    "jsqr": "catalog:",
+    "modern-screenshot": "catalog:",
+    "radix-ui": "catalog:",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "uqr": "catalog:",
+    "write-excel-file": "catalog:"
+  },
+  "devDependencies": {
+    "@hono/node-server": "catalog:",
+    "@makan/cli": "workspace:*",
+    "@makan/cloud": "workspace:*",
+    "@makan/emulators": "workspace:*",
+    "@makan/gate": "workspace:*",
+    "@makan/showroom": "workspace:*",
+    "@playwright/test": "catalog:",
+    "@tailwindcss/vite": "catalog:",
+    "@types/node": "^24",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@vitejs/plugin-react": "^5",
+    "happy-dom": "catalog:",
+    "tailwindcss": "catalog:",
+    "vite": "^7",
+    "vitest": "catalog:",
+    "zod": "catalog:"
+  },
+  "//devDependencies": "@makan/cloud is imported as types only (the wire outcome); the e2e server and `pnpm dev` (e2e/dev.ts) compose buildCloud, and nothing of it reaches the bundle. @makan/emulators gives `pnpm dev` each emulator's banner line. @makan/contracts is a dependency: the pages bundle its zero-import client entry (routes, href)."
+}

@@ -1,0 +1,15 @@
+{
+  "about": "The sample menu photos a test outlet's kiosk shows (features/menu-catalogue/station/index.ts, gated by sampleData). Kampong Mala's own pictures, given by Joel on 2026-11-15 (1200 px wide WebP, used as given: never redrawn, recoloured or cropped in the file; the four drinks, shot tall at 856 x 1200, had their plain studio backdrop continued left and right to 1200 x 800 on 2026-11-17 so every item fills the same wide slot, the cup untouched, Joel's OK that day). A live outlet's pictures are the manager's, set with `set item image`.",
+  "photos": [
+    { "item": "Kampong Mala Soup", "file": "kampong-mala-soup.webp" },
+    { "item": "Kampong Collagen Soup", "file": "kampong-collagen-soup.webp" },
+    { "item": "Cameron Highlands Collagen Soup", "file": "cameron-highlands-collagen-soup.webp" },
+    { "item": "Kampong Mala Stir-Fry", "file": "kampong-mala-stir-fry.webp" },
+    { "item": "Lotus Root", "file": "lotus-root.webp" },
+    { "item": "Potato Chips", "file": "potato-chips.webp" },
+    { "item": "Thai Milk Tea", "file": "thai-milk-tea.webp" },
+    { "item": "Thai Milk Tea with Cheese", "file": "thai-milk-tea-with-cheese.webp" },
+    { "item": "Thai Green Milk Tea", "file": "thai-green-milk-tea.webp" },
+    { "item": "Thai Green Milk Tea with Cheese", "file": "thai-green-milk-tea-with-cheese.webp" }
+  ]
+}

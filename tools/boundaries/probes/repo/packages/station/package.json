@@ -1,0 +1,4 @@
+{
+  "//": "The packages the probes import, so that only the rule each probe names fires.",
+  "dependencies": { "react-native": "probe" }
+}

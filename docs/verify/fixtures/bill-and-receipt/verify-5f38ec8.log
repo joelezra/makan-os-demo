@@ -1,0 +1,58 @@
+5f38ec8
+pnpm pos bill-and-receipt verify --emulator  (Node v24.22.3, 2026-12-16, integration)
+pass  staff, the owner included, are not allowed to work a draft; a station is not allowed to set the minimum bowl; drafts and minimums show
+pass  a kiosk that sends a draft command to the cloud is refused there, decided at the station, and the cloud writes no draft and holds no open one
+pass  a manager's tax registration for an outlet the group does not have is refused, and the settings show
+pass  only staff set an outlet's failed payment limit: the kiosk may not, an outlet the group does not have is refused, and the limits show
+pass  a tender command sent to the cloud is refused there: only the kiosk with the terminal decides a payment
+pass  nobody records a payment outcome by hand: a manager cannot answer, resolve, abandon or void a payment, nor say its answer was refused, nor apply a terminal check, which the kiosk's tender runtime applies, and a kiosk cannot abandon or void one
+pass  a manager records a terminal check in the command center, for a kiosk of an outlet the group has; the kiosk may not record one, and the terminal checks a kiosk holds show
+pass  a receipt command sent to the cloud is refused there: only the kiosk that issued the bill prints and records its receipt
+pass  only staff set when an outlet's kiosks print receipts: the kiosk may not, an outlet the group does not have is refused, and the setting shows
+pass  nobody records a print by hand: a staff member cannot mark a receipt printed or not printed
+pass  a refund for an outlet the group does not have is refused, a kiosk may not record one, and the bills' refunds show
+pass  the refund reason list set to what it already holds records nothing
+pass  a settlement sent to the cloud is refused there, a manager cannot send or answer one, and the settlements show
+pass  recipe: a bowl under the minimum is asked for more; at the minimum it is taken
+pass  recipe: a diner weighs a bowl, picks base and spice, adds an add-on and a drink, and sees the bill
+pass  recipe: an outlet's minimum weight and station idle times set in the cloud reach its kiosk
+pass  recipe: the owner sets any outlet's minimum weight and the outlet's kiosk shows it; an outlet manager reads their own outlet's and cannot set it
+pass  recipe: a member puts their RM10 voucher on the bill and takes it off again
+pass  recipe: a soup that offers no spice level reaches the bill with none; a soup that offers one is held until a level is picked
+pass  recipe: friends put several bowls on one bill, each weighed as it is added, the next once the scale is back at 0 g
+pass  recipe: a diner takes a bowl off the order before paying, and weighs it again to change it
+pass  recipe: a diner pays by card and the bill is issued with the terminal references, buzzer 12 on it
+pass  recipe: a diner pays by the terminal's QR with their wallet and the bill is issued naming the wallet
+pass  recipe: a declined card leaves the order open with its buzzer; the diner tries again and pays
+pass  recipe: three failed payments end the order with no bill, and the manager is alerted
+pass  recipe: an outlet's failed payment limit set in the cloud reaches its kiosk, and the order ends at it
+pass  recipe: an outlet manager sets their own outlet's failed payment limit, never another outlet's
+pass  recipe: no second sale goes to the terminal while an attempt is open
+pass  recipe: a card that never answers parks with its buzzer, and the system abandons it after 10 minutes
+pass  recipe: an approval for another amount is declined, its void is sent and staff finish it at the terminal
+pass  recipe: an approval heard after the payment was abandoned is recorded, never a bill, and its void nobody finishes stays owed
+pass  recipe: an abandoned card payment the terminal cannot void alerts the manager, and nobody can record its outcome
+pass  recipe: an abandoned card payment alerts its outlet's manager, who resolves it with a terminal check and never sees another outlet's payments
+pass  recipe: a payment stays with the outlet and kiosk that started it: another outlet's kiosk that reuses its attempt id takes nothing of it
+pass  recipe: a manager's terminal check resolves a parked card payment from the terminal's receipt: approved, the bill is issued for the amount asked
+pass  recipe: an abandoned card payment the terminal shows charged stays owed to the diner until staff void it at the terminal and the manager records it
+pass  recipe: no event, row or receipt holds a card number, an expiry or a cardholder name
+pass  recipe: an outlet that allows orders without a bowl takes a snack and two teas with no bowl, pays them by card and sends them to the kitchen
+pass  recipe: a voucher with a minimum says how much more the order needs, applies once it is reached, and goes again when the order drops under it
+pass  recipe: a voucher picked on an order is usable again, at either kiosk, once the diner starts over, goes idle or pays without it
+pass  recipe: a voucher picked on one kiosk is refused on the other until the first order lets it go, its hold lapses, or its bill uses it
+pass  recipe: a voucher whose minimum the paid order never reached is given back, not used, and is free at the other kiosk
+pass  recipe: a staff member reprints a paid bill's receipt as a COPY with no manager; a bill the kiosk never issued is refused
+pass  recipe: a receipt carries the buzzer big on top, the receipt number labelled Receipt no., and the card by its type and last 4 only
+pass  recipe: a receipt number is taken only when the payment confirms, so an unpaid draft leaves no gap, and two kiosks in one outage each count their own
+pass  recipe: a paid bill prints its first receipt by itself, with the QR to collect its cashback when the cloud answers in time
+pass  recipe: with the cloud out of reach a paid bill still prints its first receipt at once, without the cashback QR
+pass  recipe: an outlet set to print receipts only when staff ask prints nothing for a paid bill until staff ask, then a COPY
+pass  recipe: a card payment in flight when the manager closes the day is approved and issues its bill
+pass  recipe: a card payment in flight when the manager closes the day is declined by the bank, and the draft ends with no bill
+pass  recipe: a card payment in flight when the manager closes the day ends with nothing presented, and the close then ends the draft
+pass  recipe: a card payment in flight when the manager closes the day is abandoned when the terminal stays silent, and its late approval is never a bill
+pass  recipe: a manager records two refunds of a card bill, never past what it collected, and the bill stands
+pass  recipe: an outlet manager refunds with a reason from the group's refund reason list, recorded under their name; another outlet's manager is refused
+pass  recipe: a weighed bowl is refunded whole at its figures on the bill; part of its weight is refused
+bill-and-receipt verify on emulator: 13 passed, 0 failed, 0 skipped; recipes 42 passed, 0 failed, 0 pending; nothing unexercised

@@ -1,0 +1,30 @@
+{
+  // The solution: `tsc -b` builds every project in dependency order. Each
+  // package has its source project (tsconfig.json) and, where it has tests,
+  // a test project (tsconfig.test.json) that references it, so a test may
+  // import a package that depends on the one under test without a cycle in
+  // the project graph (domain's process tests drive a seam's emulator).
+  "files": [],
+  "references": [
+    { "path": "packages/contracts" },
+    { "path": "packages/contracts/tsconfig.test.json" },
+    { "path": "packages/domain" },
+    { "path": "packages/domain/tsconfig.test.json" },
+    { "path": "packages/emulators" },
+    { "path": "packages/emulators/tsconfig.test.json" },
+    { "path": "packages/cloud" },
+    { "path": "packages/cli" },
+    { "path": "packages/command-center" },
+    { "path": "packages/command-center/tsconfig.test.json" },
+    { "path": "packages/station" },
+    { "path": "packages/station/tsconfig.test.json" },
+    { "path": "tools/boundaries" },
+    { "path": "tools/features" },
+    { "path": "tools/gate" },
+    { "path": "tools/showroom" },
+    { "path": "tools/showroom/page" },
+    { "path": "tools/removal" },
+    { "path": "tools/station" },
+    { "path": "tools/deploy" }
+  ]
+}

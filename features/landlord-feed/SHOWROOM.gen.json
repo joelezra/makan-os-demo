@@ -1,0 +1,810 @@
+{
+  "contract": 1,
+  "feature": "landlord-feed",
+  "title": "Landlord sales feed",
+  "about": "The landlord sales feed: each mall operator (landlord) an outlet reports gross turnover to, with its protocol's terms, each outlet's machine ids, and the outlet's business days by hour as the landlord sees them, rendered in the landlord's format (Tangent SalesHourly for TRX). The daily send through the landlord endpoint seam comes with the next unit.",
+  "journeys": [
+    {
+      "id": "landlord-feed.set-up",
+      "title": "Set up",
+      "promises": [
+        {
+          "id": "landlord-feed.set-up.p1",
+          "says": "The owner sets TRX as a landlord with its tender codes and gross turnover selection, and gives the outlet its machine id once; a landlord whose tender codes leave a tender scheme out is refused with the scheme named, and a machine id another outlet already uses is refused"
+        }
+      ],
+      "recipes": [
+        {
+          "name": "the owner sets TRX up as a landlord and gives the outlet its machine id",
+          "about": "Set TRX with MyDebit left out (refused, naming mydebit), then with every scheme; give the TRX outlet machine id 50100023 from 1 December; a second outlet with the same id is refused; read the landlords and the feeds; end the feed with a reason.",
+          "steps": [
+            {
+              "who": "The manager",
+              "does": "adds a brand",
+              "records": [
+                "A brand was added"
+              ],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "adds an outlet, in the group's country or another",
+              "records": [
+                "An outlet was added"
+              ],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "adds an outlet, in the group's country or another",
+              "records": [
+                "An outlet was added"
+              ],
+              "promises": [
+                "An outlet was added"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "sets up a device at an outlet, or a stock phone at a stock location: a manager scans the device's QR onto a station, or a counter or voucher station signs in",
+              "records": [
+                "The device was set up at the outlet or stock location"
+              ],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "sets a mall's terms: how its sales are reported, which payment goes in which column, and what counts as gross turnover",
+              "records": [],
+              "promises": [
+                "Refused: tender code missing"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "sets a mall's terms: how its sales are reported, which payment goes in which column, and what counts as gross turnover",
+              "records": [
+                "The mall's terms were set"
+              ],
+              "promises": [
+                "The mall's terms were set"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "gives an outlet the machine id its mall issued, and the first day it reports",
+              "records": [
+                "The outlet reports its sales to the mall"
+              ],
+              "promises": [
+                "The outlet reports its sales to the mall"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "gives an outlet the machine id its mall issued, and the first day it reports",
+              "records": [],
+              "promises": [
+                "Refused: machine id taken"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "looks at the malls the group reports to",
+              "records": [],
+              "promises": [],
+              "one": "mall",
+              "many": "malls"
+            },
+            {
+              "who": "The manager",
+              "does": "looks at which outlets report to which mall, and under which machine id",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "stops reporting an outlet's sales to its mall after a last day",
+              "records": [
+                "The outlet stopped reporting its sales to the mall"
+              ],
+              "promises": [
+                "The outlet stopped reporting its sales to the mall"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "looks at each outlet's days by hour, as the mall sees them",
+              "records": [],
+              "promises": [],
+              "one": "day",
+              "many": "days"
+            }
+          ],
+          "setup": 2,
+          "inputs": [
+            {
+              "file": "trx.json",
+              "title": "TRX",
+              "value": {
+                "name": "TRX",
+                "protocol": "tangent",
+                "tenderCodes": {
+                  "cards": {
+                    "visa": "visa",
+                    "mastercard": "mastercard",
+                    "amex": "amex",
+                    "diners": "othersamount",
+                    "jcb": "othersamount",
+                    "unionpay": "othersamount",
+                    "unknown": "othersamount",
+                    "mydebit": "othersamount"
+                  },
+                  "wallets": [
+                    {
+                      "walletName": "TNGWALLET",
+                      "code": "tng"
+                    }
+                  ],
+                  "anyOtherWallet": "othersamount",
+                  "cashback": "othersamount"
+                },
+                "grossTurnover": {
+                  "from": "net sales",
+                  "serviceCharge": "in",
+                  "rounding": "out",
+                  "refunds": "deduct"
+                }
+              },
+              "fields": [
+                {
+                  "path": "name",
+                  "label": "The mall's name"
+                },
+                {
+                  "path": "protocol",
+                  "label": "The mall's system"
+                },
+                {
+                  "path": "tenderCodes.cards.visa",
+                  "label": "Column for Visa"
+                },
+                {
+                  "path": "tenderCodes.cards.mastercard",
+                  "label": "Column for Mastercard"
+                },
+                {
+                  "path": "tenderCodes.cards.amex",
+                  "label": "Column for Amex"
+                },
+                {
+                  "path": "tenderCodes.cards.diners",
+                  "label": "Column for Diners"
+                },
+                {
+                  "path": "tenderCodes.cards.jcb",
+                  "label": "Column for JCB"
+                },
+                {
+                  "path": "tenderCodes.cards.unionpay",
+                  "label": "Column for UnionPay"
+                },
+                {
+                  "path": "tenderCodes.cards.unknown",
+                  "label": "Column for a card the terminal did not name"
+                },
+                {
+                  "path": "tenderCodes.cards.mydebit",
+                  "label": "Column for MyDebit"
+                },
+                {
+                  "path": "tenderCodes.wallets.0.walletName",
+                  "label": "E-wallet, as the terminal names it 1"
+                },
+                {
+                  "path": "tenderCodes.wallets.0.code",
+                  "label": "Column for that e-wallet 1",
+                  "choices": [
+                    {
+                      "value": "cash",
+                      "label": "cash"
+                    },
+                    {
+                      "value": "tng",
+                      "label": "Touch 'n Go"
+                    },
+                    {
+                      "value": "visa",
+                      "label": "Visa"
+                    },
+                    {
+                      "value": "mastercard",
+                      "label": "Mastercard"
+                    },
+                    {
+                      "value": "amex",
+                      "label": "Amex"
+                    },
+                    {
+                      "value": "voucher",
+                      "label": "voucher"
+                    },
+                    {
+                      "value": "othersamount",
+                      "label": "others"
+                    }
+                  ]
+                },
+                {
+                  "path": "tenderCodes.anyOtherWallet",
+                  "label": "Column for any other e-wallet",
+                  "choices": [
+                    {
+                      "value": "cash",
+                      "label": "cash"
+                    },
+                    {
+                      "value": "tng",
+                      "label": "Touch 'n Go"
+                    },
+                    {
+                      "value": "visa",
+                      "label": "Visa"
+                    },
+                    {
+                      "value": "mastercard",
+                      "label": "Mastercard"
+                    },
+                    {
+                      "value": "amex",
+                      "label": "Amex"
+                    },
+                    {
+                      "value": "voucher",
+                      "label": "voucher"
+                    },
+                    {
+                      "value": "othersamount",
+                      "label": "others"
+                    }
+                  ]
+                },
+                {
+                  "path": "tenderCodes.cashback",
+                  "label": "Column for cashback",
+                  "choices": [
+                    {
+                      "value": "cash",
+                      "label": "cash"
+                    },
+                    {
+                      "value": "tng",
+                      "label": "Touch 'n Go"
+                    },
+                    {
+                      "value": "visa",
+                      "label": "Visa"
+                    },
+                    {
+                      "value": "mastercard",
+                      "label": "Mastercard"
+                    },
+                    {
+                      "value": "amex",
+                      "label": "Amex"
+                    },
+                    {
+                      "value": "voucher",
+                      "label": "voucher"
+                    },
+                    {
+                      "value": "othersamount",
+                      "label": "others"
+                    }
+                  ]
+                },
+                {
+                  "path": "grossTurnover.from",
+                  "label": "Gross turnover starts from",
+                  "choices": [
+                    {
+                      "value": "net sales",
+                      "label": "net sales (after discounts, before SST)"
+                    },
+                    {
+                      "value": "total sales",
+                      "label": "total sales (after SST)"
+                    },
+                    {
+                      "value": "collected",
+                      "label": "what was collected"
+                    }
+                  ]
+                },
+                {
+                  "path": "grossTurnover.serviceCharge",
+                  "label": "Service charge in gross turnover",
+                  "choices": [
+                    {
+                      "value": "in",
+                      "label": "counts"
+                    },
+                    {
+                      "value": "out",
+                      "label": "does not count"
+                    }
+                  ]
+                },
+                {
+                  "path": "grossTurnover.rounding",
+                  "label": "Cash rounding in gross turnover",
+                  "choices": [
+                    {
+                      "value": "in",
+                      "label": "counts"
+                    },
+                    {
+                      "value": "out",
+                      "label": "does not count"
+                    }
+                  ]
+                },
+                {
+                  "path": "grossTurnover.refunds",
+                  "label": "Refunds off gross turnover",
+                  "choices": [
+                    {
+                      "value": "deduct",
+                      "label": "come off"
+                    },
+                    {
+                      "value": "keep",
+                      "label": "stay in"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "file": "trx-without-mydebit.json",
+              "title": "TRX",
+              "value": {
+                "name": "TRX",
+                "protocol": "tangent",
+                "tenderCodes": {
+                  "cards": {
+                    "visa": "visa",
+                    "mastercard": "mastercard",
+                    "amex": "amex",
+                    "diners": "othersamount",
+                    "jcb": "othersamount",
+                    "unionpay": "othersamount",
+                    "unknown": "othersamount"
+                  },
+                  "wallets": [
+                    {
+                      "walletName": "TNGWALLET",
+                      "code": "tng"
+                    }
+                  ],
+                  "anyOtherWallet": "othersamount",
+                  "cashback": "othersamount"
+                },
+                "grossTurnover": {
+                  "from": "net sales",
+                  "serviceCharge": "in",
+                  "rounding": "out",
+                  "refunds": "deduct"
+                }
+              },
+              "fields": [
+                {
+                  "path": "name",
+                  "label": "The mall's name"
+                },
+                {
+                  "path": "protocol",
+                  "label": "The mall's system"
+                },
+                {
+                  "path": "tenderCodes.cards.visa",
+                  "label": "Column for Visa"
+                },
+                {
+                  "path": "tenderCodes.cards.mastercard",
+                  "label": "Column for Mastercard"
+                },
+                {
+                  "path": "tenderCodes.cards.amex",
+                  "label": "Column for Amex"
+                },
+                {
+                  "path": "tenderCodes.cards.diners",
+                  "label": "Column for Diners"
+                },
+                {
+                  "path": "tenderCodes.cards.jcb",
+                  "label": "Column for JCB"
+                },
+                {
+                  "path": "tenderCodes.cards.unionpay",
+                  "label": "Column for UnionPay"
+                },
+                {
+                  "path": "tenderCodes.cards.unknown",
+                  "label": "Column for a card the terminal did not name"
+                },
+                {
+                  "path": "tenderCodes.wallets.0.walletName",
+                  "label": "E-wallet, as the terminal names it 1"
+                },
+                {
+                  "path": "tenderCodes.wallets.0.code",
+                  "label": "Column for that e-wallet 1",
+                  "choices": [
+                    {
+                      "value": "cash",
+                      "label": "cash"
+                    },
+                    {
+                      "value": "tng",
+                      "label": "Touch 'n Go"
+                    },
+                    {
+                      "value": "visa",
+                      "label": "Visa"
+                    },
+                    {
+                      "value": "mastercard",
+                      "label": "Mastercard"
+                    },
+                    {
+                      "value": "amex",
+                      "label": "Amex"
+                    },
+                    {
+                      "value": "voucher",
+                      "label": "voucher"
+                    },
+                    {
+                      "value": "othersamount",
+                      "label": "others"
+                    }
+                  ]
+                },
+                {
+                  "path": "tenderCodes.anyOtherWallet",
+                  "label": "Column for any other e-wallet",
+                  "choices": [
+                    {
+                      "value": "cash",
+                      "label": "cash"
+                    },
+                    {
+                      "value": "tng",
+                      "label": "Touch 'n Go"
+                    },
+                    {
+                      "value": "visa",
+                      "label": "Visa"
+                    },
+                    {
+                      "value": "mastercard",
+                      "label": "Mastercard"
+                    },
+                    {
+                      "value": "amex",
+                      "label": "Amex"
+                    },
+                    {
+                      "value": "voucher",
+                      "label": "voucher"
+                    },
+                    {
+                      "value": "othersamount",
+                      "label": "others"
+                    }
+                  ]
+                },
+                {
+                  "path": "tenderCodes.cashback",
+                  "label": "Column for cashback",
+                  "choices": [
+                    {
+                      "value": "cash",
+                      "label": "cash"
+                    },
+                    {
+                      "value": "tng",
+                      "label": "Touch 'n Go"
+                    },
+                    {
+                      "value": "visa",
+                      "label": "Visa"
+                    },
+                    {
+                      "value": "mastercard",
+                      "label": "Mastercard"
+                    },
+                    {
+                      "value": "amex",
+                      "label": "Amex"
+                    },
+                    {
+                      "value": "voucher",
+                      "label": "voucher"
+                    },
+                    {
+                      "value": "othersamount",
+                      "label": "others"
+                    }
+                  ]
+                },
+                {
+                  "path": "grossTurnover.from",
+                  "label": "Gross turnover starts from",
+                  "choices": [
+                    {
+                      "value": "net sales",
+                      "label": "net sales (after discounts, before SST)"
+                    },
+                    {
+                      "value": "total sales",
+                      "label": "total sales (after SST)"
+                    },
+                    {
+                      "value": "collected",
+                      "label": "what was collected"
+                    }
+                  ]
+                },
+                {
+                  "path": "grossTurnover.serviceCharge",
+                  "label": "Service charge in gross turnover",
+                  "choices": [
+                    {
+                      "value": "in",
+                      "label": "counts"
+                    },
+                    {
+                      "value": "out",
+                      "label": "does not count"
+                    }
+                  ]
+                },
+                {
+                  "path": "grossTurnover.rounding",
+                  "label": "Cash rounding in gross turnover",
+                  "choices": [
+                    {
+                      "value": "in",
+                      "label": "counts"
+                    },
+                    {
+                      "value": "out",
+                      "label": "does not count"
+                    }
+                  ]
+                },
+                {
+                  "path": "grossTurnover.refunds",
+                  "label": "Refunds off gross turnover",
+                  "choices": [
+                    {
+                      "value": "deduct",
+                      "label": "come off"
+                    },
+                    {
+                      "value": "keep",
+                      "label": "stay in"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "file": "trx-machine.json",
+              "title": "trx-machine",
+              "value": {
+                "machines": {
+                  "kind": "outlet",
+                  "machineId": "50100023"
+                }
+              },
+              "fields": [
+                {
+                  "path": "machines.kind",
+                  "label": "One machine id for",
+                  "choices": [
+                    {
+                      "value": "outlet",
+                      "label": "the whole outlet"
+                    },
+                    {
+                      "value": "per station",
+                      "label": "each station"
+                    }
+                  ]
+                },
+                {
+                  "path": "machines.machineId",
+                  "label": "Machine id the mall gave"
+                }
+              ]
+            }
+          ],
+          "diagram": "sequenceDiagram\n  actor A1 as The manager\n  participant S2 as Makan OS\n  rect rgba(0, 0, 0, 0.05)\n  A1->>S2: sets things up, 2 steps\n  end\n  A1->>S2: adds an outlet, in the group's country or another\n  Note over S2: An outlet was added\n  A1->>S2: sets up a device at an outlet, or a stock phone at a stock location: a manager scans the device's QR onto a station, or a counter or voucher station signs in\n  Note over S2: The device was set up at the outlet or stock location\n  A1->>S2: sets a mall's terms: how its sales are reported, which payment goes in which column, and what counts as gross turnover\n  A1->>S2: sets a mall's terms: how its sales are reported, which payment goes in which column, and what counts as gross turnover\n  Note over S2: The mall's terms were set\n  A1->>S2: gives an outlet the machine id its mall issued, and the first day it reports\n  Note over S2: The outlet reports its sales to the mall\n  A1->>S2: gives an outlet the machine id its mall issued, and the first day it reports\n  A1->>S2: looks at the malls the group reports to\n  A1->>S2: looks at which outlets report to which mall, and under which machine id\n  A1->>S2: stops reporting an outlet's sales to its mall after a last day\n  Note over S2: The outlet stopped reporting its sales to the mall\n  A1->>S2: looks at each outlet's days by hour, as the mall sees them"
+        }
+      ],
+      "trace": {
+        "text": "landlord-feed.set-up",
+        "paths": [
+          "features/landlord-feed/checks"
+        ]
+      },
+      "proposed": true
+    },
+    {
+      "id": "landlord-feed.daily-post",
+      "title": "Daily post",
+      "promises": [
+        {
+          "id": "landlord-feed.daily-post.p1",
+          "says": "At the first landlord send time at or after a business day's end, and before that day's deadline, the last seven business days go in one transmission in hourly rows, the tender columns of each hour summing to its gross turnover; the landlord accepts, and the status reads accepted with the landlord's answer kept"
+        }
+      ],
+      "recipes": [],
+      "trace": {
+        "text": "landlord-feed.daily-post",
+        "paths": [
+          "features/landlord-feed/checks"
+        ]
+      },
+      "proposed": true
+    },
+    {
+      "id": "landlord-feed.late-bill-revision",
+      "title": "Late bill revision",
+      "promises": [
+        {
+          "id": "landlord-feed.late-bill-revision.p1",
+          "says": "A bill that lands after its day was sent raises that day's revision, and the next daily post replaces it; the landlord holds one figure per business day"
+        }
+      ],
+      "recipes": [],
+      "trace": {
+        "text": "landlord-feed.late-bill-revision",
+        "paths": [
+          "features/landlord-feed/checks"
+        ]
+      },
+      "proposed": true
+    },
+    {
+      "id": "landlord-feed.landlord-down",
+      "title": "Landlord down",
+      "promises": [
+        {
+          "id": "landlord-feed.landlord-down.p1",
+          "says": "When the landlord refuses or does not answer, every station keeps selling and closing its day, the cloud retries until the deadline, then the day reads overdue or rejected with the landlord's own words and the owners are alerted; no station shows anything"
+        }
+      ],
+      "recipes": [],
+      "trace": {
+        "text": "landlord-feed.landlord-down",
+        "paths": [
+          "features/landlord-feed/checks"
+        ]
+      },
+      "proposed": true
+    },
+    {
+      "id": "landlord-feed.sample",
+      "title": "Sample",
+      "promises": [
+        {
+          "id": "landlord-feed.sample.p1",
+          "says": "The owner produces the exact submission for any past date from the log, without sending it"
+        }
+      ],
+      "recipes": [],
+      "trace": {
+        "text": "landlord-feed.sample",
+        "paths": [
+          "features/landlord-feed/checks"
+        ]
+      },
+      "proposed": true
+    },
+    {
+      "id": "landlord-feed.statement",
+      "title": "Statement",
+      "promises": [
+        {
+          "id": "landlord-feed.statement.p1",
+          "says": "Each month's landlord sales statement shows per business day what was submitted and acknowledged, the five amounts, the delta, the part left out and the revisions, and rebuilds from the log"
+        }
+      ],
+      "recipes": [],
+      "trace": {
+        "text": "landlord-feed.statement",
+        "paths": [
+          "features/landlord-feed/checks"
+        ]
+      },
+      "proposed": true
+    },
+    {
+      "id": "landlord-feed.per-station-machine",
+      "title": "Per station machine",
+      "promises": [
+        {
+          "id": "landlord-feed.per-station-machine.p1",
+          "says": "Where the landlord issues a machine id per terminal, each station's sales go under its own machine id, ordering-site bills go under the outlet's default machine id, and the ids sum to the outlet's day"
+        }
+      ],
+      "recipes": [],
+      "trace": {
+        "text": "landlord-feed.per-station-machine",
+        "paths": [
+          "features/landlord-feed/checks"
+        ]
+      },
+      "proposed": true
+    },
+    {
+      "id": "landlord-feed.test-outlet-silent",
+      "title": "Test outlet silent",
+      "promises": [
+        {
+          "id": "landlord-feed.test-outlet-silent.p1",
+          "says": "A test outlet with a landlord sales feed never reaches the landlord"
+        }
+      ],
+      "recipes": [],
+      "trace": {
+        "text": "landlord-feed.test-outlet-silent",
+        "paths": [
+          "features/landlord-feed/checks"
+        ]
+      },
+      "proposed": true
+    },
+    {
+      "id": "landlord-feed.refund-nets-back",
+      "title": "Refund nets back",
+      "promises": [
+        {
+          "id": "landlord-feed.refund-nets-back.p1",
+          "says": "A refund of a day already sent raises that day's revision; past the correction window nothing we hold changes and the statement shows the delta with its reason"
+        }
+      ],
+      "recipes": [],
+      "trace": {
+        "text": "landlord-feed.refund-nets-back",
+        "paths": [
+          "features/landlord-feed/checks"
+        ]
+      },
+      "proposed": true
+    },
+    {
+      "id": "landlord-feed.reports-paid-amount",
+      "title": "Reports paid amount",
+      "promises": [
+        {
+          "id": "landlord-feed.reports-paid-amount.p1",
+          "says": "A landlord is told only what customers paid in money: a bill with a voucher is reported after the voucher; a bill part-paid by cashback is reported for exactly its paid amount, its reported figures and reported rounding together, with net sales, service charge and tax in the bill's own proportion; a bill paid wholly by cashback is no receipt; and a bill refunded in full nets exactly what was reported"
+        }
+      ],
+      "recipes": [],
+      "trace": {
+        "text": "landlord-feed.reports-paid-amount",
+        "paths": [
+          "features/landlord-feed/checks"
+        ]
+      },
+      "proposed": true
+    }
+  ]
+}

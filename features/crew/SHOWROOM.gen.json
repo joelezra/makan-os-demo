@@ -1,0 +1,510 @@
+{
+  "contract": 1,
+  "feature": "crew",
+  "title": "Crew",
+  "about": "The group's crew: people who work duties at an outlet and use the staff app, never the command center. A manager adds a sign-up link, someone registers through it with their phone and its PIN, and a manager approves or declines them; ending one stops their sign-in and staff credit at once.",
+  "journeys": [
+    {
+      "id": "crew.sign-up",
+      "title": "Sign up",
+      "promises": [
+        {
+          "id": "crew.sign-up.p1",
+          "says": "An owner, an operations manager or an outlet manager adds a sign-up link for an outlet and gives its PIN; the person enters their phone, their name, the link's PIN and a PIN of their own, and their registration waits until a manager of that outlet approves or declines it in the command center; a wrong link PIN is counted and five lock the link; an approved crew member signs in to the staff app with their phone and own PIN, never to the command center; a declined phone may register again"
+        }
+      ],
+      "recipes": [
+        {
+          "name": "someone registers as crew through a sign-up link and its PIN, waits on a manager, and signs in once approved; a wrong PIN counts, a declined phone may register again",
+          "about": "The owner adds a sign-up link for KM Test, open 7 days. Aina opens it: a wrong sign-up PIN is counted (attempt 1); with the right one she registers with her phone, her name and a PIN of her own, and waits on a manager: signing in now signs nobody in, and answers exactly as a phone nobody registered does. Registering her phone again is refused \"phone taken\". The owner approves her: a wrong PIN at sign-in signs nobody in and names nobody, the right one signs her in, and she reads her own crew row. Ben registers through a second link and is declined: his phone may register again. Five wrong PINs at a third link lock it: the right PIN is then refused \"pin locked\". A closed link refuses \"sign-up link ended\".",
+          "steps": [
+            {
+              "who": "The manager",
+              "does": "adds a brand",
+              "records": [
+                "A brand was added"
+              ],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "adds an outlet, in the group's country or another",
+              "records": [
+                "An outlet was added"
+              ],
+              "promises": [
+                "An outlet was added"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "sets up a device at an outlet, or a stock phone at a stock location: a manager scans the device's QR onto a station, or a counter or voucher station signs in",
+              "records": [
+                "The device was set up at the outlet or stock location"
+              ],
+              "promises": [
+                "The device was set up at the outlet or stock location"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "sets up a device at an outlet, or a stock phone at a stock location: a manager scans the device's QR onto a station, or a counter or voucher station signs in",
+              "records": [
+                "The device was set up at the outlet or stock location"
+              ],
+              "promises": [
+                "The device was set up at the outlet or stock location"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "sets up a device at an outlet, or a stock phone at a stock location: a manager scans the device's QR onto a station, or a counter or voucher station signs in",
+              "records": [
+                "The device was set up at the outlet or stock location"
+              ],
+              "promises": [
+                "The device was set up at the outlet or stock location"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "sets up a device at an outlet, or a stock phone at a stock location: a manager scans the device's QR onto a station, or a counter or voucher station signs in",
+              "records": [
+                "The device was set up at the outlet or stock location"
+              ],
+              "promises": [
+                "The device was set up at the outlet or stock location"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "adds a sign-up link for new crew",
+              "records": [
+                "A sign-up link was added"
+              ],
+              "promises": [
+                "A sign-up link was added"
+              ]
+            },
+            {
+              "who": "A customer",
+              "does": "signs up as crew through a link",
+              "records": [
+                "A wrong sign-up PIN was entered"
+              ],
+              "promises": [
+                "A wrong sign-up PIN was entered"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "looks at the sign-up links",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "A customer",
+              "does": "signs up as crew through a link",
+              "records": [
+                "Someone signed up and waits for approval"
+              ],
+              "promises": [
+                "Someone signed up and waits for approval"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "looks at the crew",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "A customer",
+              "does": "signs in to the staff app",
+              "records": [
+                "A crew member signed in"
+              ],
+              "promises": []
+            },
+            {
+              "who": "A customer",
+              "does": "signs in to the staff app",
+              "records": [
+                "A crew member signed in"
+              ],
+              "promises": []
+            },
+            {
+              "who": "A customer",
+              "does": "signs up as crew through a link",
+              "records": [],
+              "promises": [
+                "Refused: phone taken"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "lets a new crew member in",
+              "records": [
+                "A crew member was let in"
+              ],
+              "promises": [
+                "A crew member was let in"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "looks at the crew",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "A customer",
+              "does": "signs in to the staff app",
+              "records": [
+                "A crew member signed in"
+              ],
+              "promises": []
+            },
+            {
+              "who": "A customer",
+              "does": "signs in to the staff app",
+              "records": [
+                "A crew member signed in"
+              ],
+              "promises": [
+                "A crew member signed in"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "looks at the crew",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "adds a sign-up link for new crew",
+              "records": [
+                "A sign-up link was added"
+              ],
+              "promises": [
+                "A sign-up link was added"
+              ]
+            },
+            {
+              "who": "A customer",
+              "does": "signs up as crew through a link",
+              "records": [
+                "Someone signed up and waits for approval"
+              ],
+              "promises": [
+                "Someone signed up and waits for approval"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "turns a sign-up away",
+              "records": [
+                "A sign-up was turned away"
+              ],
+              "promises": [
+                "A sign-up was turned away"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "looks at the crew",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "A customer",
+              "does": "signs up as crew through a link",
+              "records": [
+                "Someone signed up and waits for approval"
+              ],
+              "promises": [
+                "Someone signed up and waits for approval"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "adds a sign-up link for new crew",
+              "records": [
+                "A sign-up link was added"
+              ],
+              "promises": [
+                "A sign-up link was added"
+              ]
+            },
+            {
+              "who": "A customer",
+              "does": "signs up as crew through a link",
+              "records": [
+                "A wrong sign-up PIN was entered"
+              ],
+              "promises": [
+                "A wrong sign-up PIN was entered"
+              ]
+            },
+            {
+              "who": "A customer",
+              "does": "signs up as crew through a link",
+              "records": [
+                "A wrong sign-up PIN was entered"
+              ],
+              "promises": [
+                "A wrong sign-up PIN was entered"
+              ]
+            },
+            {
+              "who": "A customer",
+              "does": "signs up as crew through a link",
+              "records": [
+                "A wrong sign-up PIN was entered"
+              ],
+              "promises": [
+                "A wrong sign-up PIN was entered"
+              ]
+            },
+            {
+              "who": "A customer",
+              "does": "signs up as crew through a link",
+              "records": [
+                "A wrong sign-up PIN was entered"
+              ],
+              "promises": [
+                "A wrong sign-up PIN was entered"
+              ]
+            },
+            {
+              "who": "A customer",
+              "does": "signs up as crew through a link",
+              "records": [
+                "A wrong sign-up PIN was entered"
+              ],
+              "promises": [
+                "A wrong sign-up PIN was entered"
+              ]
+            },
+            {
+              "who": "A customer",
+              "does": "signs up as crew through a link",
+              "records": [],
+              "promises": [
+                "Refused: pin locked"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "looks at the sign-up links",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "closes a sign-up link",
+              "records": [
+                "A sign-up link was closed"
+              ],
+              "promises": [
+                "A sign-up link was closed"
+              ]
+            },
+            {
+              "who": "A customer",
+              "does": "signs up as crew through a link",
+              "records": [],
+              "promises": [
+                "Refused: sign-up link ended"
+              ]
+            }
+          ],
+          "setup": 1,
+          "inputs": [],
+          "diagram": "sequenceDiagram\n  actor A1 as The manager\n  participant S2 as Makan OS\n  actor A3 as A customer\n  rect rgba(0, 0, 0, 0.05)\n  A1->>S2: sets things up, 1 step\n  end\n  A1->>S2: adds an outlet, in the group's country or another\n  Note over S2: An outlet was added\n  A1->>S2: sets up a device at an outlet, or a stock phone at a stock location: a manager scans the device's QR onto a station, or a counter or voucher station signs in\n  Note over S2: The device was set up at the outlet or stock location\n  A1->>S2: sets up a device at an outlet, or a stock phone at a stock location: a manager scans the device's QR onto a station, or a counter or voucher station signs in\n  Note over S2: The device was set up at the outlet or stock location\n  A1->>S2: sets up a device at an outlet, or a stock phone at a stock location: a manager scans the device's QR onto a station, or a counter or voucher station signs in\n  Note over S2: The device was set up at the outlet or stock location\n  A1->>S2: sets up a device at an outlet, or a stock phone at a stock location: a manager scans the device's QR onto a station, or a counter or voucher station signs in\n  Note over S2: The device was set up at the outlet or stock location\n  A1->>S2: adds a sign-up link for new crew\n  Note over S2: A sign-up link was added\n  A3->>S2: signs up as crew through a link\n  Note over S2: A wrong sign-up PIN was entered\n  A1->>S2: looks at the sign-up links\n  A3->>S2: signs up as crew through a link\n  Note over S2: Someone signed up and waits for approval\n  A1->>S2: looks at the crew\n  A3->>S2: signs in to the staff app\n  Note over S2: A crew member signed in\n  A3->>S2: signs in to the staff app\n  Note over S2: A crew member signed in\n  A3->>S2: signs up as crew through a link\n  A1->>S2: lets a new crew member in\n  Note over S2: A crew member was let in\n  A1->>S2: looks at the crew\n  A3->>S2: signs in to the staff app\n  Note over S2: A crew member signed in\n  A3->>S2: signs in to the staff app\n  Note over S2: A crew member signed in\n  A1->>S2: looks at the crew\n  A1->>S2: adds a sign-up link for new crew\n  Note over S2: A sign-up link was added\n  A3->>S2: signs up as crew through a link\n  Note over S2: Someone signed up and waits for approval\n  A1->>S2: turns a sign-up away\n  Note over S2: A sign-up was turned away\n  A1->>S2: looks at the crew\n  A3->>S2: signs up as crew through a link\n  Note over S2: Someone signed up and waits for approval\n  A1->>S2: adds a sign-up link for new crew\n  Note over S2: A sign-up link was added\n  A3->>S2: signs up as crew through a link\n  Note over S2: A wrong sign-up PIN was entered\n  A3->>S2: signs up as crew through a link\n  Note over S2: A wrong sign-up PIN was entered\n  A3->>S2: signs up as crew through a link\n  Note over S2: A wrong sign-up PIN was entered\n  A3->>S2: signs up as crew through a link\n  Note over S2: A wrong sign-up PIN was entered\n  A3->>S2: signs up as crew through a link\n  Note over S2: A wrong sign-up PIN was entered\n  A3->>S2: signs up as crew through a link\n  A1->>S2: looks at the sign-up links\n  A1->>S2: closes a sign-up link\n  Note over S2: A sign-up link was closed\n  A3->>S2: signs up as crew through a link"
+        }
+      ],
+      "trace": {
+        "text": "crew.sign-up",
+        "paths": [
+          "features/crew/checks"
+        ]
+      },
+      "proposed": true
+    },
+    {
+      "id": "crew.end",
+      "title": "End",
+      "promises": [
+        {
+          "id": "crew.end.p1",
+          "says": "A manager ends a crew member who left: they are signed out at once, their next sign-in signs nobody in and answers as any failed sign-in, and their staff credit QR stops working"
+        }
+      ],
+      "recipes": [
+        {
+          "name": "a manager ends a crew member who left: their sign-in stops at once",
+          "about": "Aina is approved and signed in at KM Test. The owner ends her: her row reads ended and she leaves her colleagues' list, her right PIN no longer signs her in, unlocking her is refused \"crew member ended\", and ending her twice is refused \"crew member ended\". Her pass is erased with the same command, so her phone is signed out at once (the browser test proves her pass is turned away).",
+          "steps": [
+            {
+              "who": "The manager",
+              "does": "adds a brand",
+              "records": [
+                "A brand was added"
+              ],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "adds an outlet, in the group's country or another",
+              "records": [
+                "An outlet was added"
+              ],
+              "promises": [
+                "An outlet was added"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "sets up a device at an outlet, or a stock phone at a stock location: a manager scans the device's QR onto a station, or a counter or voucher station signs in",
+              "records": [
+                "The device was set up at the outlet or stock location"
+              ],
+              "promises": [
+                "The device was set up at the outlet or stock location"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "sets up a device at an outlet, or a stock phone at a stock location: a manager scans the device's QR onto a station, or a counter or voucher station signs in",
+              "records": [
+                "The device was set up at the outlet or stock location"
+              ],
+              "promises": [
+                "The device was set up at the outlet or stock location"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "sets up a device at an outlet, or a stock phone at a stock location: a manager scans the device's QR onto a station, or a counter or voucher station signs in",
+              "records": [
+                "The device was set up at the outlet or stock location"
+              ],
+              "promises": [
+                "The device was set up at the outlet or stock location"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "sets up a device at an outlet, or a stock phone at a stock location: a manager scans the device's QR onto a station, or a counter or voucher station signs in",
+              "records": [
+                "The device was set up at the outlet or stock location"
+              ],
+              "promises": [
+                "The device was set up at the outlet or stock location"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "adds a sign-up link for new crew",
+              "records": [
+                "A sign-up link was added"
+              ],
+              "promises": [
+                "A sign-up link was added"
+              ]
+            },
+            {
+              "who": "A customer",
+              "does": "signs up as crew through a link",
+              "records": [
+                "Someone signed up and waits for approval"
+              ],
+              "promises": [
+                "Someone signed up and waits for approval"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "lets a new crew member in",
+              "records": [
+                "A crew member was let in"
+              ],
+              "promises": [
+                "A crew member was let in"
+              ]
+            },
+            {
+              "who": "A customer",
+              "does": "signs in to the staff app",
+              "records": [
+                "A crew member signed in"
+              ],
+              "promises": [
+                "A crew member signed in"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "ends a crew member who left",
+              "records": [
+                "A crew member was ended"
+              ],
+              "promises": [
+                "A crew member was ended"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "looks at the crew",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "looks at who works at each outlet",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "A customer",
+              "does": "signs in to the staff app",
+              "records": [
+                "A crew member signed in"
+              ],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "unlocks a crew member locked out by wrong PINs",
+              "records": [],
+              "promises": [
+                "Refused: crew member ended"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "ends a crew member who left",
+              "records": [],
+              "promises": [
+                "Refused: crew member ended"
+              ]
+            }
+          ],
+          "setup": 1,
+          "inputs": [],
+          "diagram": "sequenceDiagram\n  actor A1 as The manager\n  participant S2 as Makan OS\n  actor A3 as A customer\n  rect rgba(0, 0, 0, 0.05)\n  A1->>S2: sets things up, 1 step\n  end\n  A1->>S2: adds an outlet, in the group's country or another\n  Note over S2: An outlet was added\n  A1->>S2: sets up a device at an outlet, or a stock phone at a stock location: a manager scans the device's QR onto a station, or a counter or voucher station signs in\n  Note over S2: The device was set up at the outlet or stock location\n  A1->>S2: sets up a device at an outlet, or a stock phone at a stock location: a manager scans the device's QR onto a station, or a counter or voucher station signs in\n  Note over S2: The device was set up at the outlet or stock location\n  A1->>S2: sets up a device at an outlet, or a stock phone at a stock location: a manager scans the device's QR onto a station, or a counter or voucher station signs in\n  Note over S2: The device was set up at the outlet or stock location\n  A1->>S2: sets up a device at an outlet, or a stock phone at a stock location: a manager scans the device's QR onto a station, or a counter or voucher station signs in\n  Note over S2: The device was set up at the outlet or stock location\n  A1->>S2: adds a sign-up link for new crew\n  Note over S2: A sign-up link was added\n  A3->>S2: signs up as crew through a link\n  Note over S2: Someone signed up and waits for approval\n  A1->>S2: lets a new crew member in\n  Note over S2: A crew member was let in\n  A3->>S2: signs in to the staff app\n  Note over S2: A crew member signed in\n  A1->>S2: ends a crew member who left\n  Note over S2: A crew member was ended\n  A1->>S2: looks at the crew\n  A1->>S2: looks at who works at each outlet\n  A3->>S2: signs in to the staff app\n  Note over S2: A crew member signed in\n  A1->>S2: unlocks a crew member locked out by wrong PINs\n  A1->>S2: ends a crew member who left"
+        }
+      ],
+      "trace": {
+        "text": "crew.end",
+        "paths": [
+          "features/crew/checks"
+        ]
+      },
+      "proposed": true
+    }
+  ]
+}

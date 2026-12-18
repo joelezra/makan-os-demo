@@ -1,0 +1,1753 @@
+{
+  "//": "Vendored from fnb-pos CONTEXT.md (commit 73c731c, 2026-10-05; Prepaid balance and the Members and vouchers terms added 2026-10-14, Voucher station and Draw later that day, Print run after, Failed payment 2026-11-29 from fnb-pos 22e9e7d, the Stock terms and Source system 2026-12-08 from fnb-pos 9b5b91a, which also widened Source id, Item code and Category, and the procurement terms 2026-12-13 from fnb-pos dc4f6b8, PR 146): each term with the words to avoid for it, parenthetical notes dropped. `pnpm features check` (F07) fails on a command, event, projection or record name that contains an avoided word. Regenerate when CONTEXT.md changes. Recall's \"reopen\" is left out: it means reopening a KDS ticket, and CONTEXT.md's Business day entry (fnb-pos d7e26b01) uses reopen for a business day. Station's bare \"terminal\" is left out too: it means a station called a terminal, and CONTEXT.md's Payment rail, Integration shape, Recorded tender and Failed payment entries use terminal for the card terminal (fnb-pos payments.md T7a names the manager's `record terminal check`); \"pos terminal\" and \"terminal id\" stay avoided. Also left out, each a word its term's own entry uses in another sense: Bill's \"check\", Held back's \"paused\", Kept aside's \"rejected\", Unbind's \"deactivate\" and Actor kind's \"role\". Void's \"refund\" is left out as well: CONTEXT.md marks it \"refund (a different act)\", so a refund is an act of its own and its commands and events say refund. Supplier invoice's \"bill\" is left out too: CONTEXT.md marks it a diner's, and POS names say bill for the diner's bill.",
+  "terms": [
+    {
+      "term": "Pillar",
+      "avoid": [
+        "module",
+        "app",
+        "service"
+      ]
+    },
+    {
+      "term": "Command center",
+      "avoid": [
+        "portal",
+        "back office",
+        "dashboard",
+        "admin panel",
+        "hq app"
+      ]
+    },
+    {
+      "term": "MVP",
+      "avoid": [
+        "launch",
+        "day 1",
+        "v1"
+      ]
+    },
+    {
+      "term": "Pilot",
+      "avoid": [
+        "launch",
+        "go-live",
+        "anchor deployment"
+      ]
+    },
+    {
+      "term": "Anchor customer",
+      "avoid": [
+        "launch customer",
+        "client"
+      ]
+    },
+    {
+      "term": "Station",
+      "avoid": [
+        "device"
+      ]
+    },
+    {
+      "term": "Unattended station",
+      "avoid": [
+        "kiosk",
+        "cashierless",
+        "self-service station",
+        "weigh station"
+      ]
+    },
+    {
+      "term": "Cashier station",
+      "avoid": [
+        "counter",
+        "till",
+        "pos terminal"
+      ]
+    },
+    {
+      "term": "Series",
+      "avoid": [
+        "stream epoch",
+        "epoch",
+        "generation",
+        "life"
+      ]
+    },
+    {
+      "term": "Reset",
+      "avoid": [
+        "rebind",
+        "re-pair",
+        "re-register"
+      ]
+    },
+    {
+      "term": "Unbind",
+      "avoid": [
+        "deregister",
+        "unpair",
+        "wipe"
+      ]
+    },
+    {
+      "term": "Pairing QR",
+      "avoid": [
+        "set-up code",
+        "otp",
+        "bind code",
+        "activation code"
+      ]
+    },
+    {
+      "term": "Upload-only login",
+      "avoid": [
+        "old token",
+        "grace login",
+        "expired login"
+      ]
+    },
+    {
+      "term": "Order identity token",
+      "avoid": [
+        "tag",
+        "ticket number"
+      ]
+    },
+    {
+      "term": "Token pool",
+      "avoid": [
+        "clip range",
+        "number range",
+        "stack"
+      ]
+    },
+    {
+      "term": "Token register",
+      "avoid": [
+        "pool manager",
+        "number service",
+        "hub",
+        "lock"
+      ]
+    },
+    {
+      "term": "Token reservation",
+      "avoid": [
+        "claim",
+        "allocation",
+        "assignment"
+      ]
+    },
+    {
+      "term": "Retire",
+      "avoid": [
+        "release",
+        "void",
+        "disable",
+        "write off"
+      ]
+    },
+    {
+      "term": "Draft",
+      "avoid": [
+        "cart",
+        "basket",
+        "pending order",
+        "shared cart"
+      ]
+    },
+    {
+      "term": "Weight lock",
+      "avoid": [
+        "captured weight",
+        "confirmed weight"
+      ]
+    },
+    {
+      "term": "Base",
+      "avoid": [
+        "broth",
+        "style",
+        "soup"
+      ]
+    },
+    {
+      "term": "Tariff",
+      "avoid": [
+        "unit price",
+        "rate",
+        "price per gram"
+      ]
+    },
+    {
+      "term": "Minimum charge",
+      "avoid": [
+        "minimum order",
+        "floor price"
+      ]
+    },
+    {
+      "term": "Remark",
+      "avoid": [
+        "special request",
+        "note",
+        "comment"
+      ]
+    },
+    {
+      "term": "Manager override",
+      "avoid": [
+        "supervisor pin",
+        "manager pin",
+        "approval"
+      ]
+    },
+    {
+      "term": "Department",
+      "avoid": [
+        "station",
+        "kitchen station",
+        "section"
+      ]
+    },
+    {
+      "term": "KDS ticket",
+      "avoid": [
+        "docket",
+        "chit",
+        "kitchen order"
+      ]
+    },
+    {
+      "term": "Display scope",
+      "avoid": [
+        "route",
+        "filter",
+        "assignment",
+        "screen role"
+      ]
+    },
+    {
+      "term": "Order source",
+      "avoid": [
+        "channel",
+        "order type",
+        "dining option"
+      ]
+    },
+    {
+      "term": "Ticket started",
+      "avoid": [
+        "acknowledge",
+        "claim",
+        "accept",
+        "in progress"
+      ]
+    },
+    {
+      "term": "Bump",
+      "avoid": [
+        "clear",
+        "complete",
+        "done"
+      ]
+    },
+    {
+      "term": "Recall",
+      "avoid": [
+        "unbump",
+        "undo",
+        "uncomplete"
+      ]
+    },
+    {
+      "term": "Order collected",
+      "avoid": [
+        "picked up",
+        "collected at",
+        "served",
+        "handed over"
+      ]
+    },
+    {
+      "term": "Shift",
+      "avoid": [
+        "counter",
+        "session",
+        "till period"
+      ]
+    },
+    {
+      "term": "Business day",
+      "avoid": [
+        "trading day",
+        "business date",
+        "calendar day",
+        "session",
+        "reporting hour",
+        "day",
+        "close of day"
+      ]
+    },
+    {
+      "term": "Close style",
+      "avoid": [
+        "close mode",
+        "closing policy",
+        "hard close"
+      ]
+    },
+    {
+      "term": "Close slip",
+      "avoid": [
+        "z reading",
+        "x report",
+        "close-up slip",
+        "end of day report",
+        "daily summary"
+      ]
+    },
+    {
+      "term": "Order authority",
+      "avoid": [
+        "main",
+        "main server",
+        "hub",
+        "primary",
+        "master"
+      ]
+    },
+    {
+      "term": "Kitchen path",
+      "avoid": [
+        "kitchen route",
+        "print route",
+        "dispatch"
+      ]
+    },
+    {
+      "term": "Out of order",
+      "avoid": [
+        "offline mode",
+        "degraded mode",
+        "maintenance mode"
+      ]
+    },
+    {
+      "term": "Tax class",
+      "avoid": [
+        "tax rate",
+        "tax code",
+        "tax level"
+      ]
+    },
+    {
+      "term": "Service charge",
+      "avoid": [
+        "surcharge",
+        "service fee",
+        "gratuity",
+        "tip"
+      ]
+    },
+    {
+      "term": "Bill rounding",
+      "avoid": [
+        "rounding adjustment",
+        "sen rounding",
+        "cash rounding"
+      ]
+    },
+    {
+      "term": "Largest-remainder allocation",
+      "avoid": [
+        "pro rata rounding",
+        "proportional split",
+        "remainder rule",
+        "hamilton method"
+      ]
+    },
+    {
+      "term": "Money-rules version",
+      "avoid": [
+        "calculator version",
+        "pricing version",
+        "tax version"
+      ]
+    },
+    {
+      "term": "Payment rail",
+      "avoid": [
+        "payment method",
+        "tender type",
+        "gateway"
+      ]
+    },
+    {
+      "term": "Integration shape",
+      "avoid": [
+        "semi-integrated",
+        "fully integrated",
+        "ecr",
+        "sdk integration"
+      ]
+    },
+    {
+      "term": "Tender family",
+      "avoid": [
+        "tender type",
+        "payment type",
+        "payment method"
+      ]
+    },
+    {
+      "term": "Prepaid balance",
+      "avoid": [
+        "wallet",
+        "e-wallet",
+        "stored value",
+        "credits",
+        "member card"
+      ]
+    },
+    {
+      "term": "Confirmed tender",
+      "avoid": [
+        "mark as paid",
+        "settled",
+        "approved"
+      ]
+    },
+    {
+      "term": "Recorded tender",
+      "avoid": [
+        "mark as paid",
+        "manual payment",
+        "cash tender",
+        "offline payment"
+      ]
+    },
+    {
+      "term": "Tender attempt",
+      "avoid": [
+        "transaction",
+        "charge",
+        "authorisation",
+        "payment request"
+      ]
+    },
+    {
+      "term": "Declined",
+      "avoid": [
+        "failed"
+      ]
+    },
+    {
+      "term": "Unresolved",
+      "avoid": [
+        "failed",
+        "timed out",
+        "pending",
+        "error"
+      ]
+    },
+    {
+      "term": "Park",
+      "avoid": [
+        "pending",
+        "on hold",
+        "stuck",
+        "queued",
+        "suspended"
+      ]
+    },
+    {
+      "term": "Park window",
+      "avoid": [
+        "timeout",
+        "grace period",
+        "retry window",
+        "expiry"
+      ]
+    },
+    {
+      "term": "Abandoned",
+      "avoid": [
+        "failed",
+        "timed out",
+        "cancelled",
+        "declined",
+        "expired",
+        "written off"
+      ]
+    },
+    {
+      "term": "Failed payment",
+      "avoid": [
+        "failed attempt",
+        "failed tender"
+      ]
+    },
+    {
+      "term": "Void",
+      "avoid": [
+        "reversal",
+        "cancel"
+      ]
+    },
+    {
+      "term": "Matching key",
+      "avoid": [
+        "transaction id",
+        "reference number",
+        "rrn"
+      ]
+    },
+    {
+      "term": "Bill",
+      "avoid": [
+        "invoice",
+        "tax invoice",
+        "closed order",
+        "tab"
+      ]
+    },
+    {
+      "term": "Receipt number",
+      "avoid": [
+        "bill number",
+        "invoice number",
+        "order number",
+        "running number"
+      ]
+    },
+    {
+      "term": "Settlement file",
+      "avoid": [
+        "recon file",
+        "batch report",
+        "settlement report",
+        "statement"
+      ]
+    },
+    {
+      "term": "Acquirer settlement statement",
+      "avoid": [
+        "reconciliation report",
+        "settlement report",
+        "recon",
+        "payment report"
+      ]
+    },
+    {
+      "term": "Settlement exception",
+      "avoid": [
+        "mismatch",
+        "discrepancy",
+        "break",
+        "unreconciled item",
+        "error"
+      ]
+    },
+    {
+      "term": "Unmatchable",
+      "avoid": [
+        "unmatched",
+        "unreconciled",
+        "orphan",
+        "missing"
+      ]
+    },
+    {
+      "term": "Settlement fee",
+      "avoid": [
+        "mdr",
+        "commission",
+        "charge",
+        "discount"
+      ]
+    },
+    {
+      "term": "Attested total",
+      "avoid": [
+        "cash count",
+        "drawer count",
+        "declared total",
+        "z total",
+        "cash up"
+      ]
+    },
+    {
+      "term": "Event time",
+      "avoid": [
+        "timestamp",
+        "created at",
+        "transaction time"
+      ]
+    },
+    {
+      "term": "Recorded time",
+      "avoid": [
+        "synced at",
+        "uploaded at",
+        "server time"
+      ]
+    },
+    {
+      "term": "Unsynced",
+      "avoid": [
+        "pending",
+        "queued",
+        "offline"
+      ]
+    },
+    {
+      "term": "Kept aside",
+      "avoid": [
+        "quarantined",
+        "dead letter",
+        "set aside"
+      ]
+    },
+    {
+      "term": "Held back",
+      "avoid": [
+        "stopped",
+        "suspended",
+        "released"
+      ]
+    },
+    {
+      "term": "Group",
+      "avoid": [
+        "tenant",
+        "business",
+        "account",
+        "company"
+      ]
+    },
+    {
+      "term": "Legal entity",
+      "avoid": [
+        "company",
+        "entity",
+        "business"
+      ]
+    },
+    {
+      "term": "Brand",
+      "avoid": [
+        "restaurant",
+        "chain"
+      ]
+    },
+    {
+      "term": "Outlet",
+      "avoid": [
+        "store",
+        "restaurant",
+        "branch",
+        "site"
+      ]
+    },
+    {
+      "term": "Record scope",
+      "avoid": [
+        "tenancy level",
+        "partition"
+      ]
+    },
+    {
+      "term": "E-invoice",
+      "avoid": [
+        "tax invoice",
+        "invoice",
+        "lhdn submission",
+        "e-receipt"
+      ]
+    },
+    {
+      "term": "Individual e-invoice",
+      "avoid": [
+        "per-receipt e-invoice",
+        "b2c invoice",
+        "full invoice",
+        "real invoice"
+      ]
+    },
+    {
+      "term": "Consolidated document",
+      "avoid": [
+        "consolidated invoice",
+        "monthly invoice",
+        "batch",
+        "summary invoice",
+        "rollup"
+      ]
+    },
+    {
+      "term": "Supplementary document",
+      "avoid": [
+        "top-up",
+        "amendment",
+        "late batch",
+        "resubmission",
+        "credit note"
+      ]
+    },
+    {
+      "term": "Sweep",
+      "avoid": [
+        "consolidation run",
+        "batch job",
+        "cron",
+        "month-end close"
+      ]
+    },
+    {
+      "term": "Buyer capture",
+      "avoid": [
+        "customer details",
+        "customer record",
+        "buyer lookup",
+        "tin entry"
+      ]
+    },
+    {
+      "term": "Request route",
+      "avoid": [
+        "e-invoice qr",
+        "validated qr",
+        "self-service portal",
+        "feedback qr"
+      ]
+    },
+    {
+      "term": "Intermediary",
+      "avoid": [
+        "service provider",
+        "tax agent",
+        "submitter",
+        "middleman"
+      ]
+    },
+    {
+      "term": "Credit note",
+      "avoid": [
+        "refund note",
+        "reversal",
+        "adjustment",
+        "void"
+      ]
+    },
+    {
+      "term": "Refund note",
+      "avoid": [
+        "credit note",
+        "reversal",
+        "chargeback"
+      ]
+    },
+    {
+      "term": "Event",
+      "avoid": [
+        "log entry",
+        "audit row",
+        "message"
+      ]
+    },
+    {
+      "term": "Command",
+      "avoid": [
+        "action",
+        "mutation",
+        "transaction"
+      ]
+    },
+    {
+      "term": "Actor",
+      "avoid": [
+        "user",
+        "principal",
+        "initiator"
+      ]
+    },
+    {
+      "term": "Actor kind",
+      "avoid": [
+        "actor type"
+      ]
+    },
+    {
+      "term": "Agent",
+      "avoid": [
+        "bot",
+        "ai",
+        "assistant",
+        "module"
+      ]
+    },
+    {
+      "term": "Compensating event",
+      "avoid": [
+        "reversal",
+        "correction entry",
+        "adjustment"
+      ]
+    },
+    {
+      "term": "Per-day summary",
+      "avoid": [
+        "daily report",
+        "rollup",
+        "digest"
+      ]
+    },
+    {
+      "term": "Read log",
+      "avoid": [
+        "audit log",
+        "access log",
+        "query log",
+        "event"
+      ]
+    },
+    {
+      "term": "Proposal",
+      "avoid": [
+        "draft",
+        "preview",
+        "suggestion",
+        "dry run"
+      ]
+    },
+    {
+      "term": "Gap",
+      "avoid": [
+        "missing field",
+        "unknown",
+        "null",
+        "todo"
+      ]
+    },
+    {
+      "term": "Reader",
+      "avoid": [
+        "parser",
+        "importer",
+        "adapter",
+        "connector"
+      ]
+    },
+    {
+      "term": "Source id",
+      "avoid": [
+        "external id",
+        "foreign id",
+        "legacy id",
+        "incumbent id",
+        "autocount code"
+      ]
+    },
+    {
+      "term": "Source system",
+      "avoid": [
+        "vendor",
+        "integration",
+        "incumbent",
+        "external system"
+      ]
+    },
+    {
+      "term": "Member",
+      "avoid": [
+        "user",
+        "account",
+        "contact"
+      ]
+    },
+    {
+      "term": "Offer",
+      "avoid": [
+        "voucher template",
+        "coupon",
+        "promotion",
+        "deal"
+      ]
+    },
+    {
+      "term": "Campaign",
+      "avoid": [
+        "promo",
+        "promotion",
+        "drive",
+        "blast",
+        "broadcast"
+      ]
+    },
+    {
+      "term": "Voucher",
+      "avoid": [
+        "coupon",
+        "gift",
+        "e-voucher"
+      ]
+    },
+    {
+      "term": "Withheld",
+      "avoid": [
+        "skipped",
+        "filtered"
+      ]
+    },
+    {
+      "term": "Lapsed",
+      "avoid": [
+        "expired",
+        "timed out"
+      ]
+    },
+    {
+      "term": "Member pass",
+      "avoid": [
+        "member card",
+        "loyalty card"
+      ]
+    },
+    {
+      "term": "Voucher station",
+      "avoid": [
+        "kiosk",
+        "voucher machine",
+        "lucky-draw machine"
+      ]
+    },
+    {
+      "term": "Draw",
+      "avoid": [
+        "spin",
+        "ticket",
+        "roll"
+      ]
+    },
+    {
+      "term": "Print run",
+      "avoid": [
+        "batch",
+        "coupon batch",
+        "voucher codes",
+        "tickets"
+      ]
+    },
+    {
+      "term": "Placement",
+      "avoid": [
+        "spot",
+        "sub-campaign",
+        "qr variant"
+      ]
+    },
+    {
+      "term": "Segment",
+      "avoid": [
+        "audience list",
+        "cohort"
+      ]
+    },
+    {
+      "term": "Automatic offer",
+      "avoid": [
+        "promotion",
+        "promo",
+        "deal",
+        "discount rule",
+        "campaign"
+      ]
+    },
+    {
+      "term": "Combining rule",
+      "avoid": [
+        "stacking policy",
+        "discount mode",
+        "best offer",
+        "cumulative"
+      ]
+    },
+    {
+      "term": "Stackable",
+      "avoid": [
+        "combinable",
+        "cumulative",
+        "additive"
+      ]
+    },
+    {
+      "term": "Audience",
+      "avoid": [
+        "targeting",
+        "cohort",
+        "customer group"
+      ]
+    },
+    {
+      "term": "Group step",
+      "avoid": [
+        "bracket",
+        "level",
+        "group discount"
+      ]
+    },
+    {
+      "term": "Step nudge",
+      "avoid": [
+        "upsell",
+        "teaser",
+        "prompt"
+      ]
+    },
+    {
+      "term": "Offer use",
+      "avoid": [
+        "redemption",
+        "claim",
+        "hit"
+      ]
+    },
+    {
+      "term": "Offer decision",
+      "avoid": [
+        "promo log",
+        "offer audit",
+        "decision"
+      ]
+    },
+    {
+      "term": "Control day",
+      "avoid": [
+        "blackout day",
+        "off day",
+        "a/b day"
+      ]
+    },
+    {
+      "term": "Live condition",
+      "avoid": [
+        "surge",
+        "dynamic pricing",
+        "happy hour"
+      ]
+    },
+    {
+      "term": "Sign-up reward",
+      "avoid": [
+        "welcome drink",
+        "welcome gift",
+        "sign-up bonus",
+        "free drink"
+      ]
+    },
+    {
+      "term": "Sign-up badge",
+      "avoid": [
+        "sign-up banner",
+        "promo badge"
+      ]
+    },
+    {
+      "term": "Ordering site",
+      "avoid": [
+        "webstore",
+        "online store",
+        "e-shop",
+        "app",
+        "online channel",
+        "channel"
+      ]
+    },
+    {
+      "term": "Online draft",
+      "avoid": [
+        "cart",
+        "basket",
+        "session"
+      ]
+    },
+    {
+      "term": "Personal order",
+      "avoid": [
+        "solo order",
+        "single order",
+        "individual order",
+        "own order"
+      ]
+    },
+    {
+      "term": "Group order",
+      "avoid": [
+        "shared cart",
+        "team order",
+        "party order",
+        "office order"
+      ]
+    },
+    {
+      "term": "Group order terms",
+      "avoid": [
+        "group terms",
+        "group settings",
+        "group rules",
+        "snapshot"
+      ]
+    },
+    {
+      "term": "Diner",
+      "avoid": [
+        "participant",
+        "user",
+        "member",
+        "friend"
+      ]
+    },
+    {
+      "term": "Host",
+      "avoid": [
+        "organiser",
+        "leader",
+        "admin",
+        "initiator"
+      ]
+    },
+    {
+      "term": "Share code",
+      "avoid": [
+        "invite code",
+        "group code",
+        "link id",
+        "room code"
+      ]
+    },
+    {
+      "term": "Diner key",
+      "avoid": [
+        "session token",
+        "guest token",
+        "cookie"
+      ]
+    },
+    {
+      "term": "Lock",
+      "avoid": [
+        "submit",
+        "finalise"
+      ]
+    },
+    {
+      "term": "Share",
+      "avoid": [
+        "split",
+        "portion",
+        "part",
+        "contribution",
+        "iou"
+      ]
+    },
+    {
+      "term": "Pay window",
+      "avoid": [
+        "timeout",
+        "payment deadline",
+        "expiry",
+        "park window"
+      ]
+    },
+    {
+      "term": "Late share",
+      "avoid": [
+        "unpaid share",
+        "defaulter",
+        "straggler"
+      ]
+    },
+    {
+      "term": "Cover",
+      "avoid": [
+        "treat",
+        "sponsor",
+        "pay for",
+        "subsidise"
+      ]
+    },
+    {
+      "term": "Cover request",
+      "avoid": [
+        "pay-for-me",
+        "sponsorship request"
+      ]
+    },
+    {
+      "term": "Host transfer",
+      "avoid": [
+        "handover",
+        "reassign host",
+        "promote",
+        "change owner"
+      ]
+    },
+    {
+      "term": "Share payment",
+      "avoid": [
+        "split payment",
+        "partial payment",
+        "contribution"
+      ]
+    },
+    {
+      "term": "Held",
+      "avoid": [
+        "pending",
+        "reserved",
+        "pre-authorised"
+      ]
+    },
+    {
+      "term": "Captured",
+      "avoid": [
+        "settled",
+        "charged",
+        "completed"
+      ]
+    },
+    {
+      "term": "Released",
+      "avoid": [
+        "refunded",
+        "cancelled"
+      ]
+    },
+    {
+      "term": "Online bill",
+      "avoid": [
+        "invoice"
+      ]
+    },
+    {
+      "term": "Dining mode",
+      "avoid": [
+        "channel",
+        "order type",
+        "dining option",
+        "service mode"
+      ]
+    },
+    {
+      "term": "Fulfilment",
+      "avoid": [
+        "order type",
+        "dining option",
+        "service mode",
+        "channel"
+      ]
+    },
+    {
+      "term": "Pickup",
+      "avoid": [
+        "self-collect",
+        "collection"
+      ]
+    },
+    {
+      "term": "Delivery",
+      "avoid": [
+        "dispatch",
+        "shipping",
+        "delivery order"
+      ]
+    },
+    {
+      "term": "Delivery fee",
+      "avoid": [
+        "shipping fee",
+        "rider fee",
+        "service charge"
+      ]
+    },
+    {
+      "term": "Delivery area",
+      "avoid": [
+        "zone",
+        "radius",
+        "coverage"
+      ]
+    },
+    {
+      "term": "Courier",
+      "avoid": [
+        "rider",
+        "3pl",
+        "delivery partner"
+      ]
+    },
+    {
+      "term": "Ready time",
+      "avoid": [
+        "eta",
+        "wait time",
+        "prep time",
+        "promised time"
+      ]
+    },
+    {
+      "term": "Ready margin",
+      "avoid": [
+        "buffer",
+        "safety factor",
+        "padding"
+      ]
+    },
+    {
+      "term": "Kitchen load",
+      "avoid": [
+        "queue snapshot",
+        "busyness"
+      ]
+    },
+    {
+      "term": "Online call number",
+      "avoid": [
+        "order number",
+        "pickup code",
+        "token number"
+      ]
+    },
+    {
+      "term": "Menu item",
+      "avoid": [
+        "product",
+        "sku",
+        "dish"
+      ]
+    },
+    {
+      "term": "Item code",
+      "avoid": [
+        "row number",
+        "external id",
+        "sku",
+        "source id"
+      ]
+    },
+    {
+      "term": "Listing",
+      "avoid": [
+        "placement",
+        "menu entry",
+        "variant",
+        "sku"
+      ]
+    },
+    {
+      "term": "Menu section",
+      "avoid": [
+        "category",
+        "course",
+        "department"
+      ]
+    },
+    {
+      "term": "Category",
+      "avoid": [
+        "menu section",
+        "department",
+        "group",
+        "stock category"
+      ]
+    },
+    {
+      "term": "Item cost",
+      "avoid": [
+        "cogs"
+      ]
+    },
+    {
+      "term": "Ingredient",
+      "avoid": [
+        "topping"
+      ]
+    },
+    {
+      "term": "Portion",
+      "avoid": [
+        "serving",
+        "scoop"
+      ]
+    },
+    {
+      "term": "Option group",
+      "avoid": [
+        "modifier group",
+        "customisation",
+        "add-on group"
+      ]
+    },
+    {
+      "term": "Option",
+      "avoid": [
+        "modifier",
+        "topping",
+        "extra"
+      ]
+    },
+    {
+      "term": "Cabinet",
+      "avoid": [
+        "cupboard",
+        "fridge",
+        "shelf view"
+      ]
+    },
+    {
+      "term": "Sold-out tap",
+      "avoid": [
+        "lost sale",
+        "miss"
+      ]
+    },
+    {
+      "term": "Menu import",
+      "avoid": [
+        "upload",
+        "sync",
+        "migration",
+        "preview",
+        "plan"
+      ]
+    },
+    {
+      "term": "Media slot",
+      "avoid": [
+        "asset slot",
+        "asset",
+        "image field",
+        "banner"
+      ]
+    },
+    {
+      "term": "Stock location",
+      "avoid": [
+        "store",
+        "site",
+        "bin"
+      ]
+    },
+    {
+      "term": "Warehouse",
+      "avoid": [
+        "central kitchen",
+        "store room",
+        "depot"
+      ]
+    },
+    {
+      "term": "Stock item",
+      "avoid": [
+        "sku",
+        "product",
+        "material",
+        "ingredient"
+      ]
+    },
+    {
+      "term": "Stock category",
+      "avoid": [
+        "item group",
+        "stock group",
+        "group",
+        "category"
+      ]
+    },
+    {
+      "term": "Base unit",
+      "avoid": [
+        "uom",
+        "unit of measure",
+        "stock unit"
+      ]
+    },
+    {
+      "term": "Pack size",
+      "avoid": [
+        "conversion",
+        "case size",
+        "uom"
+      ]
+    },
+    {
+      "term": "Lot tracking",
+      "avoid": [
+        "batch tracking",
+        "expiry tracking"
+      ]
+    },
+    {
+      "term": "Supplier",
+      "avoid": [
+        "vendor",
+        "creditor"
+      ]
+    },
+    {
+      "term": "Supplier code",
+      "avoid": [
+        "supplier number",
+        "creditor code",
+        "account code"
+      ]
+    },
+    {
+      "term": "Menu amount",
+      "avoid": [
+        "gross sales",
+        "subtotal",
+        "item sale",
+        "list price"
+      ]
+    },
+    {
+      "term": "Net sales",
+      "avoid": [
+        "nett sales",
+        "revenue",
+        "net revenue",
+        "takings"
+      ]
+    },
+    {
+      "term": "Total sales",
+      "avoid": [
+        "gross total",
+        "total collection",
+        "grand total"
+      ]
+    },
+    {
+      "term": "Collected",
+      "avoid": [
+        "receivable",
+        "receivable amount",
+        "cash collected",
+        "settled amount"
+      ]
+    },
+    {
+      "term": "Gross turnover",
+      "avoid": [
+        "gto",
+        "turnover",
+        "mall sales",
+        "percentage rent base"
+      ]
+    },
+    {
+      "term": "Reporting hour",
+      "avoid": [
+        "cut-off time",
+        "day boundary",
+        "close time",
+        "end of day"
+      ]
+    },
+    {
+      "term": "Trading hours",
+      "avoid": [
+        "opening hours",
+        "operating hours",
+        "business hours",
+        "closing time"
+      ]
+    },
+    {
+      "term": "Saved report",
+      "avoid": [
+        "custom report",
+        "scheduled report",
+        "compiled report",
+        "script",
+        "skill"
+      ]
+    },
+    {
+      "term": "Landlord",
+      "avoid": [
+        "mall",
+        "landlord profile",
+        "landlord config",
+        "lease"
+      ]
+    },
+    {
+      "term": "Landlord sales feed",
+      "avoid": [
+        "gto feed",
+        "mall feed",
+        "mall integration",
+        "sales push"
+      ]
+    },
+    {
+      "term": "Submission",
+      "avoid": [
+        "upload",
+        "gto file",
+        "sales file",
+        "report"
+      ]
+    },
+    {
+      "term": "Transmission",
+      "avoid": [
+        "delivery",
+        "batch",
+        "upload"
+      ]
+    },
+    {
+      "term": "Submission revision",
+      "avoid": [
+        "resubmission",
+        "correction",
+        "amendment",
+        "version"
+      ]
+    },
+    {
+      "term": "Provisional submission",
+      "avoid": [
+        "partial",
+        "interim",
+        "estimate",
+        "draft"
+      ]
+    },
+    {
+      "term": "Machine id",
+      "avoid": [
+        "terminal id",
+        "client id",
+        "tenant code",
+        "store id",
+        "device id"
+      ]
+    },
+    {
+      "term": "Tender code",
+      "avoid": [
+        "payment code",
+        "tender type",
+        "method code"
+      ]
+    },
+    {
+      "term": "Tender scheme",
+      "avoid": [
+        "tender brand",
+        "brand",
+        "payment method",
+        "payment type",
+        "card type"
+      ]
+    },
+    {
+      "term": "Blocked submission",
+      "avoid": [
+        "held",
+        "failed",
+        "error"
+      ]
+    },
+    {
+      "term": "Landlord sales statement",
+      "avoid": [
+        "gto report",
+        "mall statement",
+        "reconciliation report"
+      ]
+    },
+    {
+      "term": "Relay",
+      "avoid": [
+        "hub",
+        "main",
+        "gateway",
+        "bridge",
+        "proxy"
+      ]
+    },
+    {
+      "term": "Purchase order",
+      "avoid": [
+        "po approval",
+        "order approval",
+        "cancel",
+        "indent",
+        "requisition"
+      ]
+    },
+    {
+      "term": "Supplier contact",
+      "avoid": [
+        "supplier user",
+        "vendor login"
+      ]
+    },
+    {
+      "term": "Supplier portal",
+      "avoid": [
+        "vendor portal",
+        "supplier app"
+      ]
+    },
+    {
+      "term": "Order answer",
+      "avoid": [
+        "acknowledgement",
+        "po acceptance"
+      ]
+    },
+    {
+      "term": "Proposed change",
+      "avoid": [
+        "counter-offer",
+        "amendment"
+      ]
+    },
+    {
+      "term": "Delivery notice",
+      "avoid": [
+        "asn",
+        "dispatch note",
+        "shipping notice"
+      ]
+    },
+    {
+      "term": "Supplier invoice",
+      "avoid": [
+        "purchase invoice"
+      ]
+    },
+    {
+      "term": "Invoice match",
+      "avoid": [
+        "three-way match",
+        "reconciliation"
+      ]
+    },
+    {
+      "term": "Notice setting",
+      "avoid": [
+        "notification preference",
+        "alert rule"
+      ]
+    }
+  ]
+}

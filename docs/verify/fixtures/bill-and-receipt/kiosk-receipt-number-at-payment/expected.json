@@ -1,0 +1,305 @@
+{
+  "approvedBy": "the recipe as merged on integration",
+  "steps": [
+    {
+      "step": 1,
+      "expect": "accepted"
+    },
+    {
+      "step": 2,
+      "expect": "accepted",
+      "events": [
+        "outlet set"
+      ]
+    },
+    {
+      "step": 3,
+      "expect": "accepted",
+      "events": [
+        "station bound"
+      ]
+    },
+    {
+      "step": 4,
+      "expect": "accepted",
+      "events": [
+        "station bound"
+      ]
+    },
+    {
+      "step": 5,
+      "expect": "accepted",
+      "events": [
+        "station bound"
+      ]
+    },
+    {
+      "step": 6,
+      "expect": "accepted",
+      "events": [
+        "station bound"
+      ]
+    },
+    {
+      "step": 7,
+      "expect": "accepted",
+      "events": [
+        "item created"
+      ]
+    },
+    {
+      "step": 8,
+      "expect": "accepted",
+      "events": [
+        "listing set"
+      ]
+    },
+    {
+      "step": 9,
+      "expect": "accepted",
+      "events": [
+        "item created"
+      ]
+    },
+    {
+      "step": 10,
+      "expect": "accepted",
+      "events": [
+        "listing set"
+      ]
+    },
+    {
+      "step": 11,
+      "expect": "accepted",
+      "events": [
+        "item created"
+      ]
+    },
+    {
+      "step": 12,
+      "expect": "accepted",
+      "events": [
+        "listing set"
+      ]
+    },
+    {
+      "step": 13,
+      "expect": "accepted",
+      "events": [
+        "item created"
+      ]
+    },
+    {
+      "step": 14,
+      "expect": "accepted",
+      "events": [
+        "listing set"
+      ]
+    },
+    {
+      "step": 15,
+      "expect": "accepted",
+      "events": [
+        "draft started"
+      ]
+    },
+    {
+      "step": 16,
+      "expect": "accepted"
+    },
+    {
+      "step": 17,
+      "expect": "accepted"
+    },
+    {
+      "step": 19,
+      "expect": "accepted",
+      "events": [
+        "bowl added"
+      ]
+    },
+    {
+      "step": 21,
+      "expect": "accepted",
+      "events": [
+        "order reviewed"
+      ]
+    },
+    {
+      "step": 23,
+      "expect": "accepted",
+      "events": [
+        "payment attempted"
+      ]
+    },
+    {
+      "step": 24,
+      "expect": "accepted",
+      "events": [
+        "draft ended"
+      ]
+    },
+    {
+      "step": 25,
+      "expect": "rows",
+      "noRow": {
+        "stationId": "u1"
+      }
+    },
+    {
+      "step": 28,
+      "expect": "accepted",
+      "events": [
+        "draft started"
+      ]
+    },
+    {
+      "step": 29,
+      "expect": "accepted"
+    },
+    {
+      "step": 30,
+      "expect": "accepted"
+    },
+    {
+      "step": 32,
+      "expect": "accepted",
+      "events": [
+        "bowl added"
+      ]
+    },
+    {
+      "step": 34,
+      "expect": "accepted",
+      "events": [
+        "order reviewed"
+      ]
+    },
+    {
+      "step": 35,
+      "expect": "accepted",
+      "events": [
+        "payment attempted"
+      ]
+    },
+    {
+      "step": 36,
+      "expect": "accepted",
+      "events": [
+        "draft started"
+      ]
+    },
+    {
+      "step": 37,
+      "expect": "accepted"
+    },
+    {
+      "step": 38,
+      "expect": "accepted"
+    },
+    {
+      "step": 40,
+      "expect": "accepted",
+      "events": [
+        "bowl added"
+      ]
+    },
+    {
+      "step": 42,
+      "expect": "accepted",
+      "events": [
+        "order reviewed"
+      ]
+    },
+    {
+      "step": 43,
+      "expect": "accepted",
+      "events": [
+        "payment attempted"
+      ]
+    },
+    {
+      "step": 44,
+      "expect": "rows",
+      "row": {
+        "receiptNumber": "A-20261118-0001"
+      }
+    },
+    {
+      "step": 45,
+      "expect": "rows",
+      "row": {
+        "receiptNumber": "B-20261118-0001"
+      }
+    },
+    {
+      "step": 46,
+      "expect": "accepted",
+      "events": [
+        "draft started"
+      ]
+    },
+    {
+      "step": 47,
+      "expect": "accepted"
+    },
+    {
+      "step": 48,
+      "expect": "accepted"
+    },
+    {
+      "step": 50,
+      "expect": "accepted",
+      "events": [
+        "bowl added"
+      ]
+    },
+    {
+      "step": 52,
+      "expect": "accepted",
+      "events": [
+        "order reviewed"
+      ]
+    },
+    {
+      "step": 53,
+      "expect": "accepted",
+      "events": [
+        "payment attempted"
+      ]
+    },
+    {
+      "step": 54,
+      "expect": "rows",
+      "row": {
+        "receiptNumber": "A-20261118-0002"
+      }
+    },
+    {
+      "step": 55,
+      "expect": "rows",
+      "row": {
+        "billId": "{firstBill}",
+        "receiptNumber": "A-20261118-0001"
+      }
+    },
+    {
+      "step": 56,
+      "expect": "rows",
+      "row": {
+        "stationId": "u1",
+        "businessDate": "2026-11-18",
+        "last": 2
+      }
+    },
+    {
+      "step": 57,
+      "expect": "rows",
+      "row": {
+        "stationId": "u2",
+        "businessDate": "2026-11-18",
+        "last": 1
+      }
+    }
+  ]
+}

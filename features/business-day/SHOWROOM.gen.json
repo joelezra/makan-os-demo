@@ -1,0 +1,1166 @@
+{
+  "contract": 1,
+  "feature": "business-day",
+  "title": "Business day",
+  "about": "An outlet's business day: at an outlet on flexible close a manager closes it by hand and may reopen it with a reason, at one on fixed close nobody does; each station stops selling while it is closed, closes it itself at the auto-close time and opens the next.",
+  "journeys": [
+    {
+      "id": "business-day.manual-close",
+      "title": "Manual close",
+      "promises": [
+        {
+          "id": "business-day.manual-close.p1",
+          "says": "At an outlet on flexible close, a manager closes the day from the command center, giving a reason when it is before the closing time; every station of the outlet stops selling, sends its tally at once and shows closed until the auto-close time; the manager sees each tally arrive; a customer mid-order has the order ended, a customer mid-payment finishes; the KDS keeps serving"
+        }
+      ],
+      "recipes": [],
+      "trace": {
+        "text": "business-day.manual-close",
+        "paths": [
+          "features/business-day/checks"
+        ]
+      }
+    },
+    {
+      "id": "business-day.reopen",
+      "title": "Reopen",
+      "promises": [
+        {
+          "id": "business-day.reopen.p1",
+          "says": "At an outlet on flexible close, a manager reopens a closed day from the command center with a reason, before its auto-close time; the stations sell again on the same day and the receipt counter continues; the next close sends fresh tallies that replace the earlier ones"
+        }
+      ],
+      "recipes": [],
+      "trace": {
+        "text": "business-day.reopen",
+        "paths": [
+          "features/business-day/checks"
+        ]
+      }
+    },
+    {
+      "id": "business-day.close-style",
+      "title": "Close style",
+      "promises": [
+        {
+          "id": "business-day.close-style.p1",
+          "says": "An owner or an operations manager sets the group's close style, flexible by default, and an outlet may override it; at an outlet on fixed close nobody closes or reopens by hand and the day closes itself at the auto-close time; a change applies from the next business day"
+        }
+      ],
+      "recipes": [
+        {
+          "name": "an owner or an operations manager sets the close style, an outlet manager none, flexible by default; at an outlet on fixed close nobody, owner or manager, closes or reopens by hand; an outlet may override the group either way; a change applies from the next business day",
+          "about": "An owner or an operations manager sets a close style, an outlet manager none: KM Test's outlet manager setting the group's or KM Test's own is not allowed (B15, D-086). With none set, KM Test follows the group's default, flexible close. The owner sets the group to fixed close at 08:05 on 12 Nov, yet the manager still closes 12 Nov by hand, since a change applies from the next business day. On 13 Nov a close and a reopen are both refused, the owner's and the manager's alike: the day closes itself at midnight, ending the order a diner left open. KM Test then names flexible close for itself, and from 14 Nov its manager closes by hand again. The other way round: the owner opens Orchard, the operations manager turns the group back to flexible close while KM Test names fixed close for itself, so on 15 Nov KM Test's manager is refused a hand close while Orchard, following the group, still closes by hand.",
+          "steps": [
+            {
+              "who": "The manager",
+              "does": "adds a brand",
+              "records": [
+                "A brand was added"
+              ],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "adds an outlet, in the group's country or another",
+              "records": [
+                "An outlet was added"
+              ],
+              "promises": [
+                "An outlet was added"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "sets up a device at an outlet, or a stock phone at a stock location: a manager scans the device's QR onto a station, or a counter or voucher station signs in",
+              "records": [
+                "The device was set up at the outlet or stock location"
+              ],
+              "promises": [
+                "The device was set up at the outlet or stock location"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "sets up a device at an outlet, or a stock phone at a stock location: a manager scans the device's QR onto a station, or a counter or voucher station signs in",
+              "records": [
+                "The device was set up at the outlet or stock location"
+              ],
+              "promises": [
+                "The device was set up at the outlet or stock location"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "sets up a device at an outlet, or a stock phone at a stock location: a manager scans the device's QR onto a station, or a counter or voucher station signs in",
+              "records": [
+                "The device was set up at the outlet or stock location"
+              ],
+              "promises": [
+                "The device was set up at the outlet or stock location"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "sets up a device at an outlet, or a stock phone at a stock location: a manager scans the device's QR onto a station, or a counter or voucher station signs in",
+              "records": [
+                "The device was set up at the outlet or stock location"
+              ],
+              "promises": [
+                "The device was set up at the outlet or stock location"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "adds a staff account, as an owner, an operations manager, an outlet manager or a warehouse manager",
+              "records": [
+                "A staff account was added"
+              ],
+              "promises": [
+                "A staff account was added"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "adds a staff account, as an owner, an operations manager, an outlet manager or a warehouse manager",
+              "records": [
+                "A staff account was added"
+              ],
+              "promises": [
+                "A staff account was added"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "sets whether the group's managers close the day themselves or it closes itself at a set time",
+              "records": [],
+              "promises": [
+                "Not allowed for them"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "sets one outlet's way of closing the day, or has it follow the group",
+              "records": [],
+              "promises": [
+                "Not allowed for them"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "sets whether the group's managers close the day themselves or it closes itself at a set time",
+              "records": [
+                "The group's way of closing the day changed, from tomorrow's business day"
+              ],
+              "promises": [
+                "The group's way of closing the day changed, from tomorrow's business day"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "closes the business day",
+              "records": [
+                "The manager closed the day"
+              ],
+              "promises": [
+                "The manager closed the day"
+              ]
+            },
+            {
+              "who": "A diner",
+              "does": "starts an order at the kiosk",
+              "records": [
+                "A diner started an order"
+              ],
+              "promises": [
+                "A diner started an order"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "closes the business day",
+              "records": [],
+              "promises": [
+                "Refused: close style fixed"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "closes the business day",
+              "records": [],
+              "promises": [
+                "Refused: close style fixed"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "reopens the closed business day",
+              "records": [],
+              "promises": [
+                "Refused: close style fixed"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "reopens the closed business day",
+              "records": [],
+              "promises": [
+                "Refused: close style fixed"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "sets one outlet's way of closing the day, or has it follow the group",
+              "records": [
+                "The outlet's way of closing the day changed, from tomorrow's business day"
+              ],
+              "promises": [
+                "The outlet's way of closing the day changed, from tomorrow's business day"
+              ]
+            },
+            {
+              "who": "A diner",
+              "does": "starts an order at the kiosk",
+              "records": [
+                "A diner started an order"
+              ],
+              "promises": [
+                "A diner started an order"
+              ]
+            },
+            {
+              "who": "The station",
+              "does": "looks at each of the station's days and its answers",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "The station",
+              "does": "looks at the orders being built",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "closes the business day",
+              "records": [
+                "The manager closed the day"
+              ],
+              "promises": [
+                "The manager closed the day"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "looks at how the group's and each outlet's days close, and since when",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "adds an outlet, in the group's country or another",
+              "records": [
+                "An outlet was added"
+              ],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "sets whether the group's managers close the day themselves or it closes itself at a set time",
+              "records": [
+                "The group's way of closing the day changed, from tomorrow's business day"
+              ],
+              "promises": [
+                "The group's way of closing the day changed, from tomorrow's business day"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "sets one outlet's way of closing the day, or has it follow the group",
+              "records": [
+                "The outlet's way of closing the day changed, from tomorrow's business day"
+              ],
+              "promises": [
+                "The outlet's way of closing the day changed, from tomorrow's business day"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "closes the business day",
+              "records": [],
+              "promises": [
+                "Refused: close style fixed"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "closes the business day",
+              "records": [
+                "The manager closed the day"
+              ],
+              "promises": [
+                "The manager closed the day"
+              ]
+            }
+          ],
+          "setup": 1,
+          "inputs": [],
+          "diagram": "sequenceDiagram\n  actor A1 as The manager\n  participant S2 as Makan OS\n  actor A3 as A diner\n  actor A4 as The station\n  rect rgba(0, 0, 0, 0.05)\n  A1->>S2: sets things up, 1 step\n  end\n  A1->>S2: adds an outlet, in the group's country or another\n  Note over S2: An outlet was added\n  A1->>S2: sets up a device at an outlet, or a stock phone at a stock location: a manager scans the device's QR onto a station, or a counter or voucher station signs in\n  Note over S2: The device was set up at the outlet or stock location\n  A1->>S2: sets up a device at an outlet, or a stock phone at a stock location: a manager scans the device's QR onto a station, or a counter or voucher station signs in\n  Note over S2: The device was set up at the outlet or stock location\n  A1->>S2: sets up a device at an outlet, or a stock phone at a stock location: a manager scans the device's QR onto a station, or a counter or voucher station signs in\n  Note over S2: The device was set up at the outlet or stock location\n  A1->>S2: sets up a device at an outlet, or a stock phone at a stock location: a manager scans the device's QR onto a station, or a counter or voucher station signs in\n  Note over S2: The device was set up at the outlet or stock location\n  A1->>S2: adds a staff account, as an owner, an operations manager, an outlet manager or a warehouse manager\n  Note over S2: A staff account was added\n  A1->>S2: adds a staff account, as an owner, an operations manager, an outlet manager or a warehouse manager\n  Note over S2: A staff account was added\n  A1->>S2: sets whether the group's managers close the day themselves or it closes itself at a set time\n  A1->>S2: sets one outlet's way of closing the day, or has it follow the group\n  A1->>S2: sets whether the group's managers close the day themselves or it closes itself at a set time\n  Note over S2: The group's way of closing the day changed, from tomorrow's business day\n  A1->>S2: closes the business day\n  Note over S2: The manager closed the day\n  A3->>S2: starts an order at the kiosk\n  Note over S2: A diner started an order\n  A1->>S2: closes the business day\n  A1->>S2: closes the business day\n  A1->>S2: reopens the closed business day\n  A1->>S2: reopens the closed business day\n  A1->>S2: sets one outlet's way of closing the day, or has it follow the group\n  Note over S2: The outlet's way of closing the day changed, from tomorrow's business day\n  A3->>S2: starts an order at the kiosk\n  Note over S2: A diner started an order\n  A4->>S2: looks at each of the station's days and its answers\n  A4->>S2: looks at the orders being built\n  A1->>S2: closes the business day\n  Note over S2: The manager closed the day\n  A1->>S2: looks at how the group's and each outlet's days close, and since when\n  A1->>S2: adds an outlet, in the group's country or another\n  Note over S2: An outlet was added\n  A1->>S2: sets whether the group's managers close the day themselves or it closes itself at a set time\n  Note over S2: The group's way of closing the day changed, from tomorrow's business day\n  A1->>S2: sets one outlet's way of closing the day, or has it follow the group\n  Note over S2: The outlet's way of closing the day changed, from tomorrow's business day\n  A1->>S2: closes the business day\n  A1->>S2: closes the business day\n  Note over S2: The manager closed the day"
+        }
+      ],
+      "trace": {
+        "text": "business-day.close-style",
+        "paths": [
+          "features/business-day/checks"
+        ]
+      }
+    },
+    {
+      "id": "business-day.trading-hours",
+      "title": "Trading hours",
+      "promises": [
+        {
+          "id": "business-day.trading-hours.p1",
+          "says": "An owner or an operations manager sets the outlet's opening time, last order time and closing time per weekday, or marks the weekday closed, in the command centre; a change applies from the next business day; hours outside the business day, or a last order time not between the opening and the closing time, are refused; at or after the closing time a manager's close needs no reason"
+        }
+      ],
+      "recipes": [],
+      "trace": {
+        "text": "business-day.trading-hours",
+        "paths": [
+          "features/business-day/checks"
+        ]
+      }
+    },
+    {
+      "id": "business-day.auto-close",
+      "title": "Auto close",
+      "promises": [
+        {
+          "id": "business-day.auto-close.p1",
+          "says": "A day still open at the auto-close time closes itself on every station with no network, and the next sale belongs to the next day"
+        }
+      ],
+      "recipes": [
+        {
+          "name": "a day nobody closed closes itself at midnight on every station, and the next sale is the next day",
+          "about": "Nobody closes 12 Nov at KM Test. At 00:00 the station closes the day itself by its own clock, with no order from the cloud, and opens 13 Nov: a draft started at 00:00:01 is the new day's, and its 12 Nov reads closed by auto-close, effective at midnight.",
+          "steps": [
+            {
+              "who": "The manager",
+              "does": "adds a brand",
+              "records": [
+                "A brand was added"
+              ],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "adds an outlet, in the group's country or another",
+              "records": [
+                "An outlet was added"
+              ],
+              "promises": [
+                "An outlet was added"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "sets up a device at an outlet, or a stock phone at a stock location: a manager scans the device's QR onto a station, or a counter or voucher station signs in",
+              "records": [
+                "The device was set up at the outlet or stock location"
+              ],
+              "promises": [
+                "The device was set up at the outlet or stock location"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "sets up a device at an outlet, or a stock phone at a stock location: a manager scans the device's QR onto a station, or a counter or voucher station signs in",
+              "records": [
+                "The device was set up at the outlet or stock location"
+              ],
+              "promises": [
+                "The device was set up at the outlet or stock location"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "sets up a device at an outlet, or a stock phone at a stock location: a manager scans the device's QR onto a station, or a counter or voucher station signs in",
+              "records": [
+                "The device was set up at the outlet or stock location"
+              ],
+              "promises": [
+                "The device was set up at the outlet or stock location"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "sets up a device at an outlet, or a stock phone at a stock location: a manager scans the device's QR onto a station, or a counter or voucher station signs in",
+              "records": [
+                "The device was set up at the outlet or stock location"
+              ],
+              "promises": [
+                "The device was set up at the outlet or stock location"
+              ]
+            },
+            {
+              "who": "A diner",
+              "does": "starts an order at the kiosk",
+              "records": [
+                "A diner started an order"
+              ],
+              "promises": [
+                "A diner started an order"
+              ]
+            },
+            {
+              "who": "A diner",
+              "does": "starts an order at the kiosk",
+              "records": [
+                "A diner started an order"
+              ],
+              "promises": [
+                "A diner started an order"
+              ]
+            },
+            {
+              "who": "The station",
+              "does": "looks at the station's open day",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "The station",
+              "does": "looks at each of the station's days and its answers",
+              "records": [],
+              "promises": []
+            }
+          ],
+          "setup": 1,
+          "inputs": [],
+          "diagram": "sequenceDiagram\n  actor A1 as The manager\n  participant S2 as Makan OS\n  actor A3 as A diner\n  actor A4 as The station\n  rect rgba(0, 0, 0, 0.05)\n  A1->>S2: sets things up, 1 step\n  end\n  A1->>S2: adds an outlet, in the group's country or another\n  Note over S2: An outlet was added\n  A1->>S2: sets up a device at an outlet, or a stock phone at a stock location: a manager scans the device's QR onto a station, or a counter or voucher station signs in\n  Note over S2: The device was set up at the outlet or stock location\n  A1->>S2: sets up a device at an outlet, or a stock phone at a stock location: a manager scans the device's QR onto a station, or a counter or voucher station signs in\n  Note over S2: The device was set up at the outlet or stock location\n  A1->>S2: sets up a device at an outlet, or a stock phone at a stock location: a manager scans the device's QR onto a station, or a counter or voucher station signs in\n  Note over S2: The device was set up at the outlet or stock location\n  A1->>S2: sets up a device at an outlet, or a stock phone at a stock location: a manager scans the device's QR onto a station, or a counter or voucher station signs in\n  Note over S2: The device was set up at the outlet or stock location\n  A3->>S2: starts an order at the kiosk\n  Note over S2: A diner started an order\n  A3->>S2: starts an order at the kiosk\n  Note over S2: A diner started an order\n  A4->>S2: looks at the station's open day\n  A4->>S2: looks at each of the station's days and its answers"
+        }
+      ],
+      "trace": {
+        "text": "business-day.auto-close",
+        "paths": [
+          "features/business-day/checks"
+        ]
+      }
+    },
+    {
+      "id": "business-day.close-over-lan",
+      "title": "Close over lan",
+      "promises": [
+        {
+          "id": "business-day.close-over-lan.p1",
+          "says": "A station with no internet stops selling once a peer on the shop LAN has applied the manager's close"
+        }
+      ],
+      "recipes": [],
+      "trace": {
+        "text": "business-day.close-over-lan",
+        "paths": [
+          "features/business-day/checks"
+        ]
+      }
+    },
+    {
+      "id": "business-day.close-slip",
+      "title": "Close slip",
+      "promises": [
+        {
+          "id": "business-day.close-slip.p1",
+          "says": "When the business day closes, its close slip, printed from the command centre, shows the day's five amounts and, per station, the bill count (an RM 0.00 bill included), the events not yet synced and the parked or abandoned payments still open; a slip made while a station still holds unsynced events is marked provisional, and a reprint after sync shows the final figures with the same receipt numbers"
+        }
+      ],
+      "recipes": [],
+      "trace": {
+        "text": "business-day.close-slip",
+        "paths": [
+          "features/business-day/checks"
+        ]
+      }
+    },
+    {
+      "id": "business-day.terminal-settled-at-close",
+      "title": "Terminal settled at close",
+      "promises": [
+        {
+          "id": "business-day.terminal-settled-at-close.p1",
+          "says": "When the business day closes, each kiosk sends its card terminal's batch close once, holds the terminal until the answer (up to 300 s, or a late answer within 10 minutes), and the close slip shows each terminal settled, not settled, or unknown; a sale in flight finishes first, and an unknown settlement alerts the manager and is never sent twice by itself; a manager can also start a terminal's settlement from the command centre, which asks the kiosk cabled to that terminal to send the batch close the same way, and is refused while that kiosk is offline"
+        }
+      ],
+      "recipes": [
+        {
+          "name": "a payment open at the close finishes first, then the kiosk settles its card terminal once for the day",
+          "about": "Bill A on u1, paid by card at 21:55: the terminal never answers, so the payment parks until 22:05. The manager closes 18 Nov at 22:00; while the payment is open on the terminal the kiosk does not settle. At 22:06 the payment is abandoned and its draft ends; then the kiosk sends its terminal's settlement once, the terminal closes its batch and the kiosk records it as settled. A second settlement of the same day is refused.",
+          "steps": [
+            {
+              "who": "The manager",
+              "does": "adds a brand",
+              "records": [
+                "A brand was added"
+              ],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "adds an outlet, in the group's country or another",
+              "records": [
+                "An outlet was added"
+              ],
+              "promises": [
+                "An outlet was added"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "sets up a device at an outlet, or a stock phone at a stock location: a manager scans the device's QR onto a station, or a counter or voucher station signs in",
+              "records": [
+                "The device was set up at the outlet or stock location"
+              ],
+              "promises": [
+                "The device was set up at the outlet or stock location"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "sets up a device at an outlet, or a stock phone at a stock location: a manager scans the device's QR onto a station, or a counter or voucher station signs in",
+              "records": [
+                "The device was set up at the outlet or stock location"
+              ],
+              "promises": [
+                "The device was set up at the outlet or stock location"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "sets up a device at an outlet, or a stock phone at a stock location: a manager scans the device's QR onto a station, or a counter or voucher station signs in",
+              "records": [
+                "The device was set up at the outlet or stock location"
+              ],
+              "promises": [
+                "The device was set up at the outlet or stock location"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "sets up a device at an outlet, or a stock phone at a stock location: a manager scans the device's QR onto a station, or a counter or voucher station signs in",
+              "records": [
+                "The device was set up at the outlet or stock location"
+              ],
+              "promises": [
+                "The device was set up at the outlet or stock location"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "adds an item to the menu item list or changes one",
+              "records": [
+                "An item joined the menu item list"
+              ],
+              "promises": [
+                "An item joined the menu item list"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "puts an item on sale with its own listing, lists it in another menu section, or changes a listing",
+              "records": [
+                "An item's listing in a section changed"
+              ],
+              "promises": [
+                "An item's listing in a section changed"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "adds an item to the menu item list or changes one",
+              "records": [
+                "An item joined the menu item list"
+              ],
+              "promises": [
+                "An item joined the menu item list"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "puts an item on sale with its own listing, lists it in another menu section, or changes a listing",
+              "records": [
+                "An item's listing in a section changed"
+              ],
+              "promises": [
+                "An item's listing in a section changed"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "adds an item to the menu item list or changes one",
+              "records": [
+                "An item joined the menu item list"
+              ],
+              "promises": [
+                "An item joined the menu item list"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "puts an item on sale with its own listing, lists it in another menu section, or changes a listing",
+              "records": [
+                "An item's listing in a section changed"
+              ],
+              "promises": [
+                "An item's listing in a section changed"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "adds an item to the menu item list or changes one",
+              "records": [
+                "An item joined the menu item list"
+              ],
+              "promises": [
+                "An item joined the menu item list"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "puts an item on sale with its own listing, lists it in another menu section, or changes a listing",
+              "records": [
+                "An item's listing in a section changed"
+              ],
+              "promises": [
+                "An item's listing in a section changed"
+              ]
+            },
+            {
+              "who": "A diner",
+              "does": "starts an order at the kiosk",
+              "records": [
+                "A diner started an order"
+              ],
+              "promises": []
+            },
+            {
+              "who": "A diner",
+              "does": "picks the soup or dry base",
+              "records": [
+                "A diner picked the base"
+              ],
+              "promises": []
+            },
+            {
+              "who": "A diner",
+              "does": "picks how spicy",
+              "records": [
+                "A diner picked the spice"
+              ],
+              "promises": []
+            },
+            {
+              "who": "A diner",
+              "does": "adds or takes off an add-on or a drink",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "The scale",
+              "does": "reads 486",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "A diner",
+              "does": "adds the bowl on the scale to the order, at its weight",
+              "records": [
+                "A bowl was weighed, priced and added to the order"
+              ],
+              "promises": [
+                "A bowl was weighed, priced and added to the order"
+              ]
+            },
+            {
+              "who": "A diner",
+              "does": "opens the bill on the order",
+              "records": [
+                "A diner opened the bill"
+              ],
+              "promises": [
+                "A diner opened the bill"
+              ]
+            },
+            {
+              "who": "The test system",
+              "does": "sets the card terminal to timeout",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "A diner",
+              "does": "pays by card or QR",
+              "records": [
+                "A diner started paying"
+              ],
+              "promises": [
+                "A diner started paying"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "closes the business day",
+              "records": [
+                "The manager closed the day"
+              ],
+              "promises": [
+                "The manager closed the day"
+              ]
+            },
+            {
+              "who": "The station",
+              "does": "looks at each kiosk's latest card terminal settlement, what the close slip shows for it, and the payments still open on its terminal",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "The station",
+              "does": "looks at each payment and where it stands",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "The station",
+              "does": "looks at the orders being built",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "The station",
+              "does": "looks at each kiosk's latest card terminal settlement, what the close slip shows for it, and the payments still open on its terminal",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "Makan OS",
+              "does": "asks the kiosk's card terminal to settle the closed business day, once, when no payment is open on it",
+              "records": [],
+              "promises": [
+                "Refused: settlement already sent"
+              ]
+            }
+          ],
+          "setup": 1,
+          "inputs": [
+            {
+              "file": "mala-soup.json",
+              "title": "mala-soup",
+              "value": {
+                "price": {
+                  "section": "base",
+                  "senPer100g": 700,
+                  "fixedAmount": 0,
+                  "spice": true
+                },
+                "position": 1,
+                "orderSources": [
+                  "unattended",
+                  "cashier"
+                ],
+                "optionGroups": []
+              },
+              "fields": [
+                {
+                  "path": "price.section",
+                  "label": "Section",
+                  "choices": [
+                    {
+                      "value": "base",
+                      "label": "a base, weighed"
+                    },
+                    {
+                      "value": "ingredient",
+                      "label": "an ingredient, for a bowl on the ordering site"
+                    },
+                    {
+                      "value": "spice",
+                      "label": "a spice level"
+                    },
+                    {
+                      "value": "add-on",
+                      "label": "an add-on"
+                    },
+                    {
+                      "value": "drink",
+                      "label": "a drink"
+                    }
+                  ]
+                },
+                {
+                  "path": "price.senPer100g",
+                  "label": "Price per 100 g, in sen"
+                },
+                {
+                  "path": "price.fixedAmount",
+                  "label": "Added to every bowl of this base, in sen"
+                },
+                {
+                  "path": "price.spice",
+                  "label": "Offers a spice level (a base)"
+                },
+                {
+                  "path": "position",
+                  "label": "Place in its section"
+                },
+                {
+                  "path": "orderSources.0",
+                  "label": "Where it is sold 1",
+                  "choices": [
+                    {
+                      "value": "unattended",
+                      "label": "the unattended station"
+                    },
+                    {
+                      "value": "cashier",
+                      "label": "the cashier"
+                    },
+                    {
+                      "value": "ordering site",
+                      "label": "the ordering site"
+                    }
+                  ]
+                },
+                {
+                  "path": "orderSources.1",
+                  "label": "Where it is sold 2",
+                  "choices": [
+                    {
+                      "value": "unattended",
+                      "label": "the unattended station"
+                    },
+                    {
+                      "value": "cashier",
+                      "label": "the cashier"
+                    },
+                    {
+                      "value": "ordering site",
+                      "label": "the ordering site"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "file": "medium-spice.json",
+              "title": "medium-spice",
+              "value": {
+                "price": {
+                  "section": "spice",
+                  "chillies": 2
+                },
+                "position": 3,
+                "orderSources": [
+                  "unattended",
+                  "cashier"
+                ],
+                "optionGroups": []
+              },
+              "fields": [
+                {
+                  "path": "price.section",
+                  "label": "Section",
+                  "choices": [
+                    {
+                      "value": "base",
+                      "label": "a base, weighed"
+                    },
+                    {
+                      "value": "ingredient",
+                      "label": "an ingredient, for a bowl on the ordering site"
+                    },
+                    {
+                      "value": "spice",
+                      "label": "a spice level"
+                    },
+                    {
+                      "value": "add-on",
+                      "label": "an add-on"
+                    },
+                    {
+                      "value": "drink",
+                      "label": "a drink"
+                    }
+                  ]
+                },
+                {
+                  "path": "price.chillies",
+                  "label": "Chillies shown on the tile"
+                },
+                {
+                  "path": "position",
+                  "label": "Place in its section"
+                },
+                {
+                  "path": "orderSources.0",
+                  "label": "Where it is sold 1",
+                  "choices": [
+                    {
+                      "value": "unattended",
+                      "label": "the unattended station"
+                    },
+                    {
+                      "value": "cashier",
+                      "label": "the cashier"
+                    },
+                    {
+                      "value": "ordering site",
+                      "label": "the ordering site"
+                    }
+                  ]
+                },
+                {
+                  "path": "orderSources.1",
+                  "label": "Where it is sold 2",
+                  "choices": [
+                    {
+                      "value": "unattended",
+                      "label": "the unattended station"
+                    },
+                    {
+                      "value": "cashier",
+                      "label": "the cashier"
+                    },
+                    {
+                      "value": "ordering site",
+                      "label": "the ordering site"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "file": "white-rice.json",
+              "title": "white-rice",
+              "value": {
+                "price": {
+                  "section": "add-on",
+                  "unitPrice": 150
+                },
+                "position": 1,
+                "orderSources": [
+                  "unattended",
+                  "cashier"
+                ],
+                "optionGroups": []
+              },
+              "fields": [
+                {
+                  "path": "price.section",
+                  "label": "Section",
+                  "choices": [
+                    {
+                      "value": "base",
+                      "label": "a base, weighed"
+                    },
+                    {
+                      "value": "ingredient",
+                      "label": "an ingredient, for a bowl on the ordering site"
+                    },
+                    {
+                      "value": "spice",
+                      "label": "a spice level"
+                    },
+                    {
+                      "value": "add-on",
+                      "label": "an add-on"
+                    },
+                    {
+                      "value": "drink",
+                      "label": "a drink"
+                    }
+                  ]
+                },
+                {
+                  "path": "price.unitPrice",
+                  "label": "Price each, in sen"
+                },
+                {
+                  "path": "position",
+                  "label": "Place in its section"
+                },
+                {
+                  "path": "orderSources.0",
+                  "label": "Where it is sold 1",
+                  "choices": [
+                    {
+                      "value": "unattended",
+                      "label": "the unattended station"
+                    },
+                    {
+                      "value": "cashier",
+                      "label": "the cashier"
+                    },
+                    {
+                      "value": "ordering site",
+                      "label": "the ordering site"
+                    }
+                  ]
+                },
+                {
+                  "path": "orderSources.1",
+                  "label": "Where it is sold 2",
+                  "choices": [
+                    {
+                      "value": "unattended",
+                      "label": "the unattended station"
+                    },
+                    {
+                      "value": "cashier",
+                      "label": "the cashier"
+                    },
+                    {
+                      "value": "ordering site",
+                      "label": "the ordering site"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "file": "iced-lemon-tea.json",
+              "title": "iced-lemon-tea",
+              "value": {
+                "price": {
+                  "section": "drink",
+                  "unitPrice": 350
+                },
+                "position": 1,
+                "orderSources": [
+                  "unattended",
+                  "cashier"
+                ],
+                "optionGroups": []
+              },
+              "fields": [
+                {
+                  "path": "price.section",
+                  "label": "Section",
+                  "choices": [
+                    {
+                      "value": "base",
+                      "label": "a base, weighed"
+                    },
+                    {
+                      "value": "ingredient",
+                      "label": "an ingredient, for a bowl on the ordering site"
+                    },
+                    {
+                      "value": "spice",
+                      "label": "a spice level"
+                    },
+                    {
+                      "value": "add-on",
+                      "label": "an add-on"
+                    },
+                    {
+                      "value": "drink",
+                      "label": "a drink"
+                    }
+                  ]
+                },
+                {
+                  "path": "price.unitPrice",
+                  "label": "Price each, in sen"
+                },
+                {
+                  "path": "position",
+                  "label": "Place in its section"
+                },
+                {
+                  "path": "orderSources.0",
+                  "label": "Where it is sold 1",
+                  "choices": [
+                    {
+                      "value": "unattended",
+                      "label": "the unattended station"
+                    },
+                    {
+                      "value": "cashier",
+                      "label": "the cashier"
+                    },
+                    {
+                      "value": "ordering site",
+                      "label": "the ordering site"
+                    }
+                  ]
+                },
+                {
+                  "path": "orderSources.1",
+                  "label": "Where it is sold 2",
+                  "choices": [
+                    {
+                      "value": "unattended",
+                      "label": "the unattended station"
+                    },
+                    {
+                      "value": "cashier",
+                      "label": "the cashier"
+                    },
+                    {
+                      "value": "ordering site",
+                      "label": "the ordering site"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "file": "service.json",
+              "title": "service",
+              "value": {
+                "service": {
+                  "buzzer": 12,
+                  "clips": [
+                    31
+                  ],
+                  "dining": "dine in"
+                }
+              },
+              "fields": [
+                {
+                  "path": "service.buzzer",
+                  "label": "Buzzer number"
+                },
+                {
+                  "path": "service.clips.0",
+                  "label": "Clip number on each bowl 1"
+                },
+                {
+                  "path": "service.dining",
+                  "label": "Dine in or takeaway",
+                  "choices": [
+                    {
+                      "value": "dine in",
+                      "label": "eat here"
+                    },
+                    {
+                      "value": "takeaway",
+                      "label": "take it away"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "diagram": "sequenceDiagram\n  actor A1 as The manager\n  participant S2 as Makan OS\n  actor A3 as A diner\n  actor A4 as The scale\n  actor A5 as The test system\n  actor A6 as The station\n  rect rgba(0, 0, 0, 0.05)\n  A1->>S2: sets things up, 1 step\n  end\n  A1->>S2: adds an outlet, in the group's country or another\n  Note over S2: An outlet was added\n  A1->>S2: sets up a device at an outlet, or a stock phone at a stock location: a manager scans the device's QR onto a station, or a counter or voucher station signs in\n  Note over S2: The device was set up at the outlet or stock location\n  A1->>S2: sets up a device at an outlet, or a stock phone at a stock location: a manager scans the device's QR onto a station, or a counter or voucher station signs in\n  Note over S2: The device was set up at the outlet or stock location\n  A1->>S2: sets up a device at an outlet, or a stock phone at a stock location: a manager scans the device's QR onto a station, or a counter or voucher station signs in\n  Note over S2: The device was set up at the outlet or stock location\n  A1->>S2: sets up a device at an outlet, or a stock phone at a stock location: a manager scans the device's QR onto a station, or a counter or voucher station signs in\n  Note over S2: The device was set up at the outlet or stock location\n  A1->>S2: adds an item to the menu item list or changes one\n  Note over S2: An item joined the menu item list\n  A1->>S2: puts an item on sale with its own listing, lists it in another menu section, or changes a listing\n  Note over S2: An item's listing in a section changed\n  A1->>S2: adds an item to the menu item list or changes one\n  Note over S2: An item joined the menu item list\n  A1->>S2: puts an item on sale with its own listing, lists it in another menu section, or changes a listing\n  Note over S2: An item's listing in a section changed\n  A1->>S2: adds an item to the menu item list or changes one\n  Note over S2: An item joined the menu item list\n  A1->>S2: puts an item on sale with its own listing, lists it in another menu section, or changes a listing\n  Note over S2: An item's listing in a section changed\n  A1->>S2: adds an item to the menu item list or changes one\n  Note over S2: An item joined the menu item list\n  A1->>S2: puts an item on sale with its own listing, lists it in another menu section, or changes a listing\n  Note over S2: An item's listing in a section changed\n  A3->>S2: starts an order at the kiosk\n  Note over S2: A diner started an order\n  A3->>S2: picks the soup or dry base\n  Note over S2: A diner picked the base\n  A3->>S2: picks how spicy\n  Note over S2: A diner picked the spice\n  A3->>S2: adds or takes off an add-on or a drink\n  A4->>S2: reads 486\n  A3->>S2: adds the bowl on the scale to the order, at its weight\n  Note over S2: A bowl was weighed, priced and added to the order\n  A3->>S2: opens the bill on the order\n  Note over S2: A diner opened the bill\n  A5->>S2: sets the card terminal to timeout\n  A3->>S2: pays by card or QR\n  Note over S2: A diner started paying\n  A1->>S2: closes the business day\n  Note over S2: The manager closed the day\n  A6->>S2: looks at each kiosk's latest card terminal settlement, what the close slip shows for it, and the payments still open on its terminal\n  A6->>S2: looks at each payment and where it stands\n  A6->>S2: looks at the orders being built\n  A6->>S2: looks at each kiosk's latest card terminal settlement, what the close slip shows for it, and the payments still open on its terminal\n  Note over S2: asks the kiosk's card terminal to settle the closed business day, once, when no payment is open on it"
+        }
+      ],
+      "trace": {
+        "text": "business-day.terminal-settled-at-close",
+        "paths": [
+          "features/business-day/checks"
+        ]
+      }
+    }
+  ]
+}

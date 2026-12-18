@@ -1,0 +1,2655 @@
+{
+  "contract": 1,
+  "feature": "menu-catalogue",
+  "title": "Menu",
+  "about": "The group's menu, the selling side of the menu item list: each item with its cost, listed in the menu sections (bases weighed at a tariff per 100 g, ingredients by the portion or the piece, spice levels, add-ons and drinks) with their prices, order sources and option groups, its picture and look, an ingredient's tray place in the ordering site's cabinets, where it is sold out, and the public menu the ordering site shows, with no cost.",
+  "journeys": [
+    {
+      "id": "menu-catalogue.sold-out",
+      "title": "Sold out",
+      "promises": [
+        {
+          "id": "menu-catalogue.sold-out.p1",
+          "says": "An item an outlet marks sold out stays visible, greyed and marked \"Sold out\", at every station of the outlet and cannot be ordered until marked available again"
+        }
+      ],
+      "recipes": [
+        {
+          "name": "a manager marks a drink and a base sold out at an outlet; every kiosk there shows it and refuses it; a draft that holds it keeps it; marked available, it sells again",
+          "about": "At KM Test a diner at station u1 has one iced lemon tea on the draft. At 10:00 the owner marks the tea sold out: kiosk u1 and kitchen display kds-1 there show it sold out, recorded with the owner and the time. The draft keeps its tea, but a second tea is refused \"sold out\". KM Two's kiosk u2 still sells the tea, and KM Two's manager may not mark anything at KM Test. Marking it again changes nothing. A spice level never sells out. KM Test's outlet manager marks Signature mala sold out: a new bowl of it is refused. The diner at u1 takes the held tea off. The manager marks the tea available again (twice: the second changes nothing): the kiosks show nothing sold out but the soup, and a tea goes back on the draft. The owner closes KM Test's day, and the soup stays sold out.",
+          "steps": [
+            {
+              "who": "The manager",
+              "does": "adds a brand",
+              "records": [
+                "A brand was added"
+              ],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "adds an outlet, in the group's country or another",
+              "records": [
+                "An outlet was added"
+              ],
+              "promises": [
+                "An outlet was added"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "sets up a device at an outlet, or a stock phone at a stock location: a manager scans the device's QR onto a station, or a counter or voucher station signs in",
+              "records": [
+                "The device was set up at the outlet or stock location"
+              ],
+              "promises": [
+                "The device was set up at the outlet or stock location"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "sets up a device at an outlet, or a stock phone at a stock location: a manager scans the device's QR onto a station, or a counter or voucher station signs in",
+              "records": [
+                "The device was set up at the outlet or stock location"
+              ],
+              "promises": [
+                "The device was set up at the outlet or stock location"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "adds a staff account, as an owner, an operations manager, an outlet manager or a warehouse manager",
+              "records": [
+                "A staff account was added"
+              ],
+              "promises": [
+                "A staff account was added"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "adds an outlet, in the group's country or another",
+              "records": [
+                "An outlet was added"
+              ],
+              "promises": [
+                "An outlet was added"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "sets up a device at an outlet, or a stock phone at a stock location: a manager scans the device's QR onto a station, or a counter or voucher station signs in",
+              "records": [
+                "The device was set up at the outlet or stock location"
+              ],
+              "promises": [
+                "The device was set up at the outlet or stock location"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "adds a staff account, as an owner, an operations manager, an outlet manager or a warehouse manager",
+              "records": [
+                "A staff account was added"
+              ],
+              "promises": [
+                "A staff account was added"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "adds an item to the menu item list or changes one",
+              "records": [
+                "An item joined the menu item list"
+              ],
+              "promises": [
+                "An item joined the menu item list"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "puts an item on sale with its own listing, lists it in another menu section, or changes a listing",
+              "records": [
+                "An item's listing in a section changed"
+              ],
+              "promises": [
+                "An item's listing in a section changed"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "adds an item to the menu item list or changes one",
+              "records": [
+                "An item joined the menu item list"
+              ],
+              "promises": [
+                "An item joined the menu item list"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "puts an item on sale with its own listing, lists it in another menu section, or changes a listing",
+              "records": [
+                "An item's listing in a section changed"
+              ],
+              "promises": [
+                "An item's listing in a section changed"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "adds an item to the menu item list or changes one",
+              "records": [
+                "An item joined the menu item list"
+              ],
+              "promises": [
+                "An item joined the menu item list"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "puts an item on sale with its own listing, lists it in another menu section, or changes a listing",
+              "records": [
+                "An item's listing in a section changed"
+              ],
+              "promises": [
+                "An item's listing in a section changed"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "adds an item to the menu item list or changes one",
+              "records": [
+                "An item joined the menu item list"
+              ],
+              "promises": [
+                "An item joined the menu item list"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "puts an item on sale with its own listing, lists it in another menu section, or changes a listing",
+              "records": [
+                "An item's listing in a section changed"
+              ],
+              "promises": [
+                "An item's listing in a section changed"
+              ]
+            },
+            {
+              "who": "A diner",
+              "does": "starts an order at the kiosk",
+              "records": [
+                "A diner started an order"
+              ],
+              "promises": [
+                "A diner started an order"
+              ]
+            },
+            {
+              "who": "A diner",
+              "does": "adds or takes off an add-on or a drink",
+              "records": [
+                "An add-on or drink joined the order"
+              ],
+              "promises": [
+                "An add-on or drink joined the order"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "marks an item sold out at an outlet",
+              "records": [
+                "An item is sold out at the outlet"
+              ],
+              "promises": [
+                "An item is sold out at the outlet"
+              ]
+            },
+            {
+              "who": "The station",
+              "does": "looks at what is sold out",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "The station",
+              "does": "looks at what is sold out",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "The station",
+              "does": "looks at the orders being built",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "A diner",
+              "does": "adds or takes off an add-on or a drink",
+              "records": [],
+              "promises": [
+                "Refused: sold out"
+              ]
+            },
+            {
+              "who": "A diner",
+              "does": "starts an order at the kiosk",
+              "records": [
+                "A diner started an order"
+              ],
+              "promises": [
+                "A diner started an order"
+              ]
+            },
+            {
+              "who": "A diner",
+              "does": "adds or takes off an add-on or a drink",
+              "records": [
+                "An add-on or drink joined the order"
+              ],
+              "promises": [
+                "An add-on or drink joined the order"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "marks an item sold out at an outlet",
+              "records": [],
+              "promises": [
+                "Refused: outside your outlets"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "marks an item sold out at an outlet",
+              "records": [
+                "An item is sold out at the outlet"
+              ],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "marks an item sold out at an outlet",
+              "records": [],
+              "promises": [
+                "Refused: spice never sells out"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "marks an item sold out at an outlet",
+              "records": [
+                "An item is sold out at the outlet"
+              ],
+              "promises": [
+                "An item is sold out at the outlet"
+              ]
+            },
+            {
+              "who": "A diner",
+              "does": "picks the soup or dry base",
+              "records": [],
+              "promises": [
+                "Refused: sold out"
+              ]
+            },
+            {
+              "who": "A diner",
+              "does": "adds or takes off an add-on or a drink",
+              "records": [
+                "An add-on or drink left the order"
+              ],
+              "promises": [
+                "An add-on or drink left the order"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "marks a sold-out item available again",
+              "records": [
+                "An item is on sale again at the outlet"
+              ],
+              "promises": [
+                "An item is on sale again at the outlet"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "marks a sold-out item available again",
+              "records": [
+                "An item is on sale again at the outlet"
+              ],
+              "promises": []
+            },
+            {
+              "who": "The station",
+              "does": "looks at what is sold out",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "A diner",
+              "does": "adds or takes off an add-on or a drink",
+              "records": [
+                "An add-on or drink joined the order"
+              ],
+              "promises": [
+                "An add-on or drink joined the order"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "closes the business day",
+              "records": [
+                "The manager closed the day"
+              ],
+              "promises": [
+                "The manager closed the day"
+              ]
+            },
+            {
+              "who": "The station",
+              "does": "looks at what is sold out",
+              "records": [],
+              "promises": []
+            }
+          ],
+          "setup": 1,
+          "inputs": [
+            {
+              "file": "mala-soup.json",
+              "title": "mala-soup",
+              "value": {
+                "price": {
+                  "section": "base",
+                  "senPer100g": 700,
+                  "fixedAmount": 0,
+                  "spice": true
+                },
+                "position": 1,
+                "orderSources": [
+                  "unattended",
+                  "cashier"
+                ],
+                "optionGroups": []
+              },
+              "fields": [
+                {
+                  "path": "price.section",
+                  "label": "Section",
+                  "choices": [
+                    {
+                      "value": "base",
+                      "label": "a base, weighed"
+                    },
+                    {
+                      "value": "ingredient",
+                      "label": "an ingredient, for a bowl on the ordering site"
+                    },
+                    {
+                      "value": "spice",
+                      "label": "a spice level"
+                    },
+                    {
+                      "value": "add-on",
+                      "label": "an add-on"
+                    },
+                    {
+                      "value": "drink",
+                      "label": "a drink"
+                    }
+                  ]
+                },
+                {
+                  "path": "price.senPer100g",
+                  "label": "Price per 100 g, in sen"
+                },
+                {
+                  "path": "price.fixedAmount",
+                  "label": "Added to every bowl of this base, in sen"
+                },
+                {
+                  "path": "price.spice",
+                  "label": "Offers a spice level (a base)"
+                },
+                {
+                  "path": "position",
+                  "label": "Place in its section"
+                },
+                {
+                  "path": "orderSources.0",
+                  "label": "Where it is sold 1",
+                  "choices": [
+                    {
+                      "value": "unattended",
+                      "label": "the unattended station"
+                    },
+                    {
+                      "value": "cashier",
+                      "label": "the cashier"
+                    },
+                    {
+                      "value": "ordering site",
+                      "label": "the ordering site"
+                    }
+                  ]
+                },
+                {
+                  "path": "orderSources.1",
+                  "label": "Where it is sold 2",
+                  "choices": [
+                    {
+                      "value": "unattended",
+                      "label": "the unattended station"
+                    },
+                    {
+                      "value": "cashier",
+                      "label": "the cashier"
+                    },
+                    {
+                      "value": "ordering site",
+                      "label": "the ordering site"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "file": "medium-spice.json",
+              "title": "medium-spice",
+              "value": {
+                "price": {
+                  "section": "spice",
+                  "chillies": 2
+                },
+                "position": 3,
+                "orderSources": [
+                  "unattended",
+                  "cashier"
+                ],
+                "optionGroups": []
+              },
+              "fields": [
+                {
+                  "path": "price.section",
+                  "label": "Section",
+                  "choices": [
+                    {
+                      "value": "base",
+                      "label": "a base, weighed"
+                    },
+                    {
+                      "value": "ingredient",
+                      "label": "an ingredient, for a bowl on the ordering site"
+                    },
+                    {
+                      "value": "spice",
+                      "label": "a spice level"
+                    },
+                    {
+                      "value": "add-on",
+                      "label": "an add-on"
+                    },
+                    {
+                      "value": "drink",
+                      "label": "a drink"
+                    }
+                  ]
+                },
+                {
+                  "path": "price.chillies",
+                  "label": "Chillies shown on the tile"
+                },
+                {
+                  "path": "position",
+                  "label": "Place in its section"
+                },
+                {
+                  "path": "orderSources.0",
+                  "label": "Where it is sold 1",
+                  "choices": [
+                    {
+                      "value": "unattended",
+                      "label": "the unattended station"
+                    },
+                    {
+                      "value": "cashier",
+                      "label": "the cashier"
+                    },
+                    {
+                      "value": "ordering site",
+                      "label": "the ordering site"
+                    }
+                  ]
+                },
+                {
+                  "path": "orderSources.1",
+                  "label": "Where it is sold 2",
+                  "choices": [
+                    {
+                      "value": "unattended",
+                      "label": "the unattended station"
+                    },
+                    {
+                      "value": "cashier",
+                      "label": "the cashier"
+                    },
+                    {
+                      "value": "ordering site",
+                      "label": "the ordering site"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "file": "white-rice.json",
+              "title": "white-rice",
+              "value": {
+                "price": {
+                  "section": "add-on",
+                  "unitPrice": 150
+                },
+                "position": 1,
+                "orderSources": [
+                  "unattended",
+                  "cashier"
+                ],
+                "optionGroups": []
+              },
+              "fields": [
+                {
+                  "path": "price.section",
+                  "label": "Section",
+                  "choices": [
+                    {
+                      "value": "base",
+                      "label": "a base, weighed"
+                    },
+                    {
+                      "value": "ingredient",
+                      "label": "an ingredient, for a bowl on the ordering site"
+                    },
+                    {
+                      "value": "spice",
+                      "label": "a spice level"
+                    },
+                    {
+                      "value": "add-on",
+                      "label": "an add-on"
+                    },
+                    {
+                      "value": "drink",
+                      "label": "a drink"
+                    }
+                  ]
+                },
+                {
+                  "path": "price.unitPrice",
+                  "label": "Price each, in sen"
+                },
+                {
+                  "path": "position",
+                  "label": "Place in its section"
+                },
+                {
+                  "path": "orderSources.0",
+                  "label": "Where it is sold 1",
+                  "choices": [
+                    {
+                      "value": "unattended",
+                      "label": "the unattended station"
+                    },
+                    {
+                      "value": "cashier",
+                      "label": "the cashier"
+                    },
+                    {
+                      "value": "ordering site",
+                      "label": "the ordering site"
+                    }
+                  ]
+                },
+                {
+                  "path": "orderSources.1",
+                  "label": "Where it is sold 2",
+                  "choices": [
+                    {
+                      "value": "unattended",
+                      "label": "the unattended station"
+                    },
+                    {
+                      "value": "cashier",
+                      "label": "the cashier"
+                    },
+                    {
+                      "value": "ordering site",
+                      "label": "the ordering site"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "file": "iced-lemon-tea.json",
+              "title": "iced-lemon-tea",
+              "value": {
+                "price": {
+                  "section": "drink",
+                  "unitPrice": 350
+                },
+                "position": 1,
+                "orderSources": [
+                  "unattended",
+                  "cashier"
+                ],
+                "optionGroups": []
+              },
+              "fields": [
+                {
+                  "path": "price.section",
+                  "label": "Section",
+                  "choices": [
+                    {
+                      "value": "base",
+                      "label": "a base, weighed"
+                    },
+                    {
+                      "value": "ingredient",
+                      "label": "an ingredient, for a bowl on the ordering site"
+                    },
+                    {
+                      "value": "spice",
+                      "label": "a spice level"
+                    },
+                    {
+                      "value": "add-on",
+                      "label": "an add-on"
+                    },
+                    {
+                      "value": "drink",
+                      "label": "a drink"
+                    }
+                  ]
+                },
+                {
+                  "path": "price.unitPrice",
+                  "label": "Price each, in sen"
+                },
+                {
+                  "path": "position",
+                  "label": "Place in its section"
+                },
+                {
+                  "path": "orderSources.0",
+                  "label": "Where it is sold 1",
+                  "choices": [
+                    {
+                      "value": "unattended",
+                      "label": "the unattended station"
+                    },
+                    {
+                      "value": "cashier",
+                      "label": "the cashier"
+                    },
+                    {
+                      "value": "ordering site",
+                      "label": "the ordering site"
+                    }
+                  ]
+                },
+                {
+                  "path": "orderSources.1",
+                  "label": "Where it is sold 2",
+                  "choices": [
+                    {
+                      "value": "unattended",
+                      "label": "the unattended station"
+                    },
+                    {
+                      "value": "cashier",
+                      "label": "the cashier"
+                    },
+                    {
+                      "value": "ordering site",
+                      "label": "the ordering site"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "diagram": "sequenceDiagram\n  actor A1 as The manager\n  participant S2 as Makan OS\n  actor A3 as A diner\n  actor A4 as The station\n  rect rgba(0, 0, 0, 0.05)\n  A1->>S2: sets things up, 1 step\n  end\n  A1->>S2: adds an outlet, in the group's country or another\n  Note over S2: An outlet was added\n  A1->>S2: sets up a device at an outlet, or a stock phone at a stock location: a manager scans the device's QR onto a station, or a counter or voucher station signs in\n  Note over S2: The device was set up at the outlet or stock location\n  A1->>S2: sets up a device at an outlet, or a stock phone at a stock location: a manager scans the device's QR onto a station, or a counter or voucher station signs in\n  Note over S2: The device was set up at the outlet or stock location\n  A1->>S2: adds a staff account, as an owner, an operations manager, an outlet manager or a warehouse manager\n  Note over S2: A staff account was added\n  A1->>S2: adds an outlet, in the group's country or another\n  Note over S2: An outlet was added\n  A1->>S2: sets up a device at an outlet, or a stock phone at a stock location: a manager scans the device's QR onto a station, or a counter or voucher station signs in\n  Note over S2: The device was set up at the outlet or stock location\n  A1->>S2: adds a staff account, as an owner, an operations manager, an outlet manager or a warehouse manager\n  Note over S2: A staff account was added\n  A1->>S2: adds an item to the menu item list or changes one\n  Note over S2: An item joined the menu item list\n  A1->>S2: puts an item on sale with its own listing, lists it in another menu section, or changes a listing\n  Note over S2: An item's listing in a section changed\n  A1->>S2: adds an item to the menu item list or changes one\n  Note over S2: An item joined the menu item list\n  A1->>S2: puts an item on sale with its own listing, lists it in another menu section, or changes a listing\n  Note over S2: An item's listing in a section changed\n  A1->>S2: adds an item to the menu item list or changes one\n  Note over S2: An item joined the menu item list\n  A1->>S2: puts an item on sale with its own listing, lists it in another menu section, or changes a listing\n  Note over S2: An item's listing in a section changed\n  A1->>S2: adds an item to the menu item list or changes one\n  Note over S2: An item joined the menu item list\n  A1->>S2: puts an item on sale with its own listing, lists it in another menu section, or changes a listing\n  Note over S2: An item's listing in a section changed\n  A3->>S2: starts an order at the kiosk\n  Note over S2: A diner started an order\n  A3->>S2: adds or takes off an add-on or a drink\n  Note over S2: An add-on or drink joined the order\n  A1->>S2: marks an item sold out at an outlet\n  Note over S2: An item is sold out at the outlet\n  A4->>S2: looks at what is sold out\n  A4->>S2: looks at what is sold out\n  A4->>S2: looks at the orders being built\n  A3->>S2: adds or takes off an add-on or a drink\n  A3->>S2: starts an order at the kiosk\n  Note over S2: A diner started an order\n  A3->>S2: adds or takes off an add-on or a drink\n  Note over S2: An add-on or drink joined the order\n  A1->>S2: marks an item sold out at an outlet\n  A1->>S2: marks an item sold out at an outlet\n  Note over S2: An item is sold out at the outlet\n  A1->>S2: marks an item sold out at an outlet\n  A1->>S2: marks an item sold out at an outlet\n  Note over S2: An item is sold out at the outlet\n  A3->>S2: picks the soup or dry base\n  A3->>S2: adds or takes off an add-on or a drink\n  Note over S2: An add-on or drink left the order\n  A1->>S2: marks a sold-out item available again\n  Note over S2: An item is on sale again at the outlet\n  A1->>S2: marks a sold-out item available again\n  Note over S2: An item is on sale again at the outlet\n  A4->>S2: looks at what is sold out\n  A3->>S2: adds or takes off an add-on or a drink\n  Note over S2: An add-on or drink joined the order\n  A1->>S2: closes the business day\n  Note over S2: The manager closed the day\n  A4->>S2: looks at what is sold out"
+        }
+      ],
+      "trace": {
+        "text": "menu-catalogue.sold-out",
+        "paths": [
+          "features/menu-catalogue/checks"
+        ]
+      }
+    },
+    {
+      "id": "menu-catalogue.menu-reaches-kiosk",
+      "title": "Menu reaches kiosk",
+      "promises": [
+        {
+          "id": "menu-catalogue.menu-reaches-kiosk.p1",
+          "says": "A new item, a price change, a photo or a removed item shows on the outlet's kiosks within a minute; a bowl already on the bill keeps the price it was started with"
+        }
+      ],
+      "recipes": [
+        {
+          "name": "the menu the owner sets reaches the outlet's kiosk: a new item, a new price, an item taken off",
+          "about": "Station u1 syncs with its cloud before each step it takes (station sync: the same pull the kiosk makes every 30 s). White rice put on sale at RM1.50 shows at the kiosk; raised to RM1.60 it shows the new price; taken off the menu item list, it shows as not offered. A bowl already on the bill keeps the rate it was started with: the draft's Signature mala stays RM7.00 per 100 g after the cloud raises it to RM8.00.",
+          "steps": [
+            {
+              "who": "The manager",
+              "does": "adds an item to the menu item list or changes one",
+              "records": [
+                "An item joined the menu item list"
+              ],
+              "promises": [
+                "An item joined the menu item list"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "puts an item on sale with its own listing, lists it in another menu section, or changes a listing",
+              "records": [
+                "An item's listing in a section changed"
+              ],
+              "promises": [
+                "An item's listing in a section changed"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "adds an item to the menu item list or changes one",
+              "records": [
+                "An item joined the menu item list"
+              ],
+              "promises": [
+                "An item joined the menu item list"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "puts an item on sale with its own listing, lists it in another menu section, or changes a listing",
+              "records": [
+                "An item's listing in a section changed"
+              ],
+              "promises": [
+                "An item's listing in a section changed"
+              ]
+            },
+            {
+              "who": "The station",
+              "does": "looks at the menu",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "puts an item on sale with its own listing, lists it in another menu section, or changes a listing",
+              "records": [
+                "An item's price changed"
+              ],
+              "promises": [
+                "An item's price changed"
+              ]
+            },
+            {
+              "who": "The station",
+              "does": "looks at the menu",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "takes an item off the menu item list",
+              "records": [
+                "An item left the menu item list"
+              ],
+              "promises": [
+                "An item left the menu item list"
+              ]
+            },
+            {
+              "who": "The station",
+              "does": "looks at the menu",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "A diner",
+              "does": "starts an order at the kiosk",
+              "records": [
+                "A diner started an order"
+              ],
+              "promises": [
+                "A diner started an order"
+              ]
+            },
+            {
+              "who": "A diner",
+              "does": "picks the soup or dry base",
+              "records": [
+                "A diner picked the base"
+              ],
+              "promises": [
+                "A diner picked the base"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "puts an item on sale with its own listing, lists it in another menu section, or changes a listing",
+              "records": [
+                "An item's price changed"
+              ],
+              "promises": [
+                "An item's price changed"
+              ]
+            },
+            {
+              "who": "The station",
+              "does": "looks at the menu",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "The station",
+              "does": "looks at the orders being built",
+              "records": [],
+              "promises": []
+            }
+          ],
+          "setup": 0,
+          "inputs": [
+            {
+              "file": "mala-soup.json",
+              "title": "mala-soup",
+              "value": {
+                "price": {
+                  "section": "base",
+                  "senPer100g": 700,
+                  "fixedAmount": 0,
+                  "spice": true
+                },
+                "position": 1,
+                "orderSources": [
+                  "unattended",
+                  "cashier"
+                ],
+                "optionGroups": []
+              },
+              "fields": [
+                {
+                  "path": "price.section",
+                  "label": "Section",
+                  "choices": [
+                    {
+                      "value": "base",
+                      "label": "a base, weighed"
+                    },
+                    {
+                      "value": "ingredient",
+                      "label": "an ingredient, for a bowl on the ordering site"
+                    },
+                    {
+                      "value": "spice",
+                      "label": "a spice level"
+                    },
+                    {
+                      "value": "add-on",
+                      "label": "an add-on"
+                    },
+                    {
+                      "value": "drink",
+                      "label": "a drink"
+                    }
+                  ]
+                },
+                {
+                  "path": "price.senPer100g",
+                  "label": "Price per 100 g, in sen"
+                },
+                {
+                  "path": "price.fixedAmount",
+                  "label": "Added to every bowl of this base, in sen"
+                },
+                {
+                  "path": "price.spice",
+                  "label": "Offers a spice level (a base)"
+                },
+                {
+                  "path": "position",
+                  "label": "Place in its section"
+                },
+                {
+                  "path": "orderSources.0",
+                  "label": "Where it is sold 1",
+                  "choices": [
+                    {
+                      "value": "unattended",
+                      "label": "the unattended station"
+                    },
+                    {
+                      "value": "cashier",
+                      "label": "the cashier"
+                    },
+                    {
+                      "value": "ordering site",
+                      "label": "the ordering site"
+                    }
+                  ]
+                },
+                {
+                  "path": "orderSources.1",
+                  "label": "Where it is sold 2",
+                  "choices": [
+                    {
+                      "value": "unattended",
+                      "label": "the unattended station"
+                    },
+                    {
+                      "value": "cashier",
+                      "label": "the cashier"
+                    },
+                    {
+                      "value": "ordering site",
+                      "label": "the ordering site"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "file": "white-rice.json",
+              "title": "white-rice",
+              "value": {
+                "price": {
+                  "section": "add-on",
+                  "unitPrice": 150
+                },
+                "position": 1,
+                "orderSources": [
+                  "unattended",
+                  "cashier"
+                ],
+                "optionGroups": []
+              },
+              "fields": [
+                {
+                  "path": "price.section",
+                  "label": "Section",
+                  "choices": [
+                    {
+                      "value": "base",
+                      "label": "a base, weighed"
+                    },
+                    {
+                      "value": "ingredient",
+                      "label": "an ingredient, for a bowl on the ordering site"
+                    },
+                    {
+                      "value": "spice",
+                      "label": "a spice level"
+                    },
+                    {
+                      "value": "add-on",
+                      "label": "an add-on"
+                    },
+                    {
+                      "value": "drink",
+                      "label": "a drink"
+                    }
+                  ]
+                },
+                {
+                  "path": "price.unitPrice",
+                  "label": "Price each, in sen"
+                },
+                {
+                  "path": "position",
+                  "label": "Place in its section"
+                },
+                {
+                  "path": "orderSources.0",
+                  "label": "Where it is sold 1",
+                  "choices": [
+                    {
+                      "value": "unattended",
+                      "label": "the unattended station"
+                    },
+                    {
+                      "value": "cashier",
+                      "label": "the cashier"
+                    },
+                    {
+                      "value": "ordering site",
+                      "label": "the ordering site"
+                    }
+                  ]
+                },
+                {
+                  "path": "orderSources.1",
+                  "label": "Where it is sold 2",
+                  "choices": [
+                    {
+                      "value": "unattended",
+                      "label": "the unattended station"
+                    },
+                    {
+                      "value": "cashier",
+                      "label": "the cashier"
+                    },
+                    {
+                      "value": "ordering site",
+                      "label": "the ordering site"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "file": "white-rice-later.json",
+              "title": "white-rice-later",
+              "value": {
+                "price": {
+                  "section": "add-on",
+                  "unitPrice": 160
+                },
+                "position": 2,
+                "orderSources": [
+                  "unattended",
+                  "cashier"
+                ],
+                "optionGroups": []
+              },
+              "fields": [
+                {
+                  "path": "price.section",
+                  "label": "Section",
+                  "choices": [
+                    {
+                      "value": "base",
+                      "label": "a base, weighed"
+                    },
+                    {
+                      "value": "ingredient",
+                      "label": "an ingredient, for a bowl on the ordering site"
+                    },
+                    {
+                      "value": "spice",
+                      "label": "a spice level"
+                    },
+                    {
+                      "value": "add-on",
+                      "label": "an add-on"
+                    },
+                    {
+                      "value": "drink",
+                      "label": "a drink"
+                    }
+                  ]
+                },
+                {
+                  "path": "price.unitPrice",
+                  "label": "Price each, in sen"
+                },
+                {
+                  "path": "position",
+                  "label": "Place in its section"
+                },
+                {
+                  "path": "orderSources.0",
+                  "label": "Where it is sold 1",
+                  "choices": [
+                    {
+                      "value": "unattended",
+                      "label": "the unattended station"
+                    },
+                    {
+                      "value": "cashier",
+                      "label": "the cashier"
+                    },
+                    {
+                      "value": "ordering site",
+                      "label": "the ordering site"
+                    }
+                  ]
+                },
+                {
+                  "path": "orderSources.1",
+                  "label": "Where it is sold 2",
+                  "choices": [
+                    {
+                      "value": "unattended",
+                      "label": "the unattended station"
+                    },
+                    {
+                      "value": "cashier",
+                      "label": "the cashier"
+                    },
+                    {
+                      "value": "ordering site",
+                      "label": "the ordering site"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "file": "mala-soup-later.json",
+              "title": "mala-soup-later",
+              "value": {
+                "price": {
+                  "section": "base",
+                  "senPer100g": 800,
+                  "fixedAmount": 0,
+                  "spice": true
+                },
+                "position": 1,
+                "orderSources": [
+                  "unattended",
+                  "cashier"
+                ],
+                "optionGroups": []
+              },
+              "fields": [
+                {
+                  "path": "price.section",
+                  "label": "Section",
+                  "choices": [
+                    {
+                      "value": "base",
+                      "label": "a base, weighed"
+                    },
+                    {
+                      "value": "ingredient",
+                      "label": "an ingredient, for a bowl on the ordering site"
+                    },
+                    {
+                      "value": "spice",
+                      "label": "a spice level"
+                    },
+                    {
+                      "value": "add-on",
+                      "label": "an add-on"
+                    },
+                    {
+                      "value": "drink",
+                      "label": "a drink"
+                    }
+                  ]
+                },
+                {
+                  "path": "price.senPer100g",
+                  "label": "Price per 100 g, in sen"
+                },
+                {
+                  "path": "price.fixedAmount",
+                  "label": "Added to every bowl of this base, in sen"
+                },
+                {
+                  "path": "price.spice",
+                  "label": "Offers a spice level (a base)"
+                },
+                {
+                  "path": "position",
+                  "label": "Place in its section"
+                },
+                {
+                  "path": "orderSources.0",
+                  "label": "Where it is sold 1",
+                  "choices": [
+                    {
+                      "value": "unattended",
+                      "label": "the unattended station"
+                    },
+                    {
+                      "value": "cashier",
+                      "label": "the cashier"
+                    },
+                    {
+                      "value": "ordering site",
+                      "label": "the ordering site"
+                    }
+                  ]
+                },
+                {
+                  "path": "orderSources.1",
+                  "label": "Where it is sold 2",
+                  "choices": [
+                    {
+                      "value": "unattended",
+                      "label": "the unattended station"
+                    },
+                    {
+                      "value": "cashier",
+                      "label": "the cashier"
+                    },
+                    {
+                      "value": "ordering site",
+                      "label": "the ordering site"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "diagram": "sequenceDiagram\n  actor A1 as The manager\n  participant S2 as Makan OS\n  actor A3 as The station\n  actor A4 as A diner\n  A1->>S2: adds an item to the menu item list or changes one\n  Note over S2: An item joined the menu item list\n  A1->>S2: puts an item on sale with its own listing, lists it in another menu section, or changes a listing\n  Note over S2: An item's listing in a section changed\n  A1->>S2: adds an item to the menu item list or changes one\n  Note over S2: An item joined the menu item list\n  A1->>S2: puts an item on sale with its own listing, lists it in another menu section, or changes a listing\n  Note over S2: An item's listing in a section changed\n  A3->>S2: looks at the menu\n  A1->>S2: puts an item on sale with its own listing, lists it in another menu section, or changes a listing\n  Note over S2: An item's price changed\n  A3->>S2: looks at the menu\n  A1->>S2: takes an item off the menu item list\n  Note over S2: An item left the menu item list\n  A3->>S2: looks at the menu\n  A4->>S2: starts an order at the kiosk\n  Note over S2: A diner started an order\n  A4->>S2: picks the soup or dry base\n  Note over S2: A diner picked the base\n  A1->>S2: puts an item on sale with its own listing, lists it in another menu section, or changes a listing\n  Note over S2: An item's price changed\n  A3->>S2: looks at the menu\n  A3->>S2: looks at the orders being built"
+        }
+      ],
+      "trace": {
+        "text": "menu-catalogue.menu-reaches-kiosk",
+        "paths": [
+          "features/menu-catalogue/checks"
+        ]
+      }
+    },
+    {
+      "id": "menu-catalogue.soup-spice-choice",
+      "title": "Soup spice choice",
+      "promises": [
+        {
+          "id": "menu-catalogue.soup-spice-choice.p1",
+          "says": "The owner sets, per base, whether it offers a spice level, and must say for every base (a base without the choice is refused); a base stored before this setting offers none and the command center flags it 'spice not set' until the owner says; e.g. at KM, Kampong Mala Soup and Kampong Mala Stir-Fry offer Mild, Medium or Hot; the Collagen soups offer none"
+        }
+      ],
+      "recipes": [
+        {
+          "name": "a manager says for every soup whether it offers a spice level; a soup without the choice is refused",
+          "about": "A soup put on sale saying nothing about spice is refused, so no soup reaches the kiosk with a guessed setting. Signature mala goes on sale offering a spice level; the manager switching it off is a change, and the menu shows it offers none; a collagen soup goes on sale offering none from the start.",
+          "steps": [
+            {
+              "who": "The manager",
+              "does": "adds an item to the menu item list or changes one",
+              "records": [
+                "An item joined the menu item list"
+              ],
+              "promises": [
+                "An item joined the menu item list"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "puts an item on sale with its own listing, lists it in another menu section, or changes a listing",
+              "records": [],
+              "promises": [
+                "Refused: spice not set"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "puts an item on sale with its own listing, lists it in another menu section, or changes a listing",
+              "records": [
+                "An item's listing in a section changed"
+              ],
+              "promises": [
+                "An item's listing in a section changed"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "looks at the menu",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "puts an item on sale with its own listing, lists it in another menu section, or changes a listing",
+              "records": [
+                "An item's price changed"
+              ],
+              "promises": [
+                "An item's price changed"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "looks at the menu",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "adds an item to the menu item list or changes one",
+              "records": [
+                "An item joined the menu item list"
+              ],
+              "promises": [
+                "An item joined the menu item list"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "puts an item on sale with its own listing, lists it in another menu section, or changes a listing",
+              "records": [
+                "An item's listing in a section changed"
+              ],
+              "promises": [
+                "An item's listing in a section changed"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "looks at the menu",
+              "records": [],
+              "promises": []
+            }
+          ],
+          "setup": 0,
+          "inputs": [
+            {
+              "file": "mala-soup.json",
+              "title": "mala-soup",
+              "value": {
+                "price": {
+                  "section": "base",
+                  "senPer100g": 700,
+                  "fixedAmount": 0,
+                  "spice": true
+                },
+                "position": 1,
+                "orderSources": [
+                  "unattended",
+                  "cashier"
+                ],
+                "optionGroups": []
+              },
+              "fields": [
+                {
+                  "path": "price.section",
+                  "label": "Section",
+                  "choices": [
+                    {
+                      "value": "base",
+                      "label": "a base, weighed"
+                    },
+                    {
+                      "value": "ingredient",
+                      "label": "an ingredient, for a bowl on the ordering site"
+                    },
+                    {
+                      "value": "spice",
+                      "label": "a spice level"
+                    },
+                    {
+                      "value": "add-on",
+                      "label": "an add-on"
+                    },
+                    {
+                      "value": "drink",
+                      "label": "a drink"
+                    }
+                  ]
+                },
+                {
+                  "path": "price.senPer100g",
+                  "label": "Price per 100 g, in sen"
+                },
+                {
+                  "path": "price.fixedAmount",
+                  "label": "Added to every bowl of this base, in sen"
+                },
+                {
+                  "path": "price.spice",
+                  "label": "Offers a spice level (a base)"
+                },
+                {
+                  "path": "position",
+                  "label": "Place in its section"
+                },
+                {
+                  "path": "orderSources.0",
+                  "label": "Where it is sold 1",
+                  "choices": [
+                    {
+                      "value": "unattended",
+                      "label": "the unattended station"
+                    },
+                    {
+                      "value": "cashier",
+                      "label": "the cashier"
+                    },
+                    {
+                      "value": "ordering site",
+                      "label": "the ordering site"
+                    }
+                  ]
+                },
+                {
+                  "path": "orderSources.1",
+                  "label": "Where it is sold 2",
+                  "choices": [
+                    {
+                      "value": "unattended",
+                      "label": "the unattended station"
+                    },
+                    {
+                      "value": "cashier",
+                      "label": "the cashier"
+                    },
+                    {
+                      "value": "ordering site",
+                      "label": "the ordering site"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "file": "collagen-soup.json",
+              "title": "collagen-soup",
+              "value": {
+                "price": {
+                  "section": "base",
+                  "senPer100g": 700,
+                  "fixedAmount": 0,
+                  "spice": false
+                },
+                "position": 2,
+                "orderSources": [
+                  "unattended",
+                  "cashier"
+                ],
+                "optionGroups": []
+              },
+              "fields": [
+                {
+                  "path": "price.section",
+                  "label": "Section",
+                  "choices": [
+                    {
+                      "value": "base",
+                      "label": "a base, weighed"
+                    },
+                    {
+                      "value": "ingredient",
+                      "label": "an ingredient, for a bowl on the ordering site"
+                    },
+                    {
+                      "value": "spice",
+                      "label": "a spice level"
+                    },
+                    {
+                      "value": "add-on",
+                      "label": "an add-on"
+                    },
+                    {
+                      "value": "drink",
+                      "label": "a drink"
+                    }
+                  ]
+                },
+                {
+                  "path": "price.senPer100g",
+                  "label": "Price per 100 g, in sen"
+                },
+                {
+                  "path": "price.fixedAmount",
+                  "label": "Added to every bowl of this base, in sen"
+                },
+                {
+                  "path": "price.spice",
+                  "label": "Offers a spice level (a base)"
+                },
+                {
+                  "path": "position",
+                  "label": "Place in its section"
+                },
+                {
+                  "path": "orderSources.0",
+                  "label": "Where it is sold 1",
+                  "choices": [
+                    {
+                      "value": "unattended",
+                      "label": "the unattended station"
+                    },
+                    {
+                      "value": "cashier",
+                      "label": "the cashier"
+                    },
+                    {
+                      "value": "ordering site",
+                      "label": "the ordering site"
+                    }
+                  ]
+                },
+                {
+                  "path": "orderSources.1",
+                  "label": "Where it is sold 2",
+                  "choices": [
+                    {
+                      "value": "unattended",
+                      "label": "the unattended station"
+                    },
+                    {
+                      "value": "cashier",
+                      "label": "the cashier"
+                    },
+                    {
+                      "value": "ordering site",
+                      "label": "the ordering site"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "file": "soup-spice-unsaid.json",
+              "title": "soup-spice-unsaid",
+              "value": {
+                "price": {
+                  "section": "base",
+                  "senPer100g": 700,
+                  "fixedAmount": 0
+                },
+                "position": 1,
+                "orderSources": [
+                  "unattended",
+                  "cashier"
+                ],
+                "optionGroups": []
+              },
+              "fields": [
+                {
+                  "path": "price.section",
+                  "label": "Section",
+                  "choices": [
+                    {
+                      "value": "base",
+                      "label": "a base, weighed"
+                    },
+                    {
+                      "value": "ingredient",
+                      "label": "an ingredient, for a bowl on the ordering site"
+                    },
+                    {
+                      "value": "spice",
+                      "label": "a spice level"
+                    },
+                    {
+                      "value": "add-on",
+                      "label": "an add-on"
+                    },
+                    {
+                      "value": "drink",
+                      "label": "a drink"
+                    }
+                  ]
+                },
+                {
+                  "path": "price.senPer100g",
+                  "label": "Price per 100 g, in sen"
+                },
+                {
+                  "path": "price.fixedAmount",
+                  "label": "Added to every bowl of this base, in sen"
+                },
+                {
+                  "path": "position",
+                  "label": "Place in its section"
+                },
+                {
+                  "path": "orderSources.0",
+                  "label": "Where it is sold 1",
+                  "choices": [
+                    {
+                      "value": "unattended",
+                      "label": "the unattended station"
+                    },
+                    {
+                      "value": "cashier",
+                      "label": "the cashier"
+                    },
+                    {
+                      "value": "ordering site",
+                      "label": "the ordering site"
+                    }
+                  ]
+                },
+                {
+                  "path": "orderSources.1",
+                  "label": "Where it is sold 2",
+                  "choices": [
+                    {
+                      "value": "unattended",
+                      "label": "the unattended station"
+                    },
+                    {
+                      "value": "cashier",
+                      "label": "the cashier"
+                    },
+                    {
+                      "value": "ordering site",
+                      "label": "the ordering site"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "file": "mala-soup-no-spice.json",
+              "title": "mala-soup-no-spice",
+              "value": {
+                "price": {
+                  "section": "base",
+                  "senPer100g": 700,
+                  "fixedAmount": 0,
+                  "spice": false
+                },
+                "position": 1,
+                "orderSources": [
+                  "unattended",
+                  "cashier"
+                ],
+                "optionGroups": []
+              },
+              "fields": [
+                {
+                  "path": "price.section",
+                  "label": "Section",
+                  "choices": [
+                    {
+                      "value": "base",
+                      "label": "a base, weighed"
+                    },
+                    {
+                      "value": "ingredient",
+                      "label": "an ingredient, for a bowl on the ordering site"
+                    },
+                    {
+                      "value": "spice",
+                      "label": "a spice level"
+                    },
+                    {
+                      "value": "add-on",
+                      "label": "an add-on"
+                    },
+                    {
+                      "value": "drink",
+                      "label": "a drink"
+                    }
+                  ]
+                },
+                {
+                  "path": "price.senPer100g",
+                  "label": "Price per 100 g, in sen"
+                },
+                {
+                  "path": "price.fixedAmount",
+                  "label": "Added to every bowl of this base, in sen"
+                },
+                {
+                  "path": "price.spice",
+                  "label": "Offers a spice level (a base)"
+                },
+                {
+                  "path": "position",
+                  "label": "Place in its section"
+                },
+                {
+                  "path": "orderSources.0",
+                  "label": "Where it is sold 1",
+                  "choices": [
+                    {
+                      "value": "unattended",
+                      "label": "the unattended station"
+                    },
+                    {
+                      "value": "cashier",
+                      "label": "the cashier"
+                    },
+                    {
+                      "value": "ordering site",
+                      "label": "the ordering site"
+                    }
+                  ]
+                },
+                {
+                  "path": "orderSources.1",
+                  "label": "Where it is sold 2",
+                  "choices": [
+                    {
+                      "value": "unattended",
+                      "label": "the unattended station"
+                    },
+                    {
+                      "value": "cashier",
+                      "label": "the cashier"
+                    },
+                    {
+                      "value": "ordering site",
+                      "label": "the ordering site"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "diagram": "sequenceDiagram\n  actor A1 as The manager\n  participant S2 as Makan OS\n  A1->>S2: adds an item to the menu item list or changes one\n  Note over S2: An item joined the menu item list\n  A1->>S2: puts an item on sale with its own listing, lists it in another menu section, or changes a listing\n  A1->>S2: puts an item on sale with its own listing, lists it in another menu section, or changes a listing\n  Note over S2: An item's listing in a section changed\n  A1->>S2: looks at the menu\n  A1->>S2: puts an item on sale with its own listing, lists it in another menu section, or changes a listing\n  Note over S2: An item's price changed\n  A1->>S2: looks at the menu\n  A1->>S2: adds an item to the menu item list or changes one\n  Note over S2: An item joined the menu item list\n  A1->>S2: puts an item on sale with its own listing, lists it in another menu section, or changes a listing\n  Note over S2: An item's listing in a section changed\n  A1->>S2: looks at the menu"
+        }
+      ],
+      "trace": {
+        "text": "menu-catalogue.soup-spice-choice",
+        "paths": [
+          "features/menu-catalogue/checks"
+        ]
+      }
+    },
+    {
+      "id": "menu-catalogue.site-menu",
+      "title": "Site menu",
+      "promises": [
+        {
+          "id": "menu-catalogue.site-menu.p1",
+          "says": "The owner lists ingredients, drinks and snacks on the ordering site, each listing with its price, each ingredient with its portion grams, category and cabinet place, and attaches option groups; the outlet's public online menu shows them in English, Chinese and Malay with sold-out items marked, and holds no cost"
+        }
+      ],
+      "recipes": [],
+      "trace": {
+        "text": "menu-catalogue.site-menu",
+        "paths": [
+          "features/menu-catalogue/checks"
+        ]
+      },
+      "proposed": true
+    },
+    {
+      "id": "menu-catalogue.item-two-listings",
+      "title": "Item two listings",
+      "promises": [
+        {
+          "id": "menu-catalogue.item-two-listings.p1",
+          "says": "One menu item listed as an ingredient by weight and as a snack at its own price is sold both ways; marking it sold out at an outlet marks both listings"
+        }
+      ],
+      "recipes": [],
+      "trace": {
+        "text": "menu-catalogue.item-two-listings",
+        "paths": [
+          "features/menu-catalogue/checks"
+        ]
+      },
+      "proposed": true
+    },
+    {
+      "id": "menu-catalogue.import-preview",
+      "title": "Import preview",
+      "promises": [
+        {
+          "id": "menu-catalogue.import-preview.p1",
+          "says": "A menu import's preview lists the items it would create, change and leave unchanged and the rows it refuses, and emits nothing; running it emits exactly that proposal; a second run of the same sheet changes nothing; a renamed row keeps its item, matched by code"
+        }
+      ],
+      "recipes": [],
+      "trace": {
+        "text": "menu-catalogue.import-preview",
+        "paths": [
+          "features/menu-catalogue/checks"
+        ]
+      },
+      "proposed": true
+    },
+    {
+      "id": "menu-catalogue.cost-history",
+      "title": "Cost history",
+      "promises": [
+        {
+          "id": "menu-catalogue.cost-history.p1",
+          "says": "A changed item cost keeps the earlier one, and each cost is readable with the day it applied from; no public row holds a cost"
+        }
+      ],
+      "recipes": [
+        {
+          "name": "an item's cost changes and the earlier cost is kept; only the owner reads costs",
+          "about": "The owner records Deep-Fried Lotus Root's cost as RM2.10 per 100 g from 1 Dec, then RM2.40 from 10 Dec: both are kept, each with the day it applies from. KM Test's outlet manager reads the menu, whose rows hold no cost, but not the costs.",
+          "steps": [
+            {
+              "who": "The manager",
+              "does": "adds a brand",
+              "records": [
+                "A brand was added"
+              ],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "adds an outlet, in the group's country or another",
+              "records": [
+                "An outlet was added"
+              ],
+              "promises": [
+                "An outlet was added"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "sets up a device at an outlet, or a stock phone at a stock location: a manager scans the device's QR onto a station, or a counter or voucher station signs in",
+              "records": [
+                "The device was set up at the outlet or stock location"
+              ],
+              "promises": [
+                "The device was set up at the outlet or stock location"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "sets up a device at an outlet, or a stock phone at a stock location: a manager scans the device's QR onto a station, or a counter or voucher station signs in",
+              "records": [
+                "The device was set up at the outlet or stock location"
+              ],
+              "promises": [
+                "The device was set up at the outlet or stock location"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "adds a staff account, as an owner, an operations manager, an outlet manager or a warehouse manager",
+              "records": [
+                "A staff account was added"
+              ],
+              "promises": [
+                "A staff account was added"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "adds an outlet, in the group's country or another",
+              "records": [
+                "An outlet was added"
+              ],
+              "promises": [
+                "An outlet was added"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "sets up a device at an outlet, or a stock phone at a stock location: a manager scans the device's QR onto a station, or a counter or voucher station signs in",
+              "records": [
+                "The device was set up at the outlet or stock location"
+              ],
+              "promises": [
+                "The device was set up at the outlet or stock location"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "adds a staff account, as an owner, an operations manager, an outlet manager or a warehouse manager",
+              "records": [
+                "A staff account was added"
+              ],
+              "promises": [
+                "A staff account was added"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "adds an item to the menu item list or changes one",
+              "records": [
+                "An item joined the menu item list"
+              ],
+              "promises": [
+                "An item joined the menu item list"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "puts an item on sale with its own listing, lists it in another menu section, or changes a listing",
+              "records": [
+                "An item's listing in a section changed"
+              ],
+              "promises": [
+                "An item's listing in a section changed"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "records what an item costs from a day on",
+              "records": [
+                "An item's cost from a day on was recorded"
+              ],
+              "promises": [
+                "An item's cost from a day on was recorded"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "records what an item costs from a day on",
+              "records": [
+                "An item's cost from a day on was recorded"
+              ],
+              "promises": [
+                "An item's cost from a day on was recorded"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "looks at what each item costs, day by day",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "looks at what each item costs, day by day",
+              "records": [],
+              "promises": [
+                "Not allowed for them"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "looks at the menu",
+              "records": [],
+              "promises": []
+            }
+          ],
+          "setup": 1,
+          "inputs": [
+            {
+              "file": "fried-lotus.json",
+              "title": "fried-lotus",
+              "value": {
+                "price": {
+                  "section": "add-on",
+                  "unitPrice": 600
+                },
+                "position": 1,
+                "orderSources": [
+                  "unattended",
+                  "cashier"
+                ],
+                "optionGroups": []
+              },
+              "fields": [
+                {
+                  "path": "price.section",
+                  "label": "Section",
+                  "choices": [
+                    {
+                      "value": "base",
+                      "label": "a base, weighed"
+                    },
+                    {
+                      "value": "ingredient",
+                      "label": "an ingredient, for a bowl on the ordering site"
+                    },
+                    {
+                      "value": "spice",
+                      "label": "a spice level"
+                    },
+                    {
+                      "value": "add-on",
+                      "label": "an add-on"
+                    },
+                    {
+                      "value": "drink",
+                      "label": "a drink"
+                    }
+                  ]
+                },
+                {
+                  "path": "price.unitPrice",
+                  "label": "Price each, in sen"
+                },
+                {
+                  "path": "position",
+                  "label": "Place in its section"
+                },
+                {
+                  "path": "orderSources.0",
+                  "label": "Where it is sold 1",
+                  "choices": [
+                    {
+                      "value": "unattended",
+                      "label": "the unattended station"
+                    },
+                    {
+                      "value": "cashier",
+                      "label": "the cashier"
+                    },
+                    {
+                      "value": "ordering site",
+                      "label": "the ordering site"
+                    }
+                  ]
+                },
+                {
+                  "path": "orderSources.1",
+                  "label": "Where it is sold 2",
+                  "choices": [
+                    {
+                      "value": "unattended",
+                      "label": "the unattended station"
+                    },
+                    {
+                      "value": "cashier",
+                      "label": "the cashier"
+                    },
+                    {
+                      "value": "ordering site",
+                      "label": "the ordering site"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "file": "lotus-cost.json",
+              "title": "lotus-cost",
+              "value": {
+                "cost": {
+                  "per": "100 g",
+                  "sen": 210
+                },
+                "appliesFrom": "2026-12-01"
+              },
+              "fields": [
+                {
+                  "path": "cost.per",
+                  "label": "Cost per 100 g or per unit",
+                  "choices": [
+                    {
+                      "value": "100 g",
+                      "label": "per 100 g"
+                    },
+                    {
+                      "value": "unit",
+                      "label": "per unit"
+                    }
+                  ]
+                },
+                {
+                  "path": "cost.sen",
+                  "label": "Cost, in sen"
+                },
+                {
+                  "path": "appliesFrom",
+                  "label": "Applies from this day"
+                }
+              ]
+            },
+            {
+              "file": "lotus-cost-later.json",
+              "title": "lotus-cost-later",
+              "value": {
+                "cost": {
+                  "per": "100 g",
+                  "sen": 240
+                },
+                "appliesFrom": "2026-12-10"
+              },
+              "fields": [
+                {
+                  "path": "cost.per",
+                  "label": "Cost per 100 g or per unit",
+                  "choices": [
+                    {
+                      "value": "100 g",
+                      "label": "per 100 g"
+                    },
+                    {
+                      "value": "unit",
+                      "label": "per unit"
+                    }
+                  ]
+                },
+                {
+                  "path": "cost.sen",
+                  "label": "Cost, in sen"
+                },
+                {
+                  "path": "appliesFrom",
+                  "label": "Applies from this day"
+                }
+              ]
+            }
+          ],
+          "diagram": "sequenceDiagram\n  actor A1 as The manager\n  participant S2 as Makan OS\n  rect rgba(0, 0, 0, 0.05)\n  A1->>S2: sets things up, 1 step\n  end\n  A1->>S2: adds an outlet, in the group's country or another\n  Note over S2: An outlet was added\n  A1->>S2: sets up a device at an outlet, or a stock phone at a stock location: a manager scans the device's QR onto a station, or a counter or voucher station signs in\n  Note over S2: The device was set up at the outlet or stock location\n  A1->>S2: sets up a device at an outlet, or a stock phone at a stock location: a manager scans the device's QR onto a station, or a counter or voucher station signs in\n  Note over S2: The device was set up at the outlet or stock location\n  A1->>S2: adds a staff account, as an owner, an operations manager, an outlet manager or a warehouse manager\n  Note over S2: A staff account was added\n  A1->>S2: adds an outlet, in the group's country or another\n  Note over S2: An outlet was added\n  A1->>S2: sets up a device at an outlet, or a stock phone at a stock location: a manager scans the device's QR onto a station, or a counter or voucher station signs in\n  Note over S2: The device was set up at the outlet or stock location\n  A1->>S2: adds a staff account, as an owner, an operations manager, an outlet manager or a warehouse manager\n  Note over S2: A staff account was added\n  A1->>S2: adds an item to the menu item list or changes one\n  Note over S2: An item joined the menu item list\n  A1->>S2: puts an item on sale with its own listing, lists it in another menu section, or changes a listing\n  Note over S2: An item's listing in a section changed\n  A1->>S2: records what an item costs from a day on\n  Note over S2: An item's cost from a day on was recorded\n  A1->>S2: records what an item costs from a day on\n  Note over S2: An item's cost from a day on was recorded\n  A1->>S2: looks at what each item costs, day by day\n  A1->>S2: looks at what each item costs, day by day\n  A1->>S2: looks at the menu"
+        }
+      ],
+      "trace": {
+        "text": "menu-catalogue.cost-history",
+        "paths": [
+          "features/menu-catalogue/checks"
+        ]
+      },
+      "proposed": true
+    },
+    {
+      "id": "menu-catalogue.no-default-options",
+      "title": "No default options",
+      "promises": [
+        {
+          "id": "menu-catalogue.no-default-options.p1",
+          "says": "A new group's menu holds no option group, option, offer or price until the owner makes one"
+        }
+      ],
+      "recipes": [
+        {
+          "name": "a new menu holds no item, price, option group or offer until the owner makes one, and a listing on the ordering site takes an option group",
+          "about": "A new group's menu holds no item, so no price, no option group, and its offer catalogue no offer: nothing is seeded. The owner makes a Sweetness group (choose exactly one, Normal by default, or Less sugar), puts Thai Milk Tea on sale as a drink at RM7.00, then puts the tea's own listing on the ordering site too, with Sweetness; a group no one made is refused.",
+          "steps": [
+            {
+              "who": "The manager",
+              "does": "looks at the option groups",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "looks at the menu",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "looks at the voucher catalogue",
+              "records": [],
+              "promises": [],
+              "screen": "/crm/campaigns",
+              "place": "campaigns",
+              "one": "offer",
+              "many": "offers"
+            },
+            {
+              "who": "The manager",
+              "does": "makes an option group, or changes one",
+              "records": [
+                "An option group was made or changed"
+              ],
+              "promises": [
+                "An option group was made or changed"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "looks at the option groups",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "adds an item to the menu item list or changes one",
+              "records": [
+                "An item joined the menu item list"
+              ],
+              "promises": [
+                "An item joined the menu item list"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "puts an item on sale with its own listing, lists it in another menu section, or changes a listing",
+              "records": [
+                "An item's listing in a section changed"
+              ],
+              "promises": [
+                "An item's listing in a section changed"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "puts an item on sale with its own listing, lists it in another menu section, or changes a listing",
+              "records": [],
+              "promises": [
+                "Refused: unknown option group"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "puts an item on sale with its own listing, lists it in another menu section, or changes a listing",
+              "records": [
+                "An item's listing in a section changed"
+              ],
+              "promises": [
+                "An item's listing in a section changed"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "looks at the menu",
+              "records": [],
+              "promises": []
+            }
+          ],
+          "setup": 2,
+          "inputs": [
+            {
+              "file": "sweetness.json",
+              "title": "Sweetness",
+              "value": {
+                "name": "Sweetness",
+                "nameMs": "Kemanisan",
+                "nameZh": "甜度",
+                "min": 1,
+                "max": 1,
+                "mostOfOne": 1,
+                "defaultOption": 0,
+                "shownAs": "chips",
+                "options": [
+                  {
+                    "name": "Normal",
+                    "nameMs": "Biasa",
+                    "nameZh": "正常",
+                    "price": 0,
+                    "usesItem": null
+                  },
+                  {
+                    "name": "Less sugar",
+                    "nameMs": "Kurang manis",
+                    "nameZh": "少糖",
+                    "price": 0,
+                    "usesItem": null
+                  }
+                ]
+              },
+              "fields": [
+                {
+                  "path": "name",
+                  "label": "Name"
+                },
+                {
+                  "path": "nameMs",
+                  "label": "Malay name, empty for none"
+                },
+                {
+                  "path": "nameZh",
+                  "label": "Chinese name, empty for none"
+                },
+                {
+                  "path": "min",
+                  "label": "Fewest options a diner chooses"
+                },
+                {
+                  "path": "max",
+                  "label": "Most options a diner chooses"
+                },
+                {
+                  "path": "mostOfOne",
+                  "label": "Most of any one option"
+                },
+                {
+                  "path": "defaultOption",
+                  "label": "Default option, by its place in the list, empty for none"
+                },
+                {
+                  "path": "shownAs",
+                  "label": "Shown as",
+                  "choices": [
+                    {
+                      "value": "chips",
+                      "label": "chips on the line"
+                    },
+                    {
+                      "value": "sauce cabinet",
+                      "label": "the sauce cabinet"
+                    }
+                  ]
+                },
+                {
+                  "path": "options.0.name",
+                  "label": "Option name 1"
+                },
+                {
+                  "path": "options.0.nameMs",
+                  "label": "Malay name, empty for none 1"
+                },
+                {
+                  "path": "options.0.nameZh",
+                  "label": "Chinese name, empty for none 1"
+                },
+                {
+                  "path": "options.0.price",
+                  "label": "Price, in sen 1"
+                },
+                {
+                  "path": "options.1.name",
+                  "label": "Option name 2"
+                },
+                {
+                  "path": "options.1.nameMs",
+                  "label": "Malay name, empty for none 2"
+                },
+                {
+                  "path": "options.1.nameZh",
+                  "label": "Chinese name, empty for none 2"
+                },
+                {
+                  "path": "options.1.price",
+                  "label": "Price, in sen 2"
+                }
+              ]
+            },
+            {
+              "file": "thai-milk-tea.json",
+              "title": "thai-milk-tea",
+              "value": {
+                "price": {
+                  "section": "drink",
+                  "unitPrice": 700
+                },
+                "position": 1,
+                "orderSources": [
+                  "unattended",
+                  "cashier"
+                ],
+                "optionGroups": []
+              },
+              "fields": [
+                {
+                  "path": "price.section",
+                  "label": "Section",
+                  "choices": [
+                    {
+                      "value": "base",
+                      "label": "a base, weighed"
+                    },
+                    {
+                      "value": "ingredient",
+                      "label": "an ingredient, for a bowl on the ordering site"
+                    },
+                    {
+                      "value": "spice",
+                      "label": "a spice level"
+                    },
+                    {
+                      "value": "add-on",
+                      "label": "an add-on"
+                    },
+                    {
+                      "value": "drink",
+                      "label": "a drink"
+                    }
+                  ]
+                },
+                {
+                  "path": "price.unitPrice",
+                  "label": "Price each, in sen"
+                },
+                {
+                  "path": "position",
+                  "label": "Place in its section"
+                },
+                {
+                  "path": "orderSources.0",
+                  "label": "Where it is sold 1",
+                  "choices": [
+                    {
+                      "value": "unattended",
+                      "label": "the unattended station"
+                    },
+                    {
+                      "value": "cashier",
+                      "label": "the cashier"
+                    },
+                    {
+                      "value": "ordering site",
+                      "label": "the ordering site"
+                    }
+                  ]
+                },
+                {
+                  "path": "orderSources.1",
+                  "label": "Where it is sold 2",
+                  "choices": [
+                    {
+                      "value": "unattended",
+                      "label": "the unattended station"
+                    },
+                    {
+                      "value": "cashier",
+                      "label": "the cashier"
+                    },
+                    {
+                      "value": "ordering site",
+                      "label": "the ordering site"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "file": "tea-online.json",
+              "title": "tea-online",
+              "value": {
+                "price": {
+                  "section": "drink",
+                  "unitPrice": 700
+                },
+                "position": 1,
+                "orderSources": [
+                  "unattended",
+                  "cashier",
+                  "ordering site"
+                ],
+                "optionGroups": [
+                  "{sweetnessId}"
+                ]
+              },
+              "fields": [
+                {
+                  "path": "price.section",
+                  "label": "Section",
+                  "choices": [
+                    {
+                      "value": "base",
+                      "label": "a base, weighed"
+                    },
+                    {
+                      "value": "ingredient",
+                      "label": "an ingredient, for a bowl on the ordering site"
+                    },
+                    {
+                      "value": "spice",
+                      "label": "a spice level"
+                    },
+                    {
+                      "value": "add-on",
+                      "label": "an add-on"
+                    },
+                    {
+                      "value": "drink",
+                      "label": "a drink"
+                    }
+                  ]
+                },
+                {
+                  "path": "price.unitPrice",
+                  "label": "Price each, in sen"
+                },
+                {
+                  "path": "position",
+                  "label": "Place in its section"
+                },
+                {
+                  "path": "orderSources.0",
+                  "label": "Where it is sold 1",
+                  "choices": [
+                    {
+                      "value": "unattended",
+                      "label": "the unattended station"
+                    },
+                    {
+                      "value": "cashier",
+                      "label": "the cashier"
+                    },
+                    {
+                      "value": "ordering site",
+                      "label": "the ordering site"
+                    }
+                  ]
+                },
+                {
+                  "path": "orderSources.1",
+                  "label": "Where it is sold 2",
+                  "choices": [
+                    {
+                      "value": "unattended",
+                      "label": "the unattended station"
+                    },
+                    {
+                      "value": "cashier",
+                      "label": "the cashier"
+                    },
+                    {
+                      "value": "ordering site",
+                      "label": "the ordering site"
+                    }
+                  ]
+                },
+                {
+                  "path": "orderSources.2",
+                  "label": "Where it is sold 3",
+                  "choices": [
+                    {
+                      "value": "unattended",
+                      "label": "the unattended station"
+                    },
+                    {
+                      "value": "cashier",
+                      "label": "the cashier"
+                    },
+                    {
+                      "value": "ordering site",
+                      "label": "the ordering site"
+                    }
+                  ]
+                },
+                {
+                  "path": "optionGroups.0",
+                  "label": "Option groups 1"
+                }
+              ]
+            },
+            {
+              "file": "tea-online-unmade.json",
+              "title": "tea-online-unmade",
+              "value": {
+                "price": {
+                  "section": "drink",
+                  "unitPrice": 700
+                },
+                "position": 1,
+                "orderSources": [
+                  "unattended",
+                  "cashier",
+                  "ordering site"
+                ],
+                "optionGroups": [
+                  "{teaId}"
+                ]
+              },
+              "fields": [
+                {
+                  "path": "price.section",
+                  "label": "Section",
+                  "choices": [
+                    {
+                      "value": "base",
+                      "label": "a base, weighed"
+                    },
+                    {
+                      "value": "ingredient",
+                      "label": "an ingredient, for a bowl on the ordering site"
+                    },
+                    {
+                      "value": "spice",
+                      "label": "a spice level"
+                    },
+                    {
+                      "value": "add-on",
+                      "label": "an add-on"
+                    },
+                    {
+                      "value": "drink",
+                      "label": "a drink"
+                    }
+                  ]
+                },
+                {
+                  "path": "price.unitPrice",
+                  "label": "Price each, in sen"
+                },
+                {
+                  "path": "position",
+                  "label": "Place in its section"
+                },
+                {
+                  "path": "orderSources.0",
+                  "label": "Where it is sold 1",
+                  "choices": [
+                    {
+                      "value": "unattended",
+                      "label": "the unattended station"
+                    },
+                    {
+                      "value": "cashier",
+                      "label": "the cashier"
+                    },
+                    {
+                      "value": "ordering site",
+                      "label": "the ordering site"
+                    }
+                  ]
+                },
+                {
+                  "path": "orderSources.1",
+                  "label": "Where it is sold 2",
+                  "choices": [
+                    {
+                      "value": "unattended",
+                      "label": "the unattended station"
+                    },
+                    {
+                      "value": "cashier",
+                      "label": "the cashier"
+                    },
+                    {
+                      "value": "ordering site",
+                      "label": "the ordering site"
+                    }
+                  ]
+                },
+                {
+                  "path": "orderSources.2",
+                  "label": "Where it is sold 3",
+                  "choices": [
+                    {
+                      "value": "unattended",
+                      "label": "the unattended station"
+                    },
+                    {
+                      "value": "cashier",
+                      "label": "the cashier"
+                    },
+                    {
+                      "value": "ordering site",
+                      "label": "the ordering site"
+                    }
+                  ]
+                },
+                {
+                  "path": "optionGroups.0",
+                  "label": "Option groups 1"
+                }
+              ]
+            }
+          ],
+          "diagram": "sequenceDiagram\n  actor A1 as The manager\n  participant S2 as Makan OS\n  participant S3 as Campaigns page\n  rect rgba(0, 0, 0, 0.05)\n  A1->>S2: sets things up, 2 steps\n  end\n  A1->>S3: looks at the voucher catalogue\n  A1->>S2: makes an option group, or changes one\n  Note over S2: An option group was made or changed\n  A1->>S2: looks at the option groups\n  A1->>S2: adds an item to the menu item list or changes one\n  Note over S2: An item joined the menu item list\n  A1->>S2: puts an item on sale with its own listing, lists it in another menu section, or changes a listing\n  Note over S2: An item's listing in a section changed\n  A1->>S2: puts an item on sale with its own listing, lists it in another menu section, or changes a listing\n  A1->>S2: puts an item on sale with its own listing, lists it in another menu section, or changes a listing\n  Note over S2: An item's listing in a section changed\n  A1->>S2: looks at the menu"
+        }
+      ],
+      "trace": {
+        "text": "menu-catalogue.no-default-options",
+        "paths": [
+          "features/menu-catalogue/checks"
+        ]
+      },
+      "proposed": true
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{"step":1,"at":"2026-11-18T09:00:00+08:00","kind":"command","line":"organisation set-brand --name KampongMala --at 2026-11-18T09:00:00+08:00","capture":{"brandId":"events.0.payload.brandId"}}
+{"step":2,"at":"2026-11-18T09:00:00+08:00","kind":"command","line":"organisation set-outlet --brand-id {brandId} --name \"KM Test\" --reporting-hour 0 --trading test --at 2026-11-18T09:00:00+08:00","capture":{"outletId":"events.0.payload.outletId"}}
+{"step":3,"at":"2026-11-18T09:00:00+08:00","kind":"command","line":"organisation bind-station --station-id u1 --outlet-id {outletId} --name \"u1\" --role unattended --station-code A --token demo-shop-recipe-station-token-u1 --at 2026-11-18T09:00:00+08:00"}
+{"step":4,"at":"2026-11-18T09:00:00+08:00","kind":"command","line":"organisation bind-station --station-id u2 --outlet-id {outletId} --name \"u2\" --role unattended --station-code B --token demo-shop-recipe-station-token-u2 --at 2026-11-18T09:00:00+08:00"}
+{"step":5,"at":"2026-11-18T09:00:00+08:00","kind":"command","line":"organisation bind-station --station-id kds-1 --outlet-id {outletId} --name \"kds-1\" --role kds --token demo-shop-recipe-station-token-kds-1 --at 2026-11-18T09:00:00+08:00"}
+{"step":6,"at":"2026-11-18T09:00:00+08:00","kind":"command","line":"organisation bind-station --station-id kds-2 --outlet-id {outletId} --name \"kds-2\" --role kds --token demo-shop-recipe-station-token-kds-2 --at 2026-11-18T09:00:00+08:00"}
+{"step":7,"at":"2026-11-18T09:00:00+08:00","kind":"command","line":"menu-item-list set-menu-item --name \"Signature mala\" --at 2026-11-18T09:00:00+08:00","capture":{"baseId":"events.0.payload.itemId"}}
+{"step":8,"at":"2026-11-18T09:00:00+08:00","kind":"command","line":"menu-catalogue set-listing --item-id {baseId} --from mala-soup.json --at 2026-11-18T09:00:00+08:00"}
+{"step":9,"at":"2026-11-18T09:00:00+08:00","kind":"command","line":"menu-item-list set-menu-item --name Medium --at 2026-11-18T09:00:00+08:00","capture":{"spiceId":"events.0.payload.itemId"}}
+{"step":10,"at":"2026-11-18T09:00:00+08:00","kind":"command","line":"menu-catalogue set-listing --item-id {spiceId} --from medium-spice.json --at 2026-11-18T09:00:00+08:00"}
+{"step":11,"at":"2026-11-18T09:00:00+08:00","kind":"command","line":"menu-item-list set-menu-item --name \"White rice\" --at 2026-11-18T09:00:00+08:00","capture":{"riceId":"events.0.payload.itemId"}}
+{"step":12,"at":"2026-11-18T09:00:00+08:00","kind":"command","line":"menu-catalogue set-listing --item-id {riceId} --from white-rice.json --at 2026-11-18T09:00:00+08:00"}
+{"step":13,"at":"2026-11-18T09:00:00+08:00","kind":"command","line":"menu-item-list set-menu-item --name \"Iced lemon tea\" --at 2026-11-18T09:00:00+08:00","capture":{"teaId":"events.0.payload.itemId"}}
+{"step":14,"at":"2026-11-18T09:00:00+08:00","kind":"command","line":"menu-catalogue set-listing --item-id {teaId} --from iced-lemon-tea.json --at 2026-11-18T09:00:00+08:00"}
+{"step":15,"at":"2026-11-18T09:00:00+08:00","kind":"command","line":"bill-and-receipt start-draft --station u1 --at 2026-11-18T09:00:00+08:00","capture":{"draftId":"events.0.payload.draftId"}}
+{"step":16,"at":"2026-11-18T09:00:00+08:00","kind":"command","line":"bill-and-receipt pick-base --draft-id {draftId} --item-id {baseId} --station u1 --at 2026-11-18T09:00:00+08:00"}
+{"step":17,"at":"2026-11-18T09:00:00+08:00","kind":"command","line":"bill-and-receipt pick-spice --draft-id {draftId} --item-id {spiceId} --station u1 --at 2026-11-18T09:00:00+08:00"}
+{"step":18,"at":"2026-11-18T09:00:00+08:00","kind":"command","line":"bill-and-receipt set-item-count --draft-id {draftId} --item-id {teaId} --count 1 --station u1 --at 2026-11-18T09:00:00+08:00"}
+{"step":19,"at":"2026-11-18T09:00:00+08:00","kind":"seam","line":"seam scale feed 486 --at 2026-11-18T09:00:00+08:00"}
+{"step":20,"at":"2026-11-18T09:00:00+08:00","kind":"command","line":"bill-and-receipt weigh-bowl --draft-id {draftId} --station u1 --at 2026-11-18T09:00:00+08:00"}
+{"step":21,"at":"2026-11-18T09:00:00+08:00","kind":"command","line":"bill-and-receipt review-order --draft-id {draftId} --station u1 --at 2026-11-18T09:00:00+08:00"}
+{"step":22,"at":"2026-11-18T09:00:00+08:00","kind":"command","line":"crm publish-programme --from cashback-programme.json --at 2026-11-18T09:00:00+08:00"}
+{"step":23,"at":"2026-11-18T09:00:00+08:00","kind":"seam","line":"seam cloud-link arm offline --at 2026-11-18T09:00:00+08:00"}
+{"step":24,"at":"2026-11-18T09:00:00+08:00","kind":"seam","line":"seam card-terminal arm approve --at 2026-11-18T09:00:00+08:00"}
+{"step":25,"at":"2026-11-18T12:05:00+08:00","kind":"command","line":"bill-and-receipt start-tender-attempt --draft-id {draftId} --rail card --from service.json --station u1 --at 2026-11-18T12:05:00+08:00","capture":{"attemptId":"events.0.payload.attemptId"}}
+{"step":26,"at":"2026-11-18T12:05:00+08:00","kind":"read","line":"bill-and-receipt show issued-receipts --station u1 --at 2026-11-18T12:05:00+08:00","capture":{"issuedId":"rows.0.billIssuedEventId"}}
+{"step":27,"at":"2026-11-18T12:05:00+08:00","kind":"seam","line":"seam printer inbox --key {issuedId} --at 2026-11-18T12:05:00+08:00"}

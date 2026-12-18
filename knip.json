@@ -1,0 +1,11 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  "ignore": ["tools/boundaries/probes/**", "features/_template/**", "seams/_template/**"],
+  "workspaces": {
+    "packages/*": { "entry": ["**/*.type-test.ts"] },
+    "packages/command-center": { "entry": ["**/*.type-test.ts", "e2e/drive.ts"] },
+    "tools/station": { "entry": ["src/countries.ts"] },
+    "tools/gate": { "entry": ["src/lint-format.ts"] },
+    "features": { "entry": ["**/*.type-test.ts", "kitchen-display/e2e/kitchen-shots.ts"] }
+  }
+}

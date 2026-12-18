@@ -1,0 +1,1 @@
+{ "include": ["src", "../../features/*/station", "../../seams/*/device"], "exclude": ["src/**/tests", "../../features/*/station/tests", "../../seams/*/device/tests"] }

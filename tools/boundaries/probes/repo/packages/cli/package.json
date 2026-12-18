@@ -1,0 +1,3 @@
+{
+  "//": "The packages the probes import, so that only features/probe-a/checks/imports-minimatch.ts breaks F05."
+}

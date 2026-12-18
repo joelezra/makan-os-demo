@@ -1,0 +1,10 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "installCommand": "corepack enable && pnpm install --frozen-lockfile",
+  "buildCommand": "pnpm --filter @makan/station build:web",
+  "outputDirectory": "packages/station/dist",
+  "framework": null,
+  "redirects": [
+    { "source": "/demo", "destination": "/side-by-side.html", "permanent": false }
+  ]
+}

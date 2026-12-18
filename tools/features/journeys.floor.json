@@ -1,0 +1,4 @@
+{
+  "//": "How many approved journeys passing recipes prove at least (F11): raise it when a journey becomes proven, lower it only when the product drops one. The journeys are the Journeys table of fnb-pos docs/spec/mvp.md, vendored by `pnpm features journeys:sync` as tools/features/journeys.fnb-pos.txt; `pnpm features gen` writes tools/features/journeys.gen.json from it.",
+  "provenFloor": 100
+}

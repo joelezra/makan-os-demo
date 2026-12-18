@@ -1,0 +1,26 @@
+{
+  "name": "@makan/cli",
+  "version": "0.0.0",
+  "type": "module",
+  "description": "The `pos` CLI: command tree derived at start from the registry and the command schemas; each feature's checks and recipes (features/<f>/checks, through the generated src/features.gen.ts; `@makan/cli/kit` is what they import). No hand-written subcommand per feature.",
+  "bin": {
+    "pos": "./src/main.ts"
+  },
+  "exports": {
+    "./kit": "./src/kit.ts",
+    "./showroom": "./src/showroom.ts"
+  },
+  "dependencies": {
+    "@makan/cloud": "workspace:*",
+    "@makan/contracts": "workspace:*",
+    "@makan/domain": "workspace:*",
+    "@makan/emulators": "workspace:*",
+    "@makan/gate": "workspace:*",
+    "@makan/station": "workspace:*",
+    "commander": "catalog:",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "vitest": "catalog:"
+  }
+}

@@ -1,0 +1,1657 @@
+{
+  "contract": 1,
+  "feature": "incentives",
+  "title": "Incentives",
+  "about": "Crew incentives: rules set in the command center pay into each crew member's monthly wallet for their kitchen's on-time rate (their duty's department, and the outlet's for the team) and for days with no bad Google review, up to a monthly cap, shown on the staff app when they clock out and listed per month for payroll.",
+  "journeys": [
+    {
+      "id": "incentives.rules",
+      "title": "Rules",
+      "promises": [
+        {
+          "id": "incentives.rules.p1",
+          "says": "An owner or an operations manager sets incentive rules in the command center: a measure, individual or team, the target, the RM earned and the outlets, and a monthly cap per crew member; a change applies from the next business day and never changes a past duty"
+        }
+      ],
+      "recipes": [
+        {
+          "name": "an owner sets the incentive rules in the command center; a change applies from the next business day and a past duty keeps its result",
+          "about": "On 14 December KM Live's owner sets three rules: Kitchen on time (a duty's department at 90% on time, RM5), Outlet on time (the outlet at 80%, RM3, for everyone on duty) and No bad review (RM2), a monthly cap of RM6 per crew member, bad reviews below 3 stars and no payout sign-off. They apply from 15 December. Two rules with one name are refused \"rule named twice\", and a target on the review rule \"target does not fit the measure\". On 15 December the owner raises the cap to RM300: it applies from the 16th, and the 15th keeps the first version.",
+          "steps": [
+            {
+              "who": "The manager",
+              "does": "adds a brand",
+              "records": [
+                "A brand was added"
+              ],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "adds an outlet, in the group's country or another",
+              "records": [
+                "An outlet was added"
+              ],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "sets up a device at an outlet, or a stock phone at a stock location: a manager scans the device's QR onto a station, or a counter or voucher station signs in",
+              "records": [
+                "The device was set up at the outlet or stock location"
+              ],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "sets up a device at an outlet, or a stock phone at a stock location: a manager scans the device's QR onto a station, or a counter or voucher station signs in",
+              "records": [
+                "The device was set up at the outlet or stock location"
+              ],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "sets the incentive rules and the monthly cap",
+              "records": [
+                "The incentive rules changed"
+              ],
+              "promises": [
+                "The incentive rules changed"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "looks at the incentive rules",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "sets the incentive rules and the monthly cap",
+              "records": [],
+              "promises": [
+                "Refused: rule named twice"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "sets the incentive rules and the monthly cap",
+              "records": [],
+              "promises": [
+                "Refused: target does not fit the measure"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "sets the incentive rules and the monthly cap",
+              "records": [
+                "The incentive rules changed"
+              ],
+              "promises": [
+                "The incentive rules changed"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "looks at the incentive rules",
+              "records": [],
+              "promises": []
+            }
+          ],
+          "setup": 4,
+          "inputs": [
+            {
+              "file": "rules.json",
+              "title": "rules",
+              "value": {
+                "rules": [
+                  {
+                    "ruleId": "01b50000-0000-7000-8000-00000000c101",
+                    "name": "Kitchen on time",
+                    "measure": "department on time",
+                    "targetPercent": 90,
+                    "amountSen": 500,
+                    "outletIds": []
+                  },
+                  {
+                    "ruleId": "01b50000-0000-7000-8000-00000000c102",
+                    "name": "Outlet on time",
+                    "measure": "outlet on time",
+                    "targetPercent": 80,
+                    "amountSen": 300,
+                    "outletIds": []
+                  },
+                  {
+                    "ruleId": "01b50000-0000-7000-8000-00000000c103",
+                    "name": "No bad review",
+                    "measure": "no bad review",
+                    "targetPercent": null,
+                    "amountSen": 200,
+                    "outletIds": []
+                  }
+                ],
+                "monthlyCapSen": 600,
+                "badReviewStars": 3,
+                "payoutSignOff": false
+              },
+              "fields": [
+                {
+                  "path": "rules.0.ruleId",
+                  "label": "the rule's id 1"
+                },
+                {
+                  "path": "rules.0.name",
+                  "label": "the rule's name, as crew read it 1"
+                },
+                {
+                  "path": "rules.0.measure",
+                  "label": "what the rule measures 1",
+                  "choices": [
+                    {
+                      "value": "department on time",
+                      "label": "their department's orders on time during the shift"
+                    },
+                    {
+                      "value": "outlet on time",
+                      "label": "the outlet's orders on time that business day"
+                    },
+                    {
+                      "value": "no bad review",
+                      "label": "no bad Google review that business day"
+                    }
+                  ]
+                },
+                {
+                  "path": "rules.0.targetPercent",
+                  "label": "the on-time percentage the rule asks for 1"
+                },
+                {
+                  "path": "rules.0.amountSen",
+                  "label": "what the rule earns when met, in sen 1"
+                },
+                {
+                  "path": "rules.1.ruleId",
+                  "label": "the rule's id 2"
+                },
+                {
+                  "path": "rules.1.name",
+                  "label": "the rule's name, as crew read it 2"
+                },
+                {
+                  "path": "rules.1.measure",
+                  "label": "what the rule measures 2",
+                  "choices": [
+                    {
+                      "value": "department on time",
+                      "label": "their department's orders on time during the shift"
+                    },
+                    {
+                      "value": "outlet on time",
+                      "label": "the outlet's orders on time that business day"
+                    },
+                    {
+                      "value": "no bad review",
+                      "label": "no bad Google review that business day"
+                    }
+                  ]
+                },
+                {
+                  "path": "rules.1.targetPercent",
+                  "label": "the on-time percentage the rule asks for 2"
+                },
+                {
+                  "path": "rules.1.amountSen",
+                  "label": "what the rule earns when met, in sen 2"
+                },
+                {
+                  "path": "rules.2.ruleId",
+                  "label": "the rule's id 3"
+                },
+                {
+                  "path": "rules.2.name",
+                  "label": "the rule's name, as crew read it 3"
+                },
+                {
+                  "path": "rules.2.measure",
+                  "label": "what the rule measures 3",
+                  "choices": [
+                    {
+                      "value": "department on time",
+                      "label": "their department's orders on time during the shift"
+                    },
+                    {
+                      "value": "outlet on time",
+                      "label": "the outlet's orders on time that business day"
+                    },
+                    {
+                      "value": "no bad review",
+                      "label": "no bad Google review that business day"
+                    }
+                  ]
+                },
+                {
+                  "path": "rules.2.amountSen",
+                  "label": "what the rule earns when met, in sen 3"
+                },
+                {
+                  "path": "monthlyCapSen",
+                  "label": "the most a crew member can earn in a month, in sen"
+                },
+                {
+                  "path": "badReviewStars",
+                  "label": "the stars below which a Google review is bad"
+                },
+                {
+                  "path": "payoutSignOff",
+                  "label": "whether a month's totals wait for a manager's sign-off"
+                }
+              ]
+            },
+            {
+              "file": "rules-raised.json",
+              "title": "rules-raised",
+              "value": {
+                "rules": [
+                  {
+                    "ruleId": "01b50000-0000-7000-8000-00000000c101",
+                    "name": "Kitchen on time",
+                    "measure": "department on time",
+                    "targetPercent": 90,
+                    "amountSen": 500,
+                    "outletIds": []
+                  },
+                  {
+                    "ruleId": "01b50000-0000-7000-8000-00000000c102",
+                    "name": "Outlet on time",
+                    "measure": "outlet on time",
+                    "targetPercent": 80,
+                    "amountSen": 300,
+                    "outletIds": []
+                  },
+                  {
+                    "ruleId": "01b50000-0000-7000-8000-00000000c103",
+                    "name": "No bad review",
+                    "measure": "no bad review",
+                    "targetPercent": null,
+                    "amountSen": 200,
+                    "outletIds": []
+                  }
+                ],
+                "monthlyCapSen": 30000,
+                "badReviewStars": 3,
+                "payoutSignOff": false
+              },
+              "fields": [
+                {
+                  "path": "rules.0.ruleId",
+                  "label": "the rule's id 1"
+                },
+                {
+                  "path": "rules.0.name",
+                  "label": "the rule's name, as crew read it 1"
+                },
+                {
+                  "path": "rules.0.measure",
+                  "label": "what the rule measures 1",
+                  "choices": [
+                    {
+                      "value": "department on time",
+                      "label": "their department's orders on time during the shift"
+                    },
+                    {
+                      "value": "outlet on time",
+                      "label": "the outlet's orders on time that business day"
+                    },
+                    {
+                      "value": "no bad review",
+                      "label": "no bad Google review that business day"
+                    }
+                  ]
+                },
+                {
+                  "path": "rules.0.targetPercent",
+                  "label": "the on-time percentage the rule asks for 1"
+                },
+                {
+                  "path": "rules.0.amountSen",
+                  "label": "what the rule earns when met, in sen 1"
+                },
+                {
+                  "path": "rules.1.ruleId",
+                  "label": "the rule's id 2"
+                },
+                {
+                  "path": "rules.1.name",
+                  "label": "the rule's name, as crew read it 2"
+                },
+                {
+                  "path": "rules.1.measure",
+                  "label": "what the rule measures 2",
+                  "choices": [
+                    {
+                      "value": "department on time",
+                      "label": "their department's orders on time during the shift"
+                    },
+                    {
+                      "value": "outlet on time",
+                      "label": "the outlet's orders on time that business day"
+                    },
+                    {
+                      "value": "no bad review",
+                      "label": "no bad Google review that business day"
+                    }
+                  ]
+                },
+                {
+                  "path": "rules.1.targetPercent",
+                  "label": "the on-time percentage the rule asks for 2"
+                },
+                {
+                  "path": "rules.1.amountSen",
+                  "label": "what the rule earns when met, in sen 2"
+                },
+                {
+                  "path": "rules.2.ruleId",
+                  "label": "the rule's id 3"
+                },
+                {
+                  "path": "rules.2.name",
+                  "label": "the rule's name, as crew read it 3"
+                },
+                {
+                  "path": "rules.2.measure",
+                  "label": "what the rule measures 3",
+                  "choices": [
+                    {
+                      "value": "department on time",
+                      "label": "their department's orders on time during the shift"
+                    },
+                    {
+                      "value": "outlet on time",
+                      "label": "the outlet's orders on time that business day"
+                    },
+                    {
+                      "value": "no bad review",
+                      "label": "no bad Google review that business day"
+                    }
+                  ]
+                },
+                {
+                  "path": "rules.2.amountSen",
+                  "label": "what the rule earns when met, in sen 3"
+                },
+                {
+                  "path": "monthlyCapSen",
+                  "label": "the most a crew member can earn in a month, in sen"
+                },
+                {
+                  "path": "badReviewStars",
+                  "label": "the stars below which a Google review is bad"
+                },
+                {
+                  "path": "payoutSignOff",
+                  "label": "whether a month's totals wait for a manager's sign-off"
+                }
+              ]
+            },
+            {
+              "file": "rules-twice.json",
+              "title": "rules-twice",
+              "value": {
+                "rules": [
+                  {
+                    "ruleId": "01b50000-0000-7000-8000-00000000c101",
+                    "name": "On time",
+                    "measure": "department on time",
+                    "targetPercent": 90,
+                    "amountSen": 500,
+                    "outletIds": []
+                  },
+                  {
+                    "ruleId": "01b50000-0000-7000-8000-00000000c102",
+                    "name": "On time",
+                    "measure": "outlet on time",
+                    "targetPercent": 80,
+                    "amountSen": 300,
+                    "outletIds": []
+                  }
+                ],
+                "monthlyCapSen": 600,
+                "badReviewStars": 3,
+                "payoutSignOff": false
+              },
+              "fields": [
+                {
+                  "path": "rules.0.ruleId",
+                  "label": "the rule's id 1"
+                },
+                {
+                  "path": "rules.0.name",
+                  "label": "the rule's name, as crew read it 1"
+                },
+                {
+                  "path": "rules.0.measure",
+                  "label": "what the rule measures 1",
+                  "choices": [
+                    {
+                      "value": "department on time",
+                      "label": "their department's orders on time during the shift"
+                    },
+                    {
+                      "value": "outlet on time",
+                      "label": "the outlet's orders on time that business day"
+                    },
+                    {
+                      "value": "no bad review",
+                      "label": "no bad Google review that business day"
+                    }
+                  ]
+                },
+                {
+                  "path": "rules.0.targetPercent",
+                  "label": "the on-time percentage the rule asks for 1"
+                },
+                {
+                  "path": "rules.0.amountSen",
+                  "label": "what the rule earns when met, in sen 1"
+                },
+                {
+                  "path": "rules.1.ruleId",
+                  "label": "the rule's id 2"
+                },
+                {
+                  "path": "rules.1.name",
+                  "label": "the rule's name, as crew read it 2"
+                },
+                {
+                  "path": "rules.1.measure",
+                  "label": "what the rule measures 2",
+                  "choices": [
+                    {
+                      "value": "department on time",
+                      "label": "their department's orders on time during the shift"
+                    },
+                    {
+                      "value": "outlet on time",
+                      "label": "the outlet's orders on time that business day"
+                    },
+                    {
+                      "value": "no bad review",
+                      "label": "no bad Google review that business day"
+                    }
+                  ]
+                },
+                {
+                  "path": "rules.1.targetPercent",
+                  "label": "the on-time percentage the rule asks for 2"
+                },
+                {
+                  "path": "rules.1.amountSen",
+                  "label": "what the rule earns when met, in sen 2"
+                },
+                {
+                  "path": "monthlyCapSen",
+                  "label": "the most a crew member can earn in a month, in sen"
+                },
+                {
+                  "path": "badReviewStars",
+                  "label": "the stars below which a Google review is bad"
+                },
+                {
+                  "path": "payoutSignOff",
+                  "label": "whether a month's totals wait for a manager's sign-off"
+                }
+              ]
+            },
+            {
+              "file": "rules-review-target.json",
+              "title": "rules-review-target",
+              "value": {
+                "rules": [
+                  {
+                    "ruleId": "01b50000-0000-7000-8000-00000000c103",
+                    "name": "No bad review",
+                    "measure": "no bad review",
+                    "targetPercent": 90,
+                    "amountSen": 200,
+                    "outletIds": []
+                  }
+                ],
+                "monthlyCapSen": 600,
+                "badReviewStars": 3,
+                "payoutSignOff": false
+              },
+              "fields": [
+                {
+                  "path": "rules.0.ruleId",
+                  "label": "the rule's id 1"
+                },
+                {
+                  "path": "rules.0.name",
+                  "label": "the rule's name, as crew read it 1"
+                },
+                {
+                  "path": "rules.0.measure",
+                  "label": "what the rule measures 1",
+                  "choices": [
+                    {
+                      "value": "department on time",
+                      "label": "their department's orders on time during the shift"
+                    },
+                    {
+                      "value": "outlet on time",
+                      "label": "the outlet's orders on time that business day"
+                    },
+                    {
+                      "value": "no bad review",
+                      "label": "no bad Google review that business day"
+                    }
+                  ]
+                },
+                {
+                  "path": "rules.0.targetPercent",
+                  "label": "the on-time percentage the rule asks for 1"
+                },
+                {
+                  "path": "rules.0.amountSen",
+                  "label": "what the rule earns when met, in sen 1"
+                },
+                {
+                  "path": "monthlyCapSen",
+                  "label": "the most a crew member can earn in a month, in sen"
+                },
+                {
+                  "path": "badReviewStars",
+                  "label": "the stars below which a Google review is bad"
+                },
+                {
+                  "path": "payoutSignOff",
+                  "label": "whether a month's totals wait for a manager's sign-off"
+                }
+              ]
+            }
+          ],
+          "diagram": "sequenceDiagram\n  actor A1 as The manager\n  participant S2 as Makan OS\n  rect rgba(0, 0, 0, 0.05)\n  A1->>S2: sets things up, 4 steps\n  end\n  A1->>S2: sets the incentive rules and the monthly cap\n  Note over S2: The incentive rules changed\n  A1->>S2: looks at the incentive rules\n  A1->>S2: sets the incentive rules and the monthly cap\n  A1->>S2: sets the incentive rules and the monthly cap\n  A1->>S2: sets the incentive rules and the monthly cap\n  Note over S2: The incentive rules changed\n  A1->>S2: looks at the incentive rules"
+        }
+      ],
+      "trace": {
+        "text": "incentives.rules",
+        "paths": [
+          "features/incentives/checks"
+        ]
+      },
+      "proposed": true
+    },
+    {
+      "id": "incentives.duty-summary",
+      "title": "Duty summary",
+      "promises": [
+        {
+          "id": "incentives.duty-summary.p1",
+          "says": "When a crew member clocks out, the staff app shows each rule's result for that duty, theirs and their team's, and the RM it added to their incentive wallet, never past the monthly cap; a result that arrives later adds to the wallet and shows on the next summary"
+        }
+      ],
+      "recipes": [
+        {
+          "name": "a crew member clocks out and sees each rule's result for the duty and what it added to their wallet, never past the cap; the team's results add when the day and the next one close",
+          "about": "With the rules of 14 December (cap RM6), Aina works a kitchen duty at KM Live on 15 December. Order 31 is paid at 12:05 and its bowl is done at 12:10, within the 8-minute target. She clocks out at 18:00: Kitchen on time is met at 100% and adds RM5. Scoring the duty again is refused \"duty already scored\". The manager closes the 15th at 22:00: the outlet was 100% on time, so Outlet on time is met, but only RM1 of its RM3 fits under the cap; settling the 15th again adds nothing. On the 16th a manager enters a 2-star Google review for the 15th; a review for a day not yet traded is refused. When the 16th closes, No bad review for the 15th is not met, with one bad review, and adds nothing.",
+          "steps": [
+            {
+              "who": "The manager",
+              "does": "adds a brand",
+              "records": [
+                "A brand was added"
+              ],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "adds an outlet, in the group's country or another",
+              "records": [
+                "An outlet was added"
+              ],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "sets up a device at an outlet, or a stock phone at a stock location: a manager scans the device's QR onto a station, or a counter or voucher station signs in",
+              "records": [
+                "The device was set up at the outlet or stock location"
+              ],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "sets up a device at an outlet, or a stock phone at a stock location: a manager scans the device's QR onto a station, or a counter or voucher station signs in",
+              "records": [
+                "The device was set up at the outlet or stock location"
+              ],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "adds a sign-up link for new crew",
+              "records": [
+                "A sign-up link was added"
+              ],
+              "promises": [
+                "A sign-up link was added"
+              ]
+            },
+            {
+              "who": "A customer",
+              "does": "signs up as crew through a link",
+              "records": [
+                "Someone signed up and waits for approval"
+              ],
+              "promises": [
+                "Someone signed up and waits for approval"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "lets a new crew member in",
+              "records": [
+                "A crew member was let in"
+              ],
+              "promises": [
+                "A crew member was let in"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "sets the incentive rules and the monthly cap",
+              "records": [
+                "The incentive rules changed"
+              ],
+              "promises": [
+                "The incentive rules changed"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "sets the grace minutes, roles, kinds of leave, the longest leave and the reasons for correcting a clock time",
+              "records": [
+                "The roster settings changed"
+              ],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "plans a duty",
+              "records": [
+                "A duty was planned"
+              ],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "publishes the roster to the crew",
+              "records": [
+                "A duty was published"
+              ],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "clocks in",
+              "records": [
+                "A crew member clocked in"
+              ],
+              "promises": []
+            },
+            {
+              "who": "The kiosk",
+              "does": "sends a paid order to the kitchen",
+              "records": [
+                "A paid order went to the kitchen"
+              ],
+              "promises": []
+            },
+            {
+              "who": "The station",
+              "does": "looks at each ticket on the KDS",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "The cook",
+              "does": "marks a bowl, a snack or a drink done",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "clocks out",
+              "records": [
+                "A crew member clocked out"
+              ],
+              "promises": [
+                "A crew member clocked out"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "looks at their incentive wallet",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "Makan OS",
+              "does": "scores a crew member's shift",
+              "records": [],
+              "promises": [
+                "Refused: duty already scored"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "closes the business day",
+              "records": [
+                "The manager closed the day"
+              ],
+              "promises": []
+            },
+            {
+              "who": "The station",
+              "does": "looks at the station's open day",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "looks at their incentive wallet",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "Makan OS",
+              "does": "scores the team's results for a day",
+              "records": [
+                "The team's results for a business day earned their incentives"
+              ],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "looks at their incentive wallet",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "enters a Google review's stars",
+              "records": [],
+              "promises": [
+                "Refused: day not yet traded"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "enters a Google review's stars",
+              "records": [
+                "A Google review was entered"
+              ],
+              "promises": [
+                "A Google review was entered"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "closes the business day",
+              "records": [
+                "The manager closed the day"
+              ],
+              "promises": []
+            },
+            {
+              "who": "The station",
+              "does": "looks at the station's open day",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "looks at their incentive wallet",
+              "records": [],
+              "promises": []
+            }
+          ],
+          "setup": 4,
+          "inputs": [
+            {
+              "file": "rules.json",
+              "title": "rules",
+              "value": {
+                "rules": [
+                  {
+                    "ruleId": "01b50000-0000-7000-8000-00000000c101",
+                    "name": "Kitchen on time",
+                    "measure": "department on time",
+                    "targetPercent": 90,
+                    "amountSen": 500,
+                    "outletIds": []
+                  },
+                  {
+                    "ruleId": "01b50000-0000-7000-8000-00000000c102",
+                    "name": "Outlet on time",
+                    "measure": "outlet on time",
+                    "targetPercent": 80,
+                    "amountSen": 300,
+                    "outletIds": []
+                  },
+                  {
+                    "ruleId": "01b50000-0000-7000-8000-00000000c103",
+                    "name": "No bad review",
+                    "measure": "no bad review",
+                    "targetPercent": null,
+                    "amountSen": 200,
+                    "outletIds": []
+                  }
+                ],
+                "monthlyCapSen": 600,
+                "badReviewStars": 3,
+                "payoutSignOff": false
+              },
+              "fields": [
+                {
+                  "path": "rules.0.ruleId",
+                  "label": "the rule's id 1"
+                },
+                {
+                  "path": "rules.0.name",
+                  "label": "the rule's name, as crew read it 1"
+                },
+                {
+                  "path": "rules.0.measure",
+                  "label": "what the rule measures 1",
+                  "choices": [
+                    {
+                      "value": "department on time",
+                      "label": "their department's orders on time during the shift"
+                    },
+                    {
+                      "value": "outlet on time",
+                      "label": "the outlet's orders on time that business day"
+                    },
+                    {
+                      "value": "no bad review",
+                      "label": "no bad Google review that business day"
+                    }
+                  ]
+                },
+                {
+                  "path": "rules.0.targetPercent",
+                  "label": "the on-time percentage the rule asks for 1"
+                },
+                {
+                  "path": "rules.0.amountSen",
+                  "label": "what the rule earns when met, in sen 1"
+                },
+                {
+                  "path": "rules.1.ruleId",
+                  "label": "the rule's id 2"
+                },
+                {
+                  "path": "rules.1.name",
+                  "label": "the rule's name, as crew read it 2"
+                },
+                {
+                  "path": "rules.1.measure",
+                  "label": "what the rule measures 2",
+                  "choices": [
+                    {
+                      "value": "department on time",
+                      "label": "their department's orders on time during the shift"
+                    },
+                    {
+                      "value": "outlet on time",
+                      "label": "the outlet's orders on time that business day"
+                    },
+                    {
+                      "value": "no bad review",
+                      "label": "no bad Google review that business day"
+                    }
+                  ]
+                },
+                {
+                  "path": "rules.1.targetPercent",
+                  "label": "the on-time percentage the rule asks for 2"
+                },
+                {
+                  "path": "rules.1.amountSen",
+                  "label": "what the rule earns when met, in sen 2"
+                },
+                {
+                  "path": "rules.2.ruleId",
+                  "label": "the rule's id 3"
+                },
+                {
+                  "path": "rules.2.name",
+                  "label": "the rule's name, as crew read it 3"
+                },
+                {
+                  "path": "rules.2.measure",
+                  "label": "what the rule measures 3",
+                  "choices": [
+                    {
+                      "value": "department on time",
+                      "label": "their department's orders on time during the shift"
+                    },
+                    {
+                      "value": "outlet on time",
+                      "label": "the outlet's orders on time that business day"
+                    },
+                    {
+                      "value": "no bad review",
+                      "label": "no bad Google review that business day"
+                    }
+                  ]
+                },
+                {
+                  "path": "rules.2.amountSen",
+                  "label": "what the rule earns when met, in sen 3"
+                },
+                {
+                  "path": "monthlyCapSen",
+                  "label": "the most a crew member can earn in a month, in sen"
+                },
+                {
+                  "path": "badReviewStars",
+                  "label": "the stars below which a Google review is bad"
+                },
+                {
+                  "path": "payoutSignOff",
+                  "label": "whether a month's totals wait for a manager's sign-off"
+                }
+              ]
+            },
+            {
+              "file": "roster-settings.json",
+              "title": "roster-settings",
+              "value": {
+                "roleLabels": [
+                  {
+                    "label": "kitchen",
+                    "department": "Kitchen"
+                  }
+                ],
+                "correctionReasons": [
+                  "forgot to clock out",
+                  "other"
+                ]
+              },
+              "fields": [
+                {
+                  "path": "roleLabels.0.label",
+                  "label": "the name of a kind of duty, such as kitchen or counter 1"
+                },
+                {
+                  "path": "roleLabels.0.department",
+                  "label": "the kitchen department this kind of duty works for, if any 1"
+                },
+                {
+                  "path": "correctionReasons.0",
+                  "label": "the reasons a manager picks from when correcting a clock time 1"
+                },
+                {
+                  "path": "correctionReasons.1",
+                  "label": "the reasons a manager picks from when correcting a clock time 2"
+                }
+              ]
+            },
+            {
+              "file": "no-reading.json",
+              "title": "no-reading",
+              "value": {
+                "reading": null
+              },
+              "fields": []
+            },
+            {
+              "file": "order-31.json",
+              "title": "order-31",
+              "value": {
+                "orderId": "01b50000-0000-7000-8000-00000000b031",
+                "callNumber": 31,
+                "dining": "dine in",
+                "placedAt": "2026-12-15T12:05:00+08:00",
+                "receiptNumber": 91,
+                "bowls": [
+                  {
+                    "position": 1,
+                    "clip": 51,
+                    "grams": 400,
+                    "soup": "0192a1b2-0000-7000-8000-00000000b001",
+                    "spice": "0192a1b2-0000-7000-8000-00000000b011",
+                    "addOns": [],
+                    "remarks": []
+                  }
+                ],
+                "snacks": [],
+                "drinks": []
+              },
+              "fields": [
+                {
+                  "path": "callNumber",
+                  "label": "Buzzer number"
+                },
+                {
+                  "path": "dining",
+                  "label": "Dine in or takeaway",
+                  "choices": [
+                    {
+                      "value": "dine in",
+                      "label": "dine in"
+                    },
+                    {
+                      "value": "takeaway",
+                      "label": "takeaway"
+                    }
+                  ]
+                },
+                {
+                  "path": "placedAt",
+                  "label": "When the order was paid"
+                },
+                {
+                  "path": "receiptNumber",
+                  "label": "Receipt number"
+                },
+                {
+                  "path": "bowls.0.position",
+                  "label": "Bowl number on the order 1"
+                },
+                {
+                  "path": "bowls.0.clip",
+                  "label": "The bowl's clip number 1"
+                },
+                {
+                  "path": "bowls.0.grams",
+                  "label": "Bowl weight in grams 1"
+                },
+                {
+                  "path": "bowls.0.soup",
+                  "label": "Soup 1"
+                },
+                {
+                  "path": "bowls.0.spice",
+                  "label": "Spice level 1"
+                }
+              ]
+            }
+          ],
+          "diagram": "sequenceDiagram\n  actor A1 as The manager\n  participant S2 as Makan OS\n  actor A3 as A customer\n  actor A4 as The kiosk\n  actor A5 as The station\n  actor A6 as The cook\n  rect rgba(0, 0, 0, 0.05)\n  A1->>S2: sets things up, 4 steps\n  end\n  A1->>S2: adds a sign-up link for new crew\n  Note over S2: A sign-up link was added\n  A3->>S2: signs up as crew through a link\n  Note over S2: Someone signed up and waits for approval\n  A1->>S2: lets a new crew member in\n  Note over S2: A crew member was let in\n  A1->>S2: sets the incentive rules and the monthly cap\n  Note over S2: The incentive rules changed\n  A1->>S2: sets the grace minutes, roles, kinds of leave, the longest leave and the reasons for correcting a clock time\n  Note over S2: The roster settings changed\n  A1->>S2: plans a duty\n  Note over S2: A duty was planned\n  A1->>S2: publishes the roster to the crew\n  Note over S2: A duty was published\n  A1->>S2: clocks in\n  Note over S2: A crew member clocked in\n  A4->>S2: sends a paid order to the kitchen\n  Note over S2: A paid order went to the kitchen\n  A5->>S2: looks at each ticket on the KDS\n  A6->>S2: marks a bowl, a snack or a drink done\n  A1->>S2: clocks out\n  Note over S2: A crew member clocked out\n  A1->>S2: looks at their incentive wallet\n  Note over S2: scores a crew member's shift\n  A1->>S2: closes the business day\n  Note over S2: The manager closed the day\n  A5->>S2: looks at the station's open day\n  A1->>S2: looks at their incentive wallet\n  Note over S2: scores the team's results for a day\n  Note over S2: The team's results for a business day earned their incentives\n  A1->>S2: looks at their incentive wallet\n  A1->>S2: enters a Google review's stars\n  A1->>S2: enters a Google review's stars\n  Note over S2: A Google review was entered\n  A1->>S2: closes the business day\n  Note over S2: The manager closed the day\n  A5->>S2: looks at the station's open day\n  A1->>S2: looks at their incentive wallet"
+        }
+      ],
+      "trace": {
+        "text": "incentives.duty-summary",
+        "paths": [
+          "features/incentives/checks"
+        ]
+      },
+      "proposed": true
+    },
+    {
+      "id": "incentives.month-close",
+      "title": "Month close",
+      "promises": [
+        {
+          "id": "incentives.month-close.p1",
+          "says": "At the end of the month each crew member's incentive wallet closes and its total is listed per crew member for payroll; with sign-off on, off by default, the totals wait for a manager's approval before they are final"
+        }
+      ],
+      "recipes": [
+        {
+          "name": "at the end of the month each crew member's wallet closes and its total is listed for payroll; with sign-off on, the totals wait for a manager's approval",
+          "about": "The rules have payout sign-off on. Aina's duty at KM Live on 15 December earns RM5. On 31 December closing December is refused \"month not over\". On 1 January the owner closes it: Aina's RM5 is listed and the month waits on a sign-off. Closing it again is refused \"incentive month already closed\". The owner signs it off and the month is final; signing it off again is refused \"incentive month already final\". A later month that never closed cannot be signed off.",
+          "steps": [
+            {
+              "who": "The manager",
+              "does": "adds a brand",
+              "records": [
+                "A brand was added"
+              ],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "adds an outlet, in the group's country or another",
+              "records": [
+                "An outlet was added"
+              ],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "sets up a device at an outlet, or a stock phone at a stock location: a manager scans the device's QR onto a station, or a counter or voucher station signs in",
+              "records": [
+                "The device was set up at the outlet or stock location"
+              ],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "sets up a device at an outlet, or a stock phone at a stock location: a manager scans the device's QR onto a station, or a counter or voucher station signs in",
+              "records": [
+                "The device was set up at the outlet or stock location"
+              ],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "adds a sign-up link for new crew",
+              "records": [
+                "A sign-up link was added"
+              ],
+              "promises": [
+                "A sign-up link was added"
+              ]
+            },
+            {
+              "who": "A customer",
+              "does": "signs up as crew through a link",
+              "records": [
+                "Someone signed up and waits for approval"
+              ],
+              "promises": [
+                "Someone signed up and waits for approval"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "lets a new crew member in",
+              "records": [
+                "A crew member was let in"
+              ],
+              "promises": [
+                "A crew member was let in"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "sets the incentive rules and the monthly cap",
+              "records": [
+                "The incentive rules changed"
+              ],
+              "promises": [
+                "The incentive rules changed"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "sets the grace minutes, roles, kinds of leave, the longest leave and the reasons for correcting a clock time",
+              "records": [
+                "The roster settings changed"
+              ],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "plans a duty",
+              "records": [
+                "A duty was planned"
+              ],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "publishes the roster to the crew",
+              "records": [
+                "A duty was published"
+              ],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "clocks in",
+              "records": [
+                "A crew member clocked in"
+              ],
+              "promises": []
+            },
+            {
+              "who": "The kiosk",
+              "does": "sends a paid order to the kitchen",
+              "records": [
+                "A paid order went to the kitchen"
+              ],
+              "promises": []
+            },
+            {
+              "who": "The station",
+              "does": "looks at each ticket on the KDS",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "The cook",
+              "does": "marks a bowl, a snack or a drink done",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "clocks out",
+              "records": [
+                "A crew member clocked out"
+              ],
+              "promises": [
+                "A crew member clocked out"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "closes a month's incentives for payroll",
+              "records": [],
+              "promises": [
+                "Refused: month not over"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "closes a month's incentives for payroll",
+              "records": [
+                "A month of incentives closed"
+              ],
+              "promises": [
+                "A month of incentives closed"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "looks at each month's incentive totals",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "closes a month's incentives for payroll",
+              "records": [],
+              "promises": [
+                "Refused: incentive month already closed"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "signs off a month's incentives",
+              "records": [
+                "A month of incentives was signed off"
+              ],
+              "promises": [
+                "A month of incentives was signed off"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "looks at each month's incentive totals",
+              "records": [],
+              "promises": []
+            },
+            {
+              "who": "The manager",
+              "does": "signs off a month's incentives",
+              "records": [],
+              "promises": [
+                "Refused: incentive month already final"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "signs off a month's incentives",
+              "records": [],
+              "promises": [
+                "Refused: incentive month not closed"
+              ]
+            }
+          ],
+          "setup": 4,
+          "inputs": [
+            {
+              "file": "rules-sign-off.json",
+              "title": "rules-sign-off",
+              "value": {
+                "rules": [
+                  {
+                    "ruleId": "01b50000-0000-7000-8000-00000000c101",
+                    "name": "Kitchen on time",
+                    "measure": "department on time",
+                    "targetPercent": 90,
+                    "amountSen": 500,
+                    "outletIds": []
+                  },
+                  {
+                    "ruleId": "01b50000-0000-7000-8000-00000000c102",
+                    "name": "Outlet on time",
+                    "measure": "outlet on time",
+                    "targetPercent": 80,
+                    "amountSen": 300,
+                    "outletIds": []
+                  },
+                  {
+                    "ruleId": "01b50000-0000-7000-8000-00000000c103",
+                    "name": "No bad review",
+                    "measure": "no bad review",
+                    "targetPercent": null,
+                    "amountSen": 200,
+                    "outletIds": []
+                  }
+                ],
+                "monthlyCapSen": 600,
+                "badReviewStars": 3,
+                "payoutSignOff": true
+              },
+              "fields": [
+                {
+                  "path": "rules.0.ruleId",
+                  "label": "the rule's id 1"
+                },
+                {
+                  "path": "rules.0.name",
+                  "label": "the rule's name, as crew read it 1"
+                },
+                {
+                  "path": "rules.0.measure",
+                  "label": "what the rule measures 1",
+                  "choices": [
+                    {
+                      "value": "department on time",
+                      "label": "their department's orders on time during the shift"
+                    },
+                    {
+                      "value": "outlet on time",
+                      "label": "the outlet's orders on time that business day"
+                    },
+                    {
+                      "value": "no bad review",
+                      "label": "no bad Google review that business day"
+                    }
+                  ]
+                },
+                {
+                  "path": "rules.0.targetPercent",
+                  "label": "the on-time percentage the rule asks for 1"
+                },
+                {
+                  "path": "rules.0.amountSen",
+                  "label": "what the rule earns when met, in sen 1"
+                },
+                {
+                  "path": "rules.1.ruleId",
+                  "label": "the rule's id 2"
+                },
+                {
+                  "path": "rules.1.name",
+                  "label": "the rule's name, as crew read it 2"
+                },
+                {
+                  "path": "rules.1.measure",
+                  "label": "what the rule measures 2",
+                  "choices": [
+                    {
+                      "value": "department on time",
+                      "label": "their department's orders on time during the shift"
+                    },
+                    {
+                      "value": "outlet on time",
+                      "label": "the outlet's orders on time that business day"
+                    },
+                    {
+                      "value": "no bad review",
+                      "label": "no bad Google review that business day"
+                    }
+                  ]
+                },
+                {
+                  "path": "rules.1.targetPercent",
+                  "label": "the on-time percentage the rule asks for 2"
+                },
+                {
+                  "path": "rules.1.amountSen",
+                  "label": "what the rule earns when met, in sen 2"
+                },
+                {
+                  "path": "rules.2.ruleId",
+                  "label": "the rule's id 3"
+                },
+                {
+                  "path": "rules.2.name",
+                  "label": "the rule's name, as crew read it 3"
+                },
+                {
+                  "path": "rules.2.measure",
+                  "label": "what the rule measures 3",
+                  "choices": [
+                    {
+                      "value": "department on time",
+                      "label": "their department's orders on time during the shift"
+                    },
+                    {
+                      "value": "outlet on time",
+                      "label": "the outlet's orders on time that business day"
+                    },
+                    {
+                      "value": "no bad review",
+                      "label": "no bad Google review that business day"
+                    }
+                  ]
+                },
+                {
+                  "path": "rules.2.amountSen",
+                  "label": "what the rule earns when met, in sen 3"
+                },
+                {
+                  "path": "monthlyCapSen",
+                  "label": "the most a crew member can earn in a month, in sen"
+                },
+                {
+                  "path": "badReviewStars",
+                  "label": "the stars below which a Google review is bad"
+                },
+                {
+                  "path": "payoutSignOff",
+                  "label": "whether a month's totals wait for a manager's sign-off"
+                }
+              ]
+            },
+            {
+              "file": "roster-settings.json",
+              "title": "roster-settings",
+              "value": {
+                "roleLabels": [
+                  {
+                    "label": "kitchen",
+                    "department": "Kitchen"
+                  }
+                ],
+                "correctionReasons": [
+                  "forgot to clock out",
+                  "other"
+                ]
+              },
+              "fields": [
+                {
+                  "path": "roleLabels.0.label",
+                  "label": "the name of a kind of duty, such as kitchen or counter 1"
+                },
+                {
+                  "path": "roleLabels.0.department",
+                  "label": "the kitchen department this kind of duty works for, if any 1"
+                },
+                {
+                  "path": "correctionReasons.0",
+                  "label": "the reasons a manager picks from when correcting a clock time 1"
+                },
+                {
+                  "path": "correctionReasons.1",
+                  "label": "the reasons a manager picks from when correcting a clock time 2"
+                }
+              ]
+            },
+            {
+              "file": "no-reading.json",
+              "title": "no-reading",
+              "value": {
+                "reading": null
+              },
+              "fields": []
+            },
+            {
+              "file": "order-31.json",
+              "title": "order-31",
+              "value": {
+                "orderId": "01b50000-0000-7000-8000-00000000b031",
+                "callNumber": 31,
+                "dining": "dine in",
+                "placedAt": "2026-12-15T12:05:00+08:00",
+                "receiptNumber": 91,
+                "bowls": [
+                  {
+                    "position": 1,
+                    "clip": 51,
+                    "grams": 400,
+                    "soup": "0192a1b2-0000-7000-8000-00000000b001",
+                    "spice": "0192a1b2-0000-7000-8000-00000000b011",
+                    "addOns": [],
+                    "remarks": []
+                  }
+                ],
+                "snacks": [],
+                "drinks": []
+              },
+              "fields": [
+                {
+                  "path": "callNumber",
+                  "label": "Buzzer number"
+                },
+                {
+                  "path": "dining",
+                  "label": "Dine in or takeaway",
+                  "choices": [
+                    {
+                      "value": "dine in",
+                      "label": "dine in"
+                    },
+                    {
+                      "value": "takeaway",
+                      "label": "takeaway"
+                    }
+                  ]
+                },
+                {
+                  "path": "placedAt",
+                  "label": "When the order was paid"
+                },
+                {
+                  "path": "receiptNumber",
+                  "label": "Receipt number"
+                },
+                {
+                  "path": "bowls.0.position",
+                  "label": "Bowl number on the order 1"
+                },
+                {
+                  "path": "bowls.0.clip",
+                  "label": "The bowl's clip number 1"
+                },
+                {
+                  "path": "bowls.0.grams",
+                  "label": "Bowl weight in grams 1"
+                },
+                {
+                  "path": "bowls.0.soup",
+                  "label": "Soup 1"
+                },
+                {
+                  "path": "bowls.0.spice",
+                  "label": "Spice level 1"
+                }
+              ]
+            }
+          ],
+          "diagram": "sequenceDiagram\n  actor A1 as The manager\n  participant S2 as Makan OS\n  actor A3 as A customer\n  actor A4 as The kiosk\n  actor A5 as The station\n  actor A6 as The cook\n  rect rgba(0, 0, 0, 0.05)\n  A1->>S2: sets things up, 4 steps\n  end\n  A1->>S2: adds a sign-up link for new crew\n  Note over S2: A sign-up link was added\n  A3->>S2: signs up as crew through a link\n  Note over S2: Someone signed up and waits for approval\n  A1->>S2: lets a new crew member in\n  Note over S2: A crew member was let in\n  A1->>S2: sets the incentive rules and the monthly cap\n  Note over S2: The incentive rules changed\n  A1->>S2: sets the grace minutes, roles, kinds of leave, the longest leave and the reasons for correcting a clock time\n  Note over S2: The roster settings changed\n  A1->>S2: plans a duty\n  Note over S2: A duty was planned\n  A1->>S2: publishes the roster to the crew\n  Note over S2: A duty was published\n  A1->>S2: clocks in\n  Note over S2: A crew member clocked in\n  A4->>S2: sends a paid order to the kitchen\n  Note over S2: A paid order went to the kitchen\n  A5->>S2: looks at each ticket on the KDS\n  A6->>S2: marks a bowl, a snack or a drink done\n  A1->>S2: clocks out\n  Note over S2: A crew member clocked out\n  A1->>S2: closes a month's incentives for payroll\n  A1->>S2: closes a month's incentives for payroll\n  Note over S2: A month of incentives closed\n  A1->>S2: looks at each month's incentive totals\n  A1->>S2: closes a month's incentives for payroll\n  A1->>S2: signs off a month's incentives\n  Note over S2: A month of incentives was signed off\n  A1->>S2: looks at each month's incentive totals\n  A1->>S2: signs off a month's incentives\n  A1->>S2: signs off a month's incentives"
+        }
+      ],
+      "trace": {
+        "text": "incentives.month-close",
+        "paths": [
+          "features/incentives/checks"
+        ]
+      },
+      "proposed": true
+    },
+    {
+      "id": "incentives.on-time",
+      "title": "On time",
+      "promises": [
+        {
+          "id": "incentives.on-time.p1",
+          "says": "A crew member who clocks in within the grace minutes of their duty's start meets the \"clocked in on time\" rule for that duty and the RM it earns adds to their wallet, up to the cap; a late clock-in, or a manager's correction to a late time, does not"
+        }
+      ],
+      "recipes": [],
+      "trace": {
+        "text": "incentives.on-time",
+        "paths": [
+          "features/incentives/checks"
+        ]
+      },
+      "proposed": true
+    },
+    {
+      "id": "incentives.no-show",
+      "title": "No show",
+      "promises": [
+        {
+          "id": "incentives.no-show.p1",
+          "says": "A published duty its crew member never clocks in to, with no leave and no swap approved before the notice window, counts as a no-show on their attendance record when the outlet closes the business day; a swap approved inside the window counts as one for the crew member who gave the duty away; each takes the penalty, a command center setting, off the month's wallet, never below zero"
+        }
+      ],
+      "recipes": [],
+      "trace": {
+        "text": "incentives.no-show",
+        "paths": [
+          "features/incentives/checks"
+        ]
+      },
+      "proposed": true
+    },
+    {
+      "id": "incentives.emergency-leave",
+      "title": "Emergency leave",
+      "promises": [
+        {
+          "id": "incentives.emergency-leave.p1",
+          "says": "A crew member asks for emergency leave for a duty, even inside the notice window; colleagues at the outlet see the open shift and offer to cover it; a manager grants the leave and approves a cover: no penalty for the crew member on leave, even with no cover, and the colleague who covers helps out"
+        }
+      ],
+      "recipes": [],
+      "trace": {
+        "text": "incentives.emergency-leave",
+        "paths": [
+          "features/incentives/checks"
+        ]
+      },
+      "proposed": true
+    },
+    {
+      "id": "incentives.helped-out",
+      "title": "Helped out",
+      "promises": [
+        {
+          "id": "incentives.helped-out.p1",
+          "says": "A crew member who takes over a colleague's duty through an approved swap and works it meets the \"helped out\" rule for that duty, earns its RM up to the cap, and the help shows on their attendance record"
+        }
+      ],
+      "recipes": [],
+      "trace": {
+        "text": "incentives.helped-out",
+        "paths": [
+          "features/incentives/checks"
+        ]
+      },
+      "proposed": true
+    }
+  ]
+}

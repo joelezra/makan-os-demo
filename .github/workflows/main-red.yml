@@ -1,0 +1,69 @@
+# "main went red" (tools/gate/src/main-red.ts). Pull requests merge without
+# being up to date with main, so two that pass alone can break it together.
+# When a ci run on main or live fails (the check, or a deploy after it), the
+# alert job opens one issue per branch assigned to Joel (labelled main-red on
+# main), or comments on the one already open, with the failed jobs and steps,
+# a log tail and the merges since the last green run; when that branch's next
+# run is green, it closes the issue. A cancelled run (a newer push took over)
+# says nothing. workflow_run always runs this file as it is on main.
+# When `check` itself failed on main, the alert hands the issue to the fixer
+# (main-red-fix.yml): an issue or comment made with the Actions token starts
+# no workflow, so the fixer is called from here rather than triggered by it.
+# Runners: Ubicloud when CHECK_RUNS_ON names it (as in ci.yml), else GitHub's;
+# never the Mac's, since these jobs hold a write token.
+name: main-red
+on:
+  workflow_run:
+    workflows: [ci]
+    types: [completed]
+    branches: [main, live]
+permissions: {}
+jobs:
+  alert:
+    if: github.event.workflow_run.event == 'push' && (github.event.workflow_run.conclusion == 'failure' || github.event.workflow_run.conclusion == 'success')
+    runs-on: ${{ fromJSON(startsWith(vars.CHECK_RUNS_ON, '"ubicloud') && '"ubicloud-standard-2"' || '"ubuntu-latest"') }}
+    timeout-minutes: 5
+    # One alert at a time per branch, so two red runs finishing together see
+    # each other's issue and start one fixer, not two.
+    concurrency:
+      group: main-red-alert-${{ github.event.workflow_run.head_branch }}
+      cancel-in-progress: false
+    permissions:
+      issues: write
+      contents: read
+      actions: read
+      pull-requests: read
+    outputs:
+      fix: ${{ steps.alert.outputs.fix }}
+      issue: ${{ steps.alert.outputs.issue }}
+      attempt: ${{ steps.alert.outputs.attempt }}
+    steps:
+      - uses: actions/checkout@v5
+        with: { ref: '${{ github.event.repository.default_branch }}' }
+      - uses: actions/setup-node@v5
+        with: { node-version: 24, package-manager-cache: false }
+      - id: alert
+        run: node tools/gate/src/main-red.ts alert
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          BRANCH: ${{ github.event.workflow_run.head_branch }}
+          CONCLUSION: ${{ github.event.workflow_run.conclusion }}
+          SHA: ${{ github.event.workflow_run.head_sha }}
+          RUN_ID: ${{ github.event.workflow_run.id }}
+          RUN_URL: ${{ github.event.workflow_run.html_url }}
+          FIXER_READY: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN != '' }}
+  fix:
+    needs: alert
+    if: needs.alert.outputs.fix == 'true'
+    uses: ./.github/workflows/main-red-fix.yml
+    with:
+      issue: ${{ fromJSON(needs.alert.outputs.issue) }}
+      attempt: ${{ needs.alert.outputs.attempt }}
+    secrets:
+      CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+    permissions:
+      contents: write
+      issues: write
+      pull-requests: write
+      actions: write

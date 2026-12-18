@@ -1,0 +1,150 @@
+# The main-red fixer (tools/gate/src/main-red.ts). main-red.yml calls it when
+# `check` failed on main and the issue has automatic attempts left (three:
+# the first, and two more after a fix merged and main stayed red; then the
+# issue says "needs Joel"). Joel can also start one by hand:
+#   gh workflow run main-red-fix.yml -f issue=<number>
+# `fix` runs Claude, primed by .github/main-red/PROMPT.md, on main with a
+# read-only token: it can read the repo, the issue, the runs and their logs,
+# and commit only locally. `open-pr` holds the write token: it opens a pull
+# request for those commits only when they build on that main and touch no
+# workflow, deploy or secret (main-red.ts planPr), pushes them to
+# main-red/<issue>-<attempt> (never main or live), labels it main-red-fix,
+# runs ci on it (a pull request opened with the Actions token starts no
+# workflow) and reports on the issue either way.
+# Runners: Ubicloud when CHECK_RUNS_ON names it (as in ci.yml), 8 vCPUs for
+# the fixer since it runs the gate's jobs; else GitHub's. Never the Mac's:
+# these jobs hold a secret or a write token.
+name: main-red-fix
+on:
+  workflow_call:
+    inputs:
+      issue: { type: number, required: true }
+      attempt: { type: string, required: true }
+    secrets:
+      CLAUDE_CODE_OAUTH_TOKEN: { required: false }
+  workflow_dispatch:
+    inputs:
+      issue: { description: The open main-red issue to fix, required: true }
+permissions: {}
+env:
+  ISSUE: ${{ inputs.issue }}
+  ATTEMPT: ${{ inputs.attempt || format('m{0}', github.run_number) }}
+jobs:
+  fix:
+    runs-on: ${{ fromJSON(startsWith(vars.CHECK_RUNS_ON, '"ubicloud') && '"ubicloud-standard-8"' || '"ubuntu-latest"') }}
+    timeout-minutes: 45
+    # One fixer at a time: a second waits rather than racing the first.
+    concurrency:
+      group: main-red-fix
+      cancel-in-progress: false
+    permissions:
+      contents: read
+      issues: read
+      pull-requests: read
+      actions: read
+    outputs:
+      ready: ${{ steps.ready.outputs.ready }}
+      base: ${{ steps.base.outputs.sha }}
+      outcome: ${{ steps.claude.outputs.structured_output }}
+    steps:
+      # `claude setup-token` wraps the token it prints, so a copied one can hold
+      # a line break, which the API rejects as 401 "OAuth access token is
+      # invalid". The token goes on whitespace-free, and its shape (never its
+      # value) is checked.
+      - id: ready
+        env: { TOKEN: '${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}' }
+        run: |
+          token=$(printf '%s' "$TOKEN" | tr -d '[:space:]')
+          if [ -z "$token" ]; then
+            echo "::notice::CLAUDE_CODE_OAUTH_TOKEN is not set, so the main-red fixer is skipped (claude setup-token, then gh secret set CLAUDE_CODE_OAUTH_TOKEN)"
+            echo ready=false >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          echo "::add-mask::$token"
+          if [ "$token" != "$TOKEN" ]; then echo "::warning::CLAUDE_CODE_OAUTH_TOKEN held whitespace (a line break copied from claude setup-token); it is stripped"; fi
+          case "$token" in sk-ant-oat01-*) ;; *) echo "::warning::CLAUDE_CODE_OAUTH_TOKEN does not start with sk-ant-oat01-, so it is not the token claude setup-token prints" ;; esac
+          { echo ready=true; echo "token=$token"; } >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v5
+        if: steps.ready.outputs.ready == 'true'
+        with: { ref: '${{ github.event.repository.default_branch }}', fetch-depth: 0, persist-credentials: false }
+      - uses: pnpm/action-setup@v4
+        if: steps.ready.outputs.ready == 'true'
+      - uses: actions/setup-node@v5
+        if: steps.ready.outputs.ready == 'true'
+        with: { node-version: 24, cache: pnpm }
+      - uses: actions/cache@v4
+        if: steps.ready.outputs.ready == 'true'
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
+          restore-keys: playwright-${{ runner.os }}-
+      - if: steps.ready.outputs.ready == 'true'
+        run: pnpm install --frozen-lockfile
+      - id: base
+        if: steps.ready.outputs.ready == 'true'
+        run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+      - id: prompt
+        if: steps.ready.outputs.ready == 'true'
+        run: |
+          {
+            echo 'text<<MAIN_RED_PROMPT_END'
+            cat .github/main-red/PROMPT.md
+            printf '\n## This incident\n\nIssue #%s in %s, attempt %s. You start on main at %s.\n' "$ISSUE" "$GITHUB_REPOSITORY" "$ATTEMPT" "$(git rev-parse HEAD)"
+            echo 'MAIN_RED_PROMPT_END'
+          } >> "$GITHUB_OUTPUT"
+      - id: claude
+        if: steps.ready.outputs.ready == 'true'
+        uses: anthropics/claude-code-action@4411a9e9b0283becf4b924f7bce360fd7756c78c # v1.0.290
+        timeout-minutes: 40
+        env:
+          GH_TOKEN: ${{ github.token }}
+        with:
+          claude_code_oauth_token: ${{ steps.ready.outputs.token }}
+          github_token: ${{ github.token }}
+          prompt: ${{ steps.prompt.outputs.text }}
+          claude_args: >-
+            --model claude-opus-5-5
+            --allowedTools "Read,Edit,Write,Glob,Grep,TodoWrite,Bash(pnpm:*),Bash(git:*),Bash(gh:*),Bash(node:*),Bash(npx:*),Bash(ls:*),Bash(cat:*),Bash(head:*),Bash(tail:*),Bash(grep:*),Bash(rg:*),Bash(find:*),Bash(sed:*),Bash(wc:*),Bash(diff:*),Bash(jq:*)"
+            --disallowedTools "Bash(git push:*),Bash(gh pr create:*),Bash(gh pr merge:*),Bash(gh workflow run:*)"
+            --json-schema '{"type":"object","additionalProperties":false,"required":["kind","culprit","title","body"],"properties":{"kind":{"enum":["fix","revert","none"]},"culprit":{"type":"string"},"title":{"type":"string"},"body":{"type":"string"}}}'
+      # The action hides Claude's messages, and a run that fails before a model
+      # turn (a rejected token) says only that no structured output came back:
+      # print the result line, which holds the error.
+      - if: failure() && steps.claude.outputs.execution_file != ''
+        env: { EXECUTION_FILE: '${{ steps.claude.outputs.execution_file }}' }
+        run: |
+          said=$(jq -r '[.[] | select(.type == "result")] | last | .result // empty' "$EXECUTION_FILE" | head -c 1000 | tr '\n' ' ')
+          echo "::error::Claude's result: ${said:-none}"
+      - if: always() && steps.ready.outputs.ready == 'true'
+        run: |
+          if [ "$(git rev-parse HEAD)" != "$BASE" ]; then git bundle create "$RUNNER_TEMP/fix.bundle" "$BASE..HEAD"; fi
+        env: { BASE: '${{ steps.base.outputs.sha }}' }
+      - if: always() && steps.ready.outputs.ready == 'true'
+        uses: actions/upload-artifact@v4
+        with: { name: main-red-fix, path: '${{ runner.temp }}/fix.bundle', if-no-files-found: ignore, retention-days: 7 }
+  open-pr:
+    needs: fix
+    if: always() && needs.fix.outputs.ready == 'true'
+    runs-on: ${{ fromJSON(startsWith(vars.CHECK_RUNS_ON, '"ubicloud') && '"ubicloud-standard-2"' || '"ubuntu-latest"') }}
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      issues: write
+      pull-requests: write
+      actions: write
+    steps:
+      - uses: actions/checkout@v5
+        with: { ref: '${{ github.event.repository.default_branch }}', fetch-depth: 0 }
+      - uses: actions/setup-node@v5
+        with: { node-version: 24, package-manager-cache: false }
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with: { name: main-red-fix, path: '${{ runner.temp }}/fix' }
+      - run: node tools/gate/src/main-red.ts open-pr
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          FIX_RESULT: ${{ needs.fix.result }}
+          BASE: ${{ needs.fix.outputs.base }}
+          OUTCOME: ${{ needs.fix.outputs.outcome }}
+          BUNDLE: ${{ runner.temp }}/fix/fix.bundle

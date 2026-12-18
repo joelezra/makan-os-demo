@@ -1,0 +1,1019 @@
+{
+  "//": "The parity ledger: one row per capability of the POS Parity Matrix (Restosuite and FeedMe against makan-os, NGJ's real usage; seeded 2026-10-15 from matrix v4), plus rows of our own (source: ours). `status` is makan-os today: built, partial or none. `proof` names the journeys (tools/features/journeys.json) that prove it; `pnpm features check` (F14) refuses a built row without one and any row whose proof no passing recipe proves. `priority`: p1 to p3, skip (not wanted), ahead (makan-os does more) or met (no gap). Change a row when the code changes; a gap closed is a status raised with its proof.",
+  "rows": [
+    {
+      "id": "event-coupon-by-qr-or-link",
+      "area": "Event QR coupons and vouchers",
+      "capability": "Event coupon by QR or link",
+      "restosuite": "\"Free coupon collection\" campaign: validity window, total and per-user limits, one-time activity codes. Portal gift page with \"Click to Redeem\" after login. *(seen (back office))* **NGJ:** 78 of 159 campaigns are this type",
+      "feedme": "Voucher campaigns with templates (welcome, birthday, win-back). Claim types SIMPLE_CLAIM, LINK_CLAIM, POS_CLAIM. No QR screen seen. *(seen (back office))*",
+      "status": "built",
+      "ours": "The owner makes an event QR campaign in one form on the campaigns page, with dates, days, hours, a cap and a budget; a stranger signs up and holds the voucher in one step, and an existing member takes it with no code (or signs in on a new phone). One reward per member per campaign; past the cap or outside the window the voucher is withheld with the reason.",
+      "priority": "met",
+      "gap": "",
+      "proof": [
+        "crm.event-qr-campaign",
+        "crm.member-enters-campaign"
+      ]
+    },
+    {
+      "id": "coupon-templates-and-types",
+      "area": "Event QR coupons and vouchers",
+      "capability": "Coupon templates and types",
+      "restosuite": "9 types: amount, percent, item exchange, BOGO, reduce-to, physical gift, third-party, delivery fee, side dish. Groupings, image, outlet scope. *(seen (back office))* **NGJ:** 252 templates (209 enabled: item 84, amount 59, percent 42, reduce-to 21, BOGO 3); 8 groupings",
+      "feedme": "Effects: bill or item discount, cashback, buy X get Y, price change, free credit. Multi-use claims with maxUse and cooldown. *(seen (back office))*",
+      "status": "built",
+      "ours": "A voucher catalogue of offers with revisions: amount off, percent off with a cap, free item, free grams; terms cover minimum spend or weight, food only, days and hours, validity (N days, until a date, no end), first day, brand or outlet scope and T&C lines. A campaign gives one to ten offers, all or one at random.",
+      "priority": "p3",
+      "gap": "No buy-X-get-Y, price-change or delivery-fee types; not needed for the pilot.",
+      "proof": [
+        "crm.voucher-catalogue"
+      ]
+    },
+    {
+      "id": "coupon-rules-scope-stacking-per-bill-limits",
+      "area": "Event QR coupons and vouchers",
+      "capability": "Coupon rules (scope, stacking, per-bill limits)",
+      "restosuite": "Item scope, lowest or highest price first, quantity caps, \"not shared with\" switches, shared exclusion schemes. *(seen (back office))* **NGJ:** 1 shared exclusion scheme",
+      "feedme": "Min spend, product count, CHEAPEST_FIRST and MOST_EXPENSIVE_FIRST, capped modes. *(listed or schema only)*",
+      "status": "partial",
+      "ours": "Redemption allows one voucher per visit, checks days, hours, first and last day, and brand or outlet scope; food only and minimum spend are shown and confirmed by staff with one button. No bill, so nothing is checked against items or totals.",
+      "priority": "p3",
+      "gap": "Automatic item scope, minimum spend and stacking checks wait on the POS bill.",
+      "proof": []
+    },
+    {
+      "id": "issue-a-coupon-by-hand-or-in-bulk",
+      "area": "Event QR coupons and vouchers",
+      "capability": "Issue a coupon by hand or in bulk",
+      "restosuite": "\"Issue A Coupon\" per card; bulk gift vouchers by file import; send to a member group. *(seen (back office))* **NGJ:** \"Gift by Group\" 32 campaigns",
+      "feedme": "Collections send endpoints in the bundle; manual credit and point adjust seen. *(listed or schema only)*",
+      "status": "partial",
+      "ours": "Bulk: an audience campaign issues a voucher to every member a segment rule picks, with a holdout group, from the CLI only (no page). There is no command to hand one voucher to one member.",
+      "priority": "p2",
+      "gap": "No page for audience campaigns and no way for staff to give one voucher to one member.",
+      "proof": []
+    },
+    {
+      "id": "coupon-codes-and-passcodes",
+      "area": "Event QR coupons and vouchers",
+      "capability": "Coupon codes and passcodes",
+      "restosuite": "Batch-generate codes; \"Redeem with passcode\" campaign; code redeem in the member app. *(seen (back office))* **NGJ:** no passcode campaigns in NGJ type counts",
+      "feedme": "Redeem code on each claim; till \"Enter voucher code\". *(seen (app static))*",
+      "status": "partial",
+      "ours": "Print runs make numbered cards, each with its own single-use QR code and a reward per serial range, exported as CSV for the printer; lost cards can be voided. Invite codes can be typed at sign-up. No typed voucher code at the till.",
+      "priority": "p3",
+      "gap": "No passcode campaign or typed voucher code at the counter.",
+      "proof": []
+    },
+    {
+      "id": "voucher-transfer-to-a-friend",
+      "area": "Event QR coupons and vouchers",
+      "capability": "Voucher transfer to a friend",
+      "restosuite": "Coupon transfer and receive in the member app. *(seen (app static))*",
+      "feedme": "Transfer from the consumer app; transfer history on the claim. *(seen (app static))*",
+      "status": "none",
+      "ours": "None. A voucher belongs to the member who holds it.",
+      "priority": "skip",
+      "gap": "",
+      "proof": []
+    },
+    {
+      "id": "third-party-partner-coupons",
+      "area": "Event QR coupons and vouchers",
+      "capability": "Third-party partner coupons",
+      "restosuite": "Third-party collaboration coupons; Meituan and Douyin redemption in the app. *(seen (back office))* **NGJ:** 45 third-party coupons",
+      "feedme": "Not found. *(not found)*",
+      "status": "none",
+      "ours": "None.",
+      "priority": "p3",
+      "gap": "No partner coupon type; how NGJ uses its 45 at the till is still unknown.",
+      "proof": []
+    },
+    {
+      "id": "coupon-reports-issued-claimed-redeemed",
+      "area": "Event QR coupons and vouchers",
+      "capability": "Coupon reports (issued, claimed, redeemed)",
+      "restosuite": "Coupon Summary Report; Coupon Redemption Statistics Table; participation record per campaign. *(seen (back office))* **NGJ:** Coupon Summary 675 rows for Sep 2026; Redemption Statistics 0 rows",
+      "feedme": "Voucher analytics and collections routes; Campaign Voucher Dashboard; voucher redemption rate KPI. *(seen (back office))*",
+      "status": "built",
+      "ours": "Per campaign: issued, withheld by reason, viewed, redeemed, revoked, lapsed unused, face value issued and redeemed, time to redeem, draws pressed and claimed, cards per range, and lift against a holdout for audience campaigns. Shown on the campaigns page.",
+      "priority": "met",
+      "gap": "",
+      "proof": [
+        "crm.campaign-results"
+      ]
+    },
+    {
+      "id": "public-sign-up-page",
+      "area": "Member identity",
+      "capability": "Public sign-up page",
+      "restosuite": "Branded portal, sign in by phone or email. Registration requires mobile, first name, birthday. *(seen (back office))* **NGJ:** 248,794 customers; 247,440 member cards",
+      "feedme": "Hosted member app with a join link; kiosk registers through a hosted page. *(seen (back office))*",
+      "status": "built",
+      "ours": "Join page: phone verified by one-time code, optional name and birthday, consent per channel, then the vouchers of whatever campaigns the owner set (none built in). An existing member who enters the right code is signed in instead, with no second voucher.",
+      "priority": "met",
+      "gap": "",
+      "proof": [
+        "crm.sign-up-with-voucher"
+      ]
+    },
+    {
+      "id": "phone-countries-accepted",
+      "area": "Member identity",
+      "capability": "Phone countries accepted",
+      "restosuite": "NGJ members are Singapore numbers. Country-code handling itself was not captured. *(not found)* **NGJ:** Singapore members",
+      "feedme": "\"Allowed Phone Countries\" setting for POS, registration and kiosk; phone codes from the server. *(seen (back office))*",
+      "status": "built",
+      "ours": "Any country code is accepted; Malaysia is the default and a Malaysian number must be a mobile (01x). Staff lookup by a Singapore number is proven in the browser.",
+      "priority": "met",
+      "gap": "",
+      "proof": [
+        "crm.member-lookup"
+      ]
+    },
+    {
+      "id": "one-time-code-channel",
+      "area": "Member identity",
+      "capability": "One-time code channel",
+      "restosuite": "Phone or email code in the member app. *(seen (app static))*",
+      "feedme": "Phone code (Firebase) in the consumer app. *(seen (app static))*",
+      "status": "partial",
+      "ours": "SMS adapter only. The channel setting can say WhatsApp, but no WhatsApp adapter exists yet.",
+      "priority": "p2",
+      "gap": "WhatsApp code adapter, waiting on Meta verification.",
+      "proof": []
+    },
+    {
+      "id": "member-qr-or-code-the-customer-shows",
+      "area": "Member identity",
+      "capability": "Member QR or code the customer shows",
+      "restosuite": "Rotating member code, refreshed every 30 s, as QR and/or barcode. Apple and Google wallet routes exist (403 for NGJ). *(seen (app static))* **NGJ:** not confirmed on the NGJ portal",
+      "feedme": "Till scans the membership QR. QR format lives in the hosted portal, not seen. *(seen (app static))*",
+      "status": "built",
+      "ours": "The member page shows a member QR backed by a member pass kept on the phone; signing in on another phone replaces it and the old QR stops working. The QR does not rotate.",
+      "priority": "p3",
+      "gap": "No rotating code, so a screenshot of the current QR works until the member signs in elsewhere.",
+      "proof": [
+        "crm.member-pass"
+      ]
+    },
+    {
+      "id": "staff-look-up-a-member",
+      "area": "Member identity",
+      "capability": "Staff look up a member",
+      "restosuite": "Back office search by card number or phone. \"Member code enquiry\" in the merchant app listing. Till screen not captured. *(seen (back office))*",
+      "feedme": "Till lookup by phone, member card or QR. *(seen (app static))*",
+      "status": "built",
+      "ours": "At a cashier station staff scan the member QR (camera or QR scanner) and see the member's usable vouchers; on the members page staff find a member by phone in any country code, phone masked.",
+      "priority": "met",
+      "gap": "",
+      "proof": [
+        "crm.member-lookup",
+        "crm.identify-at-station"
+      ]
+    },
+    {
+      "id": "join-at-the-till",
+      "area": "Member identity",
+      "capability": "Join at the till",
+      "restosuite": "Card program has POS registration conditions. NGJ shows \"no default POS card program\" prompt. *(seen (back office))*",
+      "feedme": "\"Invite membership\" when a phone is not found. *(seen (app static))*",
+      "status": "partial",
+      "ours": "Customers join on their own phone from a QR; staff can sign a member up from the CLI only. No till screen for signing someone up.",
+      "priority": "p3",
+      "gap": "No staff-driven join at the counter; comes with the POS or kiosk.",
+      "proof": []
+    },
+    {
+      "id": "physical-member-cards",
+      "area": "Member identity",
+      "capability": "Physical member cards",
+      "restosuite": "Physical card number per card; change card number, transfer card, move assets between cards. *(seen (back office))* **NGJ:** column present; usage not counted",
+      "feedme": "Bind a card at the till; Card page is Premium. *(seen (app static))*",
+      "status": "none",
+      "ours": "No member cards. Printed reward cards exist (print runs with single-use QR codes) but they give a reward, not a membership.",
+      "priority": "p3",
+      "gap": "No card bound to a member; still unknown whether NGJ issues them.",
+      "proof": []
+    },
+    {
+      "id": "member-directory-and-profile",
+      "area": "Member identity",
+      "capability": "Member directory and profile",
+      "restosuite": "Search by phone, email, name; masked contacts. Profile tabs: orders, coupons, top-ups, points, growth, benefits, level, invoice. *(seen (back office))* **NGJ:** 248,794 customers",
+      "feedme": "Member list with tier, credit, points, visits; detail sheet with vouchers, missions, games; transactions. *(seen (back office))*",
+      "status": "partial",
+      "ours": "Members list newest first (masked phone, source, consent, voucher), and Find a member by phone showing name, when and how they joined, and every voucher. No search by name, no visit or history page.",
+      "priority": "p3",
+      "gap": "No full profile page with visits and history, and no search by name.",
+      "proof": [
+        "crm.member-lookup"
+      ]
+    },
+    {
+      "id": "member-import-and-export",
+      "area": "Member identity",
+      "capability": "Member import and export",
+      "restosuite": "Import with history; customer groups built by mass import. *(seen (back office))* **NGJ:** 4 imported groups",
+      "feedme": "CSV import flow in the bundle; export on the list. *(listed or schema only)*",
+      "status": "partial",
+      "ours": "A manager exports the members the search and filters match to Excel, with each member's full phone and birthday; every export is recorded with who, when and which members, never a value. No member import.",
+      "priority": "p3",
+      "gap": "No member import; not needed for a new brand.",
+      "proof": [
+        "crm.member-phone-export"
+      ]
+    },
+    {
+      "id": "consent-and-agreements",
+      "area": "Member identity",
+      "capability": "Consent and agreements",
+      "restosuite": "Agreement texts (registration, stored value, points); blanket \"agree\" line on the portal. *(seen (back office))* **NGJ:** 4 agreements",
+      "feedme": "Not found. *(not found)*",
+      "status": "built",
+      "ours": "Consent per channel (WhatsApp, SMS) tied to the notice version in force; withdrawn per channel by staff command. Group and brand T&C lines are copied onto each offer. No email channel.",
+      "priority": "ahead",
+      "gap": "",
+      "proof": [
+        "crm.consent-per-channel"
+      ]
+    },
+    {
+      "id": "pdpa-erasure",
+      "area": "Member identity",
+      "capability": "PDPA erasure",
+      "restosuite": "\"Cancel Card\" operation. No erasure flow found. *(seen (back office))*",
+      "feedme": "Not found. *(not found)*",
+      "status": "built",
+      "ours": "Erase member (CLI support command) deletes phone, name, birthday and the member pass, keeps a keyed hash so the phone gets no second voucher; history stays.",
+      "priority": "ahead",
+      "gap": "",
+      "proof": [
+        "crm.erase-member"
+      ]
+    },
+    {
+      "id": "invite-a-friend-with-rewards",
+      "area": "Referral",
+      "capability": "Invite a friend with rewards",
+      "restosuite": "\"Invitation Gift\" campaign: fires on the friend's card registration or first purchase; share poster. App: rewards per N invitees, coupons or points. *(seen (back office))* **NGJ:** 1 campaign",
+      "feedme": "Referral is Premium (redirected). Profile shows a referral code; triggers REFERRAL_ADDED and REFERRAL_REWARD; \"Member Referral\" app template. *(listed or schema only)*",
+      "status": "built",
+      "ours": "Every member has an invite link and code shared from the member page (WhatsApp, copy). A referral campaign pays on sign-up or on the friend's first redemption, to inviter, friend or both, up to a cap per inviter; set in the campaigns form.",
+      "priority": "met",
+      "gap": "",
+      "proof": [
+        "crm.referral-on-sign-up"
+      ]
+    },
+    {
+      "id": "referral-records",
+      "area": "Referral",
+      "capability": "Referral records",
+      "restosuite": "Invitation and invitee list endpoints in the bundle. *(listed or schema only)*",
+      "feedme": "Referral record route (Premium, not opened). *(listed or schema only)*",
+      "status": "partial",
+      "ours": "Each referral is an event (member referred, referral qualified); per member the invites row counts friends joined, qualified and rewards, shown on the member's page.",
+      "priority": "p3",
+      "gap": "No staff page listing who invited whom.",
+      "proof": [
+        "crm.invite-a-friend"
+      ]
+    },
+    {
+      "id": "group-gift-pack-friends-help-unlock",
+      "area": "Referral",
+      "capability": "Group gift pack (friends help unlock)",
+      "restosuite": "\"Inflated gift pack\" campaign; app \"expansive gift pack\". *(seen (back office))* **NGJ:** 0 campaigns",
+      "feedme": "Not found. *(not found)*",
+      "status": "none",
+      "ours": "None.",
+      "priority": "skip",
+      "gap": "",
+      "proof": []
+    },
+    {
+      "id": "staff-referral-or-commission",
+      "area": "Referral",
+      "capability": "Staff referral or commission",
+      "restosuite": "Member commission (top-up commission only); employee promotion code route 403. *(seen (back office))* **NGJ:** 0 plans",
+      "feedme": "Not found. *(not found)*",
+      "status": "none",
+      "ours": "None.",
+      "priority": "skip",
+      "gap": "",
+      "proof": []
+    },
+    {
+      "id": "earn-points-on-spend",
+      "area": "Points, tiers and levels",
+      "capability": "Earn points on spend",
+      "restosuite": "Points per S$ spent; multipliers by payment method (none set). *(seen (back office))* **NGJ:** 52,441 point rows in Sep 2026",
+      "feedme": "Point program is Premium; effect POINT_SPEND_EARN. FeedMe leans on experience and credit. *(listed or schema only)*",
+      "status": "none",
+      "ours": "None. The design is ruled (points per bill amount, in lots that expire after 365 days) but nothing is built; it needs bills.",
+      "priority": "p1",
+      "gap": "Points earning, after the POS bill exists.",
+      "proof": []
+    },
+    {
+      "id": "points-expiry",
+      "area": "Points, tiers and levels",
+      "capability": "Points expiry",
+      "restosuite": "12 months after earning, cleared daily. *(seen (back office))* **NGJ:** in use",
+      "feedme": "\"Expiring in 30 days\" shown on the profile. *(seen (back office))*",
+      "status": "none",
+      "ours": "None. Ruled: each earn is a lot that expires 365 days later, lapsed by a schedule like vouchers.",
+      "priority": "p1",
+      "gap": "Ships with points.",
+      "proof": []
+    },
+    {
+      "id": "points-redemption-and-rewards-store",
+      "area": "Points, tiers and levels",
+      "capability": "Points redemption and rewards store",
+      "restosuite": "Points Mall; points deduction at checkout in the app. *(seen (back office))* **NGJ:** 34 products, 1,779 redemption orders",
+      "feedme": "Store sells reward bundles for points or cash. *(seen (back office))*",
+      "status": "none",
+      "ours": "None.",
+      "priority": "p1",
+      "gap": "No rewards store; ships with points.",
+      "proof": []
+    },
+    {
+      "id": "tiers-and-levels",
+      "area": "Points, tiers and levels",
+      "capability": "Tiers and levels",
+      "restosuite": "5 levels: Green 240,032; Silver (spend >= S$500) 6,841; Gold (>= S$1,500) 533; Black Gold (top-up >= S$3,000) 18; Diamond (top-up >= S$5,000) 10. Downgrade check after 365 days. *(seen (back office))* **NGJ:** all 5 levels in use",
+      "feedme": "Tiers by experience thresholds, expiry conditions; titles. *(seen (back office))*",
+      "status": "none",
+      "ours": "None.",
+      "priority": "p1",
+      "gap": "No tiers.",
+      "proof": []
+    },
+    {
+      "id": "level-benefits-member-price-member-day",
+      "area": "Points, tiers and levels",
+      "capability": "Level benefits (member price, member day)",
+      "restosuite": "Benefits per level; member price; member day. *(seen (back office))* **NGJ:** 10 benefits (9 gift, 1 member day)",
+      "feedme": "Benefits by level or tier range; auto apply at the till. *(seen (app static))*",
+      "status": "none",
+      "ours": "None.",
+      "priority": "p1",
+      "gap": "No level benefits.",
+      "proof": []
+    },
+    {
+      "id": "birthday-rewards",
+      "area": "Points, tiers and levels",
+      "capability": "Birthday rewards",
+      "restosuite": "Birthday gift campaign: some days before, or a monthly batch. *(seen (back office))* **NGJ:** 7 birthday campaigns",
+      "feedme": "Birthday voucher template; benefit trigger BIRTHDAY. *(seen (back office))*",
+      "status": "partial",
+      "ours": "Birthday (day, month) collected at join. Nothing is issued; a birthday-month segment rule is not built.",
+      "priority": "p1",
+      "gap": "No birthday campaign or birthday-month rule.",
+      "proof": []
+    },
+    {
+      "id": "manual-points-or-level-adjustment",
+      "area": "Points, tiers and levels",
+      "capability": "Manual points or level adjustment",
+      "restosuite": "Point, growth and value adjustment; edit card level. *(seen (back office))*",
+      "feedme": "Add or deduct points and credit; update experience. *(seen (back office))*",
+      "status": "none",
+      "ours": "None.",
+      "priority": "p2",
+      "gap": "Ships with points.",
+      "proof": []
+    },
+    {
+      "id": "top-up-plans",
+      "area": "Wallet, top-up and stored value",
+      "capability": "Top-up plans",
+      "restosuite": "Fixed, range or custom recharge with bonus; recharge codes. *(seen (back office))* **NGJ:** 10 fixed plans (3 in progress; POS 8, POS and online 2); one plan holds 515 top-ups",
+      "feedme": "Credit program (cashback, monthly free credit, new member credit); top-up bundles in the Store. *(seen (back office))*",
+      "status": "none",
+      "ours": "None.",
+      "priority": "p3",
+      "gap": "No wallet.",
+      "proof": []
+    },
+    {
+      "id": "pay-with-balance",
+      "area": "Wallet, top-up and stored value",
+      "capability": "Pay with balance",
+      "restosuite": "Balance payment at checkout. *(seen (back office))* **NGJ:** 2,385 prepaid consumption records in Sep 2026",
+      "feedme": "Pay with member credit at till and kiosk; OTP step behind a flag. *(seen (app static))*",
+      "status": "none",
+      "ours": "None.",
+      "priority": "p3",
+      "gap": "No wallet.",
+      "proof": []
+    },
+    {
+      "id": "paid-vs-bonus-balance",
+      "area": "Wallet, top-up and stored value",
+      "capability": "Paid vs bonus balance",
+      "restosuite": "Stored and bonus balances, deduction order, frozen amounts. *(seen (back office))*",
+      "feedme": "Credit split normal and free; \"free credit as discount\" setting. *(seen (back office))*",
+      "status": "none",
+      "ours": "None.",
+      "priority": "p3",
+      "gap": "Needs deferred-revenue rules.",
+      "proof": []
+    },
+    {
+      "id": "refund-freeze-transfer-of-stored-value",
+      "area": "Wallet, top-up and stored value",
+      "capability": "Refund, freeze, transfer of stored value",
+      "restosuite": "Refund stored value, unfreeze, transfer card, move assets between cards (tiles, not run). *(seen (back office))*",
+      "feedme": "Credit refund on a bill; refund of store purchases. *(seen (app static))*",
+      "status": "none",
+      "ours": "None.",
+      "priority": "p3",
+      "gap": "No wallet.",
+      "proof": []
+    },
+    {
+      "id": "stored-value-reports",
+      "area": "Wallet, top-up and stored value",
+      "capability": "Stored value reports",
+      "restosuite": "Stored value summary, settlement, balance transactions. *(seen (back office))* **NGJ:** Sep 2026: 437 stored value rows, 724 settlement rows, 2,373 balance transactions",
+      "feedme": "Credit dashboard and transactions; \"Member Store Summary (Excl from Sales)\". *(seen (back office))*",
+      "status": "none",
+      "ours": "None.",
+      "priority": "p3",
+      "gap": "No wallet.",
+      "proof": []
+    },
+    {
+      "id": "wallet-passes-apple-google",
+      "area": "Wallet, top-up and stored value",
+      "capability": "Wallet passes (Apple, Google)",
+      "restosuite": "Routes exist; 403 for NGJ. Apple wallet endpoints in the bundle. *(listed or schema only)* **NGJ:** not enabled",
+      "feedme": "Not found. *(not found)*",
+      "status": "none",
+      "ours": "None.",
+      "priority": "skip",
+      "gap": "",
+      "proof": []
+    },
+    {
+      "id": "campaign-types",
+      "area": "Campaigns and promotions",
+      "capability": "Campaign types",
+      "restosuite": "25 quick-launch types in 6 groups. *(seen (back office))* **NGJ:** 159 events: free coupon 78, gift by group 32, advertising 29, birthday 7, upgrade 4, purchase 3, profile 2, wheel 1, dishes 1, card activation 1, invitation 1",
+      "feedme": "One engine: triggers (order, bill complete, joined, tier up, feedback, referral, segment entry, import) and effects. *(seen (back office))*",
+      "status": "partial",
+      "ours": "Six ways to give: on joining (per route), event QR link, lucky draw at a voucher station, printed cards, referral, and audience (a segment, CLI only). The campaigns form covers all but audience.",
+      "priority": "p2",
+      "gap": "No spend, birthday or tier-up triggers, and no page for audience campaigns.",
+      "proof": []
+    },
+    {
+      "id": "lifecycle-gifts-welcome-profile-upgrade-win-back",
+      "area": "Campaigns and promotions",
+      "capability": "Lifecycle gifts (welcome, profile, upgrade, win-back)",
+      "restosuite": "Registration gift, complete profile, upgrade gift, card activation, wake-up gift. *(seen (back office))* **NGJ:** profile 2, upgrade 4, card activation 1",
+      "feedme": "Welcome, win-back and birthday templates; triggers MEMBERSHIP_JOINED, TIER_UPGRADED. *(seen (back office))*",
+      "status": "partial",
+      "ours": "Welcome: an on-joining campaign the owner sets, choosing which join routes it covers. Win-back is possible as an audience campaign to a sleeping segment from the CLI. No profile or upgrade gift.",
+      "priority": "p2",
+      "gap": "No profile-complete or upgrade gift, and no page for win-back.",
+      "proof": []
+    },
+    {
+      "id": "spend-based-gifts",
+      "area": "Campaigns and promotions",
+      "capability": "Spend-based gifts",
+      "restosuite": "Gift with purchase, cumulative spend gift, first order gift. *(seen (back office))* **NGJ:** gift with purchase 3",
+      "feedme": "\"Spend and get voucher\" template; cashback effect. *(seen (back office))*",
+      "status": "none",
+      "ours": "None. Needs bills.",
+      "priority": "p3",
+      "gap": "Waits on the POS bill.",
+      "proof": []
+    },
+    {
+      "id": "automatic-price-promotions-at-the-pos",
+      "area": "Campaigns and promotions",
+      "capability": "Automatic price promotions at the POS",
+      "restosuite": "Special offer, item discount, buy X get Y, combination, order discount. *(seen (back office))* **NGJ:** 41 promotions",
+      "feedme": "Bill and item promotions synced to the POS through a queue. *(seen (back office))*",
+      "status": "none",
+      "ours": "None. No POS.",
+      "priority": "p3",
+      "gap": "POS work.",
+      "proof": []
+    },
+    {
+      "id": "ads-in-the-ordering-portal",
+      "area": "Campaigns and promotions",
+      "capability": "Ads in the ordering portal",
+      "restosuite": "Pop-up, banner, opening page ads on ordering pages. *(seen (back office))* **NGJ:** 29 campaigns",
+      "feedme": "Advertisements (Premium) in the ordering app. *(seen (back office))*",
+      "status": "none",
+      "ours": "None.",
+      "priority": "p3",
+      "gap": "Needs an ordering portal.",
+      "proof": []
+    },
+    {
+      "id": "segments-and-tags",
+      "area": "Segmentation and messaging",
+      "capability": "Segments and tags",
+      "restosuite": "Customer groups (rules, import, from models); RFM 3 models x 4 groups; 16 dynamic tag categories. *(seen (back office))* **NGJ:** 19 groups (13 rule-based, 4 imported, 2 from models)",
+      "feedme": "Segments are Premium; presets new, active, at-risk, top; lifecycle stages on the dashboard. *(listed or schema only)*",
+      "status": "partial",
+      "ours": "Segments are rules, not lists: sleeping, joined within, visited once, regular, lapsing regular, redeems or never redeems, visits an outlet, usual days and hours, consented, combined with all of, any of, not. Visits come from member QR scans; defined from the CLI only.",
+      "priority": "p2",
+      "gap": "No segments page, no tags, and no spend data until bills exist.",
+      "proof": [
+        "crm.audience-campaign"
+      ]
+    },
+    {
+      "id": "email-campaigns",
+      "area": "Segmentation and messaging",
+      "capability": "Email campaigns",
+      "restosuite": "Email builder with delivered and open counts. *(seen (back office))* **NGJ:** 22 campaigns (13 sent, 9 canceled); largest about 33k delivered",
+      "feedme": "Sender addresses for email broadcast. *(seen (back office))*",
+      "status": "none",
+      "ours": "None. Consent covers WhatsApp and SMS only.",
+      "priority": "skip",
+      "gap": "",
+      "proof": []
+    },
+    {
+      "id": "sms-broadcast",
+      "area": "Segmentation and messaging",
+      "capability": "SMS broadcast",
+      "restosuite": "Mass texting route 403 for NGJ; SMS provider endpoints in the bundle; claimed on the site. *(listed or schema only)* **NGJ:** not enabled",
+      "feedme": "Prepaid SMS at MYR 0.20 per message, credit packs, GSM-7 estimate; fixed or repeating schedules. *(seen (back office))*",
+      "status": "none",
+      "ours": "None. An audience campaign names a send channel and checks consent on it, but sends wait on a messaging seam; SMS only carries the sign-up code.",
+      "priority": "p2",
+      "gap": "No message sending; the consent check per channel is ready for it.",
+      "proof": []
+    },
+    {
+      "id": "whatsapp-messaging",
+      "area": "Segmentation and messaging",
+      "capability": "WhatsApp messaging",
+      "restosuite": "WhatsApp route 403 for NGJ; WhatsApp login and provider endpoints in the bundle. *(listed or schema only)* **NGJ:** not enabled",
+      "feedme": "WhatsApp channel setting for broadcasts. *(seen (back office))*",
+      "status": "none",
+      "ours": "None. Consent per WhatsApp is recorded and the member page shares the invite link to WhatsApp; no messages are sent.",
+      "priority": "p2",
+      "gap": "No WhatsApp adapter for codes or campaign messages.",
+      "proof": []
+    },
+    {
+      "id": "reviews-and-feedback",
+      "area": "Segmentation and messaging",
+      "capability": "Reviews and feedback",
+      "restosuite": "Evaluation pages and reports. *(seen (back office))* **NGJ:** empty (0 rows)",
+      "feedme": "Google and Facebook reviews with reply; post-meal feedback QR with a reward voucher. *(seen (back office))*",
+      "status": "none",
+      "ours": "None.",
+      "priority": "skip",
+      "gap": "",
+      "proof": []
+    },
+    {
+      "id": "member-dashboard",
+      "area": "Member analytics and reports",
+      "capability": "Member dashboard",
+      "restosuite": "KPIs, recruitment source, new member trend, top stores, member vs non-member spend; card analysis. *(seen (back office))* **NGJ:** live for NGJ",
+      "feedme": "Members, active, member sales, repeat rate, redemption rate; funnel; lifecycle; member vs non-member. *(seen (back office))*",
+      "status": "partial",
+      "ours": "Members page shows total (with erased), by source, by date and the sign-up funnel including codes not delivered. No spend or active-member views.",
+      "priority": "p2",
+      "gap": "Spend, repeat and active-member views need bills.",
+      "proof": [
+        "crm.member-count"
+      ]
+    },
+    {
+      "id": "loyalty-reports",
+      "area": "Member analytics and reports",
+      "capability": "Loyalty reports",
+      "restosuite": "10 loyalty reports (points, balance, new members, repurchase, member files). *(seen (back office))* **NGJ:** Sep 2026: new membership 7,644 rows, member card transactions 2,900, repurchase 236",
+      "feedme": "Member, Voucher, Tier, Point/Store and Credit dashboards. *(seen (back office))*",
+      "status": "none",
+      "ours": "None beyond campaign results. Visit counts per member exist in member activity but are not reported.",
+      "priority": "p2",
+      "gap": "No loyalty or repurchase reports.",
+      "proof": []
+    },
+    {
+      "id": "reward-abuse-detection",
+      "area": "Member analytics and reports",
+      "capability": "Reward abuse detection",
+      "restosuite": "Not found. *(not found)*",
+      "feedme": "Reward maximizers, same-day bill anomalies, \"flagged for review\". *(seen (back office))*",
+      "status": "partial",
+      "ours": "Prevention only: one voucher per verified phone, one reward per member per campaign, caps and budgets, single-use draws and cards, one voucher per visit, a fresh QR scan within 15 minutes, code rate limits.",
+      "priority": "p3",
+      "gap": "No detection or flagging; spend-side abuse needs bills.",
+      "proof": [
+        "crm.one-reward-per-campaign"
+      ]
+    },
+    {
+      "id": "most-valuable-members",
+      "area": "Member analytics and reports",
+      "capability": "Most valuable members",
+      "restosuite": "Ranking with 9 tabs. *(seen (back office))* **NGJ:** top-ups tab 398 rows",
+      "feedme": "TOP_MEMBERS segment preset. *(listed or schema only)*",
+      "status": "none",
+      "ours": "None. A regular segment rule picks frequent visitors but there is no ranking.",
+      "priority": "p3",
+      "gap": "No ranking by visits or spend.",
+      "proof": []
+    },
+    {
+      "id": "voucher-lift-against-control",
+      "area": "Member analytics and reports",
+      "capability": "Voucher lift against a control group",
+      "source": "ours",
+      "status": "partial",
+      "ours": "An audience campaign holds back a control group of members the rule chose, and every voucher records the rule (and, when personalised, the policy and its reason). No bills yet, so nothing compares what the two groups spend or how often they return.",
+      "priority": "p2",
+      "gap": "Per campaign, the control group against the voucher group: visits, spend and return rate over the same weeks, so the owner sees what the voucher caused, not who would have come anyway. Needs bills: the kiosk (and AutoCount for bills paid elsewhere) recording each bill with its member, the voucher used, outlet, business day and time.",
+      "proof": []
+    },
+    {
+      "id": "reward-test-by-draw",
+      "area": "Member analytics and reports",
+      "capability": "Which reward works, from random draws",
+      "source": "ours",
+      "status": "partial",
+      "ours": "A lucky-draw campaign gives one of its offers at random and campaign results count issued and redeemed per offer: a random assignment already.",
+      "priority": "p2",
+      "gap": "Compare return rate and spend after the visit per offer of a draw, as an experiment the owner reads without setting one up. Needs bills: the kiosk (and AutoCount for bills paid elsewhere) recording each bill with its member, the voucher used, outlet, business day and time.",
+      "proof": []
+    },
+    {
+      "id": "campaign-return-on-cost",
+      "area": "Member analytics and reports",
+      "capability": "Campaign return on cost",
+      "source": "ours",
+      "status": "partial",
+      "ours": "Campaign results give vouchers issued, redeemed, lapsed, face value issued and redeemed, time to redeem, and counts per offer.",
+      "priority": "p2",
+      "gap": "Per campaign and per offer: the spend of bills that used a voucher and the visits after, against the face value given away, so a reward that costs more than it brings back is dropped and budget moves to the ones that work. Needs bills: the kiosk (and AutoCount for bills paid elsewhere) recording each bill with its member, the voucher used, outlet, business day and time.",
+      "proof": []
+    },
+    {
+      "id": "new-member-value-by-source",
+      "area": "Member analytics and reports",
+      "capability": "New member value by source",
+      "source": "ours",
+      "status": "partial",
+      "ours": "Every member carries the source tag of the link or QR they joined through, and the member count is broken down by source and date.",
+      "priority": "p2",
+      "gap": "Cost per new member per source and campaign, and the spend and visits of those members after 30, 60 and 90 days (a cohort), so the poster or event that brings customers who stay is the one that gets repeated. Needs bills: the kiosk (and AutoCount for bills paid elsewhere) recording each bill with its member, the voucher used, outlet, business day and time.",
+      "proof": []
+    },
+    {
+      "id": "referral-return",
+      "area": "Member analytics and reports",
+      "capability": "Referral return",
+      "source": "ours",
+      "status": "partial",
+      "ours": "Invites link a friend to the member who invited them, and the referral reward is paid on the friend's first redemption or on sign-up, up to a cap.",
+      "priority": "p3",
+      "gap": "What invited friends spend and how often they return, against the referral rewards paid. Needs bills: the kiosk (and AutoCount for bills paid elsewhere) recording each bill with its member, the voucher used, outlet, business day and time.",
+      "proof": []
+    },
+    {
+      "id": "reward-tuning-suggestions",
+      "area": "Member analytics and reports",
+      "capability": "Reward tuning suggestions",
+      "source": "ours",
+      "status": "none",
+      "ours": "Segments are rules over member activity, and a personalised voucher records its policy, inputs and reason: the trail an agent needs.",
+      "priority": "p3",
+      "gap": "Once the rows above have weeks of data: suggest which reward to give which member, to bring them back or bring a friend, with the reason shown and the owner approving. Never auto-applied.",
+      "proof": []
+    },
+    {
+      "id": "attach-a-member-to-a-bill",
+      "area": "Till-side CRM",
+      "capability": "Attach a member to a bill",
+      "restosuite": "Redemptions carry outlet, order and operator. Till not captured (POS app not obtained). *(seen (back office))*",
+      "feedme": "Apply member to bill with auto-apply benefits; member snapshot (tier, balance, favourites) on the bill. *(seen (app static))*",
+      "status": "partial",
+      "ours": "Scanning the member QR at a cashier station records an identification with outlet, station, business day and staff. There is no bill to attach it to.",
+      "priority": "p3",
+      "gap": "Linking to a receipt waits on the POS.",
+      "proof": [
+        "crm.identify-at-station"
+      ]
+    },
+    {
+      "id": "redeem-a-voucher-at-the-till",
+      "area": "Till-side CRM",
+      "capability": "Redeem a voucher at the till",
+      "restosuite": "POS coupon code verification setting; redemption feeds the coupon reports. *(seen (back office))* **NGJ:** Coupon Summary 675 rows in Sep 2026",
+      "feedme": "Enter or scan a voucher; apply and revert. *(seen (app static))*",
+      "status": "built",
+      "ours": "Cashier station page: a manager binds the device once, staff sign in per shift, scan the member QR, pick a voucher and tap Redeem; refusals in plain words, station, outlet and staff recorded. Interim until the POS kiosk.",
+      "priority": "p3",
+      "gap": "Self-serve kiosk redemption inside the future POS, with the voucher applied to the bill.",
+      "proof": [
+        "crm.redeem-voucher"
+      ]
+    },
+    {
+      "id": "earn-points-at-the-till",
+      "area": "Till-side CRM",
+      "capability": "Earn points at the till",
+      "restosuite": "Earn per bill (calculateEarnPoints in the app). *(seen (app static))*",
+      "feedme": "Experience on the member; receipt variables memberPoint and membershipLevel. No till screen awards points. *(seen (app static))*",
+      "status": "none",
+      "ours": "None.",
+      "priority": "p2",
+      "gap": "Ships with points and the POS.",
+      "proof": []
+    },
+    {
+      "id": "sell-top-ups-or-bundles-at-the-till",
+      "area": "Till-side CRM",
+      "capability": "Sell top-ups or bundles at the till",
+      "restosuite": "Top-up plans on the POS channel. *(seen (back office))* **NGJ:** 8 of 10 plans are POS; coupon pack sales 0 rows",
+      "feedme": "Till sells store bundles (credit and vouchers), refundable; cash goes to the drawer. *(seen (app static))*",
+      "status": "none",
+      "ours": "None.",
+      "priority": "p3",
+      "gap": "No wallet or POS.",
+      "proof": []
+    },
+    {
+      "id": "member-features-when-offline",
+      "area": "Till-side CRM",
+      "capability": "Member features when offline",
+      "restosuite": "Not captured. *(not found)*",
+      "feedme": "Bills work offline; member, voucher and credit calls need the cloud. *(seen (app static))*",
+      "status": "partial",
+      "ours": "Identify and redeem need the cloud; a voucher station that cannot reach it tells the customer to ask staff and shows no QR. Selling without a member offline comes with the POS.",
+      "priority": "met",
+      "gap": "",
+      "proof": []
+    },
+    {
+      "id": "member-portal-or-app",
+      "area": "Customer portal and app",
+      "capability": "Member portal or app",
+      "restosuite": "Branded web portal (Home, Order, My order, Me) and a white-label app: member card, balance, points, coupons, gift cards. *(seen (app static))* **NGJ:** NGJ portal is live",
+      "feedme": "Hosted member portals; consumer app with vouchers and memberships; brand app builder. *(seen (back office))*",
+      "status": "built",
+      "ours": "Member page /m: the member QR, usable vouchers with terms in plain words, used and ended ones, friends invited and the invite link. Branded per brand. No points or balance since those do not exist.",
+      "priority": "met",
+      "gap": "",
+      "proof": [
+        "crm.member-pass"
+      ]
+    },
+    {
+      "id": "member-login",
+      "area": "Customer portal and app",
+      "capability": "Member login",
+      "restosuite": "Phone or email code; app also has Google, WeChat, Alipay. *(seen (app static))*",
+      "feedme": "Firebase: phone, Google, Facebook, Apple. *(seen (app static))*",
+      "status": "built",
+      "ours": "Sign in member with phone and one-time code; the pass is kept in the browser per group and one phone holds it at a time.",
+      "priority": "met",
+      "gap": "",
+      "proof": [
+        "crm.member-pass"
+      ]
+    },
+    {
+      "id": "table-qr-ordering",
+      "area": "Customer portal and app",
+      "capability": "Table QR ordering",
+      "restosuite": "Table QR, pay first or later, multi-person cart. *(seen (app static))*",
+      "feedme": "QR ordering with dynamic single-use sessions; kiosk. *(seen (app static))*",
+      "status": "none",
+      "ours": "None.",
+      "priority": "p3",
+      "gap": "POS work.",
+      "proof": []
+    },
+    {
+      "id": "gift-cards",
+      "area": "Gift cards, stamps, games, other loyalty",
+      "capability": "Gift cards",
+      "restosuite": "Buy, activate, redeem by number and password, share, balance transfer. *(seen (app static))* **NGJ:** 0 programs, 0 transactions",
+      "feedme": "Not found. *(not found)*",
+      "status": "none",
+      "ours": "None.",
+      "priority": "skip",
+      "gap": "",
+      "proof": []
+    },
+    {
+      "id": "stamp-cards",
+      "area": "Gift cards, stamps, games, other loyalty",
+      "capability": "Stamp cards",
+      "restosuite": "Loyalty card (stamp) campaign. *(seen (back office))* **NGJ:** 0 campaigns",
+      "feedme": "Missions: spend and stamp. *(seen (back office))*",
+      "status": "none",
+      "ours": "None.",
+      "priority": "skip",
+      "gap": "",
+      "proof": []
+    },
+    {
+      "id": "games-wheel-blind-box-lottery",
+      "area": "Gift cards, stamps, games, other loyalty",
+      "capability": "Games (wheel, blind box, lottery)",
+      "restosuite": "Wheel of fortune, blind box, card collection, bargain. *(seen (back office))* **NGJ:** wheel of fortune 1",
+      "feedme": "Game is Premium: fortune wheel, rock-paper-scissors. *(seen (back office))*",
+      "status": "partial",
+      "ours": "A lucky draw: a press on a voucher station picks one of up to ten offers at random behind a single-use QR, claimed by joining or signing in. No wheel or lottery.",
+      "priority": "met",
+      "gap": "",
+      "proof": []
+    },
+    {
+      "id": "paid-benefit-packages-and-coupon-packs",
+      "area": "Gift cards, stamps, games, other loyalty",
+      "capability": "Paid benefit packages and coupon packs",
+      "restosuite": "Paid benefit packages; coupon pack route 403. *(seen (back office))* **NGJ:** 0 packages; coupon pack sales 0 rows",
+      "feedme": "Store bundles for points or cash. *(seen (back office))*",
+      "status": "none",
+      "ours": "None.",
+      "priority": "skip",
+      "gap": "",
+      "proof": []
+    },
+    {
+      "id": "titles-and-check-in-gifts",
+      "area": "Gift cards, stamps, games, other loyalty",
+      "capability": "Titles and check-in gifts",
+      "restosuite": "Sign-in gift campaign. *(seen (back office))* **NGJ:** 0 campaigns",
+      "feedme": "Titles (badges) program. *(seen (back office))*",
+      "status": "none",
+      "ours": "None.",
+      "priority": "skip",
+      "gap": "",
+      "proof": []
+    },
+    {
+      "id": "multi-outlet",
+      "area": "Multi-outlet and admin",
+      "capability": "Multi-outlet",
+      "restosuite": "Group, brand and outlet picker; coupons owned by outlets. *(seen (back office))* **NGJ:** 9 open locations",
+      "feedme": "Business with restaurants; location filter on every page. *(seen (back office))*",
+      "status": "partial",
+      "ours": "Brands and outlets with a reporting hour (set from the CLI), stations bound to outlets; identification, redemption and draws are outlet-scoped, offers can be limited to brands or outlets, and pages show in the brand of the QR.",
+      "priority": "p2",
+      "gap": "No per-outlet report view and no page to set brands and outlets.",
+      "proof": []
+    },
+    {
+      "id": "staff-roles-and-permissions",
+      "area": "Multi-outlet and admin",
+      "capability": "Staff roles and permissions",
+      "restosuite": "Plan and permission gating; operator recorded on actions. *(seen (back office))*",
+      "feedme": "HRM roles, POS access codes, team roles. *(seen (back office))*",
+      "status": "partial",
+      "ours": "Two roles, manager and cashier, checked per command; a cashier sees only the counter and the cloud refuses the rest. Accounts are a stopgap added from the terminal, group scope only.",
+      "priority": "p3",
+      "gap": "No staff management page and no outlet-scoped roles.",
+      "proof": [
+        "crm.cashier-counter"
+      ]
+    },
+    {
+      "id": "audit-trail",
+      "area": "Multi-outlet and admin",
+      "capability": "Audit trail",
+      "restosuite": "Change record for phone and card number changes. *(seen (back office))*",
+      "feedme": "HRM audit log (also records portal reads). *(seen (back office))*",
+      "status": "built",
+      "ours": "Every decision is an event in an append-only log; redemptions and identifications name the station and the staff; erasure keeps the log.",
+      "priority": "ahead",
+      "gap": "",
+      "proof": [
+        "crm.identify-at-station"
+      ]
+    },
+    {
+      "id": "agent-and-api-access",
+      "area": "Multi-outlet and admin",
+      "capability": "Agent and API access",
+      "restosuite": "No public API found; internal POST API (2,903 paths in bundles). *(listed or schema only)*",
+      "feedme": "Remy AI assistant in the portal and FeedMe OS; no public API found. *(seen (back office))*",
+      "status": "built",
+      "ours": "Agent-first CLI (pnpm pos) for every command and projection, with 46 recipes that prove 25 journeys and a clock flag to drive days and lapses.",
+      "priority": "ahead",
+      "gap": "",
+      "proof": [
+        "crm.sign-up-with-voucher"
+      ]
+    },
+    {
+      "id": "menu",
+      "area": "Non-CRM POS (brief)",
+      "capability": "Menu",
+      "restosuite": "Items, combos, menus, change plans, location menus. *(seen (back office))* **NGJ:** 405 items (85 combos), 327 menu items, 479 menu change plans",
+      "feedme": "Menu v3: products, modifiers, variants, recipes, catalogs, scheduler. *(seen (back office))*",
+      "status": "none",
+      "ours": "None.",
+      "priority": "p3",
+      "gap": "POS work.",
+      "proof": []
+    },
+    {
+      "id": "payments",
+      "area": "Non-CRM POS (brief)",
+      "capability": "Payments",
+      "restosuite": "Brand and location checkout methods; Adyen. *(seen (back office))* **NGJ:** 68 location checkout methods",
+      "feedme": "About 40 payment names, several gateways, SoftPOS tap-to-phone plugin. *(seen (app static))*",
+      "status": "none",
+      "ours": "None.",
+      "priority": "p3",
+      "gap": "POS work.",
+      "proof": []
+    },
+    {
+      "id": "printing-and-kds",
+      "area": "Non-CRM POS (brief)",
+      "capability": "Printing and KDS",
+      "restosuite": "Receipt template designer; KDS reports. *(seen (back office))* **NGJ:** KDS item report 65,205 rows in Sep 2026",
+      "feedme": "ESC/POS, Star and TSPL printers; KDS and ODS. *(seen (app static))*",
+      "status": "none",
+      "ours": "None.",
+      "priority": "p3",
+      "gap": "POS work.",
+      "proof": []
+    },
+    {
+      "id": "inventory",
+      "area": "Non-CRM POS (brief)",
+      "capability": "Inventory",
+      "restosuite": "Formula and ingredient management pages; supply chain not opened. *(seen (back office))* **NGJ:** usage not counted",
+      "feedme": "Inventory portal and iPad app: stock take, POs, transfers, wastage, FIFO and WAVG costing. *(seen (app static))*",
+      "status": "none",
+      "ours": "None.",
+      "priority": "p3",
+      "gap": "POS work.",
+      "proof": []
+    },
+    {
+      "id": "e-invoice",
+      "area": "Non-CRM POS (brief)",
+      "capability": "E-invoice",
+      "restosuite": "E-invoice and invoice issuance reports. *(seen (back office))* **NGJ:** Invoice Issuance 209 rows; E-Invoice Statistics 0 rows (Sep 2026)",
+      "feedme": "Malaysia MyInvois and Thailand; portal submissions. *(seen (back office))*",
+      "status": "none",
+      "ours": "None.",
+      "priority": "p3",
+      "gap": "Malaysia needs LHDN e-invoicing; three rulings are parked.",
+      "proof": []
+    },
+    {
+      "id": "offline-operation",
+      "area": "Non-CRM POS (brief)",
+      "capability": "Offline operation",
+      "restosuite": "Local site devices; reconciliation reports carry a \"Local-Server Version\" column. *(listed or schema only)*",
+      "feedme": "Local CouchDB-style database; the main POS serves sub-POS devices over the LAN. *(seen (app static))*",
+      "status": "none",
+      "ours": "No POS yet.",
+      "priority": "p3",
+      "gap": "POS work.",
+      "proof": []
+    },
+    {
+      "id": "delivery-platforms",
+      "area": "Non-CRM POS (brief)",
+      "capability": "Delivery platforms",
+      "restosuite": "Grab, Deliveroo, foodPanda, Keeta, LINE MAN binding. *(seen (back office))* **NGJ:** 78 mapped items",
+      "feedme": "Foodpanda, Grab, Shopee order events. *(seen (app static))*",
+      "status": "none",
+      "ours": "None.",
+      "priority": "p3",
+      "gap": "POS work.",
+      "proof": []
+    },
+    {
+      "id": "sales-reports",
+      "area": "Non-CRM POS (brief)",
+      "capability": "Sales reports",
+      "restosuite": "83 reports in 9 categories. *(seen (back office))* **NGJ:** 25,358 orders in Sep 2026",
+      "feedme": "35 reports over a query DSL. *(seen (back office))*",
+      "status": "none",
+      "ours": "None.",
+      "priority": "p3",
+      "gap": "POS work.",
+      "proof": []
+    }
+  ]
+}

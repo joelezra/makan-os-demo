@@ -1,0 +1,10 @@
+{
+  "name": "Stock phone",
+  "short_name": "Stock phone",
+  "start_url": "/stock-station",
+  "scope": "/stock-station",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#fff4e1",
+  "theme_color": "#fff4e1"
+}

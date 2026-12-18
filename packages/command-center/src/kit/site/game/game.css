@@ -1,0 +1,623 @@
+/*
+ * The site's game look (kit/site/game): loaded with the game page's own lazy
+ * chunk, never on the ordering site's first load. The brand's red and cream,
+ * the tray paper's check, heavy upright type in the system face (no font to
+ * fetch), big tap targets, and motion only where the person has not asked
+ * for less.
+ */
+.kg {
+  --kg-red: #c8201a;
+  --kg-red-deep: #8f1410;
+  --kg-cream: #faf6ef;
+  --kg-paper: #fffdf8;
+  --kg-ink: #1a1a1a;
+  --kg-muted: #5d5650;
+  --kg-line: #e6dccd;
+  --kg-gold: #f2b705;
+  --kg-win: #1f7a3d;
+  --kg-radius: 1.125rem;
+  --kg-shadow: 0 0.375rem 1.25rem rgb(26 26 26 / 0.12);
+  min-height: 100vh;
+  min-height: 100svh;
+  background: var(--kg-cream);
+  color: var(--kg-ink);
+}
+
+.kg-screen {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  max-width: 30rem;
+  margin: 0 auto;
+  padding: calc(1rem + env(safe-area-inset-top)) calc(1.25rem + env(safe-area-inset-right)) calc(2.5rem + env(safe-area-inset-bottom)) calc(1.25rem + env(safe-area-inset-left));
+}
+
+.kg-band {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin: 0 -1.25rem;
+  padding: 0.75rem 1.25rem;
+  background: var(--kg-red);
+  color: var(--kg-cream);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 0.8125rem;
+}
+
+.kg-title {
+  margin: 0;
+  font-size: 2.5rem;
+  line-height: 1;
+  font-weight: 900;
+  font-stretch: condensed;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  color: var(--kg-red);
+  text-wrap: balance;
+}
+
+.kg-kicker {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-size: 0.8125rem;
+  letter-spacing: 0.12em;
+  color: var(--kg-ink);
+}
+
+.kg-text {
+  margin: 0;
+  font-size: 1.0625rem;
+  text-wrap: pretty;
+}
+
+.kg-text[data-tone='muted'] {
+  color: var(--kg-muted);
+  font-size: 0.9375rem;
+}
+
+.kg-text[data-tone='big'] {
+  font-size: 1.375rem;
+  font-weight: 800;
+}
+
+.kg-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.kg-stack[data-gap='tight'] {
+  gap: 0.375rem;
+}
+
+.kg-row {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.kg-row > * {
+  flex: 1 1 0;
+}
+
+.kg-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 3.25rem;
+  width: 100%;
+  padding: 0.75rem 1.25rem;
+  border: 0.1875rem solid var(--kg-red);
+  border-radius: 999px;
+  background: var(--kg-red);
+  color: var(--kg-cream);
+  font: inherit;
+  font-weight: 800;
+  font-size: 1.0625rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: pointer;
+  box-shadow: 0 0.25rem 0 var(--kg-red-deep);
+}
+
+.kg-button[data-look='secondary'] {
+  background: var(--kg-paper);
+  color: var(--kg-red);
+  box-shadow: 0 0.25rem 0 var(--kg-line);
+}
+
+.kg-button[data-look='quiet'] {
+  min-height: 2.75rem;
+  border-color: transparent;
+  background: transparent;
+  color: var(--kg-ink);
+  box-shadow: none;
+  text-decoration: underline;
+  text-transform: none;
+  font-weight: 700;
+}
+
+.kg-button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.kg-button:active:not(:disabled) {
+  transform: translateY(0.125rem);
+  box-shadow: 0 0.125rem 0 var(--kg-red-deep);
+}
+
+.kg-button:focus-visible,
+.kg-tile:focus-visible,
+.kg-undo:focus-visible,
+.kg-step:focus-visible,
+.kg-input:focus-visible {
+  outline: 3px solid var(--kg-ink);
+  outline-offset: 3px;
+}
+
+.kg-notice {
+  margin: 0;
+  padding: 0.75rem 1rem;
+  border-radius: var(--kg-radius);
+  background: var(--kg-paper);
+  border: 2px solid var(--kg-line);
+  font-weight: 600;
+}
+
+.kg-notice[data-tone='warn'] {
+  border-color: var(--kg-red);
+  color: var(--kg-red-deep);
+}
+
+.kg-notice[data-tone='win'] {
+  border-color: var(--kg-win);
+  color: var(--kg-win);
+}
+
+.kg-steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: kg-step;
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+}
+
+.kg-steps li {
+  counter-increment: kg-step;
+  display: flex;
+  gap: 0.75rem;
+  align-items: baseline;
+  font-weight: 600;
+}
+
+.kg-steps li::before {
+  content: counter(kg-step);
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 50%;
+  background: var(--kg-ink);
+  color: var(--kg-cream);
+  font-weight: 800;
+}
+
+.kg-banner {
+  padding: 0.875rem 1rem;
+  border-radius: var(--kg-radius);
+  background: var(--kg-ink);
+  color: var(--kg-cream);
+  font-weight: 700;
+}
+
+/* The bowl: a picture of what was picked, redrawn on every pick. */
+.kg-bowl {
+  display: block;
+  width: 100%;
+  max-width: 17rem;
+  margin: 0 auto;
+}
+
+.kg-bowl-count {
+  text-align: center;
+  font-weight: 800;
+  font-size: 1.125rem;
+}
+
+.kg-chunk {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .kg-chunk[data-new='yes'] {
+    animation: kg-drop 0.32s cubic-bezier(0.3, 1.4, 0.6, 1);
+  }
+}
+
+@keyframes kg-drop {
+  from {
+    transform: translateY(-2.5rem) scale(0.6);
+    opacity: 0;
+  }
+}
+
+.kg-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(6.5rem, 1fr));
+  gap: 0.625rem;
+}
+
+.kg-tile-wrap {
+  position: relative;
+}
+
+.kg-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  width: 100%;
+  min-height: 6rem;
+  padding: 0.625rem 0.5rem;
+  border: 2px solid var(--kg-line);
+  border-radius: var(--kg-radius);
+  background: var(--kg-paper);
+  color: var(--kg-ink);
+  font: inherit;
+  font-weight: 700;
+  font-size: 0.9375rem;
+  line-height: 1.2;
+  text-align: center;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: pointer;
+}
+
+.kg-tile[data-picked='yes'] {
+  border-color: var(--kg-red);
+}
+
+.kg-tile:active {
+  transform: scale(0.96);
+}
+
+.kg-swatch {
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 50%;
+  border: 2px solid rgb(26 26 26 / 0.15);
+}
+
+.kg-badge {
+  position: absolute;
+  top: -0.5rem;
+  right: -0.375rem;
+  min-width: 1.75rem;
+  height: 1.75rem;
+  padding: 0 0.375rem;
+  border-radius: 999px;
+  background: var(--kg-red);
+  color: var(--kg-cream);
+  font-weight: 800;
+  font-size: 0.875rem;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+
+.kg-undo {
+  position: absolute;
+  top: 0.25rem;
+  left: 0.25rem;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--kg-muted);
+  font: inherit;
+  font-weight: 800;
+  font-size: 1.375rem;
+  cursor: pointer;
+}
+
+/* The guess: a big number with steps either side. */
+.kg-guess {
+  display: grid;
+  grid-template-columns: 3.5rem 1fr 3.5rem;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.kg-guess-label {
+  font-weight: 700;
+}
+
+.kg-input-wrap {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.25rem;
+  padding: 0.25rem 0.75rem;
+  border: 3px solid var(--kg-ink);
+  border-radius: var(--kg-radius);
+  background: var(--kg-paper);
+}
+
+.kg-input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  color: var(--kg-ink);
+  font: inherit;
+  font-size: 2.5rem;
+  font-weight: 900;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.kg-unit {
+  font-weight: 800;
+  font-size: 1.25rem;
+}
+
+.kg-step {
+  height: 3.5rem;
+  border: 2px solid var(--kg-ink);
+  border-radius: 50%;
+  background: var(--kg-paper);
+  color: var(--kg-ink);
+  font: inherit;
+  font-weight: 800;
+  font-size: 0.875rem;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+/* The reveal. */
+.kg-reveal {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.625rem;
+}
+
+.kg-figure {
+  padding: 0.75rem;
+  border-radius: var(--kg-radius);
+  background: var(--kg-paper);
+  border: 2px solid var(--kg-line);
+  text-align: center;
+}
+
+.kg-figure-label {
+  display: block;
+  color: var(--kg-muted);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.kg-figure-value {
+  display: block;
+  font-size: 2rem;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+}
+
+.kg-figure[data-wide='yes'] {
+  grid-column: 1 / -1;
+  background: var(--kg-ink);
+  border-color: var(--kg-ink);
+  color: var(--kg-cream);
+}
+
+.kg-figure[data-wide='yes'] .kg-figure-label {
+  color: var(--kg-line);
+}
+
+.kg-meter {
+  height: 0.75rem;
+  border-radius: 999px;
+  background: var(--kg-line);
+  overflow: hidden;
+}
+
+.kg-meter-fill {
+  height: 100%;
+  border-radius: inherit;
+  background: var(--kg-red);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .kg-meter-fill {
+    transition: width 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+}
+
+.kg-ladder {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+}
+
+.kg-ladder li {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.5rem 0.875rem;
+  border-radius: 0.75rem;
+  background: var(--kg-paper);
+  border: 2px solid var(--kg-line);
+  font-weight: 700;
+}
+
+.kg-ladder li[data-reached='yes'] {
+  border-color: var(--kg-gold);
+  background: #fff4cc;
+}
+
+.kg-ladder-note {
+  color: var(--kg-muted);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* The result card: made to be screenshotted and shared, on the tray paper's red check. */
+.kg-card {
+  position: relative;
+  overflow: hidden;
+  padding: 1.5rem 1.25rem;
+  border-radius: 1.5rem;
+  color: var(--kg-ink);
+  background-color: var(--kg-paper);
+  background-image:
+    linear-gradient(45deg, rgb(200 32 26 / 0.14) 25%, transparent 25%, transparent 75%, rgb(200 32 26 / 0.14) 75%),
+    linear-gradient(45deg, rgb(200 32 26 / 0.14) 25%, transparent 25%, transparent 75%, rgb(200 32 26 / 0.14) 75%);
+  background-position:
+    0 0,
+    0.75rem 0.75rem;
+  background-size: 1.5rem 1.5rem;
+  border: 3px solid var(--kg-red);
+  box-shadow: var(--kg-shadow);
+  text-align: center;
+}
+
+.kg-card-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  padding: 1rem;
+  border-radius: 1rem;
+  background: var(--kg-paper);
+}
+
+.kg-card-kicker {
+  color: var(--kg-red);
+  font-weight: 900;
+  font-size: 0.8125rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.kg-card-big {
+  font-size: 3rem;
+  line-height: 1;
+  font-weight: 900;
+  font-stretch: condensed;
+  color: var(--kg-red);
+  font-variant-numeric: tabular-nums;
+}
+
+.kg-card-line {
+  font-weight: 800;
+  font-size: 1.125rem;
+}
+
+.kg-card-sub {
+  color: var(--kg-muted);
+  font-weight: 600;
+  font-size: 0.875rem;
+}
+
+/* The leaderboard. */
+.kg-board {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-radius: var(--kg-radius);
+  overflow: hidden;
+  border: 2px solid var(--kg-line);
+  background: var(--kg-paper);
+}
+
+.kg-board li {
+  display: grid;
+  grid-template-columns: 2.25rem 1fr auto;
+  gap: 0.5rem;
+  align-items: center;
+  padding: 0.625rem 0.875rem;
+  border-top: 1px solid var(--kg-line);
+  font-weight: 700;
+}
+
+.kg-board li:first-child {
+  border-top: 0;
+}
+
+.kg-board li[data-you='yes'] {
+  background: #fff4cc;
+}
+
+.kg-rank {
+  font-weight: 900;
+  color: var(--kg-red);
+  font-variant-numeric: tabular-nums;
+}
+
+.kg-board-note {
+  color: var(--kg-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.kg-section-title {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+/* Eight ingredient colours, by data-hue: a tile's swatch and its pieces in the bowl. */
+.kg [data-hue='0'] { --kg-hue: #e9c46a; }
+.kg [data-hue='1'] { --kg-hue: #6a994e; }
+.kg [data-hue='2'] { --kg-hue: #f4a261; }
+.kg [data-hue='3'] { --kg-hue: #f1e3c6; }
+.kg [data-hue='4'] { --kg-hue: #bc4749; }
+.kg [data-hue='5'] { --kg-hue: #8d6e63; }
+.kg [data-hue='6'] { --kg-hue: #a7c957; }
+.kg [data-hue='7'] { --kg-hue: #e76f51; }
+
+.kg-swatch {
+  background: var(--kg-hue, var(--kg-line));
+}
+
+.kg-chunk {
+  fill: var(--kg-hue, var(--kg-line));
+  stroke: rgb(26 26 26 / 0.25);
+  stroke-width: 1;
+}
+
+.kg-bowl-body {
+  fill: var(--kg-red);
+}
+
+.kg-bowl-rim {
+  fill: var(--kg-red-deep);
+}
+
+.kg-bowl-soup {
+  fill: #d9472f;
+}
+
+.kg-bowl-band {
+  fill: var(--kg-cream);
+}

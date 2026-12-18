@@ -1,0 +1,7 @@
+{
+  "contract": 1,
+  "feature": "bowl-weight-game",
+  "title": "The bowl weight game",
+  "about": "A game on the ordering site: build a bowl by tong picks, guess its weight, and win a reward the closer the guess; shared by result card, leaderboard and game challenge links.",
+  "journeys": []
+}

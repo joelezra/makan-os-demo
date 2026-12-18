@@ -1,0 +1,12 @@
+{
+  "expo": {
+    "name": "Kampong Mala",
+    "slug": "makan-station",
+    "version": "0.0.1",
+    "platforms": ["android", "web"],
+    "orientation": "default",
+    "android": { "package": "com.kampongmalamy.kiosk", "versionCode": 1, "allowBackup": false },
+    "web": { "bundler": "metro", "output": "single" },
+    "plugins": ["@makan/hardware-android/app.plugin.cjs", "./demo-relay.plugin.cjs"]
+  }
+}

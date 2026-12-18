@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "source": "recipe",
+  "recipe": "a diner pays by card and the bill is issued with the terminal references, buzzer 12 on it",
+  "journey": "bill-and-receipt.card-approved",
+  "build": "5f38ec8",
+  "station": "u1 (and u2 where a line names it), the demo shop KM Test",
+  "tradingMode": "test",
+  "testEpoch": null,
+  "seed": null,
+  "seedNote": "The recipe runner draws ids at random; ids are matched by the order of the capture fields in inputs.jsonl, never by value.",
+  "clock": "Pinned on every line by its --at instant.",
+  "files": [
+    "dry-stir-fry.json",
+    "iced-lemon-tea.json",
+    "mala-soup.json",
+    "medium-spice.json",
+    "service.json",
+    "stale-answer.json",
+    "white-rice-later.json",
+    "white-rice.json"
+  ],
+  "filesNote": "Read with --from <file>; their contents are the recipe files of features/bill-and-receipt/checks (tenderFiles and the cashback programme files).",
+  "run": {
+    "command": "pnpm pos bill-and-receipt verify --emulator",
+    "result": "pass  recipe: a diner pays by card and the bill is issued with the terminal references, buzzer 12 on it",
+    "log": "../verify-5f38ec8.log"
+  },
+  "status": "active"
+}

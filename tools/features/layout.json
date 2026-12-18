@@ -1,0 +1,97 @@
+{
+  "//": "The one description of where feature and seam code lives and which shell project compiles it. A feature is a folder features/<name>/ and a seam a folder seams/<name>/, each with one folder per surface; each surface is compiled by exactly one shell project, whose tsconfig includes ../../<root>/*/<surface> (tsconfig cannot read this file, so `pnpm features check` F03 holds every file to the project named here). Read by tools/features (gen, check) and tools/boundaries/rules.ts (entries and mayImport become dependency-cruiser rules R01 and R18). Plain JSON, so a tool in another language reads the same facts.",
+  "testDir": "tests",
+  "fixtures": ["tools/boundaries/probes/"],
+  "roots": {
+    "features": {
+      "unit": "feature",
+      "name": "^[a-z][a-z0-9-]*$",
+      "template": "_template",
+      "rootFiles": ["package.json"],
+      "files": ["FEATURE.md", "MAP.gen.md", "SHOWROOM.gen.json"],
+      "surfaces": {
+        "domain": {
+          "project": "packages/domain/tsconfig.json",
+          "testProject": "packages/domain/tsconfig.test.json",
+          "entries": ["index.ts", "values.ts"],
+          "mayImport": [],
+          "compose": [
+            { "file": "packages/domain/src/features.gen.ts", "entry": "index.ts", "export": "feature", "into": "manifests", "type": "AnyFeature", "typeFrom": "@makan/contracts" },
+            { "file": "packages/command-center/e2e/routes.gen.ts", "entry": "values.ts", "export": "routes", "into": "routeTables", "type": "RouteTable", "typeFrom": "@makan/contracts/client" }
+          ]
+        },
+        "checks": {
+          "project": "packages/cli/tsconfig.json",
+          "entries": ["index.ts"],
+          "mayImport": ["domain"],
+          "compose": [{ "file": "packages/cli/src/features.gen.ts", "entry": "index.ts", "export": "checks", "into": "featureChecks", "type": "FeatureChecks", "typeFrom": "./kit.ts", "widen": true }]
+        },
+        "cloud": {
+          "project": "packages/cloud/tsconfig.json",
+          "entries": [],
+          "mayImport": ["domain"]
+        },
+        "ui": {
+          "project": "packages/command-center/tsconfig.json",
+          "entries": ["index.ts", "site.ts", "stock-station.ts"],
+          "mayImport": ["domain"],
+          "compose": [
+            { "file": "packages/command-center/src/features.gen.ts", "entry": "index.ts", "export": "ui", "into": "uiParts", "type": "FeatureUi", "typeFrom": "./kit/index.ts", "namesInto": "uiFeatures" },
+            { "file": "packages/command-center/src/site.gen.ts", "entry": "site.ts", "export": "site", "into": "siteParts", "type": "SiteUi", "typeFrom": "./kit/site/index.ts" },
+            { "file": "packages/command-center/src/stock-station.gen.ts", "entry": "stock-station.ts", "export": "stockStation", "into": "stockStationParts", "type": "StockStationUi", "typeFrom": "./kit/stock-station/index.ts" }
+          ]
+        },
+        "station": {
+          "project": "packages/station/tsconfig.json",
+          "testProject": "packages/station/tsconfig.test.json",
+          "entries": ["index.ts"],
+          "mayImport": ["domain"],
+          "assets": ["sample-photos/*.webp", "sample-photos/manifest.json", "ads/*.webp", "categories/*.webp"],
+          "compose": [{ "file": "packages/station/src/features.gen.ts", "entry": "index.ts", "export": "station", "into": "stationParts", "type": "FeatureStation", "typeFrom": "./kit/index.ts" }]
+        },
+        "e2e": {
+          "project": "packages/command-center/tsconfig.test.json",
+          "testOnly": true,
+          "entries": [],
+          "mayImport": ["domain"]
+        }
+      }
+    },
+    "seams": {
+      "unit": "seam",
+      "name": "^[a-z][a-z0-9-]*$",
+      "template": "_template",
+      "rootFiles": ["package.json"],
+      "files": [],
+      "surfaces": {
+        "port": {
+          "project": "packages/domain/tsconfig.json",
+          "testProject": "packages/domain/tsconfig.test.json",
+          "entries": ["index.ts", "station.ts", "tests/contract.ts"],
+          "mayImport": [],
+          "compose": [{ "file": "packages/station/src/ports.gen.ts", "entry": "station.ts", "export": "stationPort", "into": "stationPorts", "type": "AnyStationPort", "typeFrom": "@makan/contracts" }]
+        },
+        "emulator": {
+          "project": "packages/emulators/tsconfig.json",
+          "testProject": "packages/emulators/tsconfig.test.json",
+          "entries": ["index.ts"],
+          "mayImport": ["port"],
+          "compose": [{ "file": "packages/emulators/src/seams.gen.ts", "entry": "index.ts", "export": "emulator", "into": "emulatorParts", "type": "AnyEmulatorPart", "typeFrom": "@makan/contracts" }]
+        },
+        "adapters": {
+          "project": "packages/cloud/tsconfig.json",
+          "entries": ["index.ts"],
+          "mayImport": ["port"],
+          "compose": [{ "file": "packages/cloud/src/seams.gen.ts", "entry": "index.ts", "export": "adapters", "into": "adapterParts", "type": "AnySeamAdapters", "typeFrom": "@makan/contracts" }]
+        },
+        "device": {
+          "project": "packages/station/tsconfig.json",
+          "testProject": "packages/station/tsconfig.test.json",
+          "entries": ["index.ts"],
+          "mayImport": ["port"],
+          "compose": [{ "file": "packages/station/src/seams.gen.ts", "entry": "index.ts", "export": "device", "into": "deviceParts", "type": "AnySeamAdapters", "typeFrom": "@makan/contracts" }]
+        }
+      }
+    }
+  }
+}

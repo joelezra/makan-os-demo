@@ -1,0 +1,6 @@
+{
+  "platforms": ["android"],
+  "android": {
+    "modules": ["my.makan.hardware.usbserial.UsbSerialModule", "my.makan.hardware.keywedge.KeyWedgeModule"]
+  }
+}

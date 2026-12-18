@@ -1,0 +1,155 @@
+{
+  "approvedBy": "the recipe as merged on integration",
+  "steps": [
+    {
+      "step": 1,
+      "expect": "accepted",
+      "events": [
+        "item created"
+      ]
+    },
+    {
+      "step": 2,
+      "expect": "accepted",
+      "events": [
+        "listing set"
+      ]
+    },
+    {
+      "step": 3,
+      "expect": "accepted",
+      "events": [
+        "item created"
+      ]
+    },
+    {
+      "step": 4,
+      "expect": "accepted",
+      "events": [
+        "listing set"
+      ]
+    },
+    {
+      "step": 5,
+      "expect": "accepted",
+      "events": [
+        "item created"
+      ]
+    },
+    {
+      "step": 6,
+      "expect": "accepted",
+      "events": [
+        "listing set"
+      ]
+    },
+    {
+      "step": 7,
+      "expect": "accepted",
+      "events": [
+        "item created"
+      ]
+    },
+    {
+      "step": 8,
+      "expect": "accepted",
+      "events": [
+        "listing set"
+      ]
+    },
+    {
+      "step": 9,
+      "expect": "accepted",
+      "events": [
+        "item created"
+      ]
+    },
+    {
+      "step": 10,
+      "expect": "accepted",
+      "events": [
+        "listing set"
+      ]
+    },
+    {
+      "step": 11,
+      "expect": "accepted",
+      "events": [
+        "draft started"
+      ]
+    },
+    {
+      "step": 12,
+      "expect": "accepted",
+      "events": [
+        "base picked"
+      ]
+    },
+    {
+      "step": 13,
+      "expect": "accepted",
+      "events": [
+        "spice picked"
+      ]
+    },
+    {
+      "step": 15,
+      "expect": "accepted",
+      "events": [
+        "bowl added"
+      ]
+    },
+    {
+      "step": 17,
+      "expect": {
+        "refused": "last bowl still on the scale"
+      }
+    },
+    {
+      "step": 20,
+      "expect": {
+        "refused": "no base picked"
+      }
+    },
+    {
+      "step": 21,
+      "expect": "accepted",
+      "events": [
+        "base picked"
+      ]
+    },
+    {
+      "step": 22,
+      "expect": "accepted",
+      "events": [
+        "bowl added"
+      ]
+    },
+    {
+      "step": 24,
+      "expect": "accepted",
+      "events": [
+        "order reviewed"
+      ]
+    },
+    {
+      "step": 25,
+      "expect": "rows",
+      "row": {
+        "status": "locked",
+        "bowls": [
+          {
+            "netGrams": 486,
+            "menuAmount": 3402
+          },
+          {
+            "spice": null,
+            "netGrams": 380,
+            "menuAmount": 2660
+          }
+        ],
+        "subtotal": 6062
+      }
+    }
+  ]
+}

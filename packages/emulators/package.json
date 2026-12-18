@@ -1,0 +1,15 @@
+{
+  "name": "@makan/emulators",
+  "version": "0.0.0",
+  "type": "module",
+  "description": "The emulator adapter of every seam (seams/<seam>/emulator, composed through the generated src/seams.gen.ts). Default in every automated test and the CLI's --emulator target. Imports no SDK.",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@makan/contracts": "workspace:*"
+  },
+  "devDependencies": {
+    "vitest": "catalog:"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "name": "@makan/showroom",
+  "version": "0.0.0",
+  "type": "module",
+  "private": true,
+  "description": "The showroom: every feature's journeys, their promises and whether they hold, for the owner. Project-neutral: it reads each feature's SHOWROOM.gen.json and the evidence its runs leave, and imports nothing of makan. Mounted only by `pnpm dev` (packages/command-center/e2e/dev.ts), never by a deployed cloud. Its page (page/) is built by its own Vite config into dist/, outside the command center's bundle.",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "build": "vite build"
+  },
+  "dependencies": {
+    "@hono/node-server": "catalog:",
+    "hono": "catalog:",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@makan/cloud": "workspace:*",
+    "@makan/command-center": "workspace:*",
+    "@types/node": "^24",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@vitejs/plugin-react": "^5",
+    "mermaid": "12.2.0",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "vite": "^7",
+    "vitest": "catalog:"
+  }
+}

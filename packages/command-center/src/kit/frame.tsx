@@ -281,7 +281,8 @@ function AppSection({ app, items, open, onFold, children }: { readonly app: NavA
         <span className="flex-1 text-left">{strings.shell.apps[app]}</span>
         <UiChevron className={cn('transition-transform', open && 'rotate-180')} />
       </button>
-      <ul id={id} hidden={!open} className="flex flex-col gap-s1">
+      {/* The class, not only the attribute: a display class on the list beats the browser's own [hidden] rule, so the fold never showed. */}
+      <ul id={id} hidden={!open} className={open ? 'flex flex-col gap-s1' : 'hidden'}>
         {items.map(children)}
       </ul>
     </li>

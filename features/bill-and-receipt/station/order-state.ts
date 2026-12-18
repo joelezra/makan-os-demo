@@ -1,5 +1,6 @@
 import { useBinding, useRows, useRun, useSession, type MemberChip, type OrderEnd, type ResetHost } from '@makan/station/kit';
-import { menuItems, soldOutItems } from '../../menu-catalogue/domain/index.ts';
+import { menuItems, optionGroups, soldOutItems } from '../../menu-catalogue/domain/index.ts';
+import { isOwnListing } from '../../menu-catalogue/domain/values.ts';
 import { drafts, minimumWeights, ordersWithoutABowl, type DiscountRemovalReason, type HeldVoucherTerms } from '../domain/index.ts';
 import { DEFAULT_MINIMUM_GRAMS, DEFAULT_ORDERS_WITHOUT_A_BOWL, type TagNumber } from '../domain/values.ts';
 
@@ -8,7 +9,7 @@ type Price = NonNullable<MenuRow['price']>;
 export type DraftRow = NonNullable<ReturnType<typeof drafts.apply>>;
 
 /** A menu item the kiosk offers, with its id and its section's price, and whether the outlet marked it sold out (shown greyed, refused). */
-export type Offered<S extends Price['section']> = { readonly itemId: string; readonly name: string; readonly position: number; readonly image: string | null; readonly price: Extract<Price, { section: S }>; readonly soldOut: boolean };
+export type Offered<S extends Price['section']> = { readonly itemId: string; readonly name: string; readonly position: number; readonly image: string | null; readonly price: Extract<Price, { section: S }>; readonly soldOut: boolean; readonly optionGroups: readonly string[] };
 
 const DRAFT = 'bill-and-receipt.draft';
 const MEMBER = 'bill-and-receipt.member';
@@ -52,10 +53,51 @@ function offered<S extends Price['section']>(menu: ReadonlyMap<string, MenuRow> 
   return [...(menu ?? new Map<string, MenuRow>()).entries()]
     .flatMap(([itemId, item]) =>
       item.active && item.price?.section === section && item.position !== null
-        ? [{ itemId, name: item.name, position: item.position, image: item.image, price: item.price as Extract<Price, { section: S }>, soldOut: soldOut.has(itemId) }]
+        ? [{ itemId, name: item.name, position: item.position, image: item.image, price: item.price as Extract<Price, { section: S }>, soldOut: soldOut.has(itemId), optionGroups: item.listings.find((listing) => isOwnListing(listing, itemId))?.optionGroups ?? [] }]
         : [],
     )
     .sort((a, b) => a.position - b.position);
+}
+
+type GroupRow = NonNullable<ReturnType<typeof optionGroups.apply>>;
+
+interface BowlOption {
+  readonly optionId: string;
+  readonly name: string;
+  readonly price: number;
+}
+
+/** One option group on a soup, as the bowl's sheet asks it: how few and how many in all, how many of one, and the ingredient it applies with, if any. */
+export interface BowlOptionGroup {
+  readonly optionGroupId: string;
+  readonly name: string;
+  readonly min: number;
+  readonly max: number;
+  readonly mostOfOne: number;
+  readonly onlyWith: string | null;
+  readonly options: readonly BowlOption[];
+}
+
+/** A pick the sheet holds: how many of one option, by the option's id. */
+export type SheetPick = Readonly<Record<string, { readonly optionGroupId: string; readonly count: number }>>;
+
+function groupsOn(groups: ReadonlyMap<string, GroupRow> | undefined, ids: readonly string[]): readonly BowlOptionGroup[] {
+  return ids.flatMap((id) => {
+    const group = groups?.get(id);
+    if (group === undefined || group.options.length === 0) return [];
+    const options = group.options.map((option) => ({ optionId: option.optionId, name: option.name, price: option.price }));
+    return [{ optionGroupId: group.optionGroupId, name: group.name, min: group.min, max: group.max, mostOfOne: group.mostOfOne, onlyWith: group.onlyWith, options }];
+  });
+}
+
+/** The option groups a soup's own listing offers, in its order, as this station holds them now. */
+export function useBowlGroups(ids: readonly string[]): readonly BowlOptionGroup[] {
+  return groupsOn(useRows(optionGroups), ids);
+}
+
+/** Whether the sheet's picks fall short of a group that needs some; a group that applies only with an ingredient never needs one, since the kiosk cannot see inside the bowl. */
+export function shortOfPicks(groups: readonly BowlOptionGroup[], picks: SheetPick): boolean {
+  return groups.some((group) => group.min > 0 && group.onlyWith === null && Object.values(picks).filter((pick) => pick.optionGroupId === group.optionGroupId).reduce((sum, pick) => sum + pick.count, 0) < group.min);
 }
 
 /**
@@ -154,6 +196,9 @@ export function useOrder() {
     },
     pickBase: (itemId: string) => run('pick base', { draftId, itemId }),
     pickSpice: (itemId: string) => run('pick spice', { draftId, itemId }),
+    itemName: (itemId: string) => menu?.get(itemId)?.name,
+    pickOptions: (picks: SheetPick) =>
+      run('pick options', { draftId, choices: Object.entries(picks).flatMap(([optionId, pick]) => (pick.count > 0 ? [{ optionGroupId: pick.optionGroupId, optionId, count: pick.count }] : [])) }),
     setCount: (itemId: string, count: number) => run('set item count', { draftId, itemId, count }),
     /** Add the bowl on the scale to the order, at the weight the scale gives now (the station fills the reading). */
     addBowl: () => run('weigh bowl', { draftId }),

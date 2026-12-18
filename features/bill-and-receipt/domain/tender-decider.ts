@@ -1,5 +1,6 @@
 import type { z } from 'zod';
 import { accept, addMilliseconds, atStation, BillId, businessDayAt, type CommandId, type Decider, deciderFor, GROUP_ROW, type Instant, isBefore, marketAt, type MoneyRulesVersion, MenuItemId, RecordId, recordIdOf, refuse, row, type StationContext, StationId, stationStream } from '@makan/contracts';
+import { ItemName } from '../../menu-catalogue/domain/index.ts';
 import { MONEY_RULES_VERSION, type BillMoney } from '../../money-engine/domain/values.ts';
 import type { declared } from './manifest.ts';
 import { legalEntities, market, outlets, stations } from '../../organisation/domain/index.ts';
@@ -519,12 +520,12 @@ function nextReceipt(businessDate: string, stationId: string, kioskCode: string,
 
 type Draft = NonNullable<ReturnType<typeof drafts.apply>>;
 
-/** The bill's lines as priced, named from the held draft in the order they were priced: each bowl and its base's fixed amount, then the count lines. */
 function billLinesOf(priced: z.infer<typeof Priced>['lines'], draft: Draft) {
   const named = [
-    ...draft.bowls.flatMap(({ base, netGrams }) => [
+    ...draft.bowls.flatMap(({ base, choices, netGrams }) => [
       { itemId: MenuItemId.parse(base.itemId), name: base.name, quantity: { kind: 'weighed' as const, netGrams, senPer100g: base.senPer100g } },
       ...(base.fixedAmount > 0 ? [{ itemId: MenuItemId.parse(base.itemId), name: base.name, quantity: { kind: 'count' as const, count: 1, unitPrice: base.fixedAmount } }] : []),
+      ...choices.filter((choice) => choice.price > 0).map((choice) => ({ itemId: MenuItemId.parse(base.itemId), name: ItemName.parse(choice.name), quantity: { kind: 'count' as const, count: choice.count, unitPrice: choice.price } })),
     ]),
     ...draft.lines.map((line) => ({ itemId: MenuItemId.parse(line.itemId), name: line.name, quantity: { kind: 'count' as const, count: line.count, unitPrice: line.unitPrice } })),
   ];

@@ -2,6 +2,7 @@ import { GroupId } from '@makan/contracts';
 import { buildCloud, fromProcessEnv, type Cloud } from '@makan/cloud';
 import { STAFF_COOKIE } from '../../cloud/src/auth/actor.ts';
 import seedSteps from './seed.json' with { type: 'json' };
+import { sameOnEveryInstance } from './same-everywhere.ts';
 
 export const DEMO_OWNER = { email: 'owner@demo.example.com', password: 'makan-demo-2026' } as const;
 export const DEMO_GROUP = '0192a1b2-0000-7000-8000-00000000d3e0';
@@ -10,7 +11,11 @@ const ORIGIN = 'https://demo.makan.example';
 type SeedStep = { readonly feature: string; readonly command: string; readonly data: unknown; readonly capture?: Readonly<Record<string, string>> };
 type Answer = { readonly result?: { readonly outcome: string; readonly refusal?: unknown; readonly events?: readonly { readonly payload: Record<string, unknown> }[] } };
 
-export async function bootDemoCloud(staticDir: string): Promise<Cloud> {
+export async function bootDemoCloud(staticDir: string): Promise<{ readonly cloud: Cloud; readonly heldToken: string }> {
+  return sameOnEveryInstance('makan-os vercel demo, made-up data only', () => boot(staticDir));
+}
+
+async function boot(staticDir: string): Promise<{ readonly cloud: Cloud; readonly heldToken: string }> {
   const parsed = fromProcessEnv({
     MAKAN_ENV: 'local',
     PGLITE_DIR: 'memory',
@@ -22,11 +27,10 @@ export async function bootDemoCloud(staticDir: string): Promise<Cloud> {
   });
   if (!parsed.ok) throw new Error(parsed.problems.join('; '));
   const cloud = await buildCloud({ ...parsed.config, rateLimitScale: 50 });
-  await seed(cloud);
-  return cloud;
+  return { cloud, heldToken: await seed(cloud) };
 }
 
-async function seed(cloud: Cloud): Promise<void> {
+async function seed(cloud: Cloud): Promise<string> {
   const groupId = GroupId.parse(DEMO_GROUP);
   const added = await cloud.staff.addFirstOwner({ ...DEMO_OWNER, groupId });
   if (added.outcome !== 'added') throw new Error(`demo owner not added: ${JSON.stringify(added)}`);
@@ -63,5 +67,5 @@ async function seed(cloud: Cloud): Promise<void> {
     for (const [name, field] of Object.entries(step.capture ?? {})) captured.set(name, String(payload[field]));
   }
 
-  await cloud.staff.signOut(session.token);
+  return session.token;
 }

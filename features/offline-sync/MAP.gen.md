@@ -16,57 +16,10 @@ Pillar none. Who it is for and why: [FEATURE.md](FEATURE.md). Its gate: `pnpm po
 
 | Journey | What | Proved by |
 |---|---|---|
-| `offline-sync.kiosk-first-boot-offline` | A bound kiosk that has never reached the cloud shows staff a "getting ready" screen and takes no order; it opens by itself once it has the outlet's settings and menu | no recipe yet |
-| `offline-sync.kiosk-sells-offline` | With the internet down, a kiosk keeps selling on the settings and menu it holds; when it is back, the changes made meanwhile arrive | a kiosk with no internet keeps selling on what it holds, and catches up when it is back |
-| `offline-sync.kiosk-status` | A manager opens Kiosk, then Stations, in the command center and sees every kiosk of the group with its outlet and whether it holds the outlet's latest settings and menu: Latest, Outdated, Update app (with "Update this kiosk's app.") or Not set up, and when it last updated, in the market's time | no recipe yet |
-| `offline-sync.kiosk-sales-reach-cloud` | Every sale and kitchen step a kiosk or KDS records reaches the cloud once each and in order, however long it was offline; a batch sent twice is held once; an append that does not fit its kiosk's outlet or trading is set aside by the cloud on its own, so later sales land at once, and is listed with its money for the owner to review as not a sale or a sale to post as an adjustment; a fourth such append in one business day stops that kiosk's upload and alerts the owner, and later sales wait until the owner resumes it with a reason | no recipe yet |
-| `offline-sync.kiosk-conflict-held` | A kiosk whose sales clash with sales the cloud already holds keeps selling to the end of its business day and the manager is told; it cannot open the next day until it is bound again in the command center; then its new sales reach the cloud once each, and every sale of the old series that the cloud kept aside is listed with its money in the nightly reconciliation for the owner to review | no recipe yet |
 | `offline-sync.sells-without-cloud` | With the shop's internet down but the card terminal and the KDS reachable, each unattended station keeps selling by card and sending tickets to the KDS with no staff action, and no customer screen says anything about sync | no recipe yet |
 | `offline-sync.exactly-once` | When the internet returns, every sale paid while it was down reaches the cloud exactly once with the receipt number the station printed, however often or in whatever order it was sent, and a payment the rail never confirmed leaves no bill | no recipe yet |
 | `offline-sync.clock-skew` | A sale on a station whose clock is wrong keeps the station's time, gains the cloud's time when it lands, and records the gap between the two | no recipe yet |
 | `offline-sync.unsynced-warning` | A station that has not reached the cloud for 24 hours warns staff in its PIN menu and in the command center with the last contact time, the count of sales it holds, and not to reinstall the app, clear its data or reset the device; it keeps selling, and the warning comes back after it is dismissed | no recipe yet |
-
-## Journeys as pictures
-
-Who acts, what they do, what the system records (the events each command declares) and which screen shows it, from the recipe that proves each journey, in the words of `checks/words.ts`.
-
-### offline-sync.kiosk-sells-offline
-
-With the internet down, a kiosk keeps selling on the settings and menu it holds; when it is back, the changes made meanwhile arrive
-
-```mermaid
-sequenceDiagram
-  actor A1 as The manager
-  participant S2 as Makan OS
-  actor A3 as The station
-  actor A4 as The test system
-  actor A5 as A diner
-  A1->>S2: adds an item to the menu item list or changes one
-  Note over S2: An item joined the menu item list
-  A1->>S2: puts an item on sale with its own listing, lists it in another menu section, or changes a listing
-  Note over S2: An item's listing in a section changed
-  A1->>S2: adds an item to the menu item list or changes one
-  Note over S2: An item joined the menu item list
-  A1->>S2: puts an item on sale with its own listing, lists it in another menu section, or changes a listing
-  Note over S2: An item's listing in a section changed
-  A1->>S2: adds an item to the menu item list or changes one
-  Note over S2: An item joined the menu item list
-  A1->>S2: puts an item on sale with its own listing, lists it in another menu section, or changes a listing
-  Note over S2: An item's listing in a section changed
-  A1->>S2: adds an item to the menu item list or changes one
-  Note over S2: An item joined the menu item list
-  A1->>S2: puts an item on sale with its own listing, lists it in another menu section, or changes a listing
-  Note over S2: An item's listing in a section changed
-  A3->>S2: looks at the menu
-  A4->>S2: sets the cloud link to offline
-  A1->>S2: puts an item on sale with its own listing, lists it in another menu section, or changes a listing
-  Note over S2: An item's price changed
-  A3->>S2: looks at the menu
-  A5->>S2: starts an order at the kiosk
-  Note over S2: A diner started an order
-  A4->>S2: sets the cloud link to answers
-  A3->>S2: looks at the menu
-```
 
 ## Drive it by hand
 

@@ -32,7 +32,7 @@ const at = (time: string) => `2026-11-18T${time}+08:00`;
 const onU1 = (kind: string, payload: object, time = '12:00:00'): FixtureEvent => ({ kind, payload: { draftId: DRAFT, subtotal: 0, ...payload }, at: at(time), outlet, station: 'u1' });
 const item = (itemId: string, section: 'add-on' | 'drink'): FixtureEvent => ({ kind: ListingSet.kind, payload: { itemId, listingId: itemId, position: 1, price: { section, unitPrice: 150 }, orderSources: ['unattended', 'cashier'], optionGroups: [] } });
 const bowl = (bowlId: string, soup: string, spice: string | null, netGrams: number) =>
-  onU1(BowlAdded.kind, { bowlId, base: { itemId: soup, name: 'Soup', senPer100g: 700, fixedAmount: 0 }, spice: spice === null ? null : { itemId: spice, name: 'Medium' }, netGrams, minimumGrams: 200, menuAmount: 3000 });
+  onU1(BowlAdded.kind, { bowlId, base: { itemId: soup, name: 'Soup', senPer100g: 700, fixedAmount: 0 }, spice: spice === null ? null : { itemId: spice, name: 'Medium' }, choices: [], netGrams, minimumGrams: 200, menuAmount: 3000 });
 const line = (kind: typeof LineAdded.kind | typeof LineQuantityChanged.kind, itemId: string, count: number) => onU1(kind, { itemId, name: 'Item', count, unitPrice: 150, menuAmount: 150 * count });
 const totals = { menuAmount: 3000, discounts: 0, netSales: 3000, tax: 0, totalSales: 3000, rounding: 0, collected: 3000 };
 const billIssued = (clips: readonly number[]) =>

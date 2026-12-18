@@ -23,7 +23,7 @@ const listed = (itemId: string, section: 'add-on' | 'drink', unitPrice: number):
 });
 const repriced = (itemId: string, was: { section: 'add-on' | 'drink'; unitPrice: number }, price: { section: 'add-on' | 'drink'; unitPrice: number }): FixtureEvent => ({ kind: PriceOrTariffChanged.kind, payload: { itemId, price, was } });
 
-const bowl = onU1(BowlAdded.kind, { bowlId: BOWL, base: { itemId: SOUP, name: 'Soup', senPer100g: 700, fixedAmount: 0 }, spice: null, netGrams: 400, minimumGrams: 200, menuAmount: 2800 });
+const bowl = onU1(BowlAdded.kind, { bowlId: BOWL, base: { itemId: SOUP, name: 'Soup', senPer100g: 700, fixedAmount: 0 }, spice: null, choices: [], netGrams: 400, minimumGrams: 200, menuAmount: 2800 });
 const added = (itemId: string) => onU1(LineAdded.kind, { itemId, name: 'Item', count: 1, unitPrice: 180, menuAmount: 180 });
 const billIssued = onU1(
   BillIssued.kind,

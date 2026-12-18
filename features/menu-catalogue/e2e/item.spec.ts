@@ -37,7 +37,7 @@ test('the owner adds a menu item by name, puts it on sale as an add-on with an o
   const fewest = group.getByRole('textbox', { name: 'Fewest picks', exact: true });
   await fewest.fill('1');
   await page.getByRole('button', { name: 'Save menu item' }).click();
-  await expect(fewest).toHaveAccessibleDescription(/Customers cannot pick options yet/);
+  await expect(fewest).toHaveAccessibleDescription(/A group that needs a pick is not supported yet/);
 
   await fewest.fill('0');
   await page.getByRole('button', { name: 'Save menu item' }).click();

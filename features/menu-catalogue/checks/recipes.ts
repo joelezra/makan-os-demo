@@ -57,6 +57,35 @@ export const sampleMenuSteps = [
   ...putOnMenu('--name "Iced lemon tea"', 'iced-lemon-tea.json', 'teaId'),
 ] as const;
 
+const freeGroup = (name: string, max: number, mostOfOne: number, options: readonly (readonly [string, number])[]) =>
+  JSON.stringify({ name, nameMs: null, nameZh: null, min: 0, max, mostOfOne, defaultOption: null, shownAs: 'chips', options: options.map(([option, price]) => ({ name: option, nameMs: null, nameZh: null, price, usesItem: null })) });
+
+/**
+ * The two option groups operations put on the sample Signature mala (Joel
+ * 2026-12-15): Add-ons, scrambled egg and cheese at RM3.00 each, up to two
+ * of each and both, and Lotus
+ * root, boiled or fried at no charge, which the kiosk asks of every bowl as
+ * "Lotus root (optional)".
+ */
+export const bowlOptionsMenuFiles = {
+  'add-ons.json': freeGroup('Add-ons', 4, 2, [
+    ['Scrambled egg', 300],
+    ['Cheese', 300],
+  ]),
+  'lotus-root.json': freeGroup('Lotus root', 1, 1, [
+    ['Boiled', 0],
+    ['Fried', 0],
+  ]),
+  'mala-with-options.json': JSON.stringify({ price: { section: 'base', senPer100g: 700, fixedAmount: 0, spice: true }, position: 1, orderSources: STATION_SOURCES, optionGroups: ['{addOnsId}', '{lotusId}'] }),
+};
+
+/** After sampleMenuSteps: both groups made and put on Signature mala (baseId), captured as addOnsId, eggId, cheeseId, lotusId and friedId. */
+export const bowlOptionsMenuSteps = [
+  { line: 'menu-catalogue set-option-group --from add-ons.json', expect: 'accepted', events: [OptionGroupSet.kind], capture: { addOnsId: 'events.0.payload.optionGroupId', eggId: 'events.0.payload.options.0.optionId', cheeseId: 'events.0.payload.options.1.optionId' } },
+  { line: 'menu-catalogue set-option-group --from lotus-root.json', expect: 'accepted', events: [OptionGroupSet.kind], capture: { lotusId: 'events.0.payload.optionGroupId', friedId: 'events.0.payload.options.1.optionId' } },
+  { line: 'menu-catalogue set-listing --item-id {baseId} --from mala-with-options.json', expect: 'accepted', events: [ListingSet.kind] },
+] as const;
+
 /** The step another feature's recipe gives the sample Signature mala (baseId) its Malay and Chinese names with, and the menu row that shows them (kds.md K33). */
 export const localNamesSteps = [
   { line: onList(SetItemLocalNames, ' --item-id {baseId} --name-ms "Mala istimewa" --name-zh "招牌麻辣"'), expect: 'accepted', events: [ItemLocalNamesSet.kind] },
@@ -421,4 +450,20 @@ export const ingredientByThePiece = recipe('an ingredient sold by the piece, on 
     { line: `menu-catalogue mark-item-available --outlet-id {outletId} --item-id {ramenId} --as staff:${KM_MANAGER} --at 2026-11-30T11:30:00+08:00`, expect: 'accepted', events: ['item marked available'] },
     { line: 'menu-catalogue show sold-out-items', expect: 'rows', noRow: { items: [{ itemId: '{ramenId}' }] } },
   ]),
+});
+
+export const optionGroupOnlyWith = recipe('operations name an option group and set the ingredient a bowl must hold for it to apply; a group naming an item not on the list is refused', {
+  journey: 'menu-catalogue.option-group-only-with',
+  intent:
+    'Operations add Lotus Root to the menu item list and make an option group they name Lotus root, boiled or fried at no charge, that applies only when the bowl holds Lotus Root. Naming an item that is not on the list is refused; naming Lotus Root is taken, and the group shows it. The ordering site then asks the group only of a bowl with lotus root in it.',
+  files: {
+    'lotus-unknown.json': JSON.stringify({ name: 'Lotus root', nameMs: null, nameZh: null, min: 0, max: 1, mostOfOne: 1, defaultOption: null, shownAs: 'chips', onlyWith: '0192a1b2-0000-7000-8000-00000000c0ff', options: [{ name: 'Boiled', nameMs: null, nameZh: null, price: 0, usesItem: null }, { name: 'Fried', nameMs: null, nameZh: null, price: 0, usesItem: null }] }),
+    'lotus-only-with.json': JSON.stringify({ name: 'Lotus root', nameMs: null, nameZh: null, min: 0, max: 1, mostOfOne: 1, defaultOption: null, shownAs: 'chips', onlyWith: '{rootId}', options: [{ name: 'Boiled', nameMs: null, nameZh: null, price: 0, usesItem: null }, { name: 'Fried', nameMs: null, nameZh: null, price: 0, usesItem: null }] }),
+  },
+  steps: [
+    { line: onList(SetMenuItem, ' --name "Lotus Root" --code 119 --category "Vegetables & Mushrooms"'), expect: 'accepted', events: [ItemCreated.kind], capture: { rootId: 'events.0.payload.itemId' } },
+    { line: 'menu-catalogue set-option-group --from lotus-unknown.json', expect: { refused: 'unknown item' } },
+    { line: 'menu-catalogue set-option-group --from lotus-only-with.json', expect: 'accepted', events: [OptionGroupSet.kind], capture: { lotusId: 'events.0.payload.optionGroupId' } },
+    { line: 'menu-catalogue show option-groups', expect: 'rows', row: { optionGroupId: '{lotusId}', name: 'Lotus root', min: 0, onlyWith: '{rootId}', options: [{ name: 'Boiled', price: 0 }, { name: 'Fried', price: 0 }] } },
+  ],
 });

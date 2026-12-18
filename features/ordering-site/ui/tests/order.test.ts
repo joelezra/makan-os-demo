@@ -1,10 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import type { DinerViewRow, PickupSlotRow } from '../../domain/index.ts';
+import type { DinerLines, DinerViewRow, PickupSlotRow } from '../../domain/index.ts';
+import { readLines } from '../../domain/values.ts';
 import { checkoutLinkOf, lockedQuoteOf, saveLines, stageOf, startDraft, startPayment, waitForStage, type OrderAnswer, type OrderCloud, type OrderCommand } from '../order-flow.ts';
 import { forgetHeld, keepHeld, readHeld, type HeldDraft } from '../session.ts';
 import { t } from '../site-strings.ts';
 import { pickupSlotsOf } from '../slots.ts';
-import { draftPriceOf, emptyTray, fullnessOf, gramsOf, isDraftProblem, linesOf, minimumGrams, per50gOf, siteMenuOf, trayOf, trayReady, withCount, withNewBowl, withPortions, type SiteMenuRow, type TrayDraft } from '../tray.ts';
+import { draftPriceOf, emptyTray, fullnessOf, gramsOf, groupsOn, isDraftProblem, linesOf, withChoice, minimumGrams, per50gOf, siteMenuOf, trayOf, trayReady, withCount, withNewBowl, withPortions, type SiteMenuRow, type TrayDraft } from '../tray.ts';
 
 const OUTLET = '01a20000-0000-7000-8000-0000000000a1';
 const listing = (listingId: string, price: unknown, position: number, cabinetPlace: { cabinet: number; trayPosition: number } | null = null) => ({ listingId, price, position, optionGroups: [], cabinetPlace });
@@ -68,7 +69,7 @@ describe('the menu an outlet shows', () => {
 });
 
 describe('the tray', () => {
-  const bowl = (tray: ReturnType<typeof emptyTray>) => tray.bowls[0] ?? { bowlId: 'none', base: null, spice: null, fill: {} };
+  const bowl = (tray: ReturnType<typeof emptyTray>) => tray.bowls[0] ?? { bowlId: 'none', base: null, spice: null, fill: {}, choices: {} };
   const start = { ...emptyTray('b1'), bowls: [{ ...bowl(emptyTray('b1')), base: 'dry', spice: 'medium' }] };
 
   const priced = (tray: TrayDraft) => {
@@ -116,6 +117,47 @@ describe('the tray', () => {
     expect(priced(tray)).toEqual({ bowls: { b1: 1_400 + 300 }, total: 1_700 + 2 * 700 + 600 });
     expect(trayOf(lines as unknown as DinerViewRow['lines'], 'b9')).toEqual(tray);
     expect(withCount(tray, 'tea', -2, 'x').counted['tea']).toBeUndefined();
+  });
+});
+
+describe('the options on a bowl (Joel 2026-12-15)', () => {
+  const option = (optionId: string, name: string, price: number) => ({ optionId, name, nameMs: null, nameZh: null, price, usesItem: null });
+  const group = (optionGroupId: string, name: string, max: number, mostOfOne: number, onlyWith: string | null, options: readonly unknown[]) => ({ optionGroupId, name, nameMs: null, nameZh: null, min: 0, max, mostOfOne, defaultOption: null, shownAs: 'chips', onlyWith, options });
+  const withGroups = {
+    ...menuRow,
+    menuItems: menuRow.menuItems.map((one) => (one.itemId === 'mala' ? { ...one, listings: one.listings.map((at) => ({ ...at, optionGroups: ['addons', 'cooked'] })) } : one)),
+    optionGroups: [group('addons', 'Add-ons', 4, 2, null, [option('egg', 'Scrambled egg', 300), option('cheese', 'Cheese', 300)]), group('cooked', 'Lotus root (optional)', 1, 1, 'lotus', [option('boiled', 'Boiled', 0), option('fried', 'Fried', 0)])],
+  } as unknown as SiteMenuRow;
+  const optioned = siteMenuOf(withGroups, OUTLET, 'en', String);
+  const bowl = (tray: TrayDraft) => tray.bowls[0] ?? { bowlId: 'none', base: null, spice: null, fill: {}, choices: {} };
+  const filled = withPortions({ ...emptyTray('b1'), bowls: [{ bowlId: 'b1', base: 'mala', spice: 'medium', fill: {}, choices: {} }] }, 'b1', 'ramen', 4);
+  const addOns = optioned.bases.find((one) => one.listingId === 'mala')?.groups[0];
+  const cooked = optioned.bases.find((one) => one.listingId === 'mala')?.groups[1];
+  if (addOns === undefined || cooked === undefined) throw new Error('the soup holds both groups');
+
+  it('takes up to two of each add-on and both, each paid one priced into the bowl, and no more than two of one', () => {
+    const two = withChoice(withChoice(filled, 'b1', addOns, 'egg', 2), 'b1', addOns, 'cheese', 1);
+    expect(withChoice(two, 'b1', addOns, 'egg', 3).bowls[0]?.choices).toEqual({ cheese: 1, egg: 2 });
+    expect(linesOf(optioned, two).bowls[0]?.choices).toEqual([
+      { option: 'egg', count: 2 },
+      { option: 'cheese', count: 1 },
+    ]);
+    const plain = draftPriceOf(optioned, filled);
+    const withEggs = draftPriceOf(optioned, two);
+    if (isDraftProblem(plain) || isDraftProblem(withEggs)) throw new Error('both price');
+    expect(withEggs.total - plain.total).toBe(900);
+  });
+
+  it('asks Lotus root (optional) only of a bowl with lotus root in it, and sends no lotus choice for a bowl without', () => {
+    expect(groupsOn(optioned, bowl(filled)).map((one) => one.optionGroupId)).toEqual(['addons']);
+    const withLotus = withPortions(filled, 'b1', 'lotus', 1);
+    expect(groupsOn(optioned, bowl(withLotus)).map((one) => one.optionGroupId)).toEqual(['addons', 'cooked']);
+    const fried = withChoice(withChoice(withLotus, 'b1', cooked, 'boiled', 1), 'b1', cooked, 'fried', 1);
+    expect(fried.bowls[0]?.choices).toEqual({ fried: 1 });
+    expect(linesOf(optioned, fried).bowls[0]?.choices).toEqual([{ option: 'fried', count: 1 }]);
+    expect(linesOf(optioned, withPortions(fried, 'b1', 'lotus', -1)).bowls[0]?.choices).toEqual([]);
+    const sent = { bowls: [{ bowlId: 'b1', base: 'mala', spice: 'medium', fill: [{ ingredient: 'ramen', portions: 4 }], choices: [{ option: 'fried', count: 1 }] }], drinks: [], snacks: [] } as unknown as DinerLines;
+    expect(readLines(sent, withGroups, OUTLET, false)).toMatchObject({ refusal: 'choice not allowed' });
   });
 });
 

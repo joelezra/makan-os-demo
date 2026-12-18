@@ -97,6 +97,9 @@ export interface ItemStrings {
     readonly fewest: string;
     readonly most: string;
     readonly picks: string;
+    readonly mostOfOne: string;
+    readonly mostOfOneHint: string;
+    readonly ofOne: string;
     readonly pickRule: (min: number, max: number) => string;
     readonly optionName: (index: number) => string;
     readonly optionPrice: (index: number) => string;
@@ -125,6 +128,7 @@ export interface ItemStrings {
     readonly needsOption: string;
     readonly fewestMoreThanMost: string;
     readonly mostMoreThanOptions: string;
+    readonly mostOfOneRange: string;
     readonly noPickNeededYet: string;
     readonly extraNotAnAmount: string;
   };
@@ -244,6 +248,9 @@ const en: ItemStrings = {
     fewest: 'Fewest picks',
     most: 'Most picks',
     picks: 'picks',
+    mostOfOne: 'Most of one option',
+    mostOfOneHint: 'Set 2 to let a customer take two of the same, like two scrambled eggs. Set 1 for a pick-one choice, like boiled or fried.',
+    ofOne: 'each',
     pickRule: (min, max) => (min === max ? `Customers pick exactly ${String(min)}.` : min === 0 ? `Customers pick up to ${String(max)}, or none.` : `Customers pick ${String(min)} to ${String(max)}.`),
     optionName: (index) => `Option ${String(index + 1)}`,
     optionPrice: (index) => `Option ${String(index + 1)} extra`,
@@ -266,13 +273,14 @@ const en: ItemStrings = {
       addOns: 'Add-ons',
       blank: 'New group',
     },
-    notShownYet: 'The kiosk and the ordering site do not show options to customers yet. Until they do, every group stays optional: Fewest picks is 0.',
+    notShownYet: 'Every group stays optional for now: Fewest picks is 0.',
     sharedNote: 'This group is shared: a change here changes it on every item that uses it.',
     needsName: 'Give this group a name, like Add-ons.',
     needsOption: 'Name every option, or remove the empty one.',
     fewestMoreThanMost: 'Fewest picks cannot be more than most picks.',
-    mostMoreThanOptions: 'Most picks cannot be more than the options in the group.',
-    noPickNeededYet: 'Set this to 0 for now. Customers cannot pick options yet, so a group that needs a pick would stop online orders of this item.',
+    mostMoreThanOptions: 'Most picks cannot be more than the options in the group times Most of one option.',
+    mostOfOneRange: 'Type a whole number from 1 to 20.',
+    noPickNeededYet: 'Set this to 0 for now. A group that needs a pick is not supported yet.',
     extraNotAnAmount: 'Type the extra charge, like 3.00, or 0 for none.',
   },
   availability: {
@@ -391,6 +399,9 @@ const ms: ItemStrings = {
     fewest: 'Pilihan paling sedikit',
     most: 'Pilihan paling banyak',
     picks: 'pilihan',
+    mostOfOne: 'Paling banyak satu pilihan',
+    mostOfOneHint: 'Tetapkan 2 supaya pelanggan boleh ambil dua yang sama, seperti dua telur hancur. Tetapkan 1 untuk pilih satu sahaja, seperti rebus atau goreng.',
+    ofOne: 'setiap satu',
     pickRule: (min, max) => (min === max ? `Pelanggan memilih tepat ${String(min)}.` : min === 0 ? `Pelanggan memilih sehingga ${String(max)}, atau tiada.` : `Pelanggan memilih ${String(min)} hingga ${String(max)}.`),
     optionName: (index) => `Pilihan ${String(index + 1)}`,
     optionPrice: (index) => `Tambahan pilihan ${String(index + 1)}`,
@@ -413,13 +424,14 @@ const ms: ItemStrings = {
       addOns: 'Tambahan',
       blank: 'Kumpulan baharu',
     },
-    notShownYet: 'Kiosk dan laman pesanan belum menunjukkan pilihan kepada pelanggan. Sehingga itu, setiap kumpulan kekal pilihan: paling sedikit 0.',
+    notShownYet: 'Setiap kumpulan kekal pilihan buat masa ini: paling sedikit 0.',
     sharedNote: 'Kumpulan ini dikongsi: perubahan di sini mengubahnya pada setiap item yang menggunakannya.',
     needsName: 'Beri kumpulan ini nama, seperti Tambahan.',
     needsOption: 'Namakan setiap pilihan, atau buang yang kosong.',
     fewestMoreThanMost: 'Pilihan paling sedikit tidak boleh melebihi paling banyak.',
-    mostMoreThanOptions: 'Pilihan paling banyak tidak boleh melebihi bilangan pilihan.',
-    noPickNeededYet: 'Tetapkan 0 buat masa ini. Pelanggan belum boleh memilih, jadi kumpulan yang mesti dipilih akan menghentikan pesanan dalam talian item ini.',
+    mostMoreThanOptions: 'Pilihan paling banyak tidak boleh melebihi bilangan pilihan darab paling banyak satu pilihan.',
+    mostOfOneRange: 'Taip nombor bulat dari 1 hingga 20.',
+    noPickNeededYet: 'Tetapkan 0 buat masa ini. Kumpulan yang mesti dipilih belum disokong.',
     extraNotAnAmount: 'Taip caj tambahan, seperti 3.00, atau 0 jika tiada.',
   },
   availability: {
@@ -533,6 +545,9 @@ const zh: ItemStrings = {
     fewest: '最少选',
     most: '最多选',
     picks: '个',
+    mostOfOne: '同一选项最多',
+    mostOfOneHint: '设为 2，顾客可以要两份同样的，例如两份炒蛋。设为 1 则只能选一个，例如水煮或油炸。',
+    ofOne: '每项',
     pickRule: (min, max) => (min === max ? `顾客选 ${String(min)} 个。` : min === 0 ? `顾客最多选 ${String(max)} 个，也可不选。` : `顾客选 ${String(min)} 到 ${String(max)} 个。`),
     optionName: (index) => `选项 ${String(index + 1)}`,
     optionPrice: (index) => `选项 ${String(index + 1)} 加价`,
@@ -555,13 +570,14 @@ const zh: ItemStrings = {
       addOns: '加料',
       blank: '新选项组',
     },
-    notShownYet: '点餐机和网上点餐暂时还不会向顾客显示选项。在此之前，每组都是可选的：最少选为 0。',
+    notShownYet: '目前每组都是可选的：最少选为 0。',
     sharedNote: '这个组是共用的：在这里修改，会改到所有使用它的餐品。',
     needsName: '请为这个组命名，例如加料。',
     needsOption: '请为每个选项命名，或移除空白的选项。',
     fewestMoreThanMost: '最少选不能多于最多选。',
-    mostMoreThanOptions: '最多选不能多于组内的选项数。',
-    noPickNeededYet: '暂时请设为 0。顾客还不能选选项，必选的组会让这项餐品无法网上下单。',
+    mostMoreThanOptions: '最多选不能多于组内选项数乘以同一选项最多。',
+    mostOfOneRange: '请输入 1 到 20 的整数。',
+    noPickNeededYet: '暂时请设为 0。目前还不支持必选的组。',
     extraNotAnAmount: '请输入加价，例如 3.00，没有加价请输入 0。',
   },
   availability: {

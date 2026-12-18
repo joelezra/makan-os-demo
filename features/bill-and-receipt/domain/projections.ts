@@ -2,14 +2,13 @@ import { z } from 'zod';
 import { BusinessDay, OutletId, RecordId, StationId, defineProjection } from '@makan/contracts';
 import { ItemName, SenAmount } from '../../menu-catalogue/domain/index.ts';
 import { HeldCard, HeldVoucher, Grams, LineCount } from './commands.ts';
-import { BasePicked, BowlAdded, BowlBase, BowlRemoved, BowlSpice, CardApplied, CardRemoved, DiscountMoney, DraftEnded, DraftStarted, StationIdleTimesSet, LineAdded, LineQuantityChanged, LineRemoved, MinimumWeightSet, OrderReviewed, OrdersWithoutABowlSet, SpicePicked, VoucherApplied, VoucherRemoved, WeightLockLifted, WeightLocked } from './events.ts';
+import { BaseNeed, BasePicked, BowlAdded, BowlBase, BowlChoice, BowlRemoved, BowlSpice, CardApplied, CardRemoved, DiscountMoney, DraftEnded, DraftStarted, StationIdleTimesSet, LineAdded, LineQuantityChanged, LineRemoved, MinimumWeightSet, OptionsPicked, OrderReviewed, OrdersWithoutABowlSet, SpicePicked, VoucherApplied, VoucherRemoved, WeightLockLifted, WeightLocked } from './events.ts';
 import { BillIssued, PaymentAttempted, PaymentDeclined, PaymentNotSent, TenderAttemptAbandoned } from './tender-events.ts';
 import { DRAFT_END_REASONS } from './values.ts';
 
 const DraftLine = z.object({ itemId: RecordId, name: ItemName, count: LineCount, unitPrice: SenAmount, menuAmount: SenAmount });
 
-/** A bowl in the order: its soup and spice, the grams it weighed and its amount by weight (its soup's fixed amount is the base's own). */
-const DraftBowl = z.object({ bowlId: RecordId, base: BowlBase, spice: BowlSpice.nullable(), netGrams: Grams, minimumGrams: Grams, menuAmount: SenAmount });
+const DraftBowl = z.object({ bowlId: RecordId, base: BowlBase, spice: BowlSpice.nullable(), choices: z.array(BowlChoice).default([]), netGrams: Grams, minimumGrams: Grams, menuAmount: SenAmount });
 
 /**
  * The draft's one discount, an e-voucher or a voucher card (never both: R7),
@@ -38,13 +37,14 @@ const restated = (discount: DraftDiscountRow | null, money: z.infer<typeof Disco
 export const drafts = defineProjection({
   name: 'drafts',
   staffReads: { 'operations-manager': 'all' },
-  intent: 'Each draft as it stands: the bowls added to it (soup, spice, grams, amount), the soup and spice picked for the bowl being added, add-on and drink lines, the subtotal, and whether it is open, locked (the bill is open) or ended (billed, or ended with no bill).',
+  intent: 'Each draft as it stands: the bowls added to it (soup, spice, options, grams, amount), the soup, spice and options picked for the bowl being added, add-on and drink lines, the subtotal, and whether it is open, locked (the bill is open) or ended (billed, or ended with no bill).',
   trading: 'all',
-  consumes: [DraftStarted, BasePicked, SpicePicked, LineAdded, LineQuantityChanged, LineRemoved, BowlAdded, BowlRemoved, OrderReviewed, WeightLocked, WeightLockLifted, DraftEnded, VoucherApplied, VoucherRemoved, CardApplied, CardRemoved, BillIssued],
+  consumes: [DraftStarted, BasePicked, SpicePicked, OptionsPicked, LineAdded, LineQuantityChanged, LineRemoved, BowlAdded, BowlRemoved, OrderReviewed, WeightLocked, WeightLockLifted, DraftEnded, VoucherApplied, VoucherRemoved, CardApplied, CardRemoved, BillIssued],
   row: z.object({
     status: z.enum(['open', 'locked', 'ended']),
-    base: z.object({ itemId: RecordId, name: ItemName, senPer100g: SenAmount, fixedAmount: SenAmount, offersSpice: z.boolean() }).nullable(),
+    base: z.object({ itemId: RecordId, name: ItemName, senPer100g: SenAmount, fixedAmount: SenAmount, offersSpice: z.boolean(), needs: z.array(BaseNeed).default([]) }).nullable(),
     spice: z.object({ itemId: RecordId, name: ItemName }).nullable(),
+    choices: z.array(BowlChoice).default([]),
     bowls: z.array(DraftBowl),
     lines: z.array(DraftLine),
     subtotal: SenAmount,
@@ -54,19 +54,20 @@ export const drafts = defineProjection({
   }),
   keyOf: (event) => event.payload.draftId,
   apply: (current, event) => {
-    if (event.kind === 'draft started') return { status: 'open' as const, base: null, spice: null, bowls: [], lines: [], subtotal: event.payload.subtotal, discount: null, ended: null };
+    if (event.kind === 'draft started') return { status: 'open' as const, base: null, spice: null, choices: [], bowls: [], lines: [], subtotal: event.payload.subtotal, discount: null, ended: null };
     // The decider refuses 'unknown draft', so an event on no row is a defect.
     if (current === undefined) throw new Error(`'${event.kind}' for draft ${event.payload.draftId}, which was never started`);
     const row = current;
     switch (event.kind) {
       case 'base picked': {
         const { itemId, name, senPer100g, fixedAmount, subtotal, discount } = event.payload;
-        // A base picked before the spice setting offers one; a base that offers none drops the level picked for the last one.
         const offersSpice = event.payload.offersSpice !== false;
-        return { ...row, base: { itemId, name, senPer100g, fixedAmount, offersSpice }, spice: offersSpice ? row.spice : null, subtotal, discount: restated(row.discount, discount) };
+        return { ...row, base: { itemId, name, senPer100g, fixedAmount, offersSpice, needs: event.payload.needs ?? [] }, spice: offersSpice ? row.spice : null, choices: [], subtotal, discount: restated(row.discount, discount) };
       }
       case 'spice picked':
         return { ...row, spice: { itemId: event.payload.itemId, name: event.payload.name }, subtotal: event.payload.subtotal, discount: restated(row.discount, event.payload.discount) };
+      case 'options picked':
+        return { ...row, choices: event.payload.choices, subtotal: event.payload.subtotal, discount: restated(row.discount, event.payload.discount) };
       case 'line added':
       case 'line quantity changed': {
         const { itemId, name, count, unitPrice, menuAmount, subtotal, discount } = event.payload;
@@ -77,9 +78,8 @@ export const drafts = defineProjection({
       case 'line removed':
         return { ...row, lines: row.lines.filter((l) => l.itemId !== event.payload.itemId), subtotal: event.payload.subtotal, discount: restated(row.discount, event.payload.discount) };
       case 'bowl added': {
-        const { bowlId, base, spice, netGrams, minimumGrams, menuAmount, subtotal, discount } = event.payload;
-        // The bowl takes the soup and spice picked for it: the next bowl starts with none.
-        return { ...row, base: null, spice: null, bowls: [...row.bowls, { bowlId, base, spice, netGrams, minimumGrams, menuAmount }], subtotal, discount: restated(row.discount, discount) };
+        const { bowlId, base, spice, choices, netGrams, minimumGrams, menuAmount, subtotal, discount } = event.payload;
+        return { ...row, base: null, spice: null, choices: [], bowls: [...row.bowls, { bowlId, base, spice, choices, netGrams, minimumGrams, menuAmount }], subtotal, discount: restated(row.discount, discount) };
       }
       case 'bowl removed':
         return { ...row, bowls: row.bowls.filter((bowl) => bowl.bowlId !== event.payload.bowlId), subtotal: event.payload.subtotal, discount: restated(row.discount, event.payload.discount) };
@@ -90,7 +90,7 @@ export const drafts = defineProjection({
         const { draftId, netGrams, minimumGrams, menuAmount, subtotal, discount } = event.payload;
         if (row.base === null) throw new Error(`'weight locked' for draft ${draftId}, which picked no base`);
         const { itemId, name, senPer100g, fixedAmount } = row.base;
-        return { ...row, status: 'locked' as const, bowls: [{ bowlId: draftId, base: { itemId, name, senPer100g, fixedAmount }, spice: row.spice, netGrams, minimumGrams, menuAmount }], subtotal, discount: restated(row.discount, discount) };
+        return { ...row, status: 'locked' as const, bowls: [{ bowlId: draftId, base: { itemId, name, senPer100g, fixedAmount }, spice: row.spice, choices: [], netGrams, minimumGrams, menuAmount }], subtotal, discount: restated(row.discount, discount) };
       }
       case 'weight lock lifted':
         // The bowl of an order from before several bowls (named by the draft) is weighed again; bowls added on their own stay.

@@ -1,8 +1,8 @@
 import { z } from 'zod';
 import { declareFeature, defineFeature, down, type UploadSale } from '@makan/contracts';
-import { ApplyCard, ApplyVoucher, EndDraft, RecordVoucherAnswer, LiftWeightLock, RemoveCard, RemoveVoucher, WeighBowl, PickBase, PickSpice, RemoveBowl, ReviewOrder, SetItemCount, SetStationIdleTimes, SetMinimumWeight, SetOrdersWithoutABowl, StartDraft, commands } from './commands.ts';
+import { ApplyCard, ApplyVoucher, EndDraft, RecordVoucherAnswer, LiftWeightLock, RemoveCard, RemoveVoucher, WeighBowl, PickBase, PickOptions, PickSpice, RemoveBowl, ReviewOrder, SetItemCount, SetStationIdleTimes, SetMinimumWeight, SetOrdersWithoutABowl, StartDraft, commands } from './commands.ts';
 import { decider } from './decider.ts';
-import { BasePicked, CardApplied, BowlAdded, BowlRemoved, CardRemoved, VoucherApplied, VoucherRemoved, TariffUnitSet, DraftEnded, DraftStarted, StationIdleTimesSet, LineAdded, LineQuantityChanged, LineRemoved, MinimumWeightSet, OrderReviewed, OrdersWithoutABowlSet, SpicePicked, WeightLockLifted, WeightLocked, events } from './events.ts';
+import { BasePicked, CardApplied, BowlAdded, BowlRemoved, CardRemoved, VoucherApplied, VoucherRemoved, TariffUnitSet, DraftEnded, DraftStarted, StationIdleTimesSet, LineAdded, LineQuantityChanged, LineRemoved, MinimumWeightSet, OrderReviewed, OptionsPicked, OrdersWithoutABowlSet, SpicePicked, WeightLockLifted, WeightLocked, events } from './events.ts';
 import { projections } from './projections.ts';
 import { AbandonAttempt, ApplyTerminalCheck, RecordTerminalCheck, SetFailedPaymentLimit, SetTaxRegistration, ConfirmZeroBill, RecordRailAnswer, RecordRefusedAnswer, RecordVoidAnswer, ResolveAttempt, SendVoid, StartTenderAttempt } from './tender-commands.ts';
 import { BillIssued, FailedPaymentLimitSet, TaxRegistrationSet, LateRailAnswerRecorded, PaymentAttempted, PaymentConfirmed, PaymentDeclined, PaymentNotSent, TenderAttemptAbandoned, TenderAttemptParked, TenderAttemptVoidNotConfirmed, TenderAttemptVoidSent, TenderAttemptVoided, RailAnswerRefused, TerminalCheckRecorded, TerminalCheckApplied, TerminalCheckNotApplied, VoucherRedeemRefused, VoucherRedeemConfirmed, VoucherGivenBack } from './tender-events.ts';
@@ -37,8 +37,9 @@ export const declared = declareFeature(commands, events)({
     'start draft': { command: StartDraft, emits: ['draft started'], refuses: [] },
     'pick base': { command: PickBase, emits: ['base picked'], refuses: [...WHILE_OPEN, 'not a base on the menu', 'sold out'] },
     'pick spice': { command: PickSpice, emits: ['spice picked'], refuses: [...WHILE_OPEN, 'not a spice on the menu', 'base offers no spice'] },
+    'pick options': { command: PickOptions, emits: ['options picked'], refuses: [...WHILE_OPEN, 'no base picked', 'choice not allowed'] },
     'set item count': { command: SetItemCount, emits: ['line added', 'line quantity changed', 'line removed'], refuses: [...WHILE_OPEN, 'not an add-on or drink on the menu', 'sold out'] },
-    'weigh bowl': { command: WeighBowl, emits: ['bowl added'], refuses: [...WHILE_OPEN, 'order holds the most bowls', 'no bowl on the scale', 'last bowl still on the scale', 'scale not steady', 'scale reading failed', 'bowl under minimum weight', 'no base picked', 'no spice picked', 'sold out'] },
+    'weigh bowl': { command: WeighBowl, emits: ['bowl added'], refuses: [...WHILE_OPEN, 'order holds the most bowls', 'no bowl on the scale', 'last bowl still on the scale', 'scale not steady', 'scale reading failed', 'bowl under minimum weight', 'no base picked', 'no spice picked', 'choice not allowed', 'sold out'] },
     'remove bowl': { command: RemoveBowl, emits: ['bowl removed'], refuses: [...WHILE_OPEN, 'unknown bowl'] },
     // 'no bowl on the order' where the outlet does not allow orders without a bowl; 'nothing on the order' where it does, and the order holds no line.
     'review order': { command: ReviewOrder, emits: ['order reviewed'], refuses: [...WHILE_OPEN, 'no bowl on the order', 'nothing on the order'] },
@@ -96,6 +97,7 @@ export const declared = declareFeature(commands, events)({
     'draft started': DraftStarted,
     'base picked': BasePicked,
     'spice picked': SpicePicked,
+    'options picked': OptionsPicked,
     'line added': LineAdded,
     'line quantity changed': LineQuantityChanged,
     'line removed': LineRemoved,

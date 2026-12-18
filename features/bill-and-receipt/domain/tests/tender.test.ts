@@ -779,7 +779,7 @@ describe("bill-and-receipt tender: the outlet's failed payment limit (T4)", () =
 describe('bill-and-receipt tender: one clip on each bowl', () => {
   const bowl1 = '0192a1b2-0000-7000-8000-00000000b0a1';
   const bowl2 = '0192a1b2-0000-7000-8000-00000000b0a2';
-  const added = (bowlId: string, subtotal: number) => ({ kind: 'bowl added', payload: { draftId, bowlId, base: { itemId: mala, name: 'Signature mala', senPer100g: 700, fixedAmount: 0 }, spice: { itemId: medium, name: 'Medium' }, netGrams: 486, minimumGrams: 200, menuAmount: 3402, subtotal }, ...where });
+  const added = (bowlId: string, subtotal: number) => ({ kind: 'bowl added', payload: { draftId, bowlId, base: { itemId: mala, name: 'Signature mala', senPer100g: 700, fixedAmount: 0 }, spice: { itemId: medium, name: 'Medium' }, choices: [], netGrams: 486, minimumGrams: 200, menuAmount: 3402, subtotal }, ...where });
   const twoBowls = [...menu, { kind: 'draft started', payload: { draftId, subtotal: 0 }, ...where }, added(bowl1, 3402), added(bowl2, 6804), { kind: 'order reviewed', payload: { draftId, subtotal: 6804 }, ...where }];
   const noBowl = [...menu, { kind: 'draft started', payload: { draftId, subtotal: 0 }, ...where }, { kind: 'line added', payload: { draftId, itemId: tea, name: 'Iced lemon tea', count: 2, unitPrice: 350, menuAmount: 700, subtotal: 700 }, ...where }, { kind: 'order reviewed', payload: { draftId, subtotal: 700 }, ...where }];
   const payWith = (clips: number[]) => ({ kind: 'start tender attempt', body: { draftId, rail: 'card', service: { ...service, clips }, terminal }, commandId: attemptId });

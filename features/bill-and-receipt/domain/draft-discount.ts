@@ -32,8 +32,8 @@ export function termsOf(held: Holding): DiscountTerms {
 /** What pricing reads of a draft: the bowls added to it (each at its soup's tariff and fixed amount) and its counted lines. A soup picked for a bowl not yet added costs nothing. */
 export type PricedDraft = Pick<Draft, 'bowls' | 'lines'>;
 
-/** The draft's bowls as the money engine prices them, in the order they were added. */
-export const bowlsToPrice = (draft: PricedDraft): readonly BowlToPrice[] => draft.bowls.map((bowl) => ({ senPer100g: bowl.base.senPer100g, fixedAmount: bowl.base.fixedAmount, netGrams: bowl.netGrams }));
+/** The draft's bowls as the money engine prices them, in the order they were added, each with the options picked for it. */
+export const bowlsToPrice = (draft: PricedDraft): readonly BowlToPrice[] => draft.bowls.map((bowl) => ({ senPer100g: bowl.base.senPer100g, fixedAmount: bowl.base.fixedAmount, netGrams: bowl.netGrams, choices: bowl.choices }));
 
 /** The draft's lines with whether each is a drink, as discount pricing reads them (food only leaves drinks out). */
 export function discountDraftOf(draft: PricedDraft, menu: LineMenu): DraftToDiscount {

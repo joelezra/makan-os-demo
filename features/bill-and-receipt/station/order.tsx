@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useRef, useState } from 'react';
+import { Fragment, useEffect, useRef, useState, type ReactNode } from 'react';
 import {
   BillLine,
   BillStatus,
@@ -45,7 +45,7 @@ import { DINING_WORD, WHY_NOT, copy } from './copy.ts';
 import { useOffStepScan } from './off-step-scans.ts';
 import { useDemoShop } from './demo-shop.ts';
 import { demoMemberVouchers, useCloudVouchers, type MemberVouchers, type VoucherHoldAnswer } from './member-vouchers.ts';
-import { useOrder, type BillWho, type Dining, type DraftRow } from './order-state.ts';
+import { shortOfPicks, useBowlGroups, useOrder, type BillWho, type BowlOptionGroup, type Dining, type DraftRow, type SheetPick } from './order-state.ts';
 import { MinimumNotReached, VoucherConfirm, VoucherDetails, VoucherDining, VoucherList, VoucherScanHint, VoucherTracker, benefitWords } from './voucher.tsx';
 
 /** The order page's categories, in the rail's order: the soup with its spice, the snacks (the menu's add-ons), the beverages (its drinks). */
@@ -105,11 +105,13 @@ export function Order({ go, startOver }: ScreenProps) {
   const order = useOrder();
   const scale = useScale();
   const [refused, setRefused] = useState<LockRefusal>();
+  const [choicesChanged, setChoicesChanged] = useState(false);
   const offStep = useOffStepScan('order');
   const [category, setCategory] = useState<Category>('soup');
   /** The soup whose sheet is open, and the spice level picked in it: the draft takes both only on Add to order, so Cancel leaves it as it was. */
   const [bowlOf, setBowlOf] = useState<string>();
   const [sheetSpice, setSheetSpice] = useState<string>();
+  const [sheetPicks, setSheetPicks] = useState<SheetPick>({});
   const [offering, setOffering] = useState(false);
   const [offered, setOffered] = useSession<boolean>(DRINK_OFFERED);
   const [liftFirst, setLiftFirst] = useSession<string>(LIFT_FIRST);
@@ -137,6 +139,9 @@ export function Order({ go, startOver }: ScreenProps) {
   useEffect(() => {
     setRefused(undefined);
   }, [at]);
+  useEffect(() => {
+    setChoicesChanged(false);
+  }, [at, sheetPicks]);
   // The scale back at 0 g: the next bowl may go on (an unplugged or under-range scale reads nothing, so it never clears this).
   const emptied = scale !== undefined && !('underRange' in scale) && scale.netGrams <= 0;
   useEffect(() => {
@@ -298,17 +303,20 @@ export function Order({ go, startOver }: ScreenProps) {
   };
   const openBowl = (itemId: string) => {
     setSheetSpice(draft.base?.itemId === itemId ? draft.spice?.itemId : undefined);
+    setSheetPicks(draft.base?.itemId === itemId ? picksOf(draft.choices) : {});
     setBowlOf(itemId);
   };
   const closeBowl = () => {
     setBowlOf(undefined);
     setSheetSpice(undefined);
+    setSheetPicks({});
   };
   /** Add to order: the sheet's soup and spice level go on the draft, then the bowl is weighed and added; a refusal keeps the sheet open and says why. */
   const addBowl = async () => {
     if (bowl === undefined) return;
     setAdding(true);
-    if (draft.base?.itemId !== bowl.itemId || draft.base.offersSpice !== offersSpice(bowl.price)) {
+    const soupPickedAgain = draft.base?.itemId !== bowl.itemId || draft.base.offersSpice !== offersSpice(bowl.price);
+    if (soupPickedAgain) {
       // Refused (the soup sold out as the diner pressed Add): the sheet shows it sold out, and a soup picked on an earlier sheet stays out of this bowl.
       const picked = await order.pickBase(bowl.itemId);
       if (picked.outcome === 'refused') {
@@ -317,6 +325,14 @@ export function Order({ go, startOver }: ScreenProps) {
       }
     }
     if (asksSpice && sheetSpice !== undefined && draft.spice?.itemId !== sheetSpice) await order.pickSpice(sheetSpice);
+    if (picksToSend(soupPickedAgain, sheetPicks, picksOf(draft.base?.itemId === bowl.itemId ? draft.choices : []))) {
+      const picked = await order.pickOptions(sheetPicks);
+      if (picked.outcome === 'refused') {
+        setAdding(false);
+        setChoicesChanged(true);
+        return;
+      }
+    }
     const answer = await order.addBowl();
     setAdding(false);
     if (answer.outcome === 'refused') {
@@ -398,6 +414,7 @@ export function Order({ go, startOver }: ScreenProps) {
   ) : voucherSheet !== undefined ? (
     voucherSheet
   ) : bowl !== undefined ? (
+    <WithGroups ids={bowl.optionGroups}>{(groups) => (
     <BowlSheet
       testID="bowl-sheet"
       name={bowl.name}
@@ -407,11 +424,11 @@ export function Order({ go, startOver }: ScreenProps) {
       onClose={closeBowl}
       {...(asksSpice && { note: order.spices.find((spice) => spice.itemId === sheetSpice)?.name ?? say('pickSpice') })}
       bar={<BowlBar plain grams={noScale === null ? String(grams) : null} unit={say('unit')} caption={say('bowlLive')} rate={rateOf(sheetRate)} price={noScale === null ? money(sheetLive) : null} />}
-      notice={bowl.soldOut ? <Notice icon="alert">{say('soupSoldOut')}</Notice> : refused !== undefined ? <Notice icon="alert">{whyText(refused)}</Notice> : full ? <Notice icon="alert">{say('mostBowls', { n: MOST_BOWLS })}</Notice> : waitsLift && !emptied ? <Notice icon="alert">{say('liftFirst')}</Notice> : <ScaleNotice scale={scale} minimumGrams={order.minimumGrams} />}
+      notice={bowl.soldOut ? <Notice icon="alert">{say('soupSoldOut')}</Notice> : choicesChanged ? <Notice icon="alert">{say('choicesChanged')}</Notice> : refused !== undefined ? <Notice icon="alert">{whyText(refused)}</Notice> : full ? <Notice icon="alert">{say('mostBowls', { n: MOST_BOWLS })}</Notice> : waitsLift && !emptied ? <Notice icon="alert">{say('liftFirst')}</Notice> : <ScaleNotice scale={scale} minimumGrams={order.minimumGrams} />}
       footer={
         <Buttons>
           <KioskButton testID="bowl-cancel" label={say('cancel')} onPress={closeBowl} />
-          <KioskButton primary testID="bowl-add" label={say('addToOrder')} disabled={!bowlReady} onPress={() => void addBowl()} />
+          <KioskButton primary testID="bowl-add" label={say('addToOrder')} disabled={!bowlReady || shortOfPicks(groups, sheetPicks)} onPress={() => void addBowl()} />
         </Buttons>
       }
     >
@@ -427,7 +444,9 @@ export function Order({ go, startOver }: ScreenProps) {
           </Grid>
         </Section>
       )}
+      {groups.length > 0 && <BowlOptions groups={groups} first={!asksSpice} picks={sheetPicks} nameOf={order.itemName} money={money} onChange={setSheetPicks} />}
     </BowlSheet>
+    )}</WithGroups>
   ) : offering ? (
     <Offer
       testID="drink-offer"
@@ -587,11 +606,14 @@ function Bill({ dining, who, draft, imageOf, menuOrder, note, onAddAnother, onRe
               <BillLine
                 image={imageOf(bowl.base.itemId)}
                 name={[say('bowlNo', { n }), bowl.base.name].join(' · ')}
-                detail={[say('gAt', { g: bowl.netGrams, rate: money(statedTariff(bowl.base.senPer100g)), per: STATED_PER_GRAMS }), ...(bowl.spice === null ? [] : [bowl.spice.name])].join(say('sep'))}
+                detail={[say('gAt', { g: bowl.netGrams, rate: money(statedTariff(bowl.base.senPer100g)), per: STATED_PER_GRAMS }), ...(bowl.spice === null ? [] : [bowl.spice.name]), ...bowl.choices.filter((choice) => choice.price === 0).map((choice) => (choice.count > 1 ? say('times', { name: choice.name, n: choice.count }) : choice.name))].join(say('sep'))}
                 amount={money(bowl.menuAmount)}
                 action={{ label: say('removeBowl'), testID: `remove-bowl-${String(n)}`, onPress: () => { onRemove(bowl.bowlId); } }}
               />
               {bowl.base.fixedAmount > 0 && <BillLine image={null} name={bowl.base.name} detail={say('baseCharge')} amount={money(bowl.base.fixedAmount)} />}
+              {bowl.choices.filter((choice) => choice.price > 0).map((choice) => (
+                <BillLine key={choice.optionId} image={null} name={say('times', { name: choice.name, n: choice.count })} detail={say('countAt', { count: choice.count, price: money(choice.price) })} amount={money(choice.price * choice.count)} />
+              ))}
             </Fragment>
           );
         })}
@@ -615,3 +637,69 @@ function Bill({ dining, who, draft, imageOf, menuOrder, note, onAddAnother, onRe
   );
 }
 
+
+const picksOf = (choices: readonly { readonly optionGroupId: string; readonly optionId: string; readonly count: number }[]): SheetPick =>
+  Object.fromEntries(choices.map((choice) => [choice.optionId, { optionGroupId: choice.optionGroupId, count: choice.count }]));
+
+/** Whether Add to order sends the sheet's picks: always, when it held any and the soup was just picked again (which clears the draft's picks); else only when they differ from the draft's. */
+export function picksToSend(soupPickedAgain: boolean, sheet: SheetPick, held: SheetPick): boolean {
+  return soupPickedAgain ? Object.values(sheet).some((pick) => pick.count > 0) : !samePicks(sheet, held);
+}
+
+function samePicks(a: SheetPick, b: SheetPick): boolean {
+  const kept = (picks: SheetPick) => Object.entries(picks).filter(([, pick]) => pick.count > 0);
+  const left = kept(a);
+  return left.length === kept(b).length && left.every(([optionId, pick]) => b[optionId]?.count === pick.count);
+}
+
+function WithGroups({ ids, children }: { readonly ids: readonly string[]; readonly children: (groups: readonly BowlOptionGroup[]) => ReactNode }) {
+  return ids.length === 0 ? children([]) : <GroupsOf ids={ids}>{children}</GroupsOf>;
+}
+
+function GroupsOf({ ids, children }: { readonly ids: readonly string[]; readonly children: (groups: readonly BowlOptionGroup[]) => ReactNode }) {
+  return children(useBowlGroups(ids));
+}
+
+function BowlOptions({ groups, first, picks, nameOf, money, onChange }: { readonly groups: readonly BowlOptionGroup[]; readonly first: boolean; readonly picks: SheetPick; readonly nameOf: (itemId: string) => string | undefined; readonly money: (minor: number) => string; readonly onChange: (picks: SheetPick) => void }) {
+  return groups.map((group, at) => (
+    <OptionSection key={group.optionGroupId} group={group} first={first && at === 0} picks={picks} onlyWith={group.onlyWith === null ? undefined : nameOf(group.onlyWith)} money={money} onChange={onChange} />
+  ));
+}
+
+function OptionSection({ group, first, picks, onlyWith, money, onChange }: { readonly group: BowlOptionGroup; readonly first: boolean; readonly picks: SheetPick; readonly onlyWith: string | undefined; readonly money: (minor: number) => string; readonly onChange: (picks: SheetPick) => void }) {
+  const say = useCopy(copy);
+  const countOf = (optionId: string) => picks[optionId]?.count ?? 0;
+  const inGroup = group.options.reduce((sum, option) => sum + countOf(option.optionId), 0);
+  const set = (optionId: string, count: number) => {
+    onChange({ ...picks, [optionId]: { optionGroupId: group.optionGroupId, count } });
+  };
+  const required = group.min > 0 && group.onlyWith === null;
+  const needs = group.max === 1 ? say('requiredOne') : group.min === group.max ? say('requiredExactly', { n: group.min }) : say('requiredRange', { least: group.min, most: group.max });
+  const limits = required ? needs : group.mostOfOne > 1 ? undefined : group.max === 1 ? say('optionalOne') : say('upTo', { n: group.max });
+  const note = [limits, group.mostOfOne > 1 ? say('upToEach', { n: group.mostOfOne }) : undefined, onlyWith === undefined ? undefined : say('onlyWith', { name: onlyWith })].filter((part) => part !== undefined).join(say('sep'));
+  const priceNote = (price: number) => (price > 0 ? say('plus', { amount: money(price) }) : say('noCharge'));
+  return (
+    <Section {...(first && { first })} testID={`section-group-${group.optionGroupId}`} title={group.name} note={note}>
+      <Grid columns={2}>
+        {group.options.map((option) =>
+          group.mostOfOne > 1 ? (
+            <MenuCount key={option.optionId} testID={`option-${option.optionId}`} name={option.name} note={priceNote(option.price)} count={countOf(option.optionId)}
+              max={Math.min(group.mostOfOne, group.max - inGroup + countOf(option.optionId))}
+              addLabel={say('inc', { name: option.name })} removeLabel={say('dec', { name: option.name })}
+              onAdd={() => { set(option.optionId, countOf(option.optionId) + 1); }}
+              onRemove={() => { set(option.optionId, Math.max(0, countOf(option.optionId) - 1)); }}
+            />
+          ) : (
+            <MenuPick key={option.optionId} testID={`option-${option.optionId}`} name={option.name} note={priceNote(option.price)} picked={countOf(option.optionId) > 0}
+              onPress={() => {
+                if (countOf(option.optionId) > 0) set(option.optionId, 0);
+                else if (group.max === 1) onChange({ ...Object.fromEntries(Object.entries(picks).filter(([, pick]) => pick.optionGroupId !== group.optionGroupId)), [option.optionId]: { optionGroupId: group.optionGroupId, count: 1 } });
+                else if (inGroup < group.max) set(option.optionId, 1);
+              }}
+            />
+          ),
+        )}
+      </Grid>
+    </Section>
+  );
+}

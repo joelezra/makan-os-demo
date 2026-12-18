@@ -5,7 +5,7 @@ import { ItemMarkedAvailable, ItemMarkedSoldOut, MarkItemAvailable, MarkItemSold
 import { BasePicked, DraftStarted, PickBase, StartDraft, drafts, feature as bill } from '../../bill-and-receipt/domain/index.ts';
 import { BindStation, OutletSet, SetBrand, SetOutlet, StationBound, StationUnbound, UnbindStation, feature as organisation } from '../../organisation/domain/index.ts';
 import { demoShopSteps } from '../../organisation/checks/index.ts';
-import { paidOrderFiles, paidOrderSteps } from '../../bill-and-receipt/checks/index.ts';
+import { paidOptionsOrderFiles, paidOptionsOrderSteps, paidOrderFiles, paidOrderSteps } from '../../bill-and-receipt/checks/index.ts';
 import { onlineOrderFiles, onlineOrderWrites, paidOnlineOrderSteps } from '../../ordering-site/checks/index.ts';
 import { DEFAULT_KITCHEN_SETTINGS } from '../domain/values.ts';
 
@@ -96,6 +96,35 @@ export const ticketOnPayment = recipe('a paid order shows on the KDS as one tick
       drinks: [{ position: 1, item: '{teaId}', count: 1 }],
     }),
     { line: `kitchen-display show kitchen-queue --station kds-1 ${at('12:05:02')}`, expect: 'rows', row: { orders: [{ position: 1 }] } },
+  ],
+});
+
+const bowlOptionsTicket = recipe('a kiosk bowl shows on the KDS with the options picked for it, under its soup and spice, each with its count', {
+  intent: 'A diner on kiosk u1 weighs 486 g of Signature mala with medium spice, picks two scrambled eggs and fried lotus root, adds an iced lemon tea and pays by card at 12:05. The kiosk sends the order to the kitchen by itself, and kds-1 shows the bowl on clip 31 with its soup, its spice and both options, two eggs and one fried, by their menu ids so the KDS names them in its own language, then the tea, and no amount.',
+  journey: 'kitchen-display.bowl-options-ticket',
+  files: paidOptionsOrderFiles,
+  steps: [
+    ...paidOptionsOrderSteps,
+    ticket('12:05:02', {
+      kiosk: 'u1',
+      callNumber: 12,
+      state: 'open',
+      bowls: [
+        {
+          position: 1,
+          clip: 31,
+          grams: 486,
+          soup: '{baseId}',
+          spice: '{spiceId}',
+          addOns: [],
+          choices: [
+            { option: '{eggId}', count: 2 },
+            { option: '{friedId}', count: 1 },
+          ],
+        },
+      ],
+      drinks: [{ position: 1, item: '{teaId}', count: 1 }],
+    }),
   ],
 });
 
@@ -733,4 +762,4 @@ const waitTimes = recipe("a business day's kitchen times per hour: wait, queue a
   ],
 });
 
-export const recipes = [ticketOnPayment, lateTicketKeepsWait, bumpServes, recall, buzzerClash, clipPerBowl, restartKeepsTickets, paperWhileUnreachable, thresholdsSetting, languageSetting, queueOrder, priorityOverride, kitchenPressure, departmentsSetting, viewsSetting, twoKitchenDisplays, passThroughLanSplit, localItemNames, cantMakeIt, dayCloseNotServed, snacksStation, markSoldOutOnKds, onlineOrderOnBoard, waitTimes];
+export const recipes = [ticketOnPayment, lateTicketKeepsWait, bumpServes, recall, buzzerClash, clipPerBowl, restartKeepsTickets, paperWhileUnreachable, thresholdsSetting, languageSetting, queueOrder, priorityOverride, kitchenPressure, departmentsSetting, viewsSetting, twoKitchenDisplays, passThroughLanSplit, localItemNames, cantMakeIt, dayCloseNotServed, snacksStation, markSoldOutOnKds, onlineOrderOnBoard, waitTimes, bowlOptionsTicket];

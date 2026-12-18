@@ -57,7 +57,7 @@ const mediumSpice = { itemId: medium, name: 'Medium' };
 /** The bowl added at `netGrams`, as `weigh bowl` emits it (kind and payload). */
 const added = (netGrams: number, menuAmount: number, subtotal: number, extra: { readonly base?: object; readonly spice?: object | null; readonly minimumGrams?: number } = {}) => ({
   kind: 'bowl added',
-  payload: { draftId, bowlId, base: extra.base ?? malaBase, spice: extra.spice === undefined ? mediumSpice : extra.spice, netGrams, minimumGrams: extra.minimumGrams ?? 200, menuAmount, subtotal },
+  payload: { draftId, bowlId, base: extra.base ?? malaBase, spice: extra.spice === undefined ? mediumSpice : extra.spice, choices: [], netGrams, minimumGrams: extra.minimumGrams ?? 200, menuAmount, subtotal },
 });
 /** `weigh bowl` on these events, named as the bowl it adds. */
 const weighAt = (events: readonly object[], reading: object, issued: object = kiosk) => decide(events, { kind: 'weigh bowl', body: { draftId, reading }, commandId: bowlId }, issued);

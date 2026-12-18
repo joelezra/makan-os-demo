@@ -20,6 +20,7 @@ Pillar POS. Who it is for and why: [FEATURE.md](FEATURE.md). Its gate: `pnpm pos
 | Journey | What | Proved by |
 |---|---|---|
 | `menu-catalogue.sold-out` | An item an outlet marks sold out stays visible, greyed and marked "Sold out", at every station of the outlet and cannot be ordered until marked available again | a manager marks a drink and a base sold out at an outlet; every kiosk there shows it and refuses it; a draft that holds it keeps it; marked available, it sells again |
+| `menu-catalogue.option-group-only-with` | Operations make and name every option group and its options with no code change, and may set, per group, the ingredient a bowl must hold for the group to apply, or none; the ordering site asks such a group only when the diner picked that ingredient, and a group naming an item not on the list is refused | operations name an option group and set the ingredient a bowl must hold for it to apply; a group naming an item not on the list is refused |
 | `menu-catalogue.menu-reaches-kiosk` | A new item, a price change, a photo or a removed item shows on the outlet's kiosks within a minute; a bowl already on the bill keeps the price it was started with | the menu the owner sets reaches the outlet's kiosk: a new item, a new price, an item taken off |
 | `menu-catalogue.soup-spice-choice` | The owner sets, per base, whether it offers a spice level, and must say for every base (a base without the choice is refused); a base stored before this setting offers none and the command center flags it 'spice not set' until the owner says; e.g. at KM, Kampong Mala Soup and Kampong Mala Stir-Fry offer Mild, Medium or Hot; the Collagen soups offer none | a manager says for every soup whether it offers a spice level; a soup without the choice is refused |
 
@@ -103,6 +104,22 @@ sequenceDiagram
   A1->>S2: closes the business day
   Note over S2: The manager closed the day
   A4->>S2: looks at what is sold out
+```
+
+### menu-catalogue.option-group-only-with
+
+Operations make and name every option group and its options with no code change, and may set, per group, the ingredient a bowl must hold for the group to apply, or none; the ordering site asks such a group only when the diner picked that ingredient, and a group naming an item not on the list is refused
+
+```mermaid
+sequenceDiagram
+  actor A1 as The manager
+  participant S2 as Makan OS
+  A1->>S2: adds an item to the menu item list or changes one
+  Note over S2: An item joined the menu item list
+  A1->>S2: makes an option group, or changes one
+  A1->>S2: makes an option group, or changes one
+  Note over S2: An option group was made or changed
+  A1->>S2: looks at the option groups
 ```
 
 ### menu-catalogue.menu-reaches-kiosk
@@ -839,6 +856,33 @@ pnpm pos menu-catalogue show sold-out-items --at 2026-11-30T11:30:00+08:00 --emu
 
 What it asserts: line 2 emits `outlet set`; line 3 emits `station bound`; line 4 emits `station bound`; line 5 emits `staff added`; line 6 emits `outlet set`; line 7 emits `station bound`; line 8 emits `staff added`; line 9 emits `item created`; line 10 is refused `unknown listing`; line 11 emits `listing set`; line 12 lists a row holding `{"itemId":"<ramenId>","pieceGrams":60,"listings":[{"price":{"section":"ingredient","sold":{"per":"piece","price":700}},"orderSources":["ordering site"]}]}`; line 13 emits `item marked sold out`; line 14 lists a row holding `{"outletId":"<outletId>","items":[{"itemId":"<ramenId>","staffId":"01a20000-0000-7000-8000-00000000a0b2","at":"2026-11-30T02:00:00.000Z"}]}`; line 14 lists no row holding `{"outletId":"<otherOutletId>"}`; line 15 emits `item marked available`; line 16 lists no row holding `{"items":[{"itemId":"<ramenId>"}]}`.
 
+### operations name an option group and set the ingredient a bowl must hold for it to apply; a group naming an item not on the list is refused
+
+Operations add Lotus Root to the menu item list and make an option group they name Lotus root, boiled or fried at no charge, that applies only when the bowl holds Lotus Root. Naming an item that is not on the list is refused; naming Lotus Root is taken, and the group shows it. The ordering site then asks the group only of a bowl with lotus root in it.
+
+Proves the journey `menu-catalogue.option-group-only-with`.
+
+`lotus-unknown.json`, beside where you run the lines:
+
+```json
+{"name":"Lotus root","nameMs":null,"nameZh":null,"min":0,"max":1,"mostOfOne":1,"defaultOption":null,"shownAs":"chips","onlyWith":"0192a1b2-0000-7000-8000-00000000c0ff","options":[{"name":"Boiled","nameMs":null,"nameZh":null,"price":0,"usesItem":null},{"name":"Fried","nameMs":null,"nameZh":null,"price":0,"usesItem":null}]}
+```
+
+`lotus-only-with.json`, beside where you run the lines:
+
+```json
+{"name":"Lotus root","nameMs":null,"nameZh":null,"min":0,"max":1,"mostOfOne":1,"defaultOption":null,"shownAs":"chips","onlyWith":"{rootId}","options":[{"name":"Boiled","nameMs":null,"nameZh":null,"price":0,"usesItem":null},{"name":"Fried","nameMs":null,"nameZh":null,"price":0,"usesItem":null}]}
+```
+
+```sh
+pnpm pos menu-item-list set-menu-item --name "Lotus Root" --code 119 --category "Vegetables & Mushrooms" --emulator
+pnpm pos menu-catalogue set-option-group --from lotus-unknown.json --emulator
+pnpm pos menu-catalogue set-option-group --from lotus-only-with.json --emulator
+pnpm pos menu-catalogue show option-groups --emulator
+```
+
+What it asserts: line 1 emits `item created`; line 2 is refused `unknown item`; line 3 emits `option group set`; line 4 lists a row holding `{"optionGroupId":"<lotusId>","name":"Lotus root","min":0,"onlyWith":"<rootId>","options":[{"name":"Boiled","price":0},{"name":"Fried","price":0}]}`.
+
 ## Pages
 
 Routes are data in `domain/values.ts`; `ui/index.ts` binds a page to each.
@@ -862,7 +906,7 @@ Typed by the manifest; a full run fails on any command, projection or process no
 - `e2e/price.spec.ts`: the owner takes a base's charge per bowl off from the menu page, and a charge that is not money is refused in words
 - `e2e/price.spec.ts`: the owner reads add-ons each and a weighed ingredient per 50 g, and changes both from the menu page
 - `e2e/shots/charge-per-bowl.spec.ts`: the owner sees a base's charge per bowl on the Menu page and takes it off, so the price is by weight alone
-- `e2e/shots/item-editor.spec.ts`: the owner adds a soup by name, puts it on sale, gives it a photo, Add-ons with egg and cheese and a lotus root group asked only when the bowl has lotus root, is stopped at a group that needs a pick and at a missing price, and saves
+- `e2e/shots/item-editor.spec.ts`: the owner adds a soup by name, puts it on sale, gives it a photo, Add-ons with egg and cheese, up to two of each, and a lotus root group asked only when the bowl has lotus root, is stopped at a group that needs a pick and at a missing price, and saves
 - `e2e/shots/kit-j-menu.spec.ts`: the Menu page in look J, on a desk and on a phone, with a price form and a mistake in it
 - `e2e/site.spec.ts`: the owner gives an ingredient its look on the ordering site and puts its tray in a cabinet from the menu page; colours that are not colours are refused in words
 - `e2e/sold-out.spec.ts`: a manager marks a drink sold out at their outlet, sees since when, marks it available again, and the list shows each

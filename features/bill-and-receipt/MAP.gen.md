@@ -9,17 +9,18 @@ Pillar POS. Who it is for and why: [FEATURE.md](FEATURE.md). Its gate: `pnpm pos
 
 | Surface | Entry | Files | Tests | Compiled by |
 |---|---|---|---|---|
-| domain | `domain/index.ts`, `domain/values.ts` | after-the-terminal.ts, bill.values.ts, card-charge.ts, commands.ts, decider.ts, draft-discount.ts, events.ts, index.ts, manifest.ts, payment-alerts.values.ts, projections.ts, reactions.ts, receipt-commands.ts, receipt-decider.ts, receipt-document.ts, receipt-effect.ts, receipt-events.ts, receipt-projections.ts, receipt.values.ts, refund-decider.ts, refund-projections.ts, refund.ts, refund.values.ts, sale.ts, scan.values.ts, settlement-at-close.ts, settlement-decider.ts, settlement-projections.ts, settlement.ts, tax-identity.ts, tell-crm.ts, tender-commands.ts, tender-decider.ts, tender-events.ts, tender-price.ts, tender-projections.ts, tender.values.ts, values.ts | 15 in `domain/tests/` | `packages/domain/tsconfig.json`, tests: `packages/domain/tsconfig.test.json` |
-| checks | `checks/index.ts` | bill.check.ts, close-recipes.ts, index.ts, receipt-recipes.ts, receipt.check.ts, recipes.ts, refund-recipes.ts, refund.check.ts, settlement-steps.ts, settlement.check.ts, tender-recipes.ts, tender.check.ts, voucher-recipes.ts, words.ts | - | `packages/cli/tsconfig.json` |
+| domain | `domain/index.ts`, `domain/values.ts` | after-the-terminal.ts, bill.values.ts, card-charge.ts, commands.ts, decider.ts, draft-discount.ts, events.ts, index.ts, manifest.ts, payment-alerts.values.ts, projections.ts, reactions.ts, receipt-commands.ts, receipt-decider.ts, receipt-document.ts, receipt-effect.ts, receipt-events.ts, receipt-projections.ts, receipt.values.ts, refund-decider.ts, refund-projections.ts, refund.ts, refund.values.ts, sale.ts, scan.values.ts, settlement-at-close.ts, settlement-decider.ts, settlement-projections.ts, settlement.ts, tax-identity.ts, tell-crm.ts, tender-commands.ts, tender-decider.ts, tender-events.ts, tender-price.ts, tender-projections.ts, tender.values.ts, values.ts | 16 in `domain/tests/` | `packages/domain/tsconfig.json`, tests: `packages/domain/tsconfig.test.json` |
+| checks | `checks/index.ts` | bill.check.ts, close-recipes.ts, index.ts, option-recipes.ts, receipt-recipes.ts, receipt.check.ts, recipes.ts, refund-recipes.ts, refund.check.ts, settlement-steps.ts, settlement.check.ts, tender-recipes.ts, tender.check.ts, voucher-recipes.ts, words.ts | - | `packages/cli/tsconfig.json` |
 | ui | `ui/index.ts` | alerts.ts, index.ts, order-settings.tsx, payment-alerts.tsx, payment-settings.tsx, refund-reasons.tsx, refunds.tsx, strings.ts | - | `packages/command-center/tsconfig.json` |
-| station | `station/index.ts` | ads.ts, ads/banner.webp, ads/start.webp, cashback.ts, categories/beverages.webp, categories/snacks.webp, categories/soup.webp, copy.ts, demo-shop.ts, demo-terminal.ts, demo.tsx, done.tsx, idle-times.ts, index.ts, member-check.ts, member-vouchers.ts, off-step-scans.ts, order-state.ts, order.tsx, pay-view.ts, pay.tsx, payment-state.ts, start.tsx, tags.tsx, voucher.tsx | 41 in `station/tests/` | `packages/station/tsconfig.json`, tests: `packages/station/tsconfig.test.json` |
-| e2e | - | journey-tag.test.ts, order-settings.spec.ts, pay.station.spec.ts, payment-alerts.spec.ts, payment-settings.spec.ts, shots/idle-times.spec.ts, shots/kit-j-home.spec.ts, vouchers.station.spec.ts | - | `packages/command-center/tsconfig.test.json` |
+| station | `station/index.ts` | ads.ts, ads/banner.webp, ads/start.webp, cashback.ts, categories/beverages.webp, categories/snacks.webp, categories/soup.webp, copy.ts, demo-shop.ts, demo-terminal.ts, demo.tsx, done.tsx, idle-times.ts, index.ts, member-check.ts, member-vouchers.ts, off-step-scans.ts, order-state.ts, order.tsx, pay-view.ts, pay.tsx, payment-state.ts, start.tsx, tags.tsx, voucher.tsx | 42 in `station/tests/` | `packages/station/tsconfig.json`, tests: `packages/station/tsconfig.test.json` |
+| e2e | - | journey-tag.test.ts, order-settings.spec.ts, pay.station.spec.ts, payment-alerts.spec.ts, payment-settings.spec.ts, shots/idle-times.spec.ts, shots/kiosk-add-ons.spec.ts, shots/kit-j-home.spec.ts, vouchers.station.spec.ts | - | `packages/command-center/tsconfig.test.json` |
 
 ## Journeys (the product's, from `tools/features/journeys.gen.json`)
 
 | Journey | What | Proved by |
 |---|---|---|
 | `bill-and-receipt.minimum-weight` | A bowl under the outlet's minimum weight, default 200 g, cannot be added to the bill: the kiosk asks the diner to add the grams still missing, and never charges a minimum; at or above the minimum it is accepted | a bowl under the minimum is asked for more; at the minimum it is taken |
+| `bill-and-receipt.bowl-options` | At the kiosk, once the diner picks a soup, they see each option group the owner put on that soup, under its own name, and pick within its limits (how few, how many, how many of one); a group the diner may skip, such as one that applies only with an ingredient, is asked of every bowl with "(optional)" after its name, as in "Lotus root (optional)", since the kiosk weighs the bowl and cannot see inside it; each paid option picked is its own line under the bowl on the bill and the receipt, at the extra the menu held when it was picked, in the subtotal; a free one is shown under the bowl with no amount on the kiosk's order review, and has no line on the printed receipt; a pick the soup does not offer, or outside a group's limits, is refused; a new soup clears the picks | a diner picks the options of the soup on the kiosk; each paid one is its own line under the bowl, a free one has no amount, and a new soup clears them, the receipt lists a bowl’s paid option as its own line with its count and price under the bowl |
 | `bill-and-receipt.build-the-bill` | On a test outlet, a diner weighs a bowl, picks the soup and the spice, adds add-ons and drinks, and sees the bill with each line and the subtotal as the money engine computed them | a diner weighs a bowl, picks base and spice, adds an add-on and a drink, and sees the bill |
 | `bill-and-receipt.spice-where-offered` | A bowl on a base that offers no spice level reaches the bill with no spice level and the kiosk does not ask for one; a bowl on a base that offers one is held until the diner picks Mild, Medium or Hot | a soup that offers no spice level reaches the bill with none; a soup that offers one is held until a level is picked |
 | `bill-and-receipt.card-approved` | A diner pays by card on the terminal; the bill is issued with the terminal's references, the receipt prints with the buzzer big, and the ticket reaches the KDS | a diner pays by card and the bill is issued with the terminal references, buzzer 12 on it |
@@ -110,6 +111,71 @@ sequenceDiagram
   A3->>S2: adds the bowl on the scale to the order, at its weight
   Note over S2: A bowl was weighed, priced and added to the order
   A6->>S2: looks at the orders being built
+```
+
+### bill-and-receipt.bowl-options
+
+At the kiosk, once the diner picks a soup, they see each option group the owner put on that soup, under its own name, and pick within its limits (how few, how many, how many of one); a group the diner may skip, such as one that applies only with an ingredient, is asked of every bowl with "(optional)" after its name, as in "Lotus root (optional)", since the kiosk weighs the bowl and cannot see inside it; each paid option picked is its own line under the bowl on the bill and the receipt, at the extra the menu held when it was picked, in the subtotal; a free one is shown under the bowl with no amount on the kiosk's order review, and has no line on the printed receipt; a pick the soup does not offer, or outside a group's limits, is refused; a new soup clears the picks
+
+```mermaid
+sequenceDiagram
+  actor A1 as The manager
+  participant S2 as Makan OS
+  actor A3 as A diner
+  actor A4 as The scale
+  actor A5 as The station
+  A1->>S2: adds an item to the menu item list or changes one
+  Note over S2: An item joined the menu item list
+  A1->>S2: puts an item on sale with its own listing, lists it in another menu section, or changes a listing
+  Note over S2: An item's listing in a section changed
+  A1->>S2: adds an item to the menu item list or changes one
+  Note over S2: An item joined the menu item list
+  A1->>S2: puts an item on sale with its own listing, lists it in another menu section, or changes a listing
+  Note over S2: An item's listing in a section changed
+  A1->>S2: adds an item to the menu item list or changes one
+  Note over S2: An item joined the menu item list
+  A1->>S2: puts an item on sale with its own listing, lists it in another menu section, or changes a listing
+  Note over S2: An item's listing in a section changed
+  A1->>S2: adds an item to the menu item list or changes one
+  Note over S2: An item joined the menu item list
+  A1->>S2: puts an item on sale with its own listing, lists it in another menu section, or changes a listing
+  Note over S2: An item's listing in a section changed
+  A1->>S2: adds an item to the menu item list or changes one
+  Note over S2: An item joined the menu item list
+  A1->>S2: puts an item on sale with its own listing, lists it in another menu section, or changes a listing
+  Note over S2: An item's listing in a section changed
+  A1->>S2: makes an option group, or changes one
+  Note over S2: An option group was made or changed
+  A1->>S2: makes an option group, or changes one
+  Note over S2: An option group was made or changed
+  A1->>S2: puts an item on sale with its own listing, lists it in another menu section, or changes a listing
+  Note over S2: An item's listing in a section changed
+  A3->>S2: starts an order at the kiosk
+  Note over S2: A diner started an order
+  A3->>S2: picks the options of the bowl being added, such as add-ons
+  A3->>S2: picks the soup or dry base
+  Note over S2: A diner picked the base
+  A3->>S2: picks how spicy
+  Note over S2: A diner picked the spice
+  A3->>S2: picks the options of the bowl being added, such as add-ons
+  A3->>S2: picks the options of the bowl being added, such as add-ons
+  Note over S2: A diner picked the options of the bowl being added
+  A4->>S2: reads 486
+  A3->>S2: adds the bowl on the scale to the order, at its weight
+  Note over S2: A bowl was weighed, priced and added to the order
+  A5->>S2: looks at the orders being built
+  A4->>S2: reads 0
+  A3->>S2: picks the soup or dry base
+  Note over S2: A diner picked the base
+  A3->>S2: picks the options of the bowl being added, such as add-ons
+  Note over S2: A diner picked the options of the bowl being added
+  A3->>S2: picks the soup or dry base
+  Note over S2: A diner picked the base
+  A3->>S2: picks the options of the bowl being added, such as add-ons
+  A4->>S2: reads 380
+  A3->>S2: adds the bowl on the scale to the order, at its weight
+  Note over S2: A bowl was weighed, priced and added to the order
+  A5->>S2: looks at the orders being built
 ```
 
 ### bill-and-receipt.build-the-bill
@@ -2438,6 +2504,265 @@ pnpm pos bill-and-receipt show drafts --station u1 --emulator
 `<baseId>`: `events.0.payload.itemId` of the answer to line 1 (add `--json`). `<spiceId>`: `events.0.payload.itemId` of the answer to line 3 (add `--json`). `<riceId>`: `events.0.payload.itemId` of the answer to line 5 (add `--json`). `<teaId>`: `events.0.payload.itemId` of the answer to line 7 (add `--json`). `<collagenId>`: `events.0.payload.itemId` of the answer to line 9 (add `--json`). `<draftId>`: `events.0.payload.draftId` of the answer to line 11 (add `--json`). `<secondBowl>`: `events.0.payload.bowlId` of the answer to line 18 (add `--json`).
 
 What it asserts: line 1 emits `item created`; line 2 emits `listing set`; line 3 emits `item created`; line 4 emits `listing set`; line 5 emits `item created`; line 6 emits `listing set`; line 7 emits `item created`; line 8 emits `listing set`; line 9 emits `item created`; line 10 emits `listing set`; line 11 emits `draft started`; line 12 emits `base picked`; line 14 emits `bowl added`; line 15 emits `base picked`; line 18 emits `bowl added`; line 19 emits `order reviewed`; line 20 is refused `weight is locked`; line 21 emits `weight lock lifted`; line 22 emits `bowl removed`; line 23 lists a row holding `{"status":"open","bowls":[{"netGrams":486,"menuAmount":3402}],"subtotal":3402}`; line 24 emits `base picked`; line 27 emits `bowl added`; line 28 lists a row holding `{"status":"open","bowls":[{"netGrams":486},{"netGrams":420,"menuAmount":2940}],"subtotal":6342}`.
+
+### a diner picks the options of the soup on the kiosk; each paid one is its own line under the bowl, a free one has no amount, and a new soup clears them
+
+At KM Test, kiosk u1, Signature mala offers Add-ons (scrambled egg, cheese, RM3.00 each, two of each at most, both allowed) and Lotus root (boiled or fried, free). Options before a soup are refused. Three eggs are refused (two of each at most). Two eggs, a cheese and fried lotus root are taken, and the 486 g bowl is added at RM34.02 with the eggs (RM6.00) and the cheese (RM3.00) each its own line and Fried listed with no amount: RM43.02. On the next bowl the diner picks egg, then changes to collagen soup, which offers no options: the egg goes, egg is refused for it, and the 380 g bowl is added at RM26.60 with none.
+
+Proves the journey `bill-and-receipt.bowl-options`.
+
+`mala-soup.json`, beside where you run the lines:
+
+```json
+{"price":{"section":"base","senPer100g":700,"fixedAmount":0,"spice":true},"position":1,"orderSources":["unattended","cashier"],"optionGroups":[]}
+```
+
+`dry-stir-fry.json`, beside where you run the lines:
+
+```json
+{"price":{"section":"base","senPer100g":700,"fixedAmount":300,"spice":true},"position":4,"orderSources":["unattended","cashier"],"optionGroups":[]}
+```
+
+`medium-spice.json`, beside where you run the lines:
+
+```json
+{"price":{"section":"spice","chillies":2},"position":3,"orderSources":["unattended","cashier"],"optionGroups":[]}
+```
+
+`white-rice.json`, beside where you run the lines:
+
+```json
+{"price":{"section":"add-on","unitPrice":150},"position":1,"orderSources":["unattended","cashier"],"optionGroups":[]}
+```
+
+`white-rice-later.json`, beside where you run the lines:
+
+```json
+{"price":{"section":"add-on","unitPrice":160},"position":2,"orderSources":["unattended","cashier"],"optionGroups":[]}
+```
+
+`iced-lemon-tea.json`, beside where you run the lines:
+
+```json
+{"price":{"section":"drink","unitPrice":350},"position":1,"orderSources":["unattended","cashier"],"optionGroups":[]}
+```
+
+`collagen-soup.json`, beside where you run the lines:
+
+```json
+{"price":{"section":"base","senPer100g":700,"fixedAmount":0,"spice":false},"position":2,"orderSources":["unattended","cashier"],"optionGroups":[]}
+```
+
+`add-ons.json`, beside where you run the lines:
+
+```json
+{"name":"Add-ons","nameMs":null,"nameZh":null,"min":0,"max":4,"mostOfOne":2,"defaultOption":null,"shownAs":"chips","options":[{"name":"Scrambled egg","nameMs":null,"nameZh":null,"price":300,"usesItem":null},{"name":"Cheese","nameMs":null,"nameZh":null,"price":300,"usesItem":null}]}
+```
+
+`lotus-root.json`, beside where you run the lines:
+
+```json
+{"name":"Lotus root","nameMs":null,"nameZh":null,"min":0,"max":1,"mostOfOne":1,"defaultOption":null,"shownAs":"chips","options":[{"name":"Boiled","nameMs":null,"nameZh":null,"price":0,"usesItem":null},{"name":"Fried","nameMs":null,"nameZh":null,"price":0,"usesItem":null}]}
+```
+
+`mala-with-options.json`, beside where you run the lines:
+
+```json
+{"price":{"section":"base","senPer100g":700,"fixedAmount":0,"spice":true},"position":1,"orderSources":["unattended","cashier"],"optionGroups":["{addOnsId}","{lotusId}"]}
+```
+
+`egg.json`, beside where you run the lines:
+
+```json
+{"choices":[{"optionGroupId":"{addOnsId}","optionId":"{eggId}","count":1}]}
+```
+
+`three-eggs.json`, beside where you run the lines:
+
+```json
+{"choices":[{"optionGroupId":"{addOnsId}","optionId":"{eggId}","count":3}]}
+```
+
+`eggs-cheese-and-fried.json`, beside where you run the lines:
+
+```json
+{"choices":[{"optionGroupId":"{addOnsId}","optionId":"{eggId}","count":2},{"optionGroupId":"{addOnsId}","optionId":"{cheeseId}","count":1},{"optionGroupId":"{lotusId}","optionId":"{friedId}","count":1}]}
+```
+
+`two-eggs-and-fried.json`, beside where you run the lines:
+
+```json
+{"choices":[{"optionGroupId":"{addOnsId}","optionId":"{eggId}","count":2},{"optionGroupId":"{lotusId}","optionId":"{friedId}","count":1}]}
+```
+
+```sh
+pnpm pos menu-item-list set-menu-item --name "Signature mala" --emulator
+pnpm pos menu-catalogue set-listing --item-id <baseId> --from mala-soup.json --emulator
+pnpm pos menu-item-list set-menu-item --name Medium --emulator
+pnpm pos menu-catalogue set-listing --item-id <spiceId> --from medium-spice.json --emulator
+pnpm pos menu-item-list set-menu-item --name "White rice" --emulator
+pnpm pos menu-catalogue set-listing --item-id <riceId> --from white-rice.json --emulator
+pnpm pos menu-item-list set-menu-item --name "Iced lemon tea" --emulator
+pnpm pos menu-catalogue set-listing --item-id <teaId> --from iced-lemon-tea.json --emulator
+pnpm pos menu-item-list set-menu-item --name "Collagen soup" --emulator
+pnpm pos menu-catalogue set-listing --item-id <collagenId> --from collagen-soup.json --emulator
+pnpm pos menu-catalogue set-option-group --from add-ons.json --emulator
+pnpm pos menu-catalogue set-option-group --from lotus-root.json --emulator
+pnpm pos menu-catalogue set-listing --item-id <baseId> --from mala-with-options.json --emulator
+pnpm pos bill-and-receipt start-draft --station u1 --emulator
+pnpm pos bill-and-receipt pick-options --draft-id <draftId> --from egg.json --station u1 --emulator
+pnpm pos bill-and-receipt pick-base --draft-id <draftId> --item-id <baseId> --station u1 --emulator
+pnpm pos bill-and-receipt pick-spice --draft-id <draftId> --item-id <spiceId> --station u1 --emulator
+pnpm pos bill-and-receipt pick-options --draft-id <draftId> --from three-eggs.json --station u1 --emulator
+pnpm pos bill-and-receipt pick-options --draft-id <draftId> --from eggs-cheese-and-fried.json --station u1 --emulator
+pnpm pos seam scale feed 486 --emulator
+pnpm pos bill-and-receipt weigh-bowl --draft-id <draftId> --station u1 --emulator
+pnpm pos bill-and-receipt show drafts --station u1 --emulator
+pnpm pos seam scale feed 0 --emulator
+pnpm pos bill-and-receipt pick-base --draft-id <draftId> --item-id <baseId> --station u1 --emulator
+pnpm pos bill-and-receipt pick-options --draft-id <draftId> --from egg.json --station u1 --emulator
+pnpm pos bill-and-receipt pick-base --draft-id <draftId> --item-id <collagenId> --station u1 --emulator
+pnpm pos bill-and-receipt pick-options --draft-id <draftId> --from egg.json --station u1 --emulator
+pnpm pos seam scale feed 380 --emulator
+pnpm pos bill-and-receipt weigh-bowl --draft-id <draftId> --station u1 --emulator
+pnpm pos bill-and-receipt show drafts --station u1 --emulator
+```
+
+`<baseId>`: `events.0.payload.itemId` of the answer to line 1 (add `--json`). `<spiceId>`: `events.0.payload.itemId` of the answer to line 3 (add `--json`). `<riceId>`: `events.0.payload.itemId` of the answer to line 5 (add `--json`). `<teaId>`: `events.0.payload.itemId` of the answer to line 7 (add `--json`). `<collagenId>`: `events.0.payload.itemId` of the answer to line 9 (add `--json`). `<draftId>`: `events.0.payload.draftId` of the answer to line 14 (add `--json`).
+
+What it asserts: line 1 emits `item created`; line 2 emits `listing set`; line 3 emits `item created`; line 4 emits `listing set`; line 5 emits `item created`; line 6 emits `listing set`; line 7 emits `item created`; line 8 emits `listing set`; line 9 emits `item created`; line 10 emits `listing set`; line 11 emits `option group set`; line 12 emits `option group set`; line 13 emits `listing set`; line 14 emits `draft started`; line 15 is refused `no base picked`; line 16 emits `base picked`; line 17 emits `spice picked`; line 18 is refused `choice not allowed`; line 19 emits `options picked`; line 21 emits `bowl added`; line 22 lists a row holding `{"status":"open","bowls":[{"netGrams":486,"menuAmount":3402,"choices":[{"name":"Scrambled egg","price":300,"count":2},{"name":"Cheese","price":300,"count":1},{"name":"Fried","price":0,"count":1}]}],"subtotal":4302}`; line 24 emits `base picked`; line 25 emits `options picked`; line 26 emits `base picked`; line 27 is refused `choice not allowed`; line 29 emits `bowl added`; line 30 lists a row holding `{"status":"open","bowls":[{"netGrams":486,"menuAmount":3402},{"spice":null,"netGrams":380,"menuAmount":2660,"choices":[]}],"subtotal":6962}`.
+
+### the receipt lists a bowl’s paid option as its own line with its count and price under the bowl
+
+At KM Test, kiosk u1: Signature mala 486 g (RM34.02, RM3.50/50g) with two scrambled eggs (RM3.00 each) and fried lotus root (free), and an iced lemon tea (RM3.50), paid by card: RM43.52, rounded to RM43.50. The first receipt prints the eggs as their own line under the bowl, Scrambled egg x2 at RM6.00; the free lotus root costs nothing, so the bill and the receipt hold no line for it (the kitchen ticket shows it).
+
+Proves the journey `bill-and-receipt.bowl-options`.
+
+`mala-soup.json`, beside where you run the lines:
+
+```json
+{"price":{"section":"base","senPer100g":700,"fixedAmount":0,"spice":true},"position":1,"orderSources":["unattended","cashier"],"optionGroups":[]}
+```
+
+`dry-stir-fry.json`, beside where you run the lines:
+
+```json
+{"price":{"section":"base","senPer100g":700,"fixedAmount":300,"spice":true},"position":4,"orderSources":["unattended","cashier"],"optionGroups":[]}
+```
+
+`medium-spice.json`, beside where you run the lines:
+
+```json
+{"price":{"section":"spice","chillies":2},"position":3,"orderSources":["unattended","cashier"],"optionGroups":[]}
+```
+
+`white-rice.json`, beside where you run the lines:
+
+```json
+{"price":{"section":"add-on","unitPrice":150},"position":1,"orderSources":["unattended","cashier"],"optionGroups":[]}
+```
+
+`white-rice-later.json`, beside where you run the lines:
+
+```json
+{"price":{"section":"add-on","unitPrice":160},"position":2,"orderSources":["unattended","cashier"],"optionGroups":[]}
+```
+
+`iced-lemon-tea.json`, beside where you run the lines:
+
+```json
+{"price":{"section":"drink","unitPrice":350},"position":1,"orderSources":["unattended","cashier"],"optionGroups":[]}
+```
+
+`service.json`, beside where you run the lines:
+
+```json
+{"service":{"buzzer":12,"clips":[31],"dining":"dine in"}}
+```
+
+`stale-answer.json`, beside where you run the lines:
+
+```json
+{"answer":{"outcome":"declined","decline":{"kind":"host","code":"05"}}}
+```
+
+`add-ons.json`, beside where you run the lines:
+
+```json
+{"name":"Add-ons","nameMs":null,"nameZh":null,"min":0,"max":4,"mostOfOne":2,"defaultOption":null,"shownAs":"chips","options":[{"name":"Scrambled egg","nameMs":null,"nameZh":null,"price":300,"usesItem":null},{"name":"Cheese","nameMs":null,"nameZh":null,"price":300,"usesItem":null}]}
+```
+
+`lotus-root.json`, beside where you run the lines:
+
+```json
+{"name":"Lotus root","nameMs":null,"nameZh":null,"min":0,"max":1,"mostOfOne":1,"defaultOption":null,"shownAs":"chips","options":[{"name":"Boiled","nameMs":null,"nameZh":null,"price":0,"usesItem":null},{"name":"Fried","nameMs":null,"nameZh":null,"price":0,"usesItem":null}]}
+```
+
+`mala-with-options.json`, beside where you run the lines:
+
+```json
+{"price":{"section":"base","senPer100g":700,"fixedAmount":0,"spice":true},"position":1,"orderSources":["unattended","cashier"],"optionGroups":["{addOnsId}","{lotusId}"]}
+```
+
+`egg.json`, beside where you run the lines:
+
+```json
+{"choices":[{"optionGroupId":"{addOnsId}","optionId":"{eggId}","count":1}]}
+```
+
+`three-eggs.json`, beside where you run the lines:
+
+```json
+{"choices":[{"optionGroupId":"{addOnsId}","optionId":"{eggId}","count":3}]}
+```
+
+`eggs-cheese-and-fried.json`, beside where you run the lines:
+
+```json
+{"choices":[{"optionGroupId":"{addOnsId}","optionId":"{eggId}","count":2},{"optionGroupId":"{addOnsId}","optionId":"{cheeseId}","count":1},{"optionGroupId":"{lotusId}","optionId":"{friedId}","count":1}]}
+```
+
+`two-eggs-and-fried.json`, beside where you run the lines:
+
+```json
+{"choices":[{"optionGroupId":"{addOnsId}","optionId":"{eggId}","count":2},{"optionGroupId":"{lotusId}","optionId":"{friedId}","count":1}]}
+```
+
+```sh
+pnpm pos organisation set-brand --name KampongMala --at 2026-11-18T09:00:00+08:00 --emulator
+pnpm pos organisation set-outlet --brand-id <brandId> --name "KM Test" --reporting-hour 0 --trading test --at 2026-11-18T09:00:00+08:00 --emulator
+pnpm pos organisation bind-station --station-id u1 --outlet-id <outletId> --name "u1" --role unattended --station-code A --token demo-shop-recipe-station-token-u1 --at 2026-11-18T09:00:00+08:00 --emulator
+pnpm pos organisation bind-station --station-id u2 --outlet-id <outletId> --name "u2" --role unattended --station-code B --token demo-shop-recipe-station-token-u2 --at 2026-11-18T09:00:00+08:00 --emulator
+pnpm pos organisation bind-station --station-id kds-1 --outlet-id <outletId> --name "kds-1" --role kds --token demo-shop-recipe-station-token-kds-1 --at 2026-11-18T09:00:00+08:00 --emulator
+pnpm pos organisation bind-station --station-id kds-2 --outlet-id <outletId> --name "kds-2" --role kds --token demo-shop-recipe-station-token-kds-2 --at 2026-11-18T09:00:00+08:00 --emulator
+pnpm pos menu-item-list set-menu-item --name "Signature mala" --at 2026-11-18T09:00:00+08:00 --emulator
+pnpm pos menu-catalogue set-listing --item-id <baseId> --from mala-soup.json --at 2026-11-18T09:00:00+08:00 --emulator
+pnpm pos menu-item-list set-menu-item --name Medium --at 2026-11-18T09:00:00+08:00 --emulator
+pnpm pos menu-catalogue set-listing --item-id <spiceId> --from medium-spice.json --at 2026-11-18T09:00:00+08:00 --emulator
+pnpm pos menu-item-list set-menu-item --name "White rice" --at 2026-11-18T09:00:00+08:00 --emulator
+pnpm pos menu-catalogue set-listing --item-id <riceId> --from white-rice.json --at 2026-11-18T09:00:00+08:00 --emulator
+pnpm pos menu-item-list set-menu-item --name "Iced lemon tea" --at 2026-11-18T09:00:00+08:00 --emulator
+pnpm pos menu-catalogue set-listing --item-id <teaId> --from iced-lemon-tea.json --at 2026-11-18T09:00:00+08:00 --emulator
+pnpm pos menu-catalogue set-option-group --from add-ons.json --at 2026-11-18T09:00:00+08:00 --emulator
+pnpm pos menu-catalogue set-option-group --from lotus-root.json --at 2026-11-18T09:00:00+08:00 --emulator
+pnpm pos menu-catalogue set-listing --item-id <baseId> --from mala-with-options.json --at 2026-11-18T09:00:00+08:00 --emulator
+pnpm pos bill-and-receipt start-draft --station u1 --at 2026-11-18T09:00:00+08:00 --emulator
+pnpm pos bill-and-receipt pick-base --draft-id <draftId> --item-id <baseId> --station u1 --at 2026-11-18T09:00:00+08:00 --emulator
+pnpm pos bill-and-receipt pick-spice --draft-id <draftId> --item-id <spiceId> --station u1 --at 2026-11-18T09:00:00+08:00 --emulator
+pnpm pos bill-and-receipt pick-options --draft-id <draftId> --from two-eggs-and-fried.json --station u1 --at 2026-11-18T09:00:00+08:00 --emulator
+pnpm pos bill-and-receipt set-item-count --draft-id <draftId> --item-id <teaId> --count 1 --station u1 --at 2026-11-18T09:00:00+08:00 --emulator
+pnpm pos seam scale feed 486 --at 2026-11-18T09:00:00+08:00 --emulator
+pnpm pos bill-and-receipt weigh-bowl --draft-id <draftId> --station u1 --at 2026-11-18T09:00:00+08:00 --emulator
+pnpm pos bill-and-receipt review-order --draft-id <draftId> --station u1 --at 2026-11-18T09:00:00+08:00 --emulator
+pnpm pos seam card-terminal arm approve --at 2026-11-18T09:00:00+08:00 --emulator
+pnpm pos bill-and-receipt start-tender-attempt --draft-id <draftId> --rail card --from service.json --station u1 --at 2026-11-18T12:05:00+08:00 --emulator
+pnpm pos bill-and-receipt show issued-receipts --station u1 --at 2026-11-18T12:05:00+08:00 --emulator
+pnpm pos seam printer inbox --key <issuedId> --at 2026-11-18T12:05:00+08:00 --emulator
+```
+
+`<brandId>`: `events.0.payload.brandId` of the answer to line 1 (add `--json`). `<outletId>`: `events.0.payload.outletId` of the answer to line 2 (add `--json`). `<baseId>`: `events.0.payload.itemId` of the answer to line 7 (add `--json`). `<spiceId>`: `events.0.payload.itemId` of the answer to line 9 (add `--json`). `<riceId>`: `events.0.payload.itemId` of the answer to line 11 (add `--json`). `<teaId>`: `events.0.payload.itemId` of the answer to line 13 (add `--json`). `<draftId>`: `events.0.payload.draftId` of the answer to line 18 (add `--json`). `<issuedId>`: `rows.0.billIssuedEventId` of the answer to line 28 (add `--json`).
+
+What it asserts: line 2 emits `outlet set`; line 3 emits `station bound`; line 4 emits `station bound`; line 5 emits `station bound`; line 6 emits `station bound`; line 7 emits `item created`; line 8 emits `listing set`; line 9 emits `item created`; line 10 emits `listing set`; line 11 emits `item created`; line 12 emits `listing set`; line 13 emits `item created`; line 14 emits `listing set`; line 15 emits `option group set`; line 16 emits `option group set`; line 17 emits `listing set`; line 21 emits `options picked`; line 24 emits `bowl added`; line 25 emits `order reviewed`; line 27 emits `payment attempted`; line 28 lists a row holding `{"receiptNumber":"A-20261118-0001","printed":true}`; line 29 prints a receipt holding, in order, `{"kind":"pair","left":"Signature mala","right":"RM34.02"}`, `{"kind":"text","text":"486 g at RM3.50/50g"}`, `{"kind":"pair","left":"Scrambled egg x2","right":"RM6.00"}`, `{"kind":"pair","left":"Subtotal","right":"RM43.52"}`, `{"kind":"pair","left":"Total","right":"RM43.50"}`.
 
 ### a diner pays by card and the bill is issued with the terminal references, buzzer 12 on it
 
@@ -5789,6 +6114,7 @@ Typed by the manifest; a full run fails on any command, projection or process no
 - `e2e/payment-alerts.spec.ts`: an owner's alerts from four kiosks read in lines, never a word per line, and each Close shows whole inside the table
 - `e2e/payment-settings.spec.ts`: a manager sets how many failed payments end an order at an outlet, and the outlet's row shows it
 - `e2e/shots/idle-times.spec.ts`: the owner sees each outlet's kiosk idle times on Order settings, 45 s then 20 s until set, and sets 30 s then 10 s
+- `e2e/shots/kiosk-add-ons.spec.ts`: at the kiosk a diner takes two scrambled eggs and a cheese on a Kampong Mala Soup with +/-, each paid add-on is its own bill line with its count, and the kitchen ticket names them with no weight
 - `e2e/shots/kit-j-home.spec.ts`: Home in look J, on a desk and on a phone, with lines that need the manager and with none
 - `e2e/vouchers.station.spec.ts`: revoked by checkout: Continue drops the voucher, the bill says it is no longer valid, and the order goes on at full price
 
@@ -5836,6 +6162,10 @@ commands (pos bill-and-receipt <name>)
                               emits    base picked
                               refuses  unknown draft, draft ended, weight is locked, not a base on the menu, sold out
                               state    { draft: row(drafts, command.body.draftId), item: row(menuItems, command.body.itemId), soldOut: soldOutHere(command) }
+  pick-options                device  { draftId: RecordId, choices: ({ optionGroupId: string, optionId: string, count: number })[] }
+                              emits    options picked
+                              refuses  unknown draft, draft ended, weight is locked, no base picked, choice not allowed
+                              state    { draft: row(drafts, command.body.draftId), ...groupRows(command.body.choices) }
   pick-spice                  device  { draftId: RecordId, itemId: RecordId }
                               emits    spice picked
                               refuses  unknown draft, draft ended, weight is locked, not a spice on the menu, base offers no spice
@@ -5950,13 +6280,13 @@ commands (pos bill-and-receipt <name>)
                               state    (no handler)
   weigh-bowl                  device  { draftId: RecordId, reading: ScaleReading }
                               emits    bowl added
-                              refuses  unknown draft, draft ended, weight is locked, order holds the most bowls, no bowl on the scale, last bowl still on the scale, scale not steady, scale reading failed, bowl under minimum weight, no base picked, no spice picked, sold out
+                              refuses  unknown draft, draft ended, weight is locked, order holds the most bowls, no bowl on the scale, last bowl still on the scale, scale not steady, scale reading failed, bowl under minimum weight, no base picked, no spice picked, choice not allowed, sold out
                               state    { draft: row(drafts, command.body.draftId), minimum: row(minimumWeights, atStation(command).outletId), soldOut: soldOutHere(command) }
 
 events
-  base picked                        v1  outlet, stationRaised, money            { draftId: RecordId, itemId: RecordId, name: ItemName, senPer100g: SenAmount, fixedAmount: SenAmount, offersSpice?: boolean, subtotal: number, discount?: { reached: boolean, amount: number, unused: number } }
+  base picked                        v1  outlet, stationRaised, money            { draftId: RecordId, itemId: RecordId, name: ItemName, senPer100g: SenAmount, fixedAmount: SenAmount, offersSpice?: boolean, needs?: BaseNeed[], subtotal: number, discount?: { reached: boolean, amount: number, unused: number } }
   bill issued                        v1  outlet, stationRaised, salePath, money  { billId: BillId, draftId: RecordId, receipt: Receipt, service: Service, lines: ({ lineId: string, menuAmount: number, discountedValue: number, taxRateBp: number, tax: number, itemId: string, name: string, quantity: { kind: "weighed", netGrams: number, senPer100g: number } | { kind: "count", count: number, unitPrice: number } })[], discounts: ({ discountId: string, source: { kind: "voucher", voucherId: string, offer: { offerId: string, revision: number } } | { kind: "card", printRunId: string, serial: number, serialText: string }, amount: number })[], totals: BillTotals, tenders: { cashback: { amount: number, holdId: string } | null, rail: { attemptId: string, paidBy: card | wallet, amount: number } | null }, steps: { startedAt: string, paymentStartedAt: string | null, paymentConfirmedAt: string | null } }
-  bowl added                         v1  outlet, stationRaised, money            { draftId: RecordId, bowlId: RecordId, base: BowlBase, spice: BowlSpice | null, netGrams: Grams, minimumGrams: Grams, menuAmount: SenAmount, subtotal: number, discount?: { reached: boolean, amount: number, unused: number } }
+  bowl added                         v2  outlet, stationRaised, money            { draftId: RecordId, bowlId: RecordId, base: BowlBase, spice: BowlSpice | null, choices: ({ optionGroupId: string, optionId: string, name: string, price: number, count: number })[], netGrams: Grams, minimumGrams: Grams, menuAmount: SenAmount, subtotal: number, discount?: { reached: boolean, amount: number, unused: number } }
   bowl removed                       v1  outlet, stationRaised, money            { draftId: RecordId, bowlId: RecordId, subtotal: number, discount?: { reached: boolean, amount: number, unused: number } }
   card applied                       v1  outlet, stationRaised, money            { draftId: RecordId, card: HeldCard, subtotal: number, discount: { reached: boolean, amount: number, unused: number } }
   card removed                       v1  outlet, stationRaised, money            { draftId: RecordId, printRunId: RecordId, serial: number, reason: diner removed | no link at checkout | hold refused | order type changed, subtotal: number }
@@ -5968,6 +6298,7 @@ events
   line quantity changed              v1  outlet, stationRaised, money            { draftId: string, itemId: string, name: string, count: number, unitPrice: number, menuAmount: number, subtotal: number, discount?: { reached: boolean, amount: number, unused: number } }
   line removed                       v1  outlet, stationRaised, money            { draftId: RecordId, itemId: RecordId, subtotal: number, discount?: { reached: boolean, amount: number, unused: number } }
   minimum weight set                 v1  outlet                                  { grams: Grams, was: Grams }
+  options picked                     v1  outlet, stationRaised, money            { draftId: RecordId, choices: ({ optionGroupId: string, optionId: string, name: string, price: number, count: number })[], subtotal: number, discount?: { reached: boolean, amount: number, unused: number } }
   order reviewed                     v1  outlet, stationRaised, money            { draftId: RecordId, subtotal: number, discount?: { reached: boolean, amount: number, unused: number } }
   orders without a bowl set          v1  outlet                                  { allowed: boolean, was: boolean }
   payment attempted                  v2  outlet, stationRaised, money            { attemptId: string, draftId: string, rail: card | qr, bill: { totals: { menuAmount: number, discounts: number, netSales: number, tax: number, totalSales: number, rounding: number, collected: number }, cashback: number, due: number, lines: ({ lineId: string, menuAmount: number, discountedValue: number, taxRateBp: number, tax: number })[] }, service: { buzzer: number, clips: number[], dining: dine in | takeaway }, echoTag: string, railTimeoutMs: number, adapter: { brand: ghl-ecr-1.0.17 | emulator, mode: live | test | emulator }, attemptOnDraft: number, failedPaymentLimit: number }
@@ -6010,8 +6341,8 @@ projections (pos bill-and-receipt show <name>)
                          row { billId: BillId, outletId: OutletId, receiptNumber: ReceiptNumber, issuedAt: Instant | null, collected: SenAmount, refunded: SenAmount, lines: BillLineRefunds[], refunds: Refund[] }
   draft-payments         key draftId                     <- draft started, payment attempted, payment confirmed, payment declined, payment not sent, tender attempt parked, tender attempt abandoned, tender attempt void sent, tender attempt voided, tender attempt void not confirmed, late rail answer recorded, terminal check applied, bill issued
                          row { draftId: RecordId, startedAt: Instant, holding: { attemptId: string, state: in flight | parked, rail: card | qr } | null, failedPayments?: number, attempts: number, latest?: string | null, service: Service | null, bill: { billId: string, receiptNumber: string, collected: number } | null, paymentStartedAt: Instant | null, unkept: RecordId | null }
-  drafts                 key draftId                     <- draft started, base picked, spice picked, line added, line quantity changed, line removed, bowl added, bowl removed, order reviewed, weight locked, weight lock lifted, draft ended, voucher applied, voucher removed, card applied, card removed, bill issued
-                         row { status: open | locked | ended, base: { itemId: string, name: string, senPer100g: number, fixedAmount: number, offersSpice: boolean } | null, spice: { itemId: string, name: string } | null, bowls: DraftBowl[], lines: DraftLine[], subtotal: SenAmount, discount?: { kind: "voucher", voucher: { voucherId: string, offer: { offerId: string, revision: number }, name: string, benefit: { kind: "amount off", sen: number } | { kind: "percent off", percent: number, capSen: number | null } | { kind: "free item", item: string } | { kind: "free grams", grams: number }, minSpendSen: number | null, minSpendGrams: number | null, foodOnly: boolean, orderTypes?: (dine in | takeaway)[] }, reached: boolean, amount: number, unused: number } | { kind: "card", card: { printRunId: string, serial: number, serialText: string, offer: { offerId: string, revision: number }, faceSen: number, minSpendSen: number | null, minSpendGrams: number | null, foodOnly: boolean, orderTypes?: (dine in | takeaway)[] }, reached: boolean, amount: number, unused: number } | null, ended: started over | idle | day closed | payment not completed | null }
+  drafts                 key draftId                     <- draft started, base picked, spice picked, options picked, line added, line quantity changed, line removed, bowl added, bowl removed, order reviewed, weight locked, weight lock lifted, draft ended, voucher applied, voucher removed, card applied, card removed, bill issued
+                         row { status: open | locked | ended, base: { itemId: string, name: string, senPer100g: number, fixedAmount: number, offersSpice: boolean, needs?: ({ optionGroupId: string, least: number })[] } | null, spice: { itemId: string, name: string } | null, choices?: ({ optionGroupId: string, optionId: string, name: string, price: number, count: number })[], bowls: DraftBowl[], lines: DraftLine[], subtotal: SenAmount, discount?: { kind: "voucher", voucher: { voucherId: string, offer: { offerId: string, revision: number }, name: string, benefit: { kind: "amount off", sen: number } | { kind: "percent off", percent: number, capSen: number | null } | { kind: "free item", item: string } | { kind: "free grams", grams: number }, minSpendSen: number | null, minSpendGrams: number | null, foodOnly: boolean, orderTypes?: (dine in | takeaway)[] }, reached: boolean, amount: number, unused: number } | { kind: "card", card: { printRunId: string, serial: number, serialText: string, offer: { offerId: string, revision: number }, faceSen: number, minSpendSen: number | null, minSpendGrams: number | null, foodOnly: boolean, orderTypes?: (dine in | takeaway)[] }, reached: boolean, amount: number, unused: number } | null, ended: started over | idle | day closed | payment not completed | null }
   failed-payment-limits  key (event) => event.outletId   <- failed payment limit set
                          row { outletId: OutletId, limit: FailedPaymentLimit }
   issued-receipts        key billId                      <- bill issued, receipt printed
@@ -6044,7 +6375,7 @@ projections (pos bill-and-receipt show <name>)
 processes (pos bill-and-receipt drill <name> --scenario <s>)  (none)
 
 decider  decider.ts#decider
-  refusals  answer for another attempt, approval code required, attempt closed, attempt open, base offers no spice, bowl under minimum weight, clips do not match the bowls, discount not checked, draft ended, due is not zero, due is zero, last bowl still on the scale, line already refunded, line named twice, more than the line holds, no base picked, no bowl on the order, no bowl on the scale, no legal entity, no receipt letters, no settlement sent, no spice picked, no void sent, not a base on the menu, not a spice on the menu, not an add-on or drink on the menu, not the closed business day, not with a voucher, not with a voucher card, nothing collected, nothing on the order, nothing to void, order holds the most bowls, over the bill ceiling, part of a weighed bowl, payment started, refund reason named twice, scale not steady, scale reading failed, second card, settlement already answered, settlement already sent, sold out, tax setting missing, terminal not live, unknown attempt, unknown bill, unknown bowl, unknown draft, unknown line, unknown outlet, unknown refund reason, unknown station, void already sent, void owed, weight is locked, weight not locked, window not ended
+  refusals  answer for another attempt, approval code required, attempt closed, attempt open, base offers no spice, bowl under minimum weight, choice not allowed, clips do not match the bowls, discount not checked, draft ended, due is not zero, due is zero, last bowl still on the scale, line already refunded, line named twice, more than the line holds, no base picked, no bowl on the order, no bowl on the scale, no legal entity, no receipt letters, no settlement sent, no spice picked, no void sent, not a base on the menu, not a spice on the menu, not an add-on or drink on the menu, not the closed business day, not with a voucher, not with a voucher card, nothing collected, nothing on the order, nothing to void, order holds the most bowls, over the bill ceiling, part of a weighed bowl, payment started, refund reason named twice, scale not steady, scale reading failed, second card, settlement already answered, settlement already sent, sold out, tax setting missing, terminal not live, unknown attempt, unknown bill, unknown bowl, unknown draft, unknown line, unknown outlet, unknown refund reason, unknown station, void already sent, void owed, weight is locked, weight not locked, window not ended
 
 consumes   (none)
 consumers  bill issued (by kitchen-display), bill issued (by landlord-feed), bill issued (by suite-sales), bowl added (by kitchen-display), bowl removed (by kitchen-display), draft ended (by kitchen-display), line added (by kitchen-display), line quantity changed (by kitchen-display), line removed (by kitchen-display), payment confirmed (by landlord-feed)
@@ -6108,6 +6439,7 @@ symbols
   commands.ts#LineCount
   commands.ts#OfferText
   commands.ts#PickBase
+  commands.ts#PickOptions
   commands.ts#PickSpice
   commands.ts#RecordVoucherAnswer
   commands.ts#RedeemAnswer
@@ -6133,10 +6465,12 @@ symbols
   draft-discount.ts#discountDraftOf
   draft-discount.ts#lineMenu
   draft-discount.ts#termsOf
+  events.ts#BaseNeed
   events.ts#BasePicked
   events.ts#BillEvent
   events.ts#BowlAdded
   events.ts#BowlBase
+  events.ts#BowlChoice
   events.ts#BowlRemoved
   events.ts#BowlSpice
   events.ts#CardApplied
@@ -6149,6 +6483,7 @@ symbols
   events.ts#LineQuantityChanged
   events.ts#LineRemoved
   events.ts#MinimumWeightSet
+  events.ts#OptionsPicked
   events.ts#OrderReviewed
   events.ts#OrdersWithoutABowlSet
   events.ts#SpicePicked
@@ -6358,6 +6693,7 @@ symbols
   tender.values.ts#VOID_WHYS
   values.ts#ATTEMPT_STATES
   values.ts#AttemptState
+  values.ts#BOWL_CHOICES_MOST
   values.ts#BowlToPrice
   values.ts#CHECK_FINDINGS
   values.ts#CLOSURES

@@ -51,9 +51,10 @@ function SoldOutDim({ soldOut, children }: { readonly soldOut: string | undefine
 }
 
 /**
- * A choice in a row (a soup): its name and note on the left, its picture on
- * the right. Picked: a green border and a ticked line saying what goes with
- * it (the spice level), never colour alone.
+ * A choice in a row (a soup, a bowl option): its name and note on the left,
+ * its picture on the right when it is given one (an option has none).
+ * Picked: a green border and a ticked line saying what goes with it (the
+ * spice level), never colour alone.
  */
 export function MenuPick({ name, note, picked, pickedNote, soldOut, onPress, image, testID }: { readonly name: string; readonly note?: string; readonly picked: boolean; readonly pickedNote?: string; readonly soldOut?: string; readonly onPress: () => void; readonly image?: string | null; readonly testID?: string }) {
   const phone = usePhone();
@@ -74,17 +75,20 @@ export function MenuPick({ name, note, picked, pickedNote, soldOut, onPress, ima
           </View>
         )}
       </View>
-      <View style={off && styles.off}>
-        <Photo variant="row" image={image} />
-      </View>
+      {image !== undefined && (
+        <View style={off && styles.off}>
+          <Photo variant="row" image={image} />
+        </View>
+      )}
     </Touch>
   );
 }
 
 /**
- * A counted choice in a row (a snack, a drink): its name and price on the
- * left, its picture on the right, and minus, the count, plus under them. One
- * or more: a green border and the count on the picture.
+ * A counted choice in a row (a snack, a drink, a bowl's add-on): its name and
+ * price on the left, its picture on the right when it is given one, and
+ * minus, the count, plus under them. One or more: a green border, and the
+ * count on the picture when there is one.
  */
 export function MenuCount({ name, note, count, max, soldOut, onAdd, onRemove, addLabel, removeLabel, image, testID }: { readonly name: string; readonly note: string; readonly count: number; readonly max: number; readonly soldOut?: string; readonly onAdd: () => void; readonly onRemove: () => void; readonly addLabel: string; readonly removeLabel: string; readonly image?: string | null; readonly testID?: string }) {
   const phone = usePhone();
@@ -103,10 +107,12 @@ export function MenuCount({ name, note, count, max, soldOut, onAdd, onRemove, ad
           {off && <SoldOutPill words={soldOut} />}
         </View>
         <View>
-          <View style={off && styles.off}>
-            <Photo variant="row" image={image} />
-          </View>
-          {some && (
+          {image !== undefined && (
+            <View style={off && styles.off}>
+              <Photo variant="row" image={image} />
+            </View>
+          )}
+          {some && image !== undefined && (
             <View style={styles.badge}>
               <Text style={styles.badgeText}>{String(count)}</Text>
             </View>

@@ -36,7 +36,7 @@ export const declared = declareFeature(commands, events)({
   },
 });
 
-/** A cost (`item cost set`) and the option groups stay in the cloud: no station sells by them yet. A look and a cabinet place go down because `menu-items`, which stations read, holds them. The item itself goes down from the menu item list, which sends its own events. */
+/** A cost (`item cost set`) stays in the cloud. An option group goes down: the kiosk asks a soup's groups and its bill prices the options picked. A look and a cabinet place go down because `menu-items`, which stations read, holds them. The item itself goes down from the menu item list, which sends its own events. */
 export const manifest = defineFeature(declared, {
   decider,
   records: [],
@@ -50,6 +50,7 @@ export const manifest = defineFeature(declared, {
     down(ItemImageSet, { photo: (payload) => (payload.image === null ? null : { slot: 'item-image', mediaId: payload.image }) }),
     down(ListingSet),
     down(ListingRemoved),
+    down(OptionGroupSet),
     down(MenuItemLookSet),
     down(CabinetPlaceSet),
     down(ItemMarkedSoldOut),

@@ -62,8 +62,8 @@ function listingOf(menu: SiteMenu, listingId: string): Picked | undefined {
   return undefined;
 }
 
-function choicesOf(menu: SiteMenu, listing: SiteListing, choices: readonly Choice[], whole: boolean): readonly PickedChoice[] | LinesProblem {
-  const groups = menu.optionGroups.filter((group) => listing.optionGroups.includes(group.optionGroupId));
+function choicesOf(menu: SiteMenu, listing: SiteListing, choices: readonly Choice[], whole: boolean, inBowl?: ReadonlySet<string>): readonly PickedChoice[] | LinesProblem {
+  const groups = menu.optionGroups.filter((group) => listing.optionGroups.includes(group.optionGroupId) && (inBowl === undefined || group.onlyWith === null || inBowl.has(group.onlyWith)));
   const picked: PickedChoice[] = [];
   const perGroup = new Map<string, number>();
   const perOption = new Map<string, number>();
@@ -129,7 +129,7 @@ export function readLines(lines: DinerLines, menu: SiteMenu, outletId: string, w
       if (out !== null) return out;
       fill.push({ item: picked.item, listingId: portion.ingredient, portions: portion.portions, grams: grams * portion.portions });
     }
-    const choices = choicesOf(menu, base.listing, bowl.choices, whole);
+    const choices = choicesOf(menu, base.listing, bowl.choices, whole, new Set(fill.map((each) => each.item.itemId as string)));
     if (isProblem(choices)) return choices;
     const choiceOut = optionSoldOut(choices);
     if (choiceOut !== null) return choiceOut;

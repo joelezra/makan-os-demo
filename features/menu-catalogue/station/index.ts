@@ -1,6 +1,6 @@
 import { bindScreens, heldEvents, type BundledImage } from '@makan/station/kit';
 import { ItemCreated } from '../../menu-item-list/domain/index.ts';
-import { ItemImageSet, ListingSet, feature } from '../domain/index.ts';
+import { ItemImageSet, ListingSet, OptionGroupSet, feature } from '../domain/index.ts';
 import { STATION_SOURCES } from '../domain/values.ts';
 import { MenuDemo } from './demo.tsx';
 import cameronHighlandsCollagenSoup from './sample-photos/cameron-highlands-collagen-soup.webp';
@@ -42,6 +42,16 @@ const SAMPLE_MENU = [
   { name: 'Thai Green Milk Tea with Cheese', position: 4, price: { section: 'drink', unitPrice: 900 } },
 ] as const;
 
+const sampleGroupId = (m: number) => `0192a1b2-0000-7000-8000-0000000019${m.toString(16).padStart(2, '0')}`;
+const sampleOptionId = (m: number, n: number) => `0192a1b2-0000-7000-8000-00000000${(0x1a00 + m * 16 + n).toString(16)}`;
+
+const SAMPLE_GROUPS_JOEL_2026_12_15 = [
+  { name: 'Add-ons', max: 4, mostOfOne: 2, onlyWith: null, options: [{ name: 'Scrambled egg', price: 300 }, { name: 'Cheese', price: 300 }] },
+  { name: 'Lotus root', max: 1, mostOfOne: 1, onlyWith: 'Lotus Root', options: [{ name: 'Boiled', price: 0 }, { name: 'Fried', price: 0 }] },
+] as const;
+
+const SOUPS_WITH_GROUPS: readonly string[] = ['Kampong Mala Soup', 'Kampong Collagen Soup', 'Cameron Highlands Collagen Soup'];
+
 /** A sample medium's id in the item-image slot: the n-th sample photo, a WebP. */
 const sampleMediaId = (n: number) => `0192a1b2-0000-7000-8000-0000000018${n.toString(16).padStart(2, '0')}.webp`;
 
@@ -71,7 +81,23 @@ export const station = bindScreens(feature.name, {}, {}, {
   sample: (groupId, { from }) =>
     heldEvents(groupId, '2026-11-06T09:00:00+08:00', 1, [
       ...SAMPLE_MENU.map((item, index) => ({ event: ItemCreated, payload: { itemId: sampleId(index + 1), name: item.name, code: null, category: null, pieceGrams: null } })),
-      ...SAMPLE_MENU.map((item, index) => ({ event: ListingSet, payload: { itemId: sampleId(index + 1), listingId: sampleId(index + 1), price: item.price, position: item.position, orderSources: [...STATION_SOURCES], optionGroups: [] } })),
+      ...SAMPLE_GROUPS_JOEL_2026_12_15.map((group, m) => ({
+        event: OptionGroupSet,
+        payload: {
+          optionGroupId: sampleGroupId(m + 1),
+          name: group.name,
+          nameMs: null,
+          nameZh: null,
+          min: 0,
+          max: group.max,
+          mostOfOne: group.mostOfOne,
+          defaultOption: null,
+          shownAs: 'chips',
+          onlyWith: group.onlyWith === null ? null : itemIdOf(group.onlyWith),
+          options: group.options.map((option, n) => ({ optionId: sampleOptionId(m + 1, n + 1), name: option.name, nameMs: null, nameZh: null, price: option.price, usesItem: null })),
+        },
+      })),
+      ...SAMPLE_MENU.map((item, index) => ({ event: ListingSet, payload: { itemId: sampleId(index + 1), listingId: sampleId(index + 1), price: item.price, position: item.position, orderSources: [...STATION_SOURCES], optionGroups: SOUPS_WITH_GROUPS.includes(item.name) ? SAMPLE_GROUPS_JOEL_2026_12_15.map((_, m) => sampleGroupId(m + 1)) : [] } })),
       ...SAMPLE_PHOTOS.map((photo, index) => ({ event: ItemImageSet, payload: { itemId: itemIdOf(photo.name), image: sampleMediaId(index + 1) } })),
     ], from),
   sampleMedia: Object.fromEntries(SAMPLE_PHOTOS.map((photo, index) => [sampleMediaId(index + 1), photo.image])),

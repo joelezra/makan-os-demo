@@ -131,6 +131,7 @@ step({ kind: 'set item count', body: { draftId: draftA, itemId: tea, count: 2 } 
 step({ kind: 'set item count', body: { draftId: draftA, itemId: tea, count: 0 } }, kiosk('12:00:12'));
 step({ kind: 'pick base', body: { draftId: draftA, itemId: mala } }, kiosk('12:00:13'));
 step({ kind: 'pick spice', body: { draftId: draftA, itemId: medium } }, kiosk('12:00:13'));
+step({ kind: 'pick options', body: { draftId: draftA, choices: [] } }, kiosk('12:00:13'));
 const [secondBowl] = step({ kind: 'weigh bowl', body: { draftId: draftA, reading: steady(380) } }, kiosk('12:00:14'));
 const { bowlId } = BowlAdded.payload.parse(secondBowl?.payload);
 step({ kind: 'remove bowl', body: { draftId: draftA, bowlId } }, kiosk('12:00:15'));

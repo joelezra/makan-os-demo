@@ -269,6 +269,38 @@
           ]
         },
         {
+          "name": "pick-options",
+          "intent": "Choose the options of the bowl being added, whole, from the option groups on its soup, each with how many: picking again replaces them until that bowl is added, and a new soup clears them. Refused before a soup is picked, and for an option its soup does not offer or past a group's most picks or most of one (choice not allowed). A group that applies only with an ingredient is offered on every bowl, since the station weighs the bowl and cannot see inside it.",
+          "flags": [
+            {
+              "name": "draft-id",
+              "type": "string",
+              "required": true,
+              "personal": false
+            },
+            {
+              "name": "choices",
+              "type": "file",
+              "required": true,
+              "personal": false
+            }
+          ],
+          "actorKinds": [
+            "device"
+          ],
+          "staffRoles": [],
+          "emits": [
+            "options picked"
+          ],
+          "refuses": [
+            "unknown draft",
+            "draft ended",
+            "weight is locked",
+            "no base picked",
+            "choice not allowed"
+          ]
+        },
+        {
           "name": "pick-spice",
           "intent": "Choose the spice level of the bowl being added, a zero-price modifier on the base; picking again replaces it, until that bowl is added. Refused on a base that offers no spice level.",
           "flags": [
@@ -1229,7 +1261,7 @@
         },
         {
           "name": "weigh-bowl",
-          "intent": "Add the bowl on the scale to the order, at the weight the scale gives now and with the soup and spice picked for it: refused when the order holds the most bowls, with no bowl, the last bowl still on the scale (the plate has not read 0 g since it was added), an unsteady reading, a failed reading (bad checksum), a bowl under the outlet's minimum (with the grams still missing), no base, or no spice on a base that offers one, in that order. The next bowl starts with no soup picked.",
+          "intent": "Add the bowl on the scale to the order, at the weight the scale gives now and with the soup, spice and options picked for it: refused when the order holds the most bowls, with no bowl, the last bowl still on the scale (the plate has not read 0 g since it was added), an unsteady reading, a failed reading (bad checksum), a bowl under the outlet's minimum (with the grams still missing), no base, no spice on a base that offers one, or fewer options than a group of its soup needs (choice not allowed; a group that applies only with an ingredient never needs one), in that order. The next bowl starts with no soup picked.",
           "flags": [
             {
               "name": "draft-id",
@@ -1263,6 +1295,7 @@
             "bowl under minimum weight",
             "no base picked",
             "no spice picked",
+            "choice not allowed",
             "sold out"
           ]
         }
@@ -1305,7 +1338,7 @@
         },
         {
           "name": "drafts",
-          "intent": "Each draft as it stands: the bowls added to it (soup, spice, grams, amount), the soup and spice picked for the bowl being added, add-on and drink lines, the subtotal, and whether it is open, locked (the bill is open) or ended (billed, or ended with no bill).",
+          "intent": "Each draft as it stands: the bowls added to it (soup, spice, options, grams, amount), the soup, spice and options picked for the bowl being added, add-on and drink lines, the subtotal, and whether it is open, locked (the bill is open) or ended (billed, or ended with no bill).",
           "flags": []
         },
         {

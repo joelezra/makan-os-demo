@@ -1,12 +1,12 @@
 import { z } from 'zod';
 import { OUTLET_KIND, RecordId, defineEvent, type EventOf, type KindTraits } from '@makan/contracts';
-import { ItemName, SenAmount } from '../../menu-catalogue/domain/index.ts';
+import { ItemName, OptionGroupId, OptionId, OptionName, SenAmount } from '../../menu-catalogue/domain/index.ts';
 import { DISCOUNT_REMOVAL_REASONS, HeldCard, HeldVoucher, Grams, LineCount } from './commands.ts';
 import { RefundReasonsSet, RefundRecorded } from './refund.ts';
 import { settlementEvents } from './settlement.ts';
 import { tenderEvents } from './tender-events.ts';
 import { receiptEvents } from './receipt-events.ts';
-import { DRAFT_END_REASONS } from './values.ts';
+import { BOWL_CHOICES_MOST, DRAFT_END_REASONS } from './values.ts';
 
 /**
  * A draft's kinds: raised by the station about its outlet, and carrying money,
@@ -51,11 +51,14 @@ export const DraftStarted = defineEvent({
   traits: DRAFT_KIND,
 });
 
+/** An option group a base must have picks from before its bowl is added, and the fewest picks it takes. */
+export const BaseNeed = z.object({ optionGroupId: OptionGroupId, least: z.number().int().min(1).max(BOWL_CHOICES_MOST) });
+
 export const BasePicked = defineEvent({
   kind: 'base picked',
   version: 1,
-  intent: "The bowl's base, with its tariff, its fixed amount and whether it offers a spice level as the menu held them; the fixed amount is its own priced line under the bowl. A base picked before the spice setting says nothing of it, and offers one.",
-  payload: z.object({ draftId: RecordId, itemId: RecordId, name: ItemName, senPer100g: SenAmount, fixedAmount: SenAmount, offersSpice: z.boolean().optional(), ...Discounted }),
+  intent: "The bowl's base, with its tariff, its fixed amount, whether it offers a spice level and the option groups it must have picks from (each with its least) as the menu held them; the fixed amount is its own priced line under the bowl. A base picked before the spice setting says nothing of it, and offers one; a base with no group that needs picks, or picked before needs were held, says nothing of them.",
+  payload: z.object({ draftId: RecordId, itemId: RecordId, name: ItemName, senPer100g: SenAmount, fixedAmount: SenAmount, offersSpice: z.boolean().optional(), needs: z.array(BaseNeed).optional(), ...Discounted }),
   traits: DRAFT_KIND,
 });
 
@@ -64,6 +67,16 @@ export const SpicePicked = defineEvent({
   version: 1,
   intent: "The bowl's spice level, a zero-price modifier.",
   payload: z.object({ draftId: RecordId, itemId: RecordId, name: ItemName, ...Discounted }),
+  traits: DRAFT_KIND,
+});
+
+export const BowlChoice = z.object({ optionGroupId: OptionGroupId, optionId: OptionId, name: OptionName, price: SenAmount, count: z.number().int().min(1).max(BOWL_CHOICES_MOST) });
+
+export const OptionsPicked = defineEvent({
+  kind: 'options picked',
+  version: 1,
+  intent: "The options of the bowl being added, whole, as the menu held them: each with its group, name, extra for one and how many. They join the bowl when it is weighed; a new soup clears them.",
+  payload: z.object({ draftId: RecordId, choices: z.array(BowlChoice).max(BOWL_CHOICES_MOST), ...Discounted }),
   traits: DRAFT_KIND,
 });
 
@@ -97,11 +110,14 @@ export const LineRemoved = defineEvent({
 export const BowlBase = z.object({ itemId: RecordId, name: ItemName, senPer100g: SenAmount, fixedAmount: SenAmount });
 export const BowlSpice = z.object({ itemId: RecordId, name: ItemName });
 
+const BowlAddedV1 = z.object({ draftId: RecordId, bowlId: RecordId, base: BowlBase, spice: BowlSpice.nullable(), netGrams: Grams, minimumGrams: Grams, menuAmount: SenAmount, ...Discounted });
+
 export const BowlAdded = defineEvent({
   kind: 'bowl added',
-  version: 1,
-  intent: "A bowl joined the order: its soup with the tariff and fixed amount the menu held, its spice level where the soup offers one, the net grams taken from a steady reading at or over the outlet's minimum (and the minimum in force), and the bowl as the money engine priced it by weight (never a minimum charge). The soup's fixed amount is its own line under the bowl, in the subtotal.",
-  payload: z.object({ draftId: RecordId, bowlId: RecordId, base: BowlBase, spice: BowlSpice.nullable(), netGrams: Grams, minimumGrams: Grams, menuAmount: SenAmount, ...Discounted }),
+  version: 2,
+  intent: "A bowl joined the order: its soup with the tariff and fixed amount the menu held, its spice level where the soup offers one, the net grams taken from a steady reading at or over the outlet's minimum (and the minimum in force), and the bowl as the money engine priced it by weight (never a minimum charge). The soup's fixed amount is its own line under the bowl, in the subtotal, and so is each paid option picked for it (its extra times how many); a free option has no money line. A bowl added before options were picked holds none.",
+  payload: z.object({ draftId: RecordId, bowlId: RecordId, base: BowlBase, spice: BowlSpice.nullable(), choices: z.array(BowlChoice).max(BOWL_CHOICES_MOST), netGrams: Grams, minimumGrams: Grams, menuAmount: SenAmount, ...Discounted }),
+  upcast: { 1: (older) => ({ ...BowlAddedV1.parse(older), choices: [] }) },
   traits: DRAFT_KIND,
 });
 
@@ -229,5 +245,5 @@ export const CardRemoved = defineEvent({
   traits: DRAFT_KIND,
 });
 
-export const events = [DraftStarted, BasePicked, SpicePicked, LineAdded, LineQuantityChanged, LineRemoved, BowlAdded, BowlRemoved, OrderReviewed, WeightLocked, WeightLockLifted, DraftEnded, MinimumWeightSet, TariffUnitSet, OrdersWithoutABowlSet, StationIdleTimesSet, VoucherApplied, VoucherRemoved, CardApplied, CardRemoved, ...tenderEvents, ...receiptEvents, RefundReasonsSet, RefundRecorded, ...settlementEvents] as const;
+export const events = [DraftStarted, BasePicked, SpicePicked, OptionsPicked, LineAdded, LineQuantityChanged, LineRemoved, BowlAdded, BowlRemoved, OrderReviewed, WeightLocked, WeightLockLifted, DraftEnded, MinimumWeightSet, TariffUnitSet, OrdersWithoutABowlSet, StationIdleTimesSet, VoucherApplied, VoucherRemoved, CardApplied, CardRemoved, ...tenderEvents, ...receiptEvents, RefundReasonsSet, RefundRecorded, ...settlementEvents] as const;
 export type BillEvent = EventOf<(typeof events)[number]>;

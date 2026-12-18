@@ -2,9 +2,9 @@
   "order": {
     "start": { "commits": 2, "elements": 89, "executorReads": 0, "storeReads": 0, "saves": 0 },
     "dine in": { "commits": 4, "elements": 167, "executorReads": 11, "storeReads": 214, "saves": 13 },
-    "soup and spice": { "commits": 4, "elements": 729, "executorReads": 0, "storeReads": 0, "saves": 0 },
-    "486 g bowl": { "commits": 4, "elements": 590, "executorReads": 0, "storeReads": 0, "saves": 0 },
-    "add": { "commits": 9, "elements": 1438, "executorReads": 30, "storeReads": 597, "saves": 39 },
+    "soup and spice": { "commits": 5, "elements": 1015, "executorReads": 1, "storeReads": 16, "saves": 0 },
+    "486 g bowl": { "commits": 4, "elements": 748, "executorReads": 0, "storeReads": 0, "saves": 0 },
+    "add": { "commits": 9, "elements": 1705, "executorReads": 32, "storeReads": 629, "saves": 39 },
     "review": { "commits": 6, "elements": 662, "executorReads": 23, "storeReads": 409, "saves": 13 },
     "buzzer": { "commits": 2, "elements": 157, "executorReads": 0, "storeReads": 0, "saves": 0 },
     "clip": { "commits": 8, "elements": 397, "executorReads": 26, "storeReads": 422, "saves": 0 },

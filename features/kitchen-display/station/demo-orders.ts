@@ -73,6 +73,7 @@ interface DemoBowl {
   readonly soup: string;
   readonly spice?: string;
   readonly grams: number;
+  readonly choices?: readonly { readonly option: string; readonly count: number }[];
 }
 
 /** An order the demo kiosk sends: dine in or takeaway, its bowls, its snacks and drinks with counts (each an order line of its own, K36). */
@@ -86,6 +87,8 @@ export interface DemoOrder {
 
 const I = SAMPLE_ITEMS;
 
+const SAMPLE_ADD_ONS = { scrambledEgg: '0192a1b2-0000-7000-8000-000000001a11', cheese: '0192a1b2-0000-7000-8000-000000001a12' } as const;
+
 /** The orders the demo panel's buttons pay at kiosk u1, in the shapes Kampong Mala sells. */
 export const DEMO_ORDERS: readonly DemoOrder[] = [
   { label: 'Dine in: two soups and a tea', dining: 'dine in', bowls: [{ soup: I.malaSoup, spice: I.hot, grams: 420 }, { soup: I.collagenSoup, grams: 365 }], snacks: [], drinks: [[I.thaiMilkTea, 1]] },
@@ -94,6 +97,7 @@ export const DEMO_ORDERS: readonly DemoOrder[] = [
   { label: 'Takeaway: Mala Soup and a cheese tea', dining: 'takeaway', bowls: [{ soup: I.malaSoup, spice: I.mild, grams: 445 }], snacks: [], drinks: [[I.thaiMilkTeaCheese, 1]] },
   { label: 'Dine in: family of three, with snacks', dining: 'dine in', bowls: [{ soup: I.malaSoup, spice: I.medium, grams: 400 }, { soup: I.malaStirFry, spice: I.hot, grams: 480 }, { soup: I.collagenSoup, grams: 290 }], snacks: [[I.potatoChips, 2], [I.lotusRoot, 1]], drinks: [[I.thaiMilkTea, 1], [I.greenMilkTeaCheese, 1]] },
   { label: 'Dine in: Mala Soup, potato chips and a tea', dining: 'dine in', bowls: [{ soup: I.malaSoup, spice: I.medium, grams: 430 }], snacks: [[I.potatoChips, 2]], drinks: [[I.thaiMilkTea, 1]] },
+  { label: 'Dine in: Mala Soup with two eggs and cheese', dining: 'dine in', bowls: [{ soup: I.malaSoup, spice: I.mild, grams: 410, choices: [{ option: SAMPLE_ADD_ONS.scrambledEgg, count: 2 }, { option: SAMPLE_ADD_ONS.cheese, count: 1 }] }], snacks: [], drinks: [] },
 ];
 
 /** A UUID v7 for a demo order's id (the order record's id shape), from the time now and a random tail. */
@@ -116,7 +120,7 @@ export function kitchenOrderOf(order: DemoOrder, buzzer: number, firstClip: numb
     dining: order.dining,
     placedAt: placedAt.toISOString(),
     receiptNumber: receipt,
-    bowls: order.bowls.map((bowl, index) => ({ position: index + 1, clip: firstClip + index, grams: bowl.grams, soup: bowl.soup, spice: bowl.spice ?? null, addOns: [], remarks: [] })),
+    bowls: order.bowls.map((bowl, index) => ({ position: index + 1, clip: firstClip + index, grams: bowl.grams, soup: bowl.soup, spice: bowl.spice ?? null, addOns: [], remarks: [], ...(bowl.choices !== undefined && { choices: bowl.choices }) })),
     snacks: order.snacks.map(([item, count], index) => ({ position: index + 1, item, count })),
     drinks: order.drinks.map(([item, count], index) => ({ position: index + 1, item, count })),
   };

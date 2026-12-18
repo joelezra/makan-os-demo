@@ -9,11 +9,12 @@ import { discountOfBenefit } from '../../crm/domain/values.ts';
  * scale) with the same code, never its own math.
  */
 
-/** What pricing needs of one bowl in the order: its soup's tariff and fixed amount, and the grams it weighed. */
+/** What pricing needs of one bowl in the order: its soup's tariff and fixed amount, the grams it weighed, and the options picked for it at the price each was picked at (none: a bowl with no options). */
 export interface BowlToPrice {
   readonly senPer100g: number;
   readonly fixedAmount: number;
   readonly netGrams: number;
+  readonly choices?: readonly { readonly price: number; readonly count: number }[];
 }
 
 /** What pricing needs of a draft: the bowls added to it and its add-on and drink lines. A soup picked for a bowl not yet added is no part of it. */
@@ -41,17 +42,21 @@ export function countAmount(count: number, unitPrice: number): Sen {
 /** The line id of a bowl (1-based, in the order it was added) and of its soup's fixed amount; an add-on or drink line is named by its item id. */
 const bowlLineId = (index: number) => `bowl-${String(index + 1)}`;
 const baseLineId = (index: number) => `base-${String(index + 1)}`;
+const optionLineId = (index: number, choice: number) => `option-${String(index + 1)}-${String(choice + 1)}`;
 
 /**
  * The draft's lines as the money engine takes them: each bowl by its own
- * weight, its soup's fixed amount as its own line under that bowl, and each
- * add-on and drink once for the order (its item id as the line id).
+ * weight, its soup's fixed amount and each paid option picked for it as their
+ * own lines under that bowl (a free option is no line), and each add-on and
+ * drink once for the order (its item id as the line id).
  */
 export function draftLineInputs(draft: DraftToPrice): readonly LineInput[] {
   const bowls = draft.bowls.flatMap((bowl, index): LineInput[] => {
     const lineId = bowlLineId(index);
     const weighed: LineInput = { lineId, parentLineId: null, quantity: { kind: 'weighed', netGrams: bowl.netGrams, senPer100g: sen(bowl.senPer100g), minimumCharge: null } };
-    return bowl.fixedAmount === 0 ? [weighed] : [weighed, { lineId: baseLineId(index), parentLineId: lineId, quantity: { kind: 'count', count: 1, unitPrice: sen(bowl.fixedAmount) } }];
+    const base: LineInput[] = bowl.fixedAmount === 0 ? [] : [{ lineId: baseLineId(index), parentLineId: lineId, quantity: { kind: 'count', count: 1, unitPrice: sen(bowl.fixedAmount) } }];
+    const options = (bowl.choices ?? []).flatMap((choice, at): LineInput[] => (choice.price === 0 ? [] : [{ lineId: optionLineId(index, at), parentLineId: lineId, quantity: { kind: 'count', count: choice.count, unitPrice: sen(choice.price) } }]));
+    return [weighed, ...base, ...options];
   });
   const counted = draft.lines.map((line): LineInput => ({ lineId: line.itemId, parentLineId: null, quantity: { kind: 'count', count: line.count, unitPrice: sen(line.unitPrice) } }));
   return [...bowls, ...counted];

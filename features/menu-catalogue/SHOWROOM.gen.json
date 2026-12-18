@@ -731,6 +731,234 @@
       }
     },
     {
+      "id": "menu-catalogue.option-group-only-with",
+      "title": "Option group only with",
+      "promises": [
+        {
+          "id": "menu-catalogue.option-group-only-with.p1",
+          "says": "Operations make and name every option group and its options with no code change, and may set, per group, the ingredient a bowl must hold for the group to apply, or none; the ordering site asks such a group only when the diner picked that ingredient, and a group naming an item not on the list is refused"
+        }
+      ],
+      "recipes": [
+        {
+          "name": "operations name an option group and set the ingredient a bowl must hold for it to apply; a group naming an item not on the list is refused",
+          "about": "Operations add Lotus Root to the menu item list and make an option group they name Lotus root, boiled or fried at no charge, that applies only when the bowl holds Lotus Root. Naming an item that is not on the list is refused; naming Lotus Root is taken, and the group shows it. The ordering site then asks the group only of a bowl with lotus root in it.",
+          "steps": [
+            {
+              "who": "The manager",
+              "does": "adds an item to the menu item list or changes one",
+              "records": [
+                "An item joined the menu item list"
+              ],
+              "promises": [
+                "An item joined the menu item list"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "makes an option group, or changes one",
+              "records": [],
+              "promises": [
+                "Refused: unknown item"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "makes an option group, or changes one",
+              "records": [
+                "An option group was made or changed"
+              ],
+              "promises": [
+                "An option group was made or changed"
+              ]
+            },
+            {
+              "who": "The manager",
+              "does": "looks at the option groups",
+              "records": [],
+              "promises": []
+            }
+          ],
+          "setup": 0,
+          "inputs": [
+            {
+              "file": "lotus-unknown.json",
+              "title": "Lotus root",
+              "value": {
+                "name": "Lotus root",
+                "nameMs": null,
+                "nameZh": null,
+                "min": 0,
+                "max": 1,
+                "mostOfOne": 1,
+                "defaultOption": null,
+                "shownAs": "chips",
+                "onlyWith": "0192a1b2-0000-7000-8000-00000000c0ff",
+                "options": [
+                  {
+                    "name": "Boiled",
+                    "nameMs": null,
+                    "nameZh": null,
+                    "price": 0,
+                    "usesItem": null
+                  },
+                  {
+                    "name": "Fried",
+                    "nameMs": null,
+                    "nameZh": null,
+                    "price": 0,
+                    "usesItem": null
+                  }
+                ]
+              },
+              "fields": [
+                {
+                  "path": "name",
+                  "label": "Name"
+                },
+                {
+                  "path": "min",
+                  "label": "Fewest options a diner chooses"
+                },
+                {
+                  "path": "max",
+                  "label": "Most options a diner chooses"
+                },
+                {
+                  "path": "mostOfOne",
+                  "label": "Most of any one option"
+                },
+                {
+                  "path": "shownAs",
+                  "label": "Shown as",
+                  "choices": [
+                    {
+                      "value": "chips",
+                      "label": "chips on the line"
+                    },
+                    {
+                      "value": "sauce cabinet",
+                      "label": "the sauce cabinet"
+                    }
+                  ]
+                },
+                {
+                  "path": "onlyWith",
+                  "label": "Ask only when the bowl has this item, empty for every bowl"
+                },
+                {
+                  "path": "options.0.name",
+                  "label": "Option name 1"
+                },
+                {
+                  "path": "options.0.price",
+                  "label": "Price, in sen 1"
+                },
+                {
+                  "path": "options.1.name",
+                  "label": "Option name 2"
+                },
+                {
+                  "path": "options.1.price",
+                  "label": "Price, in sen 2"
+                }
+              ]
+            },
+            {
+              "file": "lotus-only-with.json",
+              "title": "Lotus root",
+              "value": {
+                "name": "Lotus root",
+                "nameMs": null,
+                "nameZh": null,
+                "min": 0,
+                "max": 1,
+                "mostOfOne": 1,
+                "defaultOption": null,
+                "shownAs": "chips",
+                "onlyWith": "{rootId}",
+                "options": [
+                  {
+                    "name": "Boiled",
+                    "nameMs": null,
+                    "nameZh": null,
+                    "price": 0,
+                    "usesItem": null
+                  },
+                  {
+                    "name": "Fried",
+                    "nameMs": null,
+                    "nameZh": null,
+                    "price": 0,
+                    "usesItem": null
+                  }
+                ]
+              },
+              "fields": [
+                {
+                  "path": "name",
+                  "label": "Name"
+                },
+                {
+                  "path": "min",
+                  "label": "Fewest options a diner chooses"
+                },
+                {
+                  "path": "max",
+                  "label": "Most options a diner chooses"
+                },
+                {
+                  "path": "mostOfOne",
+                  "label": "Most of any one option"
+                },
+                {
+                  "path": "shownAs",
+                  "label": "Shown as",
+                  "choices": [
+                    {
+                      "value": "chips",
+                      "label": "chips on the line"
+                    },
+                    {
+                      "value": "sauce cabinet",
+                      "label": "the sauce cabinet"
+                    }
+                  ]
+                },
+                {
+                  "path": "onlyWith",
+                  "label": "Ask only when the bowl has this item, empty for every bowl"
+                },
+                {
+                  "path": "options.0.name",
+                  "label": "Option name 1"
+                },
+                {
+                  "path": "options.0.price",
+                  "label": "Price, in sen 1"
+                },
+                {
+                  "path": "options.1.name",
+                  "label": "Option name 2"
+                },
+                {
+                  "path": "options.1.price",
+                  "label": "Price, in sen 2"
+                }
+              ]
+            }
+          ],
+          "diagram": "sequenceDiagram\n  actor A1 as The manager\n  participant S2 as Makan OS\n  A1->>S2: adds an item to the menu item list or changes one\n  Note over S2: An item joined the menu item list\n  A1->>S2: makes an option group, or changes one\n  A1->>S2: makes an option group, or changes one\n  Note over S2: An option group was made or changed\n  A1->>S2: looks at the option groups"
+        }
+      ],
+      "trace": {
+        "text": "menu-catalogue.option-group-only-with",
+        "paths": [
+          "features/menu-catalogue/checks"
+        ]
+      }
+    },
+    {
       "id": "menu-catalogue.menu-reaches-kiosk",
       "title": "Menu reaches kiosk",
       "promises": [

@@ -59,7 +59,22 @@ export function KioskLayout({ kiosk, panel, onActivity }: { readonly kiosk: Reac
       <View style={styles.kiosk} testID="kiosk">
         <BottomTaken>{kiosk}</BottomTaken>
       </View>
-      {panel !== undefined && <View style={styles.panelBeside}>{loaded && panel}</View>}
+      {panel !== undefined && open && <View style={styles.drawer}>{loaded && panel}</View>}
+      {panel !== undefined && loaded && (
+        <Touch
+          testID="demo-toggle"
+          accessibilityRole="button"
+          accessibilityLabel={open ? 'Hide demo controls' : 'Demo controls'}
+          accessibilityState={{ expanded: open }}
+          onPress={() => {
+            setOpen(!open);
+          }}
+          style={[styles.tab, open ? { right: PANEL_WIDTH } : { right: 0 }]}
+        >
+          <Text style={styles.tabMark}>{open ? '›' : '‹'}</Text>
+          <Text style={styles.tabText}>Demo</Text>
+        </Touch>
+      )}
     </View>
   );
 }
@@ -68,7 +83,10 @@ const styles = StyleSheet.create({
   row: { flex: 1, height: '100%', flexDirection: 'row', backgroundColor: colour.panel },
   column: { flex: 1, height: '100%', backgroundColor: colour.panel },
   kiosk: { flex: 1, minWidth: 0, minHeight: 0, backgroundColor: colour.ground },
-  panelBeside: { width: PANEL_WIDTH, flexShrink: 0 },
+  drawer: { position: 'absolute', top: 0, right: 0, bottom: 0, width: PANEL_WIDTH, borderLeftWidth: 1, borderLeftColor: colour.panelButtonLine, boxShadow: '-12px 0 32px rgba(0,0,0,0.28)', backgroundColor: colour.panel },
+  tab: { position: 'absolute', top: '45%', width: 30, paddingVertical: 12, alignItems: 'center', gap: 6, backgroundColor: colour.panel, borderTopLeftRadius: 10, borderBottomLeftRadius: 10, opacity: 0.85 },
+  tabMark: { fontFamily: face.textSemi, fontSize: type.panel, color: colour.panelHead },
+  tabText: { fontFamily: face.textSemi, fontSize: 11, letterSpacing: 0.4, color: colour.panelButtonInk },
   // Over the lower part of the kiosk: the bowl bar on top stays in sight while the panel weighs a bowl.
   panelOver: { position: 'absolute', left: 0, right: 0, bottom: 0, height: '62%', borderTopWidth: 1, borderTopColor: colour.panelButtonLine, boxShadow: '0 -12px 32px rgba(0,0,0,0.28)' },
   toggle: { height: 48, flexShrink: 0, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 10, backgroundColor: colour.panel, borderTopWidth: 1, borderTopColor: colour.panelButtonLine },

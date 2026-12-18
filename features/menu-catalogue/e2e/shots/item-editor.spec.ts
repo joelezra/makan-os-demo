@@ -45,7 +45,7 @@ async function pngOf(page: Page, width: number, height: number): Promise<Buffer>
   return Buffer.from(drawn.slice(drawn.indexOf(',') + 1), 'base64');
 }
 
-test('the owner adds a soup by name, puts it on sale, gives it a photo, Add-ons with egg and cheese and a lotus root group asked only when the bowl has lotus root, is stopped at a group that needs a pick and at a missing price, and saves', async ({ browser }) => {
+test('the owner adds a soup by name, puts it on sale, gives it a photo, Add-ons with egg and cheese, up to two of each, and a lotus root group asked only when the bowl has lotus root, is stopped at a group that needs a pick and at a missing price, and saves', async ({ browser }) => {
   const out = join(test.info().project.outputDir, 'shots', MENU.feature);
   mkdirSync(out, { recursive: true });
   let taken = 0;
@@ -105,10 +105,10 @@ test('the owner adds a soup by name, puts it on sale, gives it a photo, Add-ons 
   await made.getByRole('button', { name: 'Add an option' }).click();
   await made.getByRole('textbox', { name: 'Option 2', exact: true }).fill('Cheese');
   await made.getByRole('textbox', { name: 'Option 2 extra' }).fill('3.00');
-  await made.getByRole('textbox', { name: 'Most picks', exact: true }).fill('2');
-  await expect(made).toContainText('Customers pick up to 2, or none.');
+  await expect(made.getByRole('textbox', { name: 'Most of one option', exact: true })).toHaveValue('2');
+  await expect(made).toContainText('Customers pick up to 4, or none.');
   await made.scrollIntoViewIfNeeded();
-  await shoot('add-ons-egg-and-cheese-at-rm3', false);
+  await shoot('add-ons-egg-and-cheese-at-rm3-up-to-two-of-each', false);
   await options.getByRole('button', { name: 'Make your own group' }).click();
   const own = page.getByTestId('option-group').last();
   await own.scrollIntoViewIfNeeded();
@@ -126,7 +126,7 @@ test('the owner adds a soup by name, puts it on sale, gives it a photo, Add-ons 
   const fewest = own.getByRole('textbox', { name: 'Fewest picks', exact: true });
   await fewest.fill('1');
   await page.getByRole('button', { name: 'Save menu item' }).click();
-  await expect(fewest).toHaveAccessibleDescription(/Customers cannot pick options yet/);
+  await expect(fewest).toHaveAccessibleDescription(/A group that needs a pick is not supported yet/);
   await shoot('a-group-cannot-need-a-pick-yet', false);
   await fewest.fill('0');
 

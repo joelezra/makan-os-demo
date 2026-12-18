@@ -4,7 +4,8 @@ import { ReceiptNumber, tenderCommands } from './tender-commands.ts';
 import { receiptCommands } from './receipt-commands.ts';
 import { RecordRefund, SetRefundReasons } from './refund.ts';
 import { settlementCommands } from './settlement.ts';
-import { DRAFT_END_REASONS, STATION_IDLE_TIME_BOUNDS, MINIMUM_WEIGHTS, MOST_GRAMS, MOST_OF_ONE_ITEM } from './values.ts';
+import { OptionGroupId, OptionId } from '../../menu-catalogue/domain/index.ts';
+import { BOWL_CHOICES_MOST, DRAFT_END_REASONS, STATION_IDLE_TIME_BOUNDS, MINIMUM_WEIGHTS, MOST_GRAMS, MOST_OF_ONE_ITEM } from './values.ts';
 
 /** A weight in whole grams, as the scale gives it, never rounded or snapped (money register row 9.6). */
 export const Grams = z.number().int().min(0).max(MOST_GRAMS);
@@ -64,6 +65,19 @@ export const PickSpice = {
   ...station,
 };
 
+const OptionPick = z.object({ optionGroupId: OptionGroupId, optionId: OptionId, count: z.number().int().min(1).max(BOWL_CHOICES_MOST) });
+
+export const PickOptions = {
+  ...defineCommand({
+    kind: 'pick options',
+    intent:
+      "Choose the options of the bowl being added, whole, from the option groups on its soup, each with how many: picking again replaces them until that bowl is added, and a new soup clears them. Refused before a soup is picked, and for an option its soup does not offer or past a group's most picks or most of one (choice not allowed). A group that applies only with an ingredient is offered on every bowl, since the station weighs the bowl and cannot see inside it.",
+    actorKinds: ['device'],
+    schema: z.object({ draftId: RecordId, choices: z.array(OptionPick).max(BOWL_CHOICES_MOST) }),
+  }),
+  ...station,
+};
+
 export const SetItemCount = {
   ...defineCommand({
     kind: 'set item count',
@@ -77,7 +91,7 @@ export const SetItemCount = {
 export const WeighBowl = {
   ...defineCommand({
     kind: 'weigh bowl',
-    intent: "Add the bowl on the scale to the order, at the weight the scale gives now and with the soup and spice picked for it: refused when the order holds the most bowls, with no bowl, the last bowl still on the scale (the plate has not read 0 g since it was added), an unsteady reading, a failed reading (bad checksum), a bowl under the outlet's minimum (with the grams still missing), no base, or no spice on a base that offers one, in that order. The next bowl starts with no soup picked.",
+    intent: "Add the bowl on the scale to the order, at the weight the scale gives now and with the soup, spice and options picked for it: refused when the order holds the most bowls, with no bowl, the last bowl still on the scale (the plate has not read 0 g since it was added), an unsteady reading, a failed reading (bad checksum), a bowl under the outlet's minimum (with the grams still missing), no base, no spice on a base that offers one, or fewer options than a group of its soup needs (choice not allowed; a group that applies only with an ingredient never needs one), in that order. The next bowl starts with no soup picked.",
     actorKinds: ['device'],
     schema: z.object({ draftId: RecordId, reading: ScaleReading }),
   }),
@@ -322,5 +336,5 @@ export const RecordVoucherAnswer = {
   whenClosed: 'runs',
 } as const;
 
-export const commands = [StartDraft, PickBase, PickSpice, SetItemCount, WeighBowl, RemoveBowl, ReviewOrder, LiftWeightLock, EndDraft, SetMinimumWeight, SetOrdersWithoutABowl, SetStationIdleTimes, ApplyVoucher, RemoveVoucher, ApplyCard, RemoveCard, RecordVoucherAnswer, ...tenderCommands, ...receiptCommands, SetRefundReasons, RecordRefund, ...settlementCommands] as const;
+export const commands = [StartDraft, PickBase, PickSpice, PickOptions, SetItemCount, WeighBowl, RemoveBowl, ReviewOrder, LiftWeightLock, EndDraft, SetMinimumWeight, SetOrdersWithoutABowl, SetStationIdleTimes, ApplyVoucher, RemoveVoucher, ApplyCard, RemoveCard, RecordVoucherAnswer, ...tenderCommands, ...receiptCommands, SetRefundReasons, RecordRefund, ...settlementCommands] as const;
 export type BillCommand = CommandOf<(typeof commands)[number]>;

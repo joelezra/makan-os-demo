@@ -16,7 +16,23 @@ export type DinerLinesInput = InputOf<(typeof feature)['commands']['set diner li
 
 export type Language = 'en' | 'zh' | 'ms';
 
-/** A soup or dry base: the bowl's base listing, its tariff per 100 g (shown per 50 g, J03), the fixed amount every bowl of it adds, and whether it asks for a spice level. */
+interface SiteOption {
+  readonly optionId: string;
+  readonly name: string;
+  readonly price: number;
+}
+
+/** An option group on a base: how many in all and of one, and the ingredient listing ids a bowl must hold for it to apply (none: always). */
+export interface SiteOptionGroup {
+  readonly optionGroupId: string;
+  readonly name: string;
+  readonly max: number;
+  readonly mostOfOne: number;
+  readonly onlyWith: readonly string[] | null;
+  readonly options: readonly SiteOption[];
+}
+
+/** A soup or dry base: the bowl's base listing, its tariff per 100 g (shown per 50 g, J03), the fixed amount every bowl of it adds, whether it asks for a spice level, and its option groups. */
 export interface Base {
   readonly listingId: string;
   readonly itemId: string;
@@ -26,6 +42,7 @@ export interface Base {
   readonly fixedAmount: number;
   readonly spicy: boolean;
   readonly soldOut: boolean;
+  readonly groups: readonly SiteOptionGroup[];
 }
 
 interface Spice {
@@ -103,6 +120,14 @@ export function siteMenuOf(row: SiteMenuRow | undefined, outletId: string, langu
   const spices: (Spice & { readonly position: number })[] = [];
   const placed: { readonly ingredient: Ingredient; readonly category: string | null; readonly at: readonly [number, number, number] }[] = [];
   const counted: (Counted & { readonly position: number })[] = [];
+  const listingsOfItem = (itemId: string) => row.menuItems.find((one) => one.itemId === itemId)?.listings.map((at) => at.listingId) ?? [];
+  const groupsOf = (listing: Listing): readonly SiteOptionGroup[] =>
+    listing.optionGroups.flatMap((id) => {
+      const group = row.optionGroups.find((one) => one.optionGroupId === id);
+      if (group === undefined || group.options.length === 0) return [];
+      const options = group.options.map((option) => ({ optionId: option.optionId, name: nameIn(option, language), price: option.price }));
+      return [{ optionGroupId: group.optionGroupId, name: nameIn(group, language), max: group.max, mostOfOne: group.mostOfOne, onlyWith: group.onlyWith === null ? null : listingsOfItem(group.onlyWith), options }];
+    });
   for (const item of row.menuItems) {
     const name = nameIn(item, language);
     const image = item.image === null ? null : imageOf(item.image);
@@ -111,7 +136,7 @@ export function siteMenuOf(row: SiteMenuRow | undefined, outletId: string, langu
       const { price } = listing;
       switch (price.section) {
         case 'base':
-          bases.push({ listingId: listing.listingId, itemId: item.itemId, name, image, senPer100g: price.senPer100g, fixedAmount: price.fixedAmount, spicy: offersSpice(price), soldOut: out });
+          bases.push({ listingId: listing.listingId, itemId: item.itemId, name, image, senPer100g: price.senPer100g, fixedAmount: price.fixedAmount, spicy: offersSpice(price), soldOut: out, groups: groupsOf(listing) });
           break;
         case 'spice':
           spices.push({ listingId: listing.listingId, name, chillies: price.chillies, position: listing.position });
@@ -159,6 +184,7 @@ export interface BowlDraft {
   readonly base: string | null;
   readonly spice: string | null;
   readonly fill: Readonly<Record<string, number>>;
+  readonly choices: Readonly<Record<string, number>>;
 }
 
 /** The diner's tray: the bowls, and the count of each side or drink with the line it is sent as. */
@@ -172,7 +198,7 @@ export const minimumGrams = (outlet: { readonly minimumGrams: number | null } | 
 
 const MOST_PORTIONS = 20;
 
-export const emptyTray = (bowlId: string): TrayDraft => ({ bowls: [{ bowlId, base: null, spice: null, fill: {} }], counted: {} });
+export const emptyTray = (bowlId: string): TrayDraft => ({ bowls: [{ bowlId, base: null, spice: null, fill: {}, choices: {} }], counted: {} });
 
 const ingredientsOf = (menu: SiteMenu): ReadonlyMap<string, Ingredient> => new Map(menu.tabs.flatMap((tab) => tab.ingredients.map((one) => [one.listingId, one] as const)));
 
@@ -274,7 +300,28 @@ export function withCount(tray: TrayDraft, listingId: string, by: number, lineId
   return { ...tray, counted: now === 0 ? others : { ...others, [listingId]: { lineId: held?.lineId ?? lineId, count: now } } };
 }
 
-export function withBowl(tray: TrayDraft, bowlId: string, change: Partial<Pick<BowlDraft, 'base' | 'spice'>>): TrayDraft {
+/** The option groups a bowl is asked now: its base's, each that applies only with an ingredient once the bowl holds it. */
+export function groupsOn(menu: SiteMenu, bowl: BowlDraft): readonly SiteOptionGroup[] {
+  const groups = baseOf(menu, bowl)?.groups ?? [];
+  return groups.filter((group) => group.onlyWith === null || group.onlyWith.some((listingId) => (bowl.fill[listingId] ?? 0) > 0));
+}
+
+/** The tray with how many of one option a bowl takes, kept to its group's most of one and most in all; one in a group of one replaces the last. */
+export function withChoice(tray: TrayDraft, bowlId: string, group: SiteOptionGroup, optionId: string, count: number): TrayDraft {
+  return {
+    ...tray,
+    bowls: tray.bowls.map((bowl) => {
+      if (bowl.bowlId !== bowlId) return bowl;
+      const inGroup = new Set(group.options.map((option) => option.optionId));
+      const kept = Object.entries(bowl.choices).filter(([id]) => id !== optionId && (group.max !== 1 || !inGroup.has(id)));
+      const used = kept.filter(([id]) => inGroup.has(id)).reduce((sum, [, n]) => sum + n, 0);
+      const now = Math.max(0, Math.min(count, group.mostOfOne, group.max - used));
+      return { ...bowl, choices: Object.fromEntries(now === 0 ? kept : [...kept, [optionId, now]]) };
+    }),
+  };
+}
+
+export function withBowl(tray: TrayDraft, bowlId: string, change: Partial<Pick<BowlDraft, 'base' | 'spice' | 'choices'>>): TrayDraft {
   return { ...tray, bowls: tray.bowls.map((bowl) => (bowl.bowlId === bowlId ? { ...bowl, ...change } : bowl)) };
 }
 
@@ -282,7 +329,7 @@ export function withBowl(tray: TrayDraft, bowlId: string, change: Partial<Pick<B
 export function withNewBowl(tray: TrayDraft, bowlId: string): TrayDraft {
   if (tray.bowls.length >= BOWLS_MOST) return tray;
   const last = tray.bowls.at(-1);
-  return { ...tray, bowls: [...tray.bowls, { bowlId, base: last?.base ?? null, spice: last?.spice ?? null, fill: {} }] };
+  return { ...tray, bowls: [...tray.bowls, { bowlId, base: last?.base ?? null, spice: last?.spice ?? null, fill: {}, choices: {} }] };
 }
 
 export function withoutBowl(tray: TrayDraft, bowlId: string): TrayDraft {
@@ -293,7 +340,11 @@ export function withoutBowl(tray: TrayDraft, bowlId: string): TrayDraft {
 export function linesOf(menu: SiteMenu, tray: TrayDraft): DinerLinesInput {
   const bowls = tray.bowls.flatMap((bowl) => {
     const fill = Object.entries(bowl.fill).map(([ingredient, portions]) => ({ ingredient, portions }));
-    return bowl.base === null || fill.length === 0 ? [] : [{ bowlId: bowl.bowlId, base: bowl.base, spice: bowl.spice, fill, choices: [] }];
+    const choices = groupsOn(menu, bowl).flatMap((group) => group.options.flatMap((option) => {
+      const count = bowl.choices[option.optionId] ?? 0;
+      return count > 0 ? [{ option: option.optionId, count }] : [];
+    }));
+    return bowl.base === null || fill.length === 0 ? [] : [{ bowlId: bowl.bowlId, base: bowl.base, spice: bowl.spice, fill, choices }];
   });
   const lines = Object.entries(tray.counted).map(([listing, line]) => ({ listing, line, kind: menu.counted.find((one) => one.listingId === listing)?.kind }));
   const counted = (kind: Counted['kind']) => lines.filter((one) => one.kind === kind).map((one) => ({ lineId: one.line.lineId, listing: one.listing, choices: [], count: one.line.count }));
@@ -303,7 +354,7 @@ export function linesOf(menu: SiteMenu, tray: TrayDraft): DinerLinesInput {
 /** The tray a diner's lines hold, as `diner-view` shows them after a reload; an empty one starts with `bowlId`. */
 export function trayOf(lines: DinerViewRow['lines'], bowlId: string): TrayDraft {
   if (lines.bowls.length === 0 && lines.drinks.length === 0 && lines.snacks.length === 0) return emptyTray(bowlId);
-  const bowls: BowlDraft[] = lines.bowls.map((bowl) => ({ bowlId: bowl.bowlId, base: bowl.base, spice: bowl.spice, fill: Object.fromEntries(bowl.fill.map((one) => [one.ingredient, one.portions])) }));
+  const bowls: BowlDraft[] = lines.bowls.map((bowl) => ({ bowlId: bowl.bowlId, base: bowl.base, spice: bowl.spice, fill: Object.fromEntries(bowl.fill.map((one) => [one.ingredient, one.portions])), choices: Object.fromEntries(bowl.choices.map((one) => [one.option, one.count])) }));
   const counted = Object.fromEntries([...lines.drinks, ...lines.snacks].map((line) => [line.listing, { lineId: line.lineId, count: line.count }]));
   return { bowls: bowls.length === 0 ? emptyTray(bowlId).bowls : bowls, counted };
 }

@@ -1,9 +1,9 @@
 import { GROUP_ROW, accept, atStation, businessDayAt, deciderFor, marketAt, recordIdOf, refuse, row, sen, type Instant, type MoneyRulesVersion } from '@makan/contracts';
 import { MONEY_RULES_VERSION } from '../../money-engine/domain/values.ts';
-import { menuItems, soldOutItems } from '../../menu-catalogue/domain/index.ts';
-import { offersSpice } from '../../menu-catalogue/domain/values.ts';
+import { menuItems, optionGroups, soldOutItems } from '../../menu-catalogue/domain/index.ts';
+import { isOwnListing, offersSpice } from '../../menu-catalogue/domain/values.ts';
 import { market, outlets, type OutletRow } from '../../organisation/domain/index.ts';
-import { BasePicked, BowlAdded, BowlRemoved, CardApplied, CardRemoved, DraftEnded, DraftStarted, StationIdleTimesSet, LineAdded, LineQuantityChanged, LineRemoved, MinimumWeightSet, OrderReviewed, OrdersWithoutABowlSet, SpicePicked, VoucherApplied, VoucherRemoved, WeightLockLifted } from './events.ts';
+import { BasePicked, BowlAdded, BowlRemoved, CardApplied, CardRemoved, DraftEnded, DraftStarted, StationIdleTimesSet, LineAdded, LineQuantityChanged, LineRemoved, MinimumWeightSet, OptionsPicked, OrderReviewed, OrdersWithoutABowlSet, SpicePicked, VoucherApplied, VoucherRemoved, WeightLockLifted } from './events.ts';
 import type { declared } from './manifest.ts';
 import { tenderDecider } from './tender-decider.ts';
 import { receiptDecider } from './receipt-decider.ts';
@@ -54,7 +54,44 @@ function goneFor(draft: Draft | undefined): 'unknown draft' | 'draft ended' | nu
 const priceOf = <S extends Price['section']>(price: Price | null | undefined, section: S): Extract<Price, { section: S }> | undefined =>
   price?.section === section ? (price as Extract<Price, { section: S }>) : undefined;
 
-/** An outlet-scoped event the cloud writes: the outlet and the business day in its market's zone (as crm's atOutlet). */
+const groupRows = (picks: readonly { readonly optionGroupId: string }[]) =>
+  Object.fromEntries([...new Set(picks.map((pick) => pick.optionGroupId))].map((id) => [`group ${id}`, row(optionGroups, id)])) as Record<`group ${string}`, ReturnType<typeof row<typeof optionGroups>>>;
+
+type GroupRow = NonNullable<ReturnType<typeof optionGroups.apply>>;
+type MenuRow = NonNullable<ReturnType<typeof menuItems.apply>>;
+type Pick = { readonly optionGroupId: string; readonly optionId: string; readonly count: number };
+
+const offeredGroups = (soup: MenuRow | undefined) => soup?.listings.find((listing) => isOwnListing(listing, soup.itemId))?.optionGroups ?? [];
+
+function needsOf(soup: MenuRow | undefined, groups: Readonly<Record<`group ${string}`, GroupRow | undefined>>) {
+  return offeredGroups(soup).flatMap((optionGroupId) => {
+    const group = groups[`group ${optionGroupId}`];
+    return group !== undefined && group.min > 0 && group.onlyWith === null ? [{ optionGroupId, least: group.min }] : [];
+  });
+}
+
+const shortOfPicks = (needs: readonly { readonly optionGroupId: string; readonly least: number }[], choices: readonly { readonly optionGroupId: string; readonly count: number }[]) =>
+  needs.some((need) => choices.filter((choice) => choice.optionGroupId === need.optionGroupId).reduce((sum, choice) => sum + choice.count, 0) < need.least);
+
+function pricedPicks(picks: readonly Pick[], soup: MenuRow | undefined, groups: Readonly<Record<`group ${string}`, GroupRow | undefined>>) {
+  const offered = offeredGroups(soup);
+  const ofOne = new Map<string, number>();
+  const inGroup = new Map<string, number>();
+  const choices = [];
+  for (const pick of picks) {
+    const group = groups[`group ${pick.optionGroupId}`];
+    const option = group?.options.find((held) => held.optionId === pick.optionId);
+    if (group === undefined || option === undefined || !offered.includes(group.optionGroupId)) return null;
+    const one = (ofOne.get(pick.optionId) ?? 0) + pick.count;
+    const all = (inGroup.get(group.optionGroupId) ?? 0) + pick.count;
+    if (one > group.mostOfOne || all > group.max) return null;
+    ofOne.set(pick.optionId, one);
+    inGroup.set(group.optionGroupId, all);
+    choices.push({ optionGroupId: group.optionGroupId, optionId: option.optionId, name: option.name, price: option.price, count: pick.count });
+  }
+  return choices;
+}
+
 /** The station's outlet's sold-out row (fnb-pos mvp.md Menu rule 16), loaded beside the draft and the item. */
 const soldOutHere = (command: { readonly stationContext?: { readonly outletId: string } }) => row(soldOutItems, command.stationContext?.outletId ?? '');
 const isSoldOut = (soldOut: { readonly items: readonly { readonly itemId: string }[] } | undefined, itemId: string) => soldOut?.items.some((item) => item.itemId === itemId) === true;
@@ -77,7 +114,7 @@ export const decider = define({
 
   'pick base': on('pick base', {
     load: (command) => ({ draft: row(drafts, command.body.draftId), item: row(menuItems, command.body.itemId), soldOut: soldOutHere(command) }),
-    thenLoad: (state) => lineMenu(state.draft?.discount == null ? undefined : state.draft),
+    thenLoad: (state) => ({ ...lineMenu(state.draft?.discount == null ? undefined : state.draft), ...groupRows(offeredGroups(state.item).map((optionGroupId) => ({ optionGroupId }))) }),
     decide(state, command) {
       const closed = closedFor(state.draft);
       if (closed !== null || state.draft === undefined) return refuse(closed ?? 'unknown draft');
@@ -85,8 +122,9 @@ export const decider = define({
       if (base === undefined || state.item === undefined) return refuse('not a base on the menu');
       const { draftId, itemId } = command.body;
       if (isSoldOut(state.soldOut, itemId)) return refuse('sold out');
-      const picked = { itemId, name: state.item.name, senPer100g: base.senPer100g, fixedAmount: base.fixedAmount, offersSpice: offersSpice(base) };
-      const after = { ...state.draft, base: picked };
+      const needs = needsOf(state.item, state);
+      const picked = { itemId, name: state.item.name, senPer100g: base.senPer100g, fixedAmount: base.fixedAmount, offersSpice: offersSpice(base), ...(needs.length > 0 ? { needs } : {}) };
+      const after = { ...state.draft, base: { ...picked, needs } };
       return accept([BasePicked.emit({ draftId, ...picked, subtotal: subtotalOf(after), ...stated(state.draft.discount, after, state) }, { ...atStation(command), ...priced })]);
     },
   }),
@@ -102,6 +140,20 @@ export const decider = define({
       if (state.draft.base?.offersSpice === false) return refuse('base offers no spice');
       const { draftId, itemId } = command.body;
       return accept([SpicePicked.emit({ draftId, itemId, name: state.item.name, subtotal: subtotalOf(state.draft), ...stated(state.draft.discount, state.draft, state) }, { ...atStation(command), ...priced })]);
+    },
+  }),
+
+  'pick options': on('pick options', {
+    load: (command) => ({ draft: row(drafts, command.body.draftId), ...groupRows(command.body.choices) }),
+    thenLoad: (state) => ({ soup: row(menuItems, state.draft?.base?.itemId ?? ''), ...lineMenu(state.draft?.discount == null ? undefined : state.draft) }),
+    decide(state, command) {
+      const closed = closedFor(state.draft);
+      if (closed !== null || state.draft === undefined) return refuse(closed ?? 'unknown draft');
+      if (state.draft.base === null) return refuse('no base picked');
+      const choices = pricedPicks(command.body.choices, state.soup, state);
+      if (choices === null) return refuse('choice not allowed');
+      const { draftId } = command.body;
+      return accept([OptionsPicked.emit({ draftId, choices, subtotal: subtotalOf(state.draft), ...stated(state.draft.discount, state.draft, state) }, { ...atStation(command), ...priced })]);
     },
   }),
 
@@ -148,12 +200,14 @@ export const decider = define({
       if (why === 'bowl under minimum weight') return refuse(why, { minimumGrams, missingGrams: minimumGrams - reading.netGrams });
       if (why !== null) return refuse(why);
       if (state.draft.base === null) return refuse('no base picked');
+      if (shortOfPicks(state.draft.base.needs, state.draft.choices)) return refuse('choice not allowed');
       const { itemId, name, senPer100g, fixedAmount } = state.draft.base;
       const bowl = {
         bowlId: recordIdOf(command.commandId),
         base: { itemId, name, senPer100g, fixedAmount },
         // A soup that offers no spice level takes none, whatever was picked before it.
         spice: state.draft.base.offersSpice ? state.draft.spice : null,
+        choices: state.draft.choices,
         netGrams: reading.netGrams,
         minimumGrams,
         menuAmount: bowlAmount(reading.netGrams, senPer100g),

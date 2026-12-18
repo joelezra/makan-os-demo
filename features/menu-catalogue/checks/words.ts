@@ -36,6 +36,7 @@ export const words = defineWords(feature, routes, {
     'ordering-site-menu': { says: 'looks at the menu the ordering site shows' },
   },
   fields: {
+    onlyWith: 'Ask only when the bowl has this item, empty for every bowl',
     name: 'Name',
     nameMs: 'Malay name, empty for none',
     nameZh: 'Chinese name, empty for none',

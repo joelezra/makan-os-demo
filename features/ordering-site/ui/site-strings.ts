@@ -26,6 +26,12 @@ export interface OrderingSiteStrings {
     readonly fixed: (amount: string) => string;
     readonly perFifty: (per50g: string) => string;
     readonly spiceTitle: string;
+    readonly upToEach: (n: number) => string;
+    readonly upTo: (n: number) => string;
+    readonly pickOne: string;
+    readonly free: string;
+    readonly plus: (amount: string) => string;
+    readonly times: (name: string, n: number) => string;
     readonly chillies: (n: number) => string;
     readonly next: string;
     readonly pickFirst: string;
@@ -130,6 +136,12 @@ const en: OrderingSiteStrings = {
     fixed: (amount) => `+ ${amount} a bowl`,
     perFifty: (per50g) => per50g,
     spiceTitle: 'How much heat?',
+    upToEach: (n) => `Optional, up to ${String(n)} of each`,
+    upTo: (n) => `Optional, pick up to ${String(n)}`,
+    pickOne: 'Optional, pick one',
+    free: 'No charge',
+    plus: (amount) => `+ ${amount}`,
+    times: (name, n) => `${name} x${String(n)}`,
     chillies: (n) => (n === 1 ? '1 chilli' : `${String(n)} chillies`),
     next: 'Fill my tray',
     pickFirst: 'Pick a soup to continue',
@@ -234,6 +246,12 @@ const zh: OrderingSiteStrings = {
     fixed: (amount) => `每碗加 ${amount}`,
     perFifty: (per50g) => per50g,
     spiceTitle: '要多辣？',
+    upToEach: (n) => `可选，每项最多 ${String(n)} 份`,
+    upTo: (n) => `可选，最多选 ${String(n)} 项`,
+    pickOne: '可选，选一项',
+    free: '免费',
+    plus: (amount) => `+ ${amount}`,
+    times: (name, n) => `${name} x${String(n)}`,
     chillies: (n) => `${String(n)} 个辣椒`,
     next: '开始装料',
     pickFirst: '先选一个汤底',
@@ -338,6 +356,12 @@ const ms: OrderingSiteStrings = {
     fixed: (amount) => `+ ${amount} semangkuk`,
     perFifty: (per50g) => per50g,
     spiceTitle: 'Berapa pedas?',
+    upToEach: (n) => `Tidak wajib, sehingga ${String(n)} setiap satu`,
+    upTo: (n) => `Tidak wajib, pilih sehingga ${String(n)}`,
+    pickOne: 'Tidak wajib, pilih satu',
+    free: 'Percuma',
+    plus: (amount) => `+ ${amount}`,
+    times: (name, n) => `${name} x${String(n)}`,
     chillies: (n) => `${String(n)} cili`,
     next: 'Isi dulang saya',
     pickFirst: 'Pilih sup untuk teruskan',

@@ -6,8 +6,7 @@ import { isOwnListing } from '../../menu-catalogue/domain/values.ts';
 import { KioskKitchenOrder, ReceiptNumber, TokenNumber } from './commands.ts';
 import { OrderSentToKitchen } from './events.ts';
 
-/** A bowl of an order being built, as the kiosk weighed it. */
-const BuiltBowl = z.object({ bowlId: RecordId, soup: RecordId, spice: RecordId.nullable(), grams: z.number().int() });
+const BuiltBowl = z.object({ bowlId: RecordId, soup: RecordId, spice: RecordId.nullable(), grams: z.number().int(), choices: z.array(z.object({ option: RecordId, count: z.number().int().min(1) })).default([]) });
 
 /** An add-on or drink line of an order being built: an order line of its own, never a bowl's, as the bill holds it (K36). */
 const BuiltLine = z.object({ item: RecordId, count: z.number().int().min(1) });
@@ -22,7 +21,7 @@ const Due = z.object({ day: z.string(), order: KioskKitchenOrder });
  * The kiosk's paid orders the kitchen has not been sent yet (K1). It follows
  * each order as the diner builds it and, on `bill issued`, makes the kitchen
  * ticket: the bill's buzzer and dining, payment time, receipt counter, each
- * bowl on its clip in the order bowls were added, then the snacks (every line
+ * bowl on its clip in the order bowls were added with the options picked for it, then the snacks (every line
  * that is not a drink, K36), then the drinks, told apart by the menu's drink
  * section: an item whose own listing is a drink. An order stays due until the kiosk
  * records it sent, kept with its business day.
@@ -50,8 +49,8 @@ export const ordersDue = defineProjection({
       case PriceOrTariffChanged.kind:
         return { ...now, drinks: drinksWith(now.drinks, event.payload.itemId, event.payload.price.section) };
       case BowlAdded.kind: {
-        const { draftId, bowlId, base, spice, netGrams } = event.payload;
-        const bowl = { bowlId, soup: base.itemId, spice: spice?.itemId ?? null, grams: netGrams };
+        const { draftId, bowlId, base, spice, choices, netGrams } = event.payload;
+        const bowl = { bowlId, soup: base.itemId, spice: spice?.itemId ?? null, grams: netGrams, choices: choices.map(({ optionId, count }) => ({ option: optionId, count })) };
         if (!now.building.some((order) => order.draftId === draftId)) return { ...now, building: [...now.building, { draftId, bowls: [bowl], lines: [] }] };
         return change(draftId, (order) => ({ ...order, bowls: [...order.bowls, bowl] }));
       }
@@ -90,6 +89,7 @@ export const ordersDue = defineProjection({
             spice: bowl.spice,
             addOns: [],
             remarks: [],
+            ...(bowl.choices.length > 0 && { choices: bowl.choices }),
           })),
           snacks: lines(false),
           drinks: lines(true),

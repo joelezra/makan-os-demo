@@ -35,6 +35,7 @@ Command and event names below are on the wire (stored events, station builds) an
 | `end draft` | ends an order with no bill | `draft ended` |
 | `lift weight lock` | goes back to change the order | `weight lock lifted` |
 | `pick base` | picks the soup or dry base | `base picked` |
+| `pick options` | picks the options of the bowl being added, such as add-ons | `options picked` |
 | `pick spice` | picks how spicy | `spice picked` |
 | `record rail answer` | records what the card terminal answered | `payment confirmed`, `bill issued`, `payment declined`, `payment not sent`, `tender attempt parked`, `draft ended`, `late rail answer recorded` |
 | `record receipt not printed` | notes that a receipt did not print, and why | `receipt not printed` |
@@ -95,6 +96,7 @@ Command and event names below are on the wire (stored events, station builds) an
 | `receipt printed` | A receipt came out of the kiosk printer |
 | `receipt printing set` | When a kiosk prints receipts changed |
 | `receipt reprint asked` | A staff member asked for a copy of a receipt |
+| `options picked` | A diner picked the options of the bowl being added; they join the bowl when it is weighed |
 | `spice picked` | A diner picked the spice |
 | `station idle times set` | How long a kiosk waits before it asks a diner to continue changed |
 | `tariff unit set` | The kiosk showed the bowl price per a different weight (before every price was per 50 g); read only, never emitted. **kept** |
@@ -152,13 +154,14 @@ Command and event names below are on the wire (stored events, station builds) an
 | `attempt open` | `confirm zero bill`, `send settlement`, `start tender attempt` |
 | `base offers no spice` | `pick spice` |
 | `bowl under minimum weight` | `weigh bowl` |
+| `choice not allowed` | `pick options`, `weigh bowl` |
 | `clips do not match the bowls` | `confirm zero bill`, `start tender attempt` |
 | `discount not checked` | `confirm zero bill`, `start tender attempt` |
-| `draft ended` | `apply card`, `apply voucher`, `confirm zero bill`, `end draft` and 10 more |
+| `draft ended` | `apply card`, `apply voucher`, `confirm zero bill`, `end draft` and 11 more |
 | `due is not zero` | `confirm zero bill` |
 | `due is zero` | `start tender attempt` |
 | `last bowl still on the scale` | `weigh bowl` |
-| `no base picked` | `weigh bowl` |
+| `no base picked` | `pick options`, `weigh bowl` |
 | `no bowl on the order` | `review order` |
 | `no bowl on the scale` | `weigh bowl` |
 | `no legal entity` | `confirm zero bill`, `start tender attempt` |
@@ -185,12 +188,12 @@ Command and event names below are on the wire (stored events, station builds) an
 | `unknown attempt` | `abandon attempt`, `record rail answer`, `record refused answer`, `record void answer` and 2 more |
 | `unknown bill` | `record receipt not printed`, `record receipt printed`, `record refund`, `reprint receipt` |
 | `unknown bowl` | `remove bowl` |
-| `unknown draft` | `apply card`, `apply voucher`, `confirm zero bill`, `end draft` and 10 more |
+| `unknown draft` | `apply card`, `apply voucher`, `confirm zero bill`, `end draft` and 11 more |
 | `unknown outlet` | `record refund`, `record terminal check`, `set failed payment limit`, `set minimum weight` and 3 more |
 | `unknown station` | `record terminal check` |
 | `void already sent` | `send void` |
 | `void owed` | `start tender attempt` |
-| `weight is locked` | `pick base`, `pick spice`, `remove bowl`, `review order` and 2 more |
+| `weight is locked` | `pick base`, `pick options`, `pick spice`, `remove bowl` and 3 more |
 | `weight not locked` | `confirm zero bill`, `lift weight lock`, `start tender attempt` |
 | `window not ended` | `abandon attempt` |
 | `nothing collected` | `record refund`: the bill collected nothing (PR 331) |

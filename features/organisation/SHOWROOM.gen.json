@@ -1051,6 +1051,91 @@
       }
     },
     {
+      "id": "organisation.kiosk-first-boot-offline",
+      "title": "Kiosk first boot offline",
+      "promises": [
+        {
+          "id": "organisation.kiosk-first-boot-offline.p1",
+          "says": "A bound kiosk that has never reached the cloud shows staff a \"getting ready\" screen and takes no order; it opens by itself once it has the outlet's settings and menu"
+        }
+      ],
+      "recipes": [],
+      "trace": {
+        "text": "organisation.kiosk-first-boot-offline",
+        "paths": [
+          "features/organisation/checks"
+        ]
+      }
+    },
+    {
+      "id": "organisation.kiosk-sells-offline",
+      "title": "Kiosk sells offline",
+      "promises": [
+        {
+          "id": "organisation.kiosk-sells-offline.p1",
+          "says": "With the internet down, a kiosk keeps selling on the settings and menu it holds; when it is back, the changes made meanwhile arrive"
+        }
+      ],
+      "recipes": [],
+      "trace": {
+        "text": "organisation.kiosk-sells-offline",
+        "paths": [
+          "features/organisation/checks"
+        ]
+      }
+    },
+    {
+      "id": "organisation.kiosk-status",
+      "title": "Kiosk status",
+      "promises": [
+        {
+          "id": "organisation.kiosk-status.p1",
+          "says": "A manager opens Kiosk, then Stations, in the command center and sees every kiosk of the group with its outlet and whether it holds the outlet's latest settings and menu: Latest, Outdated, Update app (with \"Update this kiosk's app.\") or Not set up, and when it last updated, in the market's time"
+        }
+      ],
+      "recipes": [],
+      "trace": {
+        "text": "organisation.kiosk-status",
+        "paths": [
+          "features/organisation/checks"
+        ]
+      }
+    },
+    {
+      "id": "organisation.kiosk-sales-reach-cloud",
+      "title": "Kiosk sales reach cloud",
+      "promises": [
+        {
+          "id": "organisation.kiosk-sales-reach-cloud.p1",
+          "says": "Every sale and kitchen step a kiosk or KDS records reaches the cloud once each and in order, however long it was offline; a batch sent twice is held once; an append that does not fit its kiosk's outlet or trading is set aside by the cloud on its own, so later sales land at once, and is listed with its money for the owner to review as not a sale or a sale to post as an adjustment; a fourth such append in one business day stops that kiosk's upload and alerts the owner, and later sales wait until the owner resumes it with a reason"
+        }
+      ],
+      "recipes": [],
+      "trace": {
+        "text": "organisation.kiosk-sales-reach-cloud",
+        "paths": [
+          "features/organisation/checks"
+        ]
+      }
+    },
+    {
+      "id": "organisation.kiosk-conflict-held",
+      "title": "Kiosk conflict held",
+      "promises": [
+        {
+          "id": "organisation.kiosk-conflict-held.p1",
+          "says": "A kiosk whose sales clash with sales the cloud already holds keeps selling to the end of its business day and the manager is told; it cannot open the next day until it is bound again in the command center; then its new sales reach the cloud once each, and every sale of the old series that the cloud kept aside is listed with its money in the nightly reconciliation for the owner to review"
+        }
+      ],
+      "recipes": [],
+      "trace": {
+        "text": "organisation.kiosk-conflict-held",
+        "paths": [
+          "features/organisation/checks"
+        ]
+      }
+    },
+    {
       "id": "organisation.unbind-station",
       "title": "Unbind station",
       "promises": [

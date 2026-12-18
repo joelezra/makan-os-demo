@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { MARKETS } from '@makan/contracts/client';
 import { marketFormat } from '@makan/command-center/kit';
-import { addOnsGroup, blankGroup, bowlItemsOf, checkDraft, draftOf, emptyPriceDraft, groupBodyOf, groupDraftOf, groupsToSend, listingSendOf, listingTouched, nextPosition, optionDraft, orderSourcesOf, priceDraftOf, savedGroupOf, withSavedGroup, type Draft, type Group, type GroupDraft, type MenuItem, type Price } from '../item-draft.ts';
+import { addOnsGroup, blankGroup, withOption, withoutOption, bowlItemsOf, checkDraft, draftOf, emptyPriceDraft, groupBodyOf, groupDraftOf, groupsToSend, listingSendOf, listingTouched, nextPosition, optionDraft, orderSourcesOf, priceDraftOf, savedGroupOf, withSavedGroup, type Draft, type Group, type GroupDraft, type MenuItem, type Price } from '../item-draft.ts';
 import { ti } from '../item-strings.ts';
 
 const format = marketFormat(MARKETS.MY);
@@ -77,8 +77,18 @@ describe('the menu item page draft', () => {
 
   it('starts Add-ons empty for the owner to fill: an add-on item on sale is a snack (Joel), never a soup option', () => {
     const made = addOnsGroup();
-    expect(made).toMatchObject({ name: ti.options.templates.addOns, min: '0', max: '1', onlyWith: null });
+    expect(made).toMatchObject({ name: ti.options.templates.addOns, min: '0', max: '2', mostOfOne: '2', onlyWith: null });
     expect(made.options.map(({ name, price, usesItem }) => ({ name, price, usesItem }))).toEqual([{ name: '', price: '0.00', usesItem: null }]);
+  });
+
+  it('lets a customer take up to two of each add-on, and both (Joel): a new option raises Most picks with it, a pick-one group stays at one', () => {
+    const eggAndCheese = withOption({ ...addOnsGroup(), options: [optionDraft('Scrambled egg', '3.00')] });
+    expect(eggAndCheese).toMatchObject({ max: '4', mostOfOne: '2' });
+    expect(withoutOption(eggAndCheese, eggAndCheese.options[1]?.key ?? '')).toMatchObject({ max: '2' });
+    const lotus = withOption({ ...group({}), name: 'Lotus root (optional)', options: [optionDraft('Boiled')] });
+    expect(lotus).toMatchObject({ max: '1', mostOfOne: '1' });
+    expect(groupBodyOf(format, { ...eggAndCheese, options: [optionDraft('Scrambled egg', '3.00'), optionDraft('Cheese', '3.00')] })).toMatchObject({ max: 4, mostOfOne: 2 });
+    expect(messagesOf(checkDraft(format, { price: { section: 'base', per50: '3.50', fixed: '0.00', spice: true }, site: false, image: null, groups: [{ ...eggAndCheese, options: [optionDraft('Egg', '3.00')], mostOfOne: '0' }] }))).toContain(ti.options.mostOfOneRange);
   });
 
   it('keeps the ingredient a group needs in the bowl through a load and a save, and offers only ingredients still on sale', () => {

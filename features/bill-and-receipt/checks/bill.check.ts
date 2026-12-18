@@ -26,6 +26,7 @@ export const billChecks = defineChecks(feature, (check) => [
     t.expect((await t.run('start draft', {})).outcome).toBe('not allowed');
     t.expect((await t.run('pick base', { draftId, itemId })).outcome).toBe('not allowed');
     t.expect((await t.run('pick spice', { draftId, itemId })).outcome).toBe('not allowed');
+    t.expect((await t.run('pick options', { draftId, choices: [] })).outcome).toBe('not allowed');
     t.expect((await t.run('set item count', { draftId, itemId, count: 1 })).outcome).toBe('not allowed');
     t.expect((await t.run('weigh bowl', { draftId, reading })).outcome).toBe('not allowed');
     t.expect((await t.run('remove bowl', { draftId, bowlId: draftId })).outcome).toBe('not allowed');
@@ -53,6 +54,7 @@ export const billChecks = defineChecks(feature, (check) => [
     t.expect(await t.run('start draft', {}, kiosk)).toEqual(decidedAtTheStation);
     t.expect(await t.run('pick base', { draftId, itemId }, kiosk)).toEqual(decidedAtTheStation);
     t.expect(await t.run('pick spice', { draftId, itemId }, kiosk)).toEqual(decidedAtTheStation);
+    t.expect(await t.run('pick options', { draftId, choices: [] }, kiosk)).toEqual(decidedAtTheStation);
     t.expect(await t.run('set item count', { draftId, itemId, count: 1 }, kiosk)).toEqual(decidedAtTheStation);
     t.expect(await t.run('weigh bowl', { draftId, reading }, kiosk)).toEqual(decidedAtTheStation);
     t.expect(await t.run('remove bowl', { draftId, bowlId: draftId }, kiosk)).toEqual(decidedAtTheStation);

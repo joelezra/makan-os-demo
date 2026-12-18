@@ -20,6 +20,7 @@ Pillar KDS. Who it is for and why: [FEATURE.md](FEATURE.md). Its gate: `pnpm pos
 
 | Journey | What | Proved by |
 |---|---|---|
+| `kitchen-display.bowl-options-ticket` | The kitchen ticket of a kiosk bowl lists the options picked for it under its soup and spice, each with its count, under the names the menu gives them, and the paper slip lists them the same way | a kiosk bowl shows on the KDS with the options picked for it, under its soup and spice, each with its count |
 | `kitchen-display.ticket-on-payment` | A diner's paid order appears on the KDS as one ticket within 3 seconds: the buzzer number big, the clock time the order was placed with the time elapsed since, dine in or takeaway, each bowl with its clip, weight, soup, spice only when the soup has one, then its snacks (K36), then drinks when the kitchen handles them; no amounts; a draft, a declined, parked or abandoned payment shows nothing | a paid order shows on the KDS as one ticket: buzzer, dine in, each bowl with its clip, spice only where the soup has it, then snacks and drinks, and no amount |
 | `kitchen-display.bump-serves` | The cook starts a ticket and bumps each bowl and drink; the last bump serves it, the number shows on the Ready strip to buzz, and both kiosks stop warning on that buzzer; with team screens, the whole-order screen serves the order and rings the buzzer, and with none, the last team's bump serves it | the cook starts a ticket and marks each bowl and drink done; the last one serves it to the Ready strip |
 | `kitchen-display.recall` | A served ticket is recalled from the day's history and served again; both serves stay in the log and the wait figures use the first | a ready ticket is recalled and made ready again; the first ready stays the one the wait figures use |
@@ -46,6 +47,73 @@ Pillar KDS. Who it is for and why: [FEATURE.md](FEATURE.md). Its gate: `pnpm pos
 ## Journeys as pictures
 
 Who acts, what they do, what the system records (the events each command declares) and which screen shows it, from the recipe that proves each journey, in the words of `checks/words.ts`.
+
+### kitchen-display.bowl-options-ticket
+
+The kitchen ticket of a kiosk bowl lists the options picked for it under its soup and spice, each with its count, under the names the menu gives them, and the paper slip lists them the same way
+
+```mermaid
+sequenceDiagram
+  actor A1 as The manager
+  participant S2 as Makan OS
+  actor A3 as A diner
+  actor A4 as The scale
+  actor A5 as The test system
+  actor A6 as The station
+  rect rgba(0, 0, 0, 0.05)
+  A1->>S2: sets things up, 1 step
+  end
+  A1->>S2: adds an outlet, in the group's country or another
+  Note over S2: An outlet was added
+  A1->>S2: sets up a device at an outlet, or a stock phone at a stock location: a manager scans the device's QR onto a station, or a counter or voucher station signs in
+  Note over S2: The device was set up at the outlet or stock location
+  A1->>S2: sets up a device at an outlet, or a stock phone at a stock location: a manager scans the device's QR onto a station, or a counter or voucher station signs in
+  Note over S2: The device was set up at the outlet or stock location
+  A1->>S2: sets up a device at an outlet, or a stock phone at a stock location: a manager scans the device's QR onto a station, or a counter or voucher station signs in
+  Note over S2: The device was set up at the outlet or stock location
+  A1->>S2: sets up a device at an outlet, or a stock phone at a stock location: a manager scans the device's QR onto a station, or a counter or voucher station signs in
+  Note over S2: The device was set up at the outlet or stock location
+  A1->>S2: adds an item to the menu item list or changes one
+  Note over S2: An item joined the menu item list
+  A1->>S2: puts an item on sale with its own listing, lists it in another menu section, or changes a listing
+  Note over S2: An item's listing in a section changed
+  A1->>S2: adds an item to the menu item list or changes one
+  Note over S2: An item joined the menu item list
+  A1->>S2: puts an item on sale with its own listing, lists it in another menu section, or changes a listing
+  Note over S2: An item's listing in a section changed
+  A1->>S2: adds an item to the menu item list or changes one
+  Note over S2: An item joined the menu item list
+  A1->>S2: puts an item on sale with its own listing, lists it in another menu section, or changes a listing
+  Note over S2: An item's listing in a section changed
+  A1->>S2: adds an item to the menu item list or changes one
+  Note over S2: An item joined the menu item list
+  A1->>S2: puts an item on sale with its own listing, lists it in another menu section, or changes a listing
+  Note over S2: An item's listing in a section changed
+  A1->>S2: makes an option group, or changes one
+  Note over S2: An option group was made or changed
+  A1->>S2: makes an option group, or changes one
+  Note over S2: An option group was made or changed
+  A1->>S2: puts an item on sale with its own listing, lists it in another menu section, or changes a listing
+  Note over S2: An item's listing in a section changed
+  A3->>S2: starts an order at the kiosk
+  Note over S2: A diner started an order
+  A3->>S2: picks the soup or dry base
+  Note over S2: A diner picked the base
+  A3->>S2: picks how spicy
+  Note over S2: A diner picked the spice
+  A3->>S2: picks the options of the bowl being added, such as add-ons
+  Note over S2: A diner picked the options of the bowl being added
+  A3->>S2: adds or takes off an add-on or a drink
+  A4->>S2: reads 486
+  A3->>S2: adds the bowl on the scale to the order, at its weight
+  Note over S2: A bowl was weighed, priced and added to the order
+  A3->>S2: opens the bill on the order
+  Note over S2: A diner opened the bill
+  A5->>S2: sets the card terminal to approve
+  A3->>S2: pays by card or QR
+  Note over S2: A diner started paying
+  A6->>S2: looks at each ticket on the KDS
+```
 
 ### kitchen-display.ticket-on-payment
 
@@ -2883,6 +2951,137 @@ pnpm pos kitchen-display show kitchen-times-business-day --outlet-id <outletId> 
 `<brandId>`: `events.0.payload.brandId` of the answer to line 1 (add `--json`). `<outletId>`: `events.0.payload.outletId` of the answer to line 2 (add `--json`).
 
 What it asserts: line 2 emits `outlet set`; line 3 emits `station bound`; line 4 emits `station bound`; line 5 emits `station bound`; line 6 emits `station bound`; line 7 emits `order sent to kitchen`; line 8 lists a row holding `{"ticketId":"0192a1b2-0000-7000-8000-00000000a031","state":"open"}`; line 9 emits `kds ticket started`; line 10 emits `kds ticket ready`; line 12 emits `order sent to kitchen`; line 13 lists a row holding `{"paperToday":["0192a1b2-0000-7000-8000-00000000a032"],"outageSince":"2026-11-18T12:21:31+08:00"}`; line 14 emits `order sent to kitchen`; line 15 lists a row holding `{"paperToday":["0192a1b2-0000-7000-8000-00000000a035"],"outageSince":"2026-11-18T12:25:31+08:00"}`; line 17 lists a row holding `{"outageSince":null}`; line 18 lists a row holding `{"outageSince":null}`; line 19 emits `order sent to kitchen`; line 20 lists a row holding `{"ticketId":"0192a1b2-0000-7000-8000-00000000a033","state":"open"}`; line 21 lists a row holding `{"ticketId":"0192a1b2-0000-7000-8000-00000000a033","state":"open"}`; line 22 emits `kds ticket started`; line 23 emits `kds ticket ready`; line 24 emits `order sent to kitchen`; line 25 lists a row holding `{"ticketId":"0192a1b2-0000-7000-8000-00000000a034","state":"open"}`; line 26 emits `kds ticket started`, `kds ticket ready`; line 27 emits `order sent to kitchen`; line 28 lists a row holding `{"ticketId":"0192a1b2-0000-7000-8000-00000000a037","state":"open"}`; line 29 emits `kds ticket started`; line 30 emits `kds ticket handled on paper`; line 31 emits `order sent to kitchen`; line 32 lists a row holding `{"ticketId":"0192a1b2-0000-7000-8000-00000000a036","state":"open"}`; line 33 lists a row holding `{"outletId":"<outletId>","day":"2026-11-18","hours":[{"hour":12,"received":2,"ready":2,"notStarted":0,"notServed":0,"waitSeconds":{"median":600,"p90":720},"queueSeconds":{"median":120,"p90":240},"cookSeconds":{"median":480,"p90":480},"paper":2,"outageSeconds":600},{"hour":13,"received":2,"ready":1,"notStarted":1,"notServed":0,"waitSeconds":{"median":360,"p90":360},"queueSeconds":null,"cookSeconds":null,"paper":1,"outageSeconds":0}]}`.
+
+### a kiosk bowl shows on the KDS with the options picked for it, under its soup and spice, each with its count
+
+A diner on kiosk u1 weighs 486 g of Signature mala with medium spice, picks two scrambled eggs and fried lotus root, adds an iced lemon tea and pays by card at 12:05. The kiosk sends the order to the kitchen by itself, and kds-1 shows the bowl on clip 31 with its soup, its spice and both options, two eggs and one fried, by their menu ids so the KDS names them in its own language, then the tea, and no amount.
+
+Proves the journey `kitchen-display.bowl-options-ticket`.
+
+`mala-soup.json`, beside where you run the lines:
+
+```json
+{"price":{"section":"base","senPer100g":700,"fixedAmount":0,"spice":true},"position":1,"orderSources":["unattended","cashier"],"optionGroups":[]}
+```
+
+`dry-stir-fry.json`, beside where you run the lines:
+
+```json
+{"price":{"section":"base","senPer100g":700,"fixedAmount":300,"spice":true},"position":4,"orderSources":["unattended","cashier"],"optionGroups":[]}
+```
+
+`medium-spice.json`, beside where you run the lines:
+
+```json
+{"price":{"section":"spice","chillies":2},"position":3,"orderSources":["unattended","cashier"],"optionGroups":[]}
+```
+
+`white-rice.json`, beside where you run the lines:
+
+```json
+{"price":{"section":"add-on","unitPrice":150},"position":1,"orderSources":["unattended","cashier"],"optionGroups":[]}
+```
+
+`white-rice-later.json`, beside where you run the lines:
+
+```json
+{"price":{"section":"add-on","unitPrice":160},"position":2,"orderSources":["unattended","cashier"],"optionGroups":[]}
+```
+
+`iced-lemon-tea.json`, beside where you run the lines:
+
+```json
+{"price":{"section":"drink","unitPrice":350},"position":1,"orderSources":["unattended","cashier"],"optionGroups":[]}
+```
+
+`service.json`, beside where you run the lines:
+
+```json
+{"service":{"buzzer":12,"clips":[31],"dining":"dine in"}}
+```
+
+`stale-answer.json`, beside where you run the lines:
+
+```json
+{"answer":{"outcome":"declined","decline":{"kind":"host","code":"05"}}}
+```
+
+`add-ons.json`, beside where you run the lines:
+
+```json
+{"name":"Add-ons","nameMs":null,"nameZh":null,"min":0,"max":4,"mostOfOne":2,"defaultOption":null,"shownAs":"chips","options":[{"name":"Scrambled egg","nameMs":null,"nameZh":null,"price":300,"usesItem":null},{"name":"Cheese","nameMs":null,"nameZh":null,"price":300,"usesItem":null}]}
+```
+
+`lotus-root.json`, beside where you run the lines:
+
+```json
+{"name":"Lotus root","nameMs":null,"nameZh":null,"min":0,"max":1,"mostOfOne":1,"defaultOption":null,"shownAs":"chips","options":[{"name":"Boiled","nameMs":null,"nameZh":null,"price":0,"usesItem":null},{"name":"Fried","nameMs":null,"nameZh":null,"price":0,"usesItem":null}]}
+```
+
+`mala-with-options.json`, beside where you run the lines:
+
+```json
+{"price":{"section":"base","senPer100g":700,"fixedAmount":0,"spice":true},"position":1,"orderSources":["unattended","cashier"],"optionGroups":["{addOnsId}","{lotusId}"]}
+```
+
+`egg.json`, beside where you run the lines:
+
+```json
+{"choices":[{"optionGroupId":"{addOnsId}","optionId":"{eggId}","count":1}]}
+```
+
+`three-eggs.json`, beside where you run the lines:
+
+```json
+{"choices":[{"optionGroupId":"{addOnsId}","optionId":"{eggId}","count":3}]}
+```
+
+`eggs-cheese-and-fried.json`, beside where you run the lines:
+
+```json
+{"choices":[{"optionGroupId":"{addOnsId}","optionId":"{eggId}","count":2},{"optionGroupId":"{addOnsId}","optionId":"{cheeseId}","count":1},{"optionGroupId":"{lotusId}","optionId":"{friedId}","count":1}]}
+```
+
+`two-eggs-and-fried.json`, beside where you run the lines:
+
+```json
+{"choices":[{"optionGroupId":"{addOnsId}","optionId":"{eggId}","count":2},{"optionGroupId":"{lotusId}","optionId":"{friedId}","count":1}]}
+```
+
+```sh
+pnpm pos organisation set-brand --name KampongMala --at 2026-11-18T09:00:00+08:00 --emulator
+pnpm pos organisation set-outlet --brand-id <brandId> --name "KM Test" --reporting-hour 0 --trading test --at 2026-11-18T09:00:00+08:00 --emulator
+pnpm pos organisation bind-station --station-id u1 --outlet-id <outletId> --name "u1" --role unattended --station-code A --token demo-shop-recipe-station-token-u1 --at 2026-11-18T09:00:00+08:00 --emulator
+pnpm pos organisation bind-station --station-id u2 --outlet-id <outletId> --name "u2" --role unattended --station-code B --token demo-shop-recipe-station-token-u2 --at 2026-11-18T09:00:00+08:00 --emulator
+pnpm pos organisation bind-station --station-id kds-1 --outlet-id <outletId> --name "kds-1" --role kds --token demo-shop-recipe-station-token-kds-1 --at 2026-11-18T09:00:00+08:00 --emulator
+pnpm pos organisation bind-station --station-id kds-2 --outlet-id <outletId> --name "kds-2" --role kds --token demo-shop-recipe-station-token-kds-2 --at 2026-11-18T09:00:00+08:00 --emulator
+pnpm pos menu-item-list set-menu-item --name "Signature mala" --at 2026-11-18T09:00:00+08:00 --emulator
+pnpm pos menu-catalogue set-listing --item-id <baseId> --from mala-soup.json --at 2026-11-18T09:00:00+08:00 --emulator
+pnpm pos menu-item-list set-menu-item --name Medium --at 2026-11-18T09:00:00+08:00 --emulator
+pnpm pos menu-catalogue set-listing --item-id <spiceId> --from medium-spice.json --at 2026-11-18T09:00:00+08:00 --emulator
+pnpm pos menu-item-list set-menu-item --name "White rice" --at 2026-11-18T09:00:00+08:00 --emulator
+pnpm pos menu-catalogue set-listing --item-id <riceId> --from white-rice.json --at 2026-11-18T09:00:00+08:00 --emulator
+pnpm pos menu-item-list set-menu-item --name "Iced lemon tea" --at 2026-11-18T09:00:00+08:00 --emulator
+pnpm pos menu-catalogue set-listing --item-id <teaId> --from iced-lemon-tea.json --at 2026-11-18T09:00:00+08:00 --emulator
+pnpm pos menu-catalogue set-option-group --from add-ons.json --at 2026-11-18T09:00:00+08:00 --emulator
+pnpm pos menu-catalogue set-option-group --from lotus-root.json --at 2026-11-18T09:00:00+08:00 --emulator
+pnpm pos menu-catalogue set-listing --item-id <baseId> --from mala-with-options.json --at 2026-11-18T09:00:00+08:00 --emulator
+pnpm pos bill-and-receipt start-draft --station u1 --at 2026-11-18T09:00:00+08:00 --emulator
+pnpm pos bill-and-receipt pick-base --draft-id <draftId> --item-id <baseId> --station u1 --at 2026-11-18T09:00:00+08:00 --emulator
+pnpm pos bill-and-receipt pick-spice --draft-id <draftId> --item-id <spiceId> --station u1 --at 2026-11-18T09:00:00+08:00 --emulator
+pnpm pos bill-and-receipt pick-options --draft-id <draftId> --from two-eggs-and-fried.json --station u1 --at 2026-11-18T09:00:00+08:00 --emulator
+pnpm pos bill-and-receipt set-item-count --draft-id <draftId> --item-id <teaId> --count 1 --station u1 --at 2026-11-18T09:00:00+08:00 --emulator
+pnpm pos seam scale feed 486 --at 2026-11-18T09:00:00+08:00 --emulator
+pnpm pos bill-and-receipt weigh-bowl --draft-id <draftId> --station u1 --at 2026-11-18T09:00:00+08:00 --emulator
+pnpm pos bill-and-receipt review-order --draft-id <draftId> --station u1 --at 2026-11-18T09:00:00+08:00 --emulator
+pnpm pos seam card-terminal arm approve --at 2026-11-18T09:00:00+08:00 --emulator
+pnpm pos bill-and-receipt start-tender-attempt --draft-id <draftId> --rail card --from service.json --station u1 --at 2026-11-18T12:05:00+08:00 --emulator
+pnpm pos kitchen-display show kds-ticket --station kds-1 --at 2026-11-18T12:05:02+08:00 --emulator
+```
+
+`<brandId>`: `events.0.payload.brandId` of the answer to line 1 (add `--json`). `<outletId>`: `events.0.payload.outletId` of the answer to line 2 (add `--json`). `<baseId>`: `events.0.payload.itemId` of the answer to line 7 (add `--json`). `<spiceId>`: `events.0.payload.itemId` of the answer to line 9 (add `--json`). `<riceId>`: `events.0.payload.itemId` of the answer to line 11 (add `--json`). `<teaId>`: `events.0.payload.itemId` of the answer to line 13 (add `--json`). `<draftId>`: `events.0.payload.draftId` of the answer to line 18 (add `--json`).
+
+What it asserts: line 2 emits `outlet set`; line 3 emits `station bound`; line 4 emits `station bound`; line 5 emits `station bound`; line 6 emits `station bound`; line 7 emits `item created`; line 8 emits `listing set`; line 9 emits `item created`; line 10 emits `listing set`; line 11 emits `item created`; line 12 emits `listing set`; line 13 emits `item created`; line 14 emits `listing set`; line 15 emits `option group set`; line 16 emits `option group set`; line 17 emits `listing set`; line 21 emits `options picked`; line 24 emits `bowl added`; line 25 emits `order reviewed`; line 27 emits `payment attempted`; line 28 lists a row holding `{"kiosk":"u1","callNumber":12,"state":"open","bowls":[{"position":1,"clip":31,"grams":486,"soup":"<baseId>","spice":"<spiceId>","addOns":[],"choices":[{"option":"<eggId>","count":2},{"option":"<friedId>","count":1}]}],"drinks":[{"position":1,"item":"<teaId>","count":1}]}`.
 
 ## Pages
 

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { Fragment, useEffect, useMemo, useState } from 'react';
 import {
   DonePanel,
   InfoCard,
@@ -52,6 +52,7 @@ import {
   emptyTray,
   fullnessOf,
   gramsOf,
+  groupsOn,
   isDraftProblem,
   linesOf,
   minimumGrams,
@@ -59,12 +60,14 @@ import {
   siteMenuOf,
   trayReady,
   withBowl,
+  withChoice,
   withCount,
   withNewBowl,
   withoutBowl,
   withPortions,
   type BowlDraft,
   type SiteMenuRow,
+  type SiteOptionGroup,
   type TrayDraft,
 } from './tray.ts';
 
@@ -82,7 +85,7 @@ const BIG_BOWL = 3.5;
 const PAUSE_MS = 1_500;
 const TRIES = 40;
 
-const NO_BOWL: BowlDraft = { bowlId: '', base: null, spice: null, fill: {} };
+const NO_BOWL: BowlDraft = { bowlId: '', base: null, spice: null, fill: {}, choices: {} };
 
 type Screen = 'start' | 'base' | 'tray' | 'check' | 'done';
 
@@ -395,7 +398,7 @@ export default function OrderPage({ params, query }: PageProps<typeof routes.ord
         noteSoldOut(picked.itemId);
         return;
       }
-      change(withBowl(tray, bowl.bowlId, { base: listingId, spice: picked.spicy ? (bowl.spice ?? menu.spices[0]?.listingId ?? null) : null }));
+      change(withBowl(tray, bowl.bowlId, { base: listingId, spice: picked.spicy ? (bowl.spice ?? menu.spices[0]?.listingId ?? null) : null, ...(listingId !== bowl.base && { choices: {} }) }));
     };
     return (
       <SiteFrame
@@ -413,18 +416,26 @@ export default function OrderPage({ params, query }: PageProps<typeof routes.ord
             <SiteChoices label={t.base.spiceTitle} columns={3} choices={menu.spices.map((one) => ({ id: one.listingId, label: one.name, state: one.listingId === bowl.spice ? 'on' : 'off', marks: one.chillies }))} onPick={(id) => { change(withBowl(tray, bowl.bowlId, { spice: id })); }} />
           </>
         )}
+        <OptionGroups groups={groupsOn(menu, bowl).filter((group) => group.onlyWith === null)} bowl={bowl} money={format.money} onChoose={(group, optionId, count) => { change(withChoice(tray, bowl.bowlId, group, optionId, count)); }} />
         {notice}
       </SiteFrame>
     );
   }
 
-  const bowlLines = (one: BowlDraft): readonly SummaryLine[] =>
-    menu.tabs.flatMap((group) =>
+  const bowlLines = (one: BowlDraft): readonly SummaryLine[] => [
+    ...menu.tabs.flatMap((group) =>
       group.ingredients.flatMap((ingredient) => {
         const count = one.fill[ingredient.listingId] ?? 0;
         return count === 0 ? [] : [{ key: ingredient.listingId, name: ingredient.name, picture: pictureOf(ingredient.image, ingredient.name), detail: t.tray.scoops(count, count * ingredient.gramsEach) }];
       }),
-    );
+    ),
+    ...groupsOn(menu, one).flatMap((group) =>
+      group.options.flatMap((option) => {
+        const count = one.choices[option.optionId] ?? 0;
+        return count === 0 ? [] : [{ key: option.optionId, name: t.base.times(option.name, count), detail: group.name, amount: option.price > 0 ? format.money(option.price * count) : t.base.free }];
+      }),
+    ),
+  ];
   const sideLines: readonly SummaryLine[] = menu.counted.flatMap((one) => {
     const count = tray.counted[one.listingId]?.count ?? 0;
     return count === 0 ? [] : [{ key: one.listingId, name: one.name, picture: pictureOf(one.image, one.name), detail: `${format.count(count)} × ${format.money(one.unitPrice)}`, amount: format.money(count * one.unitPrice) }];
@@ -503,6 +514,7 @@ export default function OrderPage({ params, query }: PageProps<typeof routes.ord
                 );
               })}
         </SiteGrid>
+        <OptionGroups groups={groupsOn(menu, bowl).filter((group) => group.onlyWith !== null)} bowl={bowl} money={format.money} onChoose={(group, optionId, count) => { change(withChoice(tray, bowl.bowlId, group, optionId, count)); }} />
         {tray.bowls.length < BOWLS_MOST && (
           <SiteAction
             size="small"
@@ -597,3 +609,33 @@ export default function OrderPage({ params, query }: PageProps<typeof routes.ord
   );
 }
 
+
+function OptionGroups({ groups, bowl, money, onChoose }: { readonly groups: readonly SiteOptionGroup[]; readonly bowl: BowlDraft; readonly money: (minor: number) => string; readonly onChoose: (group: SiteOptionGroup, optionId: string, count: number) => void }) {
+  const countOf = (optionId: string) => bowl.choices[optionId] ?? 0;
+  const priceOf = (price: number) => (price > 0 ? t.base.plus(money(price)) : t.base.free);
+  return groups.map((group) => (
+    <Fragment key={group.optionGroupId}>
+      <SiteHeading title={group.name} lead={group.mostOfOne > 1 ? t.base.upToEach(group.mostOfOne) : group.max === 1 ? t.base.pickOne : t.base.upTo(group.max)} />
+      {group.mostOfOne > 1 ? (
+        <SiteGrid>
+          {group.options.map((option) => (
+            <MenuItemTile
+              key={option.optionId}
+              name={option.name}
+              detail={priceOf(option.price)}
+              picture={null}
+              count={countOf(option.optionId)}
+              countText={String(countOf(option.optionId))}
+              addText={t.tray.add(option.name)}
+              labels={{ add: t.tray.add(option.name), more: t.tray.more(option.name), less: t.tray.less(option.name) }}
+              onMore={() => { onChoose(group, option.optionId, countOf(option.optionId) + 1); }}
+              onLess={() => { onChoose(group, option.optionId, countOf(option.optionId) - 1); }}
+            />
+          ))}
+        </SiteGrid>
+      ) : (
+        <SiteChoices label={group.name} columns={2} choices={group.options.map((option) => ({ id: option.optionId, label: `${option.name} · ${priceOf(option.price)}`, state: countOf(option.optionId) > 0 ? 'on' : 'off' }))} onPick={(id) => { onChoose(group, id, countOf(id) > 0 ? 0 : 1); }} />
+      )}
+    </Fragment>
+  ));
+}

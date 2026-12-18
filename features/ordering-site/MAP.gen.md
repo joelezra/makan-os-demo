@@ -13,7 +13,7 @@ Pillar POS. Who it is for and why: [FEATURE.md](FEATURE.md). Its gate: `pnpm pos
 | checks | `checks/index.ts` | index.ts, order.check.ts, payment.check.ts, recipes.ts, settings.check.ts, setup.ts, words.ts | - | `packages/cli/tsconfig.json` |
 | cloud | - | - | 1 in `cloud/tests/` | `packages/cloud/tsconfig.json` |
 | ui | `ui/index.ts`, `ui/site.ts` | cc-outlet.tsx, cc-strings.ts, index.ts, order-flow.ts, order.tsx, orders.tsx, session.ts, settings.tsx, site-strings.ts, site.ts, slots.ts, tray.ts | 1 in `ui/tests/` | `packages/command-center/tsconfig.json` |
-| e2e | - | pages.spec.ts, paid-to-kitchen.spec.ts, phone.spec.ts | - | `packages/command-center/tsconfig.test.json` |
+| e2e | - | pages.spec.ts, paid-to-kitchen.spec.ts, phone.spec.ts, shots/add-ons.spec.ts | - | `packages/command-center/tsconfig.test.json` |
 
 ## Drive it by hand
 
@@ -1601,6 +1601,7 @@ Typed by the manifest; a full run fails on any command, projection or process no
 - `e2e/paid-to-kitchen.spec.ts`: a guest on a phone orders a bowl for pickup, pays at the checkout and gets a W number, and the outlet kitchen screen pulls that order as its ticket
 - `e2e/phone.spec.ts`: on a 390 px phone the soups to choose from fit the screen: no sideways scroll, each name shown whole and its price per 50 g on one line
 - `e2e/phone.spec.ts`: on a 390 px phone with online payment off, Check and pay shows its title once and the payment-off note once, saying nothing was charged only after a tap
+- `e2e/shots/add-ons.spec.ts`: a diner on the order site takes two scrambled eggs and a cheese with +/-, is asked boiled or fried only once the bowl has lotus root, and sees each add-on with its count and price at Check and pay
 
 ## Seams
 

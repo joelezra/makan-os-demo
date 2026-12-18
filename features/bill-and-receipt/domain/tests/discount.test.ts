@@ -70,7 +70,7 @@ const mediumSpice = { itemId: medium, name: 'Medium' };
 /** The bowl added event: the Signature mala bowl with Medium (picked before the spice setting, so it offers one), and what the order and its discount stand at. */
 const bowlAdded = (bowlId: string, netGrams: number, minimumGrams: number, menuAmount: number, subtotal: number, discount?: object) => ({
   kind: 'bowl added',
-  payload: { draftId, bowlId, base: malaBase, spice: mediumSpice, netGrams, minimumGrams, menuAmount, subtotal, ...(discount === undefined ? {} : { discount }) },
+  payload: { draftId, bowlId, base: malaBase, spice: mediumSpice, choices: [], netGrams, minimumGrams, menuAmount, subtotal, ...(discount === undefined ? {} : { discount }) },
 });
 
 describe('bill-and-receipt decider: one voucher or one card on a draft', () => {

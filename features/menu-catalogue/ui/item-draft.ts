@@ -19,6 +19,8 @@ export const SHOWN_GRAMS = 50;
 const PER_100G = 100 / SHOWN_GRAMS;
 /** The most picks a group may ask for: the most options a group holds. */
 export const MOST_PICKS = 20;
+
+const ADD_ON_MOST_OF_ONE = 2;
 const ORDERING_SITE = 'ordering site' as const;
 const LAST_POSITION = 999;
 
@@ -53,7 +55,7 @@ export interface GroupDraft {
   readonly nameZh: string | null;
   readonly min: string;
   readonly max: string;
-  readonly mostOfOne: number;
+  readonly mostOfOne: string;
   readonly defaultKey: string | null;
   readonly shownAs: Group['shownAs'];
   readonly onlyWith: string | null;
@@ -135,7 +137,7 @@ export function groupDraftOf(format: MarketFormat, group: Group): GroupDraft {
     nameZh: group.nameZh,
     min: String(group.min),
     max: String(group.max),
-    mostOfOne: group.mostOfOne,
+    mostOfOne: String(group.mostOfOne),
     defaultKey: group.defaultOption,
     shownAs: group.shownAs,
     onlyWith: group.onlyWith,
@@ -171,18 +173,40 @@ export const optionDraft = (name = '', price = '0.00', from: Partial<Pick<Option
   usesItem: from.usesItem ?? null,
 });
 
-const groupOf = (made: Pick<GroupDraft, 'name' | 'min' | 'max' | 'options'>): GroupDraft => ({ key: nextKey(), nameMs: null, nameZh: null, mostOfOne: 1, defaultKey: null, shownAs: 'chips', onlyWith: null, ...made });
+const groupOf = (made: Pick<GroupDraft, 'name' | 'min' | 'max' | 'options'> & Partial<Pick<GroupDraft, 'mostOfOne'>>): GroupDraft => ({ key: nextKey(), nameMs: null, nameZh: null, mostOfOne: '1', defaultKey: null, shownAs: 'chips', onlyWith: null, ...made });
 
 /**
  * The Add-ons group as it starts: named Add-ons (Joel), with one empty option
- * for the owner to name and price. It takes no add-on item on sale, since the
- * stations sell those as snacks on their own (Potato Chips), never in a bowl.
+ * for the owner to name and price, each taken up to twice (Joel 2026-12-15:
+ * x1 or x2, and both). It takes no add-on item on sale, since the stations
+ * sell those as snacks on their own (Potato Chips), never in a bowl.
  */
-export const addOnsGroup = (): GroupDraft => groupOf({ name: ti.options.templates.addOns, min: '0', max: '1', options: [optionDraft()] });
+export const addOnsGroup = (): GroupDraft => groupOf({ name: ti.options.templates.addOns, min: '0', max: String(ADD_ON_MOST_OF_ONE), mostOfOne: String(ADD_ON_MOST_OF_ONE), options: [optionDraft()] });
 
 /** The items a bowl can hold that a group may need: each still offered with an ingredient listing, by name. */
 export function bowlItemsOf(items: readonly MenuItem[]): readonly MenuItem[] {
   return items.filter((item) => item.active && item.listings.some((listing) => listing.price.section === 'ingredient')).toSorted((a, b) => a.name.localeCompare(b.name));
+}
+
+/**
+ * The group with one more empty option. A group that takes more than one of
+ * an option (Add-ons) and whose Most picks let every option be taken in full
+ * keeps doing so: two eggs and two cheese, not two in all.
+ */
+export function withOption(group: GroupDraft): GroupDraft {
+  const ofOne = whole(group.mostOfOne);
+  const max = whole(group.max);
+  const full = ofOne !== null && ofOne > 1 && max === group.options.length * ofOne;
+  return { ...group, options: [...group.options, optionDraft()], ...(full && { max: String(max + ofOne) }) };
+}
+
+/** The group without one option: Most picks comes down with it where it would ask for more than the options give. */
+export function withoutOption(group: GroupDraft, key: string): GroupDraft {
+  const options = group.options.filter((kept) => kept.key !== key);
+  const ofOne = whole(group.mostOfOne);
+  const max = whole(group.max);
+  const most = ofOne === null ? null : Math.max(1, options.length * ofOne);
+  return { ...group, options, defaultKey: group.defaultKey === key ? null : group.defaultKey, ...(max !== null && most !== null && max > most && { max: String(most) }) };
 }
 
 /** A group the owner names and fills: one empty option, picked at most once. */
@@ -249,12 +273,14 @@ export function checkDraft(format: MarketFormat, draft: Draft): Checked {
   draft.groups.forEach((group) => {
     const min = whole(group.min);
     const max = whole(group.max);
+    const ofOne = whole(group.mostOfOne);
+    if (ofOne === null || ofOne < 1 || ofOne > MOST_PICKS) found.push({ at: `${group.key}:mostOfOne`, label: ti.options.mostOfOne, message: ti.options.mostOfOneRange });
     if (group.name.trim() === '') found.push({ at: `${group.key}:name`, label: ti.options.groupName, message: ti.options.needsName });
     const empty = group.options.find((each) => each.name.trim() === '');
     if (empty !== undefined) found.push({ at: `${empty.key}:name`, label: group.name || ti.options.groupName, message: ti.options.needsOption });
     if (min === null || max === null || max < 1 || min > max) found.push({ at: `${group.key}:min`, label: ti.options.fewest, message: ti.options.fewestMoreThanMost });
     else if (min > 0) found.push({ at: `${group.key}:min`, label: ti.options.fewest, message: ti.options.noPickNeededYet });
-    else if (max > group.options.length * group.mostOfOne) found.push({ at: `${group.key}:max`, label: ti.options.most, message: ti.options.mostMoreThanOptions });
+    else if (ofOne !== null && max > group.options.length * ofOne) found.push({ at: `${group.key}:max`, label: ti.options.most, message: ti.options.mostMoreThanOptions });
     group.options.forEach((each, index) => {
       money(`${each.key}:price`, ti.options.optionPrice(index), each.price, true, ti.options.extraNotAnAmount);
     });
@@ -273,7 +299,7 @@ export function groupBodyOf(format: MarketFormat, group: GroupDraft) {
     nameZh: group.nameZh,
     min: Number.parseInt(group.min, 10),
     max,
-    mostOfOne: Math.min(group.mostOfOne, max),
+    mostOfOne: Math.min(Number.parseInt(group.mostOfOne, 10), max),
     defaultOption: index === -1 ? null : index,
     shownAs: group.shownAs,
     onlyWith: group.onlyWith,

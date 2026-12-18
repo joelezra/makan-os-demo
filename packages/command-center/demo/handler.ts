@@ -1,11 +1,24 @@
 import { fileURLToPath } from 'node:url';
 import { getRequestListener } from '@hono/node-server';
+import { STAFF_COOKIE } from '../../cloud/src/auth/actor.ts';
 import { bootDemoCloud } from './boot.ts';
 
-const cloud = bootDemoCloud(fileURLToPath(new URL('./static', import.meta.url)));
-const listener = cloud.then((ready) => {
-  ready.dispatcher.start(2000);
-  return getRequestListener(ready.app.fetch);
+const booted = bootDemoCloud(fileURLToPath(new URL('./static', import.meta.url)));
+const listener = booted.then(({ cloud, heldToken }) => {
+  cloud.dispatcher.start(2000);
+  const cookieValue = new RegExp(`^${STAFF_COOKIE}=[^;]*`);
+  return getRequestListener(async (request: Request) => {
+    const path = new URL(request.url).pathname;
+    if (request.method === 'POST' && path === '/api/auth/sign-out') {
+      return new Response(JSON.stringify({ signedOut: true }), { headers: { 'content-type': 'application/json', 'set-cookie': `${STAFF_COOKIE}=; Path=/; Max-Age=0; HttpOnly; SameSite=Strict; Secure` } });
+    }
+    const response = await cloud.app.fetch(request);
+    if (request.method !== 'POST' || path !== '/api/auth/sign-in' || !response.ok) return response;
+    const headers = new Headers(response.headers);
+    const set = headers.get('set-cookie');
+    if (set !== null) headers.set('set-cookie', set.replace(cookieValue, `${STAFF_COOKIE}=${heldToken}`));
+    return new Response(response.body, { status: response.status, headers });
+  });
 });
 
 export default async function handler(request: Parameters<Awaited<typeof listener>>[0], response: Parameters<Awaited<typeof listener>>[1]): Promise<void> {

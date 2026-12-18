@@ -14,7 +14,6 @@ type Draft = NonNullable<ReturnType<typeof drafts.apply>>;
  */
 export type TaxSetting = { readonly registered: false } | null;
 
-/** Each bill line's id, stable per draft: each bowl and its base's fixed amount in the order they were added, then the add-on and drink lines in draft order (draftLineInputs' order). */
 const lineIdOf = (draftId: string, ordinal: number) => recordIdOf(draftId as CommandId, 10 + ordinal);
 
 const NO_TAX = { taxClass: 'none', rateBp: 0 } as const;

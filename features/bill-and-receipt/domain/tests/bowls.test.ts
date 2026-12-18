@@ -51,9 +51,9 @@ const collagenBase = { itemId: collagen, name: 'Collagen soup', senPer100g: 700,
 const dryBase = { itemId: dry, name: 'Dry stir-fry', senPer100g: 700, fixedAmount: 300 };
 const mediumSpice = { itemId: medium, name: 'Medium' };
 /** The first bowl in the order: 486 g of Signature mala, Medium, RM34.02. */
-const malaAdded = { kind: 'bowl added', payload: { draftId, bowlId: bowl1, base: malaBase, spice: mediumSpice, netGrams: 486, minimumGrams: 200, menuAmount: 3402, subtotal: 3402 }, ...where };
+const malaAdded = { kind: 'bowl added', payload: { draftId, bowlId: bowl1, base: malaBase, spice: mediumSpice, choices: [], netGrams: 486, minimumGrams: 200, menuAmount: 3402, subtotal: 3402 }, ...where };
 /** The second: 380 g of Collagen soup, no spice, RM26.60, the order at RM60.62. */
-const collagenAdded = { kind: 'bowl added', payload: { draftId, bowlId: bowl2, base: collagenBase, spice: null, netGrams: 380, minimumGrams: 200, menuAmount: 2660, subtotal: 6062 }, ...where };
+const collagenAdded = { kind: 'bowl added', payload: { draftId, bowlId: bowl2, base: collagenBase, spice: null, choices: [], netGrams: 380, minimumGrams: 200, menuAmount: 2660, subtotal: 6062 }, ...where };
 const shown = ({ kind, payload }: { kind: string; payload: unknown }) => ({ kind, payload });
 const oneBowl = [...menu, started, picked(mala, 'Signature mala', 0, true, 0), spiced(0), malaAdded];
 const twoBowls = [...oneBowl, picked(collagen, 'Collagen soup', 0, false, 3402), collagenAdded];
@@ -76,7 +76,7 @@ describe('bill-and-receipt decider: several bowls on one order', () => {
   it('a picked soup costs nothing until its bowl is added; a stir-fry bowl then carries its RM3.00 a bowl', () => {
     expect(decide([...menu, started], { kind: 'pick base', body: { draftId, itemId: dry } })).toAccept([shown(picked(dry, 'Dry stir-fry', 300, true, 0))]);
     expect(weigh([...menu, started, picked(dry, 'Dry stir-fry', 300, true, 0), spiced(0)], 200)).toAccept([
-      { kind: 'bowl added', payload: { draftId, bowlId: bowl1, base: dryBase, spice: mediumSpice, netGrams: 200, minimumGrams: 200, menuAmount: 1400, subtotal: 1700 } },
+      { kind: 'bowl added', payload: { draftId, bowlId: bowl1, base: dryBase, spice: mediumSpice, choices: [], netGrams: 200, minimumGrams: 200, menuAmount: 1400, subtotal: 1700 } },
     ]);
   });
 

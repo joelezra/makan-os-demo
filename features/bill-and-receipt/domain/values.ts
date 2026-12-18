@@ -86,3 +86,6 @@ export function statedTariff(senPer100g: number): number {
 export const DRAFT_END_REASONS = ['started over', 'idle', 'day closed', 'payment not completed'] as const;
 
 export { ATTEMPT_STATES, CHECK_FINDINGS, CLOSURES, DECLINE_REASONS, DEFAULT_FAILED_PAYMENT_LIMIT, DINING_OPTIONS, FAILED_PAYMENT_LIMITS, HEARD, HOLDS_THE_DRAFT, NOT_SENT_WHYS, ORDER_ENDED_ALERT_MS, PAID_BY, PARK_WHYS, PAYMENT_STARTED, RAILS, RESOLVE_BACKOFF_MS, SEEN_ON, TENDER_DEFAULTS, VOID_NOT_DONE, VOID_WHYS, type AttemptState, type Rail } from './tender.values.ts';
+
+/** The most options one bowl holds, every group of its soup together. */
+export const BOWL_CHOICES_MOST = 20;

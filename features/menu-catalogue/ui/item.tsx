@@ -64,10 +64,11 @@ import {
   keptGroupOf,
   listingSendOf,
   listingTouched,
-  optionDraft,
   ownListingOf,
   savedGroupOf,
+  withOption,
   withSavedGroup,
+  withoutOption,
   type Draft,
   type Found,
   type Group,
@@ -564,6 +565,19 @@ export default function MenuItemPage({ groupId, params: { itemId } }: PageProps<
                       editGroup(group.key, { max: typed });
                     }}
                   />
+                  <NumberField
+                    label={ti.options.mostOfOne}
+                    unit={ti.options.ofOne}
+                    hint={ti.options.mostOfOneHint}
+                    min={1}
+                    max={MOST_PICKS}
+                    value={group.mostOfOne}
+                    error={problemAt(`${group.key}:mostOfOne`)}
+                    anchor={anchorOf(`${group.key}:mostOfOne`)}
+                    onChange={(typed) => {
+                      editGroup(group.key, { mostOfOne: typed });
+                    }}
+                  />
                 </FieldGrid>
                 {group.options.map((each, index) => (
                   <FieldGrid key={each.key}>
@@ -596,10 +610,7 @@ export default function MenuItemPage({ groupId, params: { itemId } }: PageProps<
                           variant="quiet"
                           aria-label={ti.options.removeOption(each.name || ti.options.optionName(index))}
                           onClick={() => {
-                            editGroup(group.key, {
-                              options: group.options.filter((kept) => kept.key !== each.key),
-                              defaultKey: group.defaultKey === each.key ? null : group.defaultKey,
-                            });
+                            editGroup(group.key, withoutOption(group, each.key));
                           }}
                         >
                           {ti.options.remove}
@@ -613,9 +624,7 @@ export default function MenuItemPage({ groupId, params: { itemId } }: PageProps<
                     type="button"
                     variant="secondary"
                     onClick={() => {
-                      editGroup(group.key, {
-                        options: [...group.options, optionDraft()],
-                      });
+                      editGroup(group.key, withOption(group));
                     }}
                   >
                     {ti.options.addOption}

@@ -32,7 +32,7 @@ import {
   type KdsLateness,
   type KdsTextSize,
 } from '@makan/station/kit';
-import { MarkItemAvailable, MarkItemSoldOut, menuItems, soldOutItems } from '../../menu-catalogue/domain/index.ts';
+import { MarkItemAvailable, MarkItemSoldOut, menuItems, optionGroups, soldOutItems } from '../../menu-catalogue/domain/index.ts';
 import { MENU, SELLS_OUT } from '../../menu-catalogue/domain/values.ts';
 import { kdsBoard, kdsPulse, kdsTicket, kdsViews, kitchenDepartments, kitchenQueue, kitchenSettings, lineOf, outletKdsViews } from '../domain/index.ts';
 import { DEFAULT_KITCHEN_DEPARTMENTS, DEFAULT_KITCHEN_SETTINGS, NOT_COMING_REASONS, PRIORITY_REASONS } from '../domain/values.ts';
@@ -126,6 +126,7 @@ export function Board() {
   const assigned = useRows(kdsViews)?.get(`${outletId} ${stationId}`)?.view;
   const outletViews = useRows(outletKdsViews)?.get(outletId)?.views ?? [];
   const menu = useRows(menuItems);
+  const optionNames = new Map([...(useRows(optionGroups)?.values() ?? [])].flatMap((group) => group.options.map((option) => [option.optionId as string, option.name as string] as const)));
   const syncedSoldOut = new Set((useRows(soldOutItems)?.get(outletId)?.items ?? []).map((item) => item.itemId as string));
   const now = Date.now();
   const words = copy[settings.language];
@@ -172,7 +173,7 @@ export function Board() {
   const clashClips = new Map(problems.flatMap((p) => (p.problem === 'clip twice' ? [[p.clip as number, new Set(p.tickets).size === 1 ? 'one order' : 'orders'] as const] : [])));
 
   const choicesText = (choices: readonly { readonly option: string; readonly count: number }[] | undefined) =>
-    choices === undefined || choices.length === 0 ? [] : [w('options', { items: choices.map((c) => `${menu?.has(c.option) === true ? nameOf(c.option) : w('option')}${c.count > 1 ? ` ${w('times', { n: c.count })}` : ''}`).join(words.list) })];
+    choices === undefined || choices.length === 0 ? [] : [w('options', { items: choices.map((c) => `${optionNames.get(c.option) ?? (menu?.has(c.option) === true ? nameOf(c.option) : w('option'))}${c.count > 1 ? ` ${w('times', { n: c.count })}` : ''}`).join(words.list) })];
   const numberOf = (ticket: Pick<Ticket, 'callNumber' | 'online'>) => (ticket.online === null ? String(ticket.callNumber) : w('onlineNumber', { n: ticket.callNumber }));
   const unitFace = (ticket: Ticket, unit: Unit) => {
     if (unit.unit.part === 'bowl') {

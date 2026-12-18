@@ -371,7 +371,7 @@ export function PickTile({ name, note, picked, onPress, image, testID }: { reado
   return (
     <Touch testID={testID} onPress={onPress} accessibilityRole="button" accessibilityState={{ selected: picked }} style={[styles.cell, styles.tile, picked && styles.tilePicked]}>
       <View>
-        <Photo variant="tile" image={image} />
+        {image !== undefined && <Photo variant="tile" image={image} />}
         {picked && (
           <View style={styles.badge}>
             <TickIcon size={20} tint={colour.surface} />
@@ -410,7 +410,7 @@ export function CountTile({ name, note, count, max, onAdd, onRemove, addLabel, r
   return (
     <View testID={testID} style={[styles.cell, styles.tile, some && styles.tilePicked]}>
       <View>
-        <Photo variant={drink ? 'drink' : 'tile'} image={image} />
+        {image !== undefined && <Photo variant={drink ? 'drink' : 'tile'} image={image} />}
         {some && (
           <View style={styles.badge}>
             <Text style={styles.badgeText}>{String(count)}</Text>

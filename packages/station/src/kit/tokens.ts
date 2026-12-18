@@ -5,44 +5,47 @@
  * parts do.
  */
 export const colour = {
-  ground: '#FAF6EF',
+  ground: '#FFF4E1',
   surface: '#FFFFFF',
-  sunk: '#F1ECE3',
-  ink: '#161616',
-  ink2: '#3A3C40',
-  muted: '#55575B',
-  muted2: '#6B6E72',
-  line: '#E7E1D6',
-  line2: '#D9D2C5',
-  divider: '#EFEAE0',
-  brand: '#C8201A',
+  sunk: '#F7E6C8',
+  ink: '#29292F',
+  ink2: '#3E3A38',
+  muted: '#6B6460',
+  muted2: '#5E5752',
+  line: '#EFDFC2',
+  line2: '#C9B89A',
+  divider: '#F3E6CE',
+  brand: '#D7000F',
+  brandDeep: '#A3000B',
+  amber: '#F5A800',
+  cream: '#FFF4E1',
   onBrand: '#FFFFFF',
-  green: '#1F7A36',
-  ok: '#1F7A36',
-  okSoft: '#E8F4EC',
+  green: '#1C9C33',
+  ok: '#1C9C33',
+  okSoft: '#E3F4E6',
   warnSoft: '#FFF0D6',
   warnInk: '#5C3D00',
   warnLine: '#E9C98F',
   late: '#CC2F1D',
   lateSoft: '#FBE9E7',
-  photo: '#EFE8DC',
+  photo: '#F7E6C8',
   photoStripe: 'rgba(120,100,70,0.07)',
   photoInk: '#5E5446',
   photoDark: '#2C2F33',
   photoDarkStripe: 'rgba(255,255,255,0.05)',
   photoDarkInk: '#B5B0A8',
-  bar: '#161616',
+  bar: '#29292F',
   barMeta: '#D9D5CE',
   barUnit: '#C9C5BE',
-  off: '#E7E1D6',
+  off: '#EFDFC2',
   offInk: '#6B6E72',
   stepOffLine: '#E7E1D6',
   stepOffInk: '#B9B3A8',
-  chilli: '#C8201A',
-  stem: '#1F7A36',
+  chilli: '#D7000F',
+  stem: '#1C9C33',
   noChilli: '#8A8C90',
-  dim: 'rgba(22,22,22,0.45)',
-  dimDeep: 'rgba(22,22,22,0.62)',
+  dim: 'rgba(41,41,47,0.45)',
+  dimDeep: 'rgba(41,41,47,0.62)',
   panel: '#1B1D20',
   panelInk: '#E9E6E0',
   panelHead: '#9A9590',
@@ -160,17 +163,31 @@ export const type = {
 } as const;
 
 /** The logo's heights in px (the header, and on a phone) and its width over its height (kit/kampong-mala.png, 1200 x 590). */
-export const logo = { header: 64, headerPhone: 44, aspect: 1200 / 590 } as const;
+export const logo = { header: 72, headerPhone: 44, aspect: 1200 / 590 } as const;
 
-export const radius = { s: 8, sm: 12, button: 16, tile: 16, spice: 14, step: 14, bar: 14, ghost: 12, card: 24, sheet: 28, pill: 999 } as const;
+export const radius = { s: 10, sm: 14, button: 999, tile: 26, spice: 20, step: 999, bar: 20, ghost: 999, card: 28, sheet: 32, pill: 999 } as const;
 
-/** The kiosk's faces: IBM Plex Sans (loaded by the frame, kit/fonts.ts). */
+/** The kiosk's faces (the on-brand look, Joel 2026-12-18): Poppins for words, Anton for display headings; loaded by the frame, kit/fonts.ts. */
 export const face = {
+  text: 'Poppins_400Regular',
+  textMedium: 'Poppins_500Medium',
+  textSemi: 'Poppins_600SemiBold',
+  textBold: 'Poppins_700Bold',
+  textHeavy: 'Poppins_800ExtraBold',
+  /** Big headings, prices and counts: Anton, set in capitals. */
+  display: 'Anton_400Regular',
+  /** Counted things on the kitchen display (buzzer, clip, timers, clock): IBM Plex Mono, tabular figures. */
+  monoMedium: 'IBMPlexMono_500Medium',
+  monoSemi: 'IBMPlexMono_600SemiBold',
+  monoBold: 'IBMPlexMono_700Bold',
+} as const;
+
+/** The kitchen display keeps IBM Plex: dense lines read from a step back. */
+export const kdsFace = {
   text: 'IBMPlexSans_400Regular',
   textMedium: 'IBMPlexSans_500Medium',
   textSemi: 'IBMPlexSans_600SemiBold',
   textBold: 'IBMPlexSans_700Bold',
-  /** Counted things on the kitchen display (buzzer, clip, timers, clock): IBM Plex Mono, tabular figures. */
   monoMedium: 'IBMPlexMono_500Medium',
   monoSemi: 'IBMPlexMono_600SemiBold',
   monoBold: 'IBMPlexMono_700Bold',
@@ -185,8 +202,8 @@ export const face = {
  */
 export const kdsColour = {
   light: {
-    ground: '#FAF6EF', surface: '#FFFFFF', sunk: '#F1ECE3', ink: '#161616', muted: '#55575B', line: '#D9D2C5',
-    warn: '#FFD27A', warnInk: '#3A2600', green: '#1F7A36', greenInk: '#FFFFFF', bar: '#161616', barInk: '#FFFFFF', barMuted: '#D9D5CE',
+    ground: '#FFF4E1', surface: '#FFFFFF', sunk: '#F7E6C8', ink: '#161616', muted: '#6B6460', line: '#D9D2C5',
+    warn: '#FFD27A', warnInk: '#3A2600', green: '#1F7A36', greenInk: '#FFFFFF', bar: '#29292F', barInk: '#FFFFFF', barMuted: '#D9D5CE',
     brand: '#C8201A', onBrand: '#FFFFFF', dine: '#FFE9C2', dineInk: '#3A2600', go: '#161616', goInk: '#FFFFFF', col: '#FFF6E4', colGo: '#ECE8E1',
     prio: '#2F5BD3', prioInk: '#FFFFFF', crit: '#A3241B', critInk: '#FFFFFF',
   },

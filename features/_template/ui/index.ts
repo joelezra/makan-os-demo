@@ -10,7 +10,7 @@ export const ui = bindPages(
   },
   {
     nav: {
-      tally: { label: t.tally.title, icon: 'chart', rank: 80 },
+      tally: { label: t.tally.title, icon: 'chart', app: 'setup', rank: 80 },
     },
   },
 );

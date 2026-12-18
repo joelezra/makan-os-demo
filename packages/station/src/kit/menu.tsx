@@ -59,7 +59,7 @@ function SoldOutDim({ soldOut, children }: { readonly soldOut: string | undefine
 export function MenuPick({ name, note, picked, pickedNote, soldOut, onPress, image, testID }: { readonly name: string; readonly note?: string; readonly picked: boolean; readonly pickedNote?: string; readonly soldOut?: string; readonly onPress: () => void; readonly image?: string | null; readonly testID?: string }) {
   const phone = usePhone();
   const off = soldOut !== undefined;
-  if (phone) return <SoldOutDim soldOut={soldOut}><PickTile name={name} picked={picked} onPress={off ? () => undefined : onPress} {...(note !== undefined && { note })} {...(image !== undefined && { image })} {...(testID !== undefined && { testID })} /></SoldOutDim>;
+  if (phone || image !== undefined) return <SoldOutDim soldOut={soldOut}><PickTile name={name} picked={picked} onPress={off ? () => undefined : onPress} {...(note !== undefined && { note })} {...(image !== undefined && { image })} {...(testID !== undefined && { testID })} /></SoldOutDim>;
   return (
     <Touch testID={testID} onPress={onPress} disabled={off} accessibilityRole="button" accessibilityState={{ selected: picked, disabled: off }} style={({ pressed }) => [styles.cell, styles.tile, styles.row, picked && styles.tileOn, pressed && styles.pressed]}>
       <View style={styles.words}>
@@ -95,7 +95,7 @@ export function MenuCount({ name, note, count, max, soldOut, onAdd, onRemove, ad
   const off = soldOut !== undefined;
   // Sold out: no more can be added, and what the order already holds can still come off.
   const most = off ? count : max;
-  if (phone) return <SoldOutDim soldOut={soldOut}><CountTile name={name} note={note} count={count} max={most} onAdd={onAdd} onRemove={onRemove} addLabel={addLabel} removeLabel={removeLabel} {...(image !== undefined && { image })} {...(testID !== undefined && { testID })} /></SoldOutDim>;
+  if (phone || image !== undefined) return <SoldOutDim soldOut={soldOut}><CountTile name={name} note={note} count={count} max={most} onAdd={onAdd} onRemove={onRemove} addLabel={addLabel} removeLabel={removeLabel} {...(image !== undefined && { image })} {...(testID !== undefined && { testID })} /></SoldOutDim>;
   const some = count > 0;
   const full = count >= most;
   return (

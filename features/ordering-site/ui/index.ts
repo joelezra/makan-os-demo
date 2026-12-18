@@ -11,8 +11,8 @@ export const ui = bindPages(
   },
   {
     nav: {
-      onlineOrders: { label: t.orders.title, icon: 'cart', rank: 58, shows: (staff) => canList(staff, 'ordering-site', 'online-orders') },
-      orderingSiteSettings: { label: t.settings.title, icon: 'globe', rank: 59, shows: (staff) => canIssue(staff, 'ordering-site', 'set-ordering-site-settings') || canIssue(staff, 'ordering-site', 'set-ordering-site-money-settings') },
+      onlineOrders: { label: t.orders.title, icon: 'cart', app: 'pos', rank: 58, shows: (staff) => canList(staff, 'ordering-site', 'online-orders') },
+      orderingSiteSettings: { label: t.settings.title, icon: 'globe', app: 'pos', rank: 59, shows: (staff) => canIssue(staff, 'ordering-site', 'set-ordering-site-settings') || canIssue(staff, 'ordering-site', 'set-ordering-site-money-settings') },
     },
   },
 );

@@ -1,7 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import { expect, test, type Browser, type Locator, type Page } from '@playwright/test';
 import { href } from '@makan/contracts/client';
-import { E2E } from '@makan/command-center/e2e';
+import { E2E, openFromMenu, unfoldMenu } from '@makan/command-center/e2e';
 import { routes as billRoutes } from '../../bill-and-receipt/domain/values.ts';
 import { routes as crmRoutes } from '../../crm/domain/values.ts';
 import { routes as kitchenRoutes } from '../../kitchen-display/domain/values.ts';
@@ -289,7 +289,7 @@ test('the tucked pill answers the keyboard, tucks again on a fresh visit, never 
   const pill = page.getByRole('button', { name: 'Feedback', exact: true });
   const shown = page.getByRole('button', { name: HANDLE.shown });
   const out = page.getByRole('button', { name: HANDLE.out });
-  const go = (name: string) => page.getByRole('navigation', { name: 'Menu' }).getByRole('link', { name, exact: true }).click();
+  const go = (name: string) => openFromMenu(page, name);
   await go('Payment settings');
   await expect(shown).toBeVisible();
   await expect(pill).toBeHidden();
@@ -323,7 +323,7 @@ test('the tucked pill answers the keyboard, tucks again on a fresh visit, never 
   }
 
   // Another such page is a fresh visit, and so is another view of one.
-  await page.getByRole('navigation', { name: 'Menu' }).getByRole('link', { name: 'Campaigns' }).click();
+  await openFromMenu(page, 'Campaigns');
   await expect(shown).toBeVisible();
   await shown.click();
   await page.getByRole('button', { name: 'New campaign' }).click();
@@ -391,6 +391,7 @@ test('a drag the browser cancels leaves the pill where it rested, and the handle
   await drag();
   await finger('touchCancel');
   await page.getByRole('button', { name: 'More', exact: true }).tap();
+  await unfoldMenu(page.getByRole('dialog'));
   await page.getByRole('dialog').getByRole('link', { name: 'Order settings', exact: true }).tap();
   await expect(page.getByRole('heading', { name: 'Order settings', level: 1 })).toBeVisible();
   await expect.poll(async () => ((await shown.boundingBox())?.x ?? 0) + ((await shown.boundingBox())?.width ?? 0)).toBe(390);
@@ -426,6 +427,7 @@ test('a recording keeps its controls in reach on a page that tucks, and on the n
   await expect(controls[0] as Locator).toBeVisible();
   await reach();
   await page.getByRole('button', { name: 'More', exact: true }).click();
+  await unfoldMenu(page.getByRole('dialog'));
   await page.getByRole('dialog').getByRole('link', { name: 'Order settings', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'Order settings', level: 1 })).toBeVisible();
   await reach();

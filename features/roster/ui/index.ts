@@ -17,10 +17,10 @@ export const ui = bindPages(
   },
   {
     nav: {
-      rosterPlan: { label: office.plan.title, icon: 'calendar', rank: 13, shows: (staff) => canList(staff, 'roster', 'duties') },
-      rosterAttendance: { label: office.attendance.title, icon: 'clock', rank: 14, shows: (staff) => canList(staff, 'roster', 'attendance') },
-      rosterRequests: { label: office.requests.title, icon: 'airplane', rank: 15, shows: (staff) => canList(staff, 'roster', 'leave-requests') },
-      rosterSettings: { label: office.settings.title, icon: 'timer', rank: 16, shows: (staff) => canIssue(staff, 'roster', 'set-roster-settings') },
+      rosterPlan: { label: office.plan.title, icon: 'calendar', app: 'people', rank: 13, shows: (staff) => canList(staff, 'roster', 'duties') },
+      rosterAttendance: { label: office.attendance.title, icon: 'clock', app: 'people', rank: 14, shows: (staff) => canList(staff, 'roster', 'attendance') },
+      rosterRequests: { label: office.requests.title, icon: 'airplane', app: 'people', rank: 15, shows: (staff) => canList(staff, 'roster', 'leave-requests') },
+      rosterSettings: { label: office.settings.title, icon: 'timer', app: 'people', rank: 16, shows: (staff) => canIssue(staff, 'roster', 'set-roster-settings') },
     },
   },
 );

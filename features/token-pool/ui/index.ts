@@ -14,7 +14,7 @@ export const ui = bindPages(
   },
   {
     nav: {
-      pool: { label: strings.shell.kiosk, icon: 'kiosk', rank: 45, shows: (staff) => canList(staff, 'token-pool', 'token-pool') },
+      pool: { label: strings.shell.kiosk, icon: 'kiosk', app: 'pos', rank: 45, shows: (staff) => canList(staff, 'token-pool', 'token-pool') },
     },
   },
 );

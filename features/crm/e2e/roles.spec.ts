@@ -1,7 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import { expect, test, type Page } from '@playwright/test';
 import { href } from '@makan/contracts/client';
-import { E2E, freshPhone, journey } from '@makan/command-center/e2e';
+import { E2E, freshPhone, journey, unfoldMenu } from '@makan/command-center/e2e';
 import { routes } from '../domain/values.ts';
 import { joinThrough, passOf, signIn } from './helpers.ts';
 
@@ -28,16 +28,20 @@ test('an outlet manager sees only the counter: one member found by phone, no mem
   await expect(page.getByRole('button', { name: 'Refresh' })).toHaveCount(0);
   // The menu links the built pages an outlet manager may open (the counter is reached by its address): Kiosk for their outlet's buzzers and clips, Sold out (fnb-pos mvp.md Menu rule 16), Payment alerts for their own outlet's card payments that need a manager, Payment settings for their own outlet's failed payment limit and Order settings for whether it takes orders without a bowl (staff-roles.md); the modules not built yet are shown, not linked.
   const nav = page.getByRole('navigation', { name: 'Menu' });
-  const permitted = [/^Home/, /^Members/, /^Crew/, /^Roster/, /^Attendance/, /^Leave and swaps/, /^Google reviews/, /^Membership$/, /^Kiosk/, /^Sold out/, /^Payment alerts/, /^Payment settings/, /^Order settings/, /^Refunds/, /^Online orders/, /^Ordering site/, /^Waste sign-off/, /^Stations/];
+  const permitted = [/^Home/, /^Kiosk/, /^Sold out/, /^Order settings/, /^Online orders/, /^Ordering site/, /^Waste sign-off/, /^Crew/, /^Roster/, /^Attendance/, /^Leave and swaps/, /^Members/, /^Google reviews/, /^Membership$/, /^Payment alerts/, /^Payment settings/, /^Refunds/, /^Stations/];
   if (test.info().project.name === 'phone-360') {
     // A phone's tab bar links Home, Kiosk and Members; More holds the whole menu, the same links and no other.
     await expect(nav.getByRole('link')).toHaveText([/^Home/, /^Kiosk/, /^Members/]);
     await page.getByRole('button', { name: 'More', exact: true }).click();
     const more = page.getByRole('dialog');
+    await unfoldMenu(more);
     await expect(more.getByRole('link')).toHaveText(permitted);
     await page.keyboard.press('Escape');
     await expect(more).toHaveCount(0);
-  } else await expect(nav.getByRole('link')).toHaveText(permitted);
+  } else {
+    await unfoldMenu(nav);
+    await expect(nav.getByRole('link')).toHaveText(permitted);
+  }
 
   const api = (path: string) => page.request.get(`/api/g/${E2E.groupId}/crm/show/${path}`);
   expect((await api('members?limit=10')).status()).toBe(403);

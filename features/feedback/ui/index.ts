@@ -16,7 +16,7 @@ export const ui = bindPages(
   },
   {
     nav: {
-      inbox: { label: t.inbox.title, icon: 'tray', rank: 90, shows: (staff) => staff.role === 'owner' },
+      inbox: { label: t.inbox.title, icon: 'tray', app: 'setup', rank: 90, shows: (staff) => staff.role === 'owner' },
     },
     layer: {
       shows: async (staff) => {

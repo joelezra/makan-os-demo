@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { Image, ScrollView, StyleSheet, View } from 'react-native';
+import { Image, StyleSheet, View } from 'react-native';
 import { Text } from './text.tsx';
 import { usePhone } from './phone.ts';
 import { PersonIcon, RestartIcon, SwapIcon } from './icons.tsx';
@@ -16,8 +16,8 @@ import { Touch } from './touch.tsx';
  * Joel 2026-11-15).
  */
 
-/** Sizes in px the rail alone uses (the kiosk's, then a phone's). */
-const size = { width: 132, widthPhone: 76, picture: 76, picturePhone: 44, label: 17, labelPhone: 12, badge: 15, mini: 15, miniPhone: 11, chip: 13, logo: 92, logoPhone: 56 } as const;
+/** Sizes in px the page's head and tab bar use (the kiosk's, then a phone's): the on-brand kiosk board at 1080 px wide, scaled to the 750 px kiosk. */
+const size = { logo: 210, logoPhone: 110, pill: 17, pillPhone: 13, tabBar: 80, tabBarPhone: 60, picture: 52, picturePhone: 36, label: 20, labelPhone: 14, badge: 15, chip: 14 } as const;
 
 export interface RailCategory {
   readonly key: string;
@@ -41,48 +41,46 @@ export function RailHead({ onStartOver, dining, diningLabel, onDining, member }:
   const icon = phone ? 14 : 18;
   return (
     <View style={[styles.head, phone && phoneStyles.head]}>
-      <View style={styles.logoTile}>
-        <Image source={typeof kampongMala === 'string' ? { uri: kampongMala } : kampongMala} resizeMode="contain" style={{ width, height: width / logo.aspect }} accessibilityRole="image" accessibilityLabel="Kampong Mala" testID="brand-logo" />
-      </View>
-      <Touch testID="start-over" onPress={onStartOver} accessibilityRole="button" style={({ pressed }) => [styles.mini, phone && phoneStyles.mini, pressed && styles.miniPressed]}>
-        <RestartIcon size={icon} tint={colour.ink} />
-        <Text style={[styles.miniText, phone && phoneStyles.miniText]}>{word('startOver')}</Text>
-      </Touch>
-      {dining !== undefined && onDining !== undefined && (
-        <Touch testID="dining-toggle" onPress={onDining} accessibilityRole="button" {...(diningLabel !== undefined && { accessibilityLabel: diningLabel })} style={({ pressed }) => [styles.mini, phone && phoneStyles.mini, pressed && styles.miniPressed]}>
-          <Text style={[styles.miniText, phone && phoneStyles.miniText]} testID="dining-chip">
-            {dining}
-          </Text>
-          <SwapIcon size={icon} tint={colour.ink} />
+      <Image source={typeof kampongMala === 'string' ? { uri: kampongMala } : kampongMala} resizeMode="contain" style={{ width, height: width / logo.aspect }} accessibilityRole="image" accessibilityLabel="Kampong Mala" testID="brand-logo" />
+      <View style={styles.headPills}>
+        {member !== undefined && (
+          <View style={[styles.pill, styles.member, phone && phoneStyles.pill]} testID="member-chip">
+            <PersonIcon size={icon} tint={colour.ink} />
+            <Text style={[styles.pillText, phone && phoneStyles.pillText]}>{member.number === null ? word('member') : `${word('member')} ${String(member.number)}`}</Text>
+          </View>
+        )}
+        {dining !== undefined && onDining !== undefined && (
+          <Touch testID="dining-toggle" onPress={onDining} accessibilityRole="button" {...(diningLabel !== undefined && { accessibilityLabel: diningLabel })} style={({ pressed }) => [styles.pill, styles.pillOutline, phone && phoneStyles.pill, pressed && styles.pillPressed]}>
+            <Text style={[styles.pillText, phone && phoneStyles.pillText]} testID="dining-chip">
+              {dining}
+            </Text>
+            <SwapIcon size={icon} tint={colour.ink} />
+          </Touch>
+        )}
+        <Touch testID="start-over" onPress={onStartOver} accessibilityRole="button" style={({ pressed }) => [styles.pill, styles.pillDark, phone && phoneStyles.pill, pressed && styles.pillPressed]}>
+          <RestartIcon size={icon} tint={colour.cream} />
+          <Text style={[styles.pillText, styles.pillTextDark, phone && phoneStyles.pillText]}>{word('startOver')}</Text>
         </Touch>
-      )}
-      {member !== undefined && (
-        <View style={styles.member} testID="member-chip">
-          <PersonIcon size={16} tint={colour.ink2} />
-          <Text style={styles.memberText}>{member.number === null ? word('member') : `${word('member')} ${String(member.number)}`}</Text>
-        </View>
-      )}
+      </View>
     </View>
   );
 }
 
-/** The rail and, beside it, the chosen category's items. The picked category: a brand bar, the page's ground and ink, never colour alone. `head` sits on top of the rail (RailHead). */
+/** The page's head on top, the categories as a white pill bar of tabs under it (the picked one red, its picture in a cream circle; its words bold too, never colour alone), and the chosen category's items under them. */
 export function RailPage({ categories, chosen, onChoose, head, children }: { readonly categories: readonly RailCategory[]; readonly chosen: string; readonly onChoose: (key: string) => void; readonly head?: ReactNode; readonly children: ReactNode }) {
   const phone = usePhone();
   const picture = phone ? size.picturePhone : size.picture;
   return (
     <View style={styles.page}>
-      <View style={[styles.rail, phone && phoneStyles.rail]}>
       {head}
-      <ScrollView style={styles.railScroll} contentContainerStyle={styles.railContent} accessibilityRole="tablist">
+      <View style={[styles.tabs, phone && phoneStyles.tabs]} accessibilityRole="tablist">
         {categories.map((category) => {
           const on = category.key === chosen;
           return (
             <Touch key={category.key} testID={`rail-${category.key}`} onPress={() => {
                 onChoose(category.key);
-              }} accessibilityRole="tab" aria-selected={on} style={[styles.tile, phone && phoneStyles.tile, on && styles.tileOn]}>
-              {on && <View style={styles.bar} />}
-              <View>
+              }} accessibilityRole="tab" aria-selected={on} style={[styles.tab, on && styles.tabOn]}>
+              <View style={[styles.circle, { width: picture + 10, height: picture + 10, borderRadius: (picture + 10) / 2 }, on && styles.circleOn]}>
                 <Image source={typeof category.picture === 'string' ? { uri: category.picture } : category.picture} resizeMode="contain" style={{ width: picture, height: picture }} accessibilityIgnoresInvertColors />
                 {category.count !== undefined && category.count > 0 && (
                   <View style={styles.badge}>
@@ -92,11 +90,10 @@ export function RailPage({ categories, chosen, onChoose, head, children }: { rea
                   </View>
                 )}
               </View>
-              <Text style={[styles.label, phone && phoneStyles.label, on && styles.labelOn]}>{category.label}</Text>
+              {!phone || on ? <Text style={[styles.label, phone && phoneStyles.label, on && styles.labelOn]}>{category.label}</Text> : null}
             </Touch>
           );
         })}
-      </ScrollView>
       </View>
       <View style={styles.items}>{children}</View>
     </View>
@@ -104,32 +101,33 @@ export function RailPage({ categories, chosen, onChoose, head, children }: { rea
 }
 
 const styles = StyleSheet.create({
-  page: { flex: 1, minHeight: 0, flexDirection: 'row' },
-  rail: { width: size.width, flexGrow: 0, flexShrink: 0, backgroundColor: colour.sunk, borderRightWidth: 1, borderRightColor: colour.line2 },
-  railScroll: { flex: 1, minHeight: 0 },
-  railContent: { paddingBottom: space.s },
-  head: { gap: space.s, paddingTop: space.sm, paddingHorizontal: 10, paddingBottom: space.sm, borderBottomWidth: 1, borderBottomColor: colour.line2 },
-  logoTile: { alignItems: 'center', paddingVertical: space.s, borderRadius: radius.sm, backgroundColor: colour.surface },
-  mini: { minHeight: 56, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: space.xs, paddingHorizontal: 6, borderRadius: radius.sm, borderWidth: 1, borderColor: colour.line2, backgroundColor: colour.surface },
-  miniPressed: { backgroundColor: colour.ground, borderColor: colour.ink },
-  miniText: { flexShrink: 1, fontFamily: face.textSemi, fontSize: size.mini, lineHeight: size.mini * 1.2, color: colour.ink, textAlign: 'center' },
-  member: { alignItems: 'center', gap: space.xxs, paddingVertical: 6, borderRadius: radius.sm, backgroundColor: colour.surface },
-  memberText: { fontFamily: face.textMedium, fontSize: size.chip, color: colour.ink2, textAlign: 'center' },
-  tile: { minHeight: 124, alignItems: 'center', justifyContent: 'center', gap: space.s, paddingVertical: space.sm, paddingHorizontal: space.s, borderBottomWidth: 1, borderBottomColor: colour.divider },
-  tileOn: { backgroundColor: colour.ground },
-  bar: { position: 'absolute', left: 0, top: 0, bottom: 0, width: 6, backgroundColor: colour.brand, borderTopRightRadius: radius.s, borderBottomRightRadius: radius.s },
-  badge: { position: 'absolute', top: -6, right: -10, minWidth: 28, height: 28, borderRadius: 14, backgroundColor: colour.ink, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 6 },
-  badgeText: { fontFamily: face.textBold, fontSize: size.badge, color: colour.surface },
-  label: { fontFamily: face.textMedium, fontSize: size.label, lineHeight: size.label * 1.2, color: colour.muted, textAlign: 'center' },
-  labelOn: { fontFamily: face.textBold, color: colour.ink },
+  page: { flex: 1, minHeight: 0 },
+  head: { flexDirection: 'row', alignItems: 'center', gap: space.m, paddingTop: space.ml, paddingHorizontal: 28, paddingBottom: space.sm },
+  headPills: { marginLeft: 'auto', flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', justifyContent: 'flex-end', gap: space.s, flexShrink: 1 },
+  pill: { minHeight: 52, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, paddingHorizontal: space.ml, borderRadius: radius.pill },
+  pillOutline: { borderWidth: 2, borderColor: colour.ink, backgroundColor: 'transparent' },
+  pillDark: { backgroundColor: colour.ink },
+  pillPressed: { opacity: 0.85, transform: [{ translateY: 1 }] },
+  member: { backgroundColor: colour.sunk },
+  pillText: { fontFamily: face.textBold, fontSize: size.pill, lineHeight: size.pill * 1.2, color: colour.ink },
+  pillTextDark: { color: colour.cream },
+  tabs: { flexDirection: 'row', gap: 6, marginHorizontal: 28, marginTop: space.s, padding: 6, borderRadius: radius.pill, backgroundColor: colour.surface, boxShadow: '0 2px 0 rgba(41,41,47,0.06), 0 14px 30px -18px rgba(41,41,47,0.3)' },
+  tab: { flex: 1, minHeight: size.tabBar, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: space.s, paddingHorizontal: space.s, borderRadius: radius.pill },
+  tabOn: { backgroundColor: colour.brand },
+  circle: { alignItems: 'center', justifyContent: 'center' },
+  circleOn: { backgroundColor: colour.cream },
+  badge: { position: 'absolute', top: -6, right: -8, minWidth: 26, height: 26, borderRadius: 13, backgroundColor: colour.amber, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 6 },
+  badgeText: { fontFamily: face.display, fontSize: size.badge, color: colour.ink },
+  label: { fontFamily: face.textSemi, fontSize: size.label, lineHeight: size.label * 1.2, color: colour.ink },
+  labelOn: { fontFamily: face.textBold, color: colour.onBrand },
   items: { flex: 1, minWidth: 0, minHeight: 0 },
 });
 
 const phoneStyles = StyleSheet.create({
-  rail: { width: size.widthPhone },
-  head: { gap: space.xs, paddingTop: space.s, paddingHorizontal: space.xs, paddingBottom: space.s },
-  mini: { minHeight: 44, flexDirection: 'column', gap: 0, paddingHorizontal: space.xxs, paddingVertical: space.xs },
-  miniText: { fontSize: size.miniPhone, lineHeight: size.miniPhone * 1.2 },
-  tile: { minHeight: 88, gap: space.xs, paddingVertical: space.s, paddingHorizontal: space.xs },
+  head: { gap: space.s, paddingTop: space.sm, paddingHorizontal: space.sm },
+  pill: { minHeight: 40, paddingHorizontal: space.sm },
+  pillText: { fontSize: size.pillPhone, lineHeight: size.pillPhone * 1.2 },
+  tabs: { marginHorizontal: space.sm },
+  tab: { minHeight: size.tabBarPhone },
   label: { fontSize: size.labelPhone, lineHeight: size.labelPhone * 1.2 },
 });

@@ -2,7 +2,7 @@ import { randomUUID } from 'node:crypto';
 import { expect, test, type APIRequestContext, type Page } from '@playwright/test';
 import { cliName } from '@makan/contracts';
 import { href } from '@makan/contracts/client';
-import { E2E, openFromMenu } from '@makan/command-center/e2e';
+import { E2E, openFromMenu, unfoldMenu } from '@makan/command-center/e2e';
 import { routes as billRoutes } from '../../bill-and-receipt/domain/values.ts';
 import { ChangeCrmSettings, crmSettings, feature as crm } from '../../crm/domain/index.ts';
 import { DEFAULT_CRM_SETTINGS, routes as crmRoutes } from '../../crm/domain/values.ts';
@@ -95,6 +95,7 @@ async function menuEntries(page: Page): Promise<readonly string[]> {
   if (!desk) await page.getByRole('button', { name: 'More', exact: true }).click();
   const menu = desk ? page.getByRole('navigation', { name: 'Menu' }) : page.getByRole('dialog');
   await expect(menu.getByRole('link').first()).toBeVisible();
+  await unfoldMenu(menu);
   // An entry may carry its count on a line under its name ("Campaigns", "0 live"): its first line is the name.
   const names = (await menu.getByRole('link').allInnerTexts()).map((text) => text.split('\n')[0]?.trim() ?? '');
   if (!desk) await page.keyboard.press('Escape');

@@ -1,5 +1,5 @@
 import { expect, test, type Locator, type Page, type Route } from '@playwright/test';
-import { E2E } from './fixture.ts';
+import { E2E, unfoldMenu } from './fixture.ts';
 
 /**
  * The staff frame stays on screen between staff pages: a tap on a menu
@@ -79,6 +79,7 @@ async function walkTheMenu(page: Page, slowMs: number) {
   await expect(menu.locator('a[aria-current="page"]')).toBeVisible();
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
 
+  await unfoldMenu(menu);
   // Each entry by its address: its name grows its count once that is read.
   const links = await menu.getByRole('link').all();
   const hrefs = (await Promise.all(links.map((link) => link.getAttribute('href')))).filter((href) => href !== null);
@@ -253,6 +254,7 @@ test('on a phone, More is marked while the page is one it holds', async ({ page 
   await expect(more).not.toHaveAttribute('aria-current');
   const tabs = new Set(await tabBar.getByRole('link').evaluateAll((links) => links.map((link) => link.getAttribute('href'))));
   await more.click();
+  await unfoldMenu(page.getByRole('dialog'));
   const menu = page.getByRole('dialog').getByRole('link');
   await expect(menu.first()).toBeVisible();
   const held = (await menu.evaluateAll((links) => links.map((link) => link.getAttribute('href')))).find((href) => !tabs.has(href));

@@ -51,12 +51,12 @@ export const ui = bindPages(
   },
   {
     nav: {
-      members: { label: t.members.title, icon: 'people', rank: 10, count: async (groupId) => notErased((await listed(groupId, 'member-count', {}))[0]) },
-      membership: { label: membership.title, icon: 'tiers', rank: 20, shows: (staff) => canList(staff, 'crm', 'programme-revisions') },
-      campaigns: { label: t.campaigns.title, icon: 'megaphone', rank: 30, shows: (staff) => canList(staff, 'crm', 'campaigns'), count: async (groupId) => live(await listed(groupId, 'campaigns')) },
-      vouchers: { label: t.catalogue.title, icon: 'ticket', rank: 40, shows: (staff) => canList(staff, 'crm', 'campaigns'), count: async (groupId) => count((await listed(groupId, 'offers')).filter((offer) => offer.archivedAt === null).length) },
-      givenVouchers: { label: given.title, icon: 'ticket', rank: 45, shows: (staff) => canList(staff, 'crm', 'voucher-history') },
-      signUpSettings: { label: t.signUpSettings.title, icon: 'id-card', rank: 58, shows: (staff) => canIssue(staff, 'crm', 'change-crm-settings') },
+      members: { label: t.members.title, icon: 'people', app: 'guests', rank: 10, count: async (groupId) => notErased((await listed(groupId, 'member-count', {}))[0]) },
+      membership: { label: membership.title, icon: 'tiers', app: 'guests', rank: 20, shows: (staff) => canList(staff, 'crm', 'programme-revisions') },
+      campaigns: { label: t.campaigns.title, icon: 'megaphone', app: 'guests', rank: 30, shows: (staff) => canList(staff, 'crm', 'campaigns'), count: async (groupId) => live(await listed(groupId, 'campaigns')) },
+      vouchers: { label: t.catalogue.title, icon: 'ticket', app: 'guests', rank: 40, shows: (staff) => canList(staff, 'crm', 'campaigns'), count: async (groupId) => count((await listed(groupId, 'offers')).filter((offer) => offer.archivedAt === null).length) },
+      givenVouchers: { label: given.title, icon: 'ticket', app: 'guests', rank: 45, shows: (staff) => canList(staff, 'crm', 'voucher-history') },
+      signUpSettings: { label: t.signUpSettings.title, icon: 'id-card', app: 'guests', rank: 58, shows: (staff) => canIssue(staff, 'crm', 'change-crm-settings') },
     },
   },
 );

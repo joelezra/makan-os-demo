@@ -5,9 +5,8 @@ import { FaceMark, ProductMark, type Face } from './brand.tsx';
 import { useGroupFace } from './group-face.tsx';
 import { mayLeave, navigate, useAddress } from './router.ts';
 import { LanguageMenu } from './language.tsx';
-import { grouped, SECTIONS, sectionOf, type SectionId } from './nav-sections.ts';
 import { useFrame, type ScreenKind } from './scope.ts';
-import type { NavEntry, NavIcon } from './routes.tsx';
+import { NAV_APPS, type NavApp, type NavEntry, type NavIcon } from './routes.tsx';
 import { strings } from './strings.ts';
 import { UiAvatar } from './ui/avatar.tsx';
 import { UiBadge } from './ui/badge.tsx';
@@ -86,9 +85,10 @@ const ICONS = {
 const SOON: readonly {
   readonly label: string;
   readonly icon: NavIcon;
+  readonly app: NavApp;
   readonly rank: number;
 }[] = [
-  { label: strings.shell.reports, icon: 'chart', rank: 70 },
+  { label: strings.shell.reports, icon: 'chart', app: 'finance', rank: 70 },
 ];
 const PINNED = { label: strings.shell.settings, icon: 'settings' } as const;
 
@@ -125,10 +125,9 @@ type Item =
       readonly kind: 'built';
       readonly label: string;
       readonly icon: NavIcon;
+      readonly app?: NavApp;
       readonly rank: number;
       readonly href: string;
-      /** The feature the page is of, when the shell was told: where the menu files it when its path is not listed (nav-sections.ts). */
-      readonly feature?: string;
       /** The page is this entry's or one under it: the entry is marked. */
       readonly current: boolean;
       /** The page is this entry's own: a tap runs the page's `onCurrent`, not a move. */
@@ -139,6 +138,7 @@ type Item =
       readonly kind: 'soon';
       readonly label: string;
       readonly icon: NavIcon;
+      readonly app?: NavApp;
       readonly rank: number;
     };
 
@@ -182,9 +182,9 @@ function useItems(staff: StaffContext): readonly Item[] {
         kind: 'built' as const,
         label: entry.label,
         icon: entry.icon,
+        ...(entry.app !== undefined && { app: entry.app }),
         rank: entry.rank,
         href,
-        ...(entry.feature !== undefined && { feature: entry.feature }),
         current: href === current,
         exact: here === href.toLowerCase(),
         count: counts.get(entry.path) ?? null,
@@ -240,118 +240,82 @@ function NavLine({ item, onCurrent, after }: { readonly item: Item; readonly onC
   );
 }
 
-/** Which sections are open: the sidebar and the phone's drawer share it, and it outlasts a reload in the tab (sessionStorage). */
-const OPEN_KEY = 'makan.menu.open';
-let openSections: ReadonlySet<SectionId> | null = null;
+const FOLDS = 'makan.nav.apps';
 
-function initialOpen(): ReadonlySet<SectionId> {
-  if (openSections !== null) return openSections;
-  let kept: readonly string[] | null = null;
-  try {
-    const raw = sessionStorage.getItem(OPEN_KEY);
-    kept = raw === null ? null : (JSON.parse(raw) as readonly string[]);
-  } catch {
-    kept = null;
-  }
-  openSections = new Set(kept === null ? SECTIONS.filter((section) => section.openAtFirst === true).map((section) => section.id) : SECTIONS.map((section) => section.id).filter((id) => kept.includes(id)));
-  return openSections;
-}
+type Folds = Partial<Record<NavApp, boolean>>;
 
-function keepOpen(next: ReadonlySet<SectionId>) {
-  openSections = next;
+function readFolds(): Folds {
   try {
-    sessionStorage.setItem(OPEN_KEY, JSON.stringify([...next]));
+    const saved: unknown = JSON.parse(localStorage.getItem(FOLDS) ?? '{}');
+    return typeof saved === 'object' && saved !== null ? saved : {};
   } catch {
-    // A browser that keeps nothing keeps the sections open for this page's life only.
+    return {};
   }
 }
 
-/** The open sections; the section of the page shown is opened whenever the page moves into it, and stays open until folded. */
-function useOpenSections(currentSection: SectionId | null): readonly [ReadonlySet<SectionId>, (id: SectionId) => void] {
-  const [open, setOpen] = useState<ReadonlySet<SectionId>>(() => {
-    const first = initialOpen();
-    if (currentSection === null || first.has(currentSection)) return first;
-    const next = new Set(first).add(currentSection);
-    keepOpen(next);
-    return next;
-  });
-  useEffect(() => {
-    if (currentSection === null) return;
-    setOpen((last) => {
-      if (last.has(currentSection)) return last;
-      const next = new Set(last).add(currentSection);
-      keepOpen(next);
-      return next;
-    });
-  }, [currentSection]);
-  const toggle = (id: SectionId) => {
-    setOpen((last) => {
-      const next = new Set(last);
-      if (!next.delete(id)) next.add(id);
-      keepOpen(next);
-      return next;
-    });
+function useFolds(): readonly [Folds, (app: NavApp, open: boolean) => void] {
+  const [folds, setFolds] = useState(readFolds);
+  const fold = (app: NavApp, open: boolean) => {
+    const next = { ...folds, [app]: open };
+    setFolds(next);
+    try {
+      localStorage.setItem(FOLDS, JSON.stringify(next));
+    } catch {
+      return;
+    }
   };
-  return [open, toggle];
+  return [folds, fold];
 }
 
-const placed = (item: Item) => (item.kind === 'built' ? { path: item.href, icon: item.icon, ...(item.feature !== undefined && { feature: item.feature }) } : { icon: item.icon });
-
-/** One app's pages under a button that folds them away; folded, it still shows that it holds the page shown. */
-function NavSection({ label, items, open, onToggle, onCurrent, after }: { readonly label: string; readonly items: readonly Item[]; readonly open: boolean; readonly onToggle: () => void; readonly onCurrent: (() => void) | undefined; readonly after?: () => void }) {
-  const list = useId();
-  const holdsCurrent = items.some((item) => item.kind === 'built' && item.current);
+function AppSection({ app, items, open, onFold, children }: { readonly app: NavApp; readonly items: readonly Item[]; readonly open: boolean; readonly onFold: () => void; readonly children: (item: Item) => ReactNode }) {
+  const id = useId();
   return (
     <li className="flex flex-col gap-s1">
       <button
         type="button"
         aria-expanded={open}
-        aria-controls={list}
-        className={cn(
-          'flex min-h-control w-full cursor-pointer items-center gap-s2 rounded-control px-s3 text-left text-caption font-semibold tracking-wide text-muted uppercase',
-          'hover:bg-sunk hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-brand',
-          holdsCurrent && !open && 'text-brand',
-        )}
-        onClick={onToggle}
+        aria-controls={id}
+        className="flex min-h-control w-full cursor-pointer items-center gap-s2 rounded-control px-s3 text-caption font-semibold tracking-wide text-muted uppercase hover:bg-sunk hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-brand"
+        onClick={onFold}
       >
-        <span className="flex-1">{label}</span>
-        <UiChevron className={cn('transition-transform motion-reduce:transition-none', !open && '-rotate-90')} />
+        <span className="flex-1 text-left">{strings.shell.apps[app]}</span>
+        <UiChevron className={cn('transition-transform', open && 'rotate-180')} />
       </button>
-      <ul id={list} hidden={!open} className="flex flex-col gap-s1">
-        {items.map((item) => (
-          <NavLine key={item.label} item={item} onCurrent={onCurrent} {...(after !== undefined && { after })} />
-        ))}
+      <ul id={id} hidden={!open} className="flex flex-col gap-s1">
+        {items.map(children)}
       </ul>
     </li>
   );
 }
 
-/** Home, then the modules by section (nav-sections.ts), each folding away, then Settings at the foot. */
+/** The modules, then Settings at the foot. */
 function NavList({ staff, after }: { readonly staff: StaffContext; readonly after?: () => void }) {
   const items = useItems(staff);
-  const { top, sections } = useMemo(() => grouped(items, placed), [items]);
-  const shown = items.find((item) => item.kind === 'built' && item.current);
-  const where = shown === undefined ? null : sectionOf(placed(shown));
-  const [open, toggle] = useOpenSections(where === null || where === 'top' ? null : where);
+  const [folds, fold] = useFolds();
+  const here = items.find((item) => item.kind === 'built' && item.current)?.app;
+  const line = (item: Item) => <NavLine key={item.label} item={item} onCurrent={staff.onCurrent} {...(after !== undefined && { after })} />;
   return (
     <nav data-density="calm" aria-label={strings.shell.menu} className="flex min-h-0 flex-1 flex-col overflow-y-auto px-s3 py-s4">
       <ul className="flex flex-col gap-s1">
-        {top.map((item) => (
-          <NavLine key={item.label} item={item} onCurrent={staff.onCurrent} {...(after !== undefined && { after })} />
-        ))}
-        {sections.map(({ section, items: inSection }) => (
-          <NavSection
-            key={section.id}
-            label={section.label}
-            items={inSection}
-            open={open.has(section.id)}
-            onToggle={() => {
-              toggle(section.id);
-            }}
-            onCurrent={staff.onCurrent}
-            {...(after !== undefined && { after })}
-          />
-        ))}
+        {items.filter((item) => item.app === undefined).map(line)}
+        {NAV_APPS.map((app) => {
+          const under = items.filter((item) => item.app === app);
+          if (under.length === 0) return null;
+          const open = folds[app] ?? app === here;
+          return (
+            <AppSection
+              key={app}
+              app={app}
+              items={under}
+              open={open}
+              onFold={() => {
+                fold(app, !open);
+              }}
+            >
+              {line}
+            </AppSection>
+          );
+        })}
       </ul>
       <ul className="mt-auto flex flex-col gap-s1 border-t border-line pt-s3">
         <NavLine item={{ kind: 'soon', rank: Infinity, ...PINNED }} onCurrent={undefined} />

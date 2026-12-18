@@ -37,14 +37,29 @@ export type { Page, PageLoaders, PageProps, RouteMatch } from './pages.ts';
 export type NavIcon = 'home' | 'people' | 'tiers' | 'scan' | 'megaphone' | 'ticket' | 'kiosk' | 'menu' | 'sold-out' | 'kitchen' | 'alert' | 'chart' | 'settings' | 'pictures' | 'building' | 'id-card' | 'game-controller' | 'trophy' | 'users-three' | 'package' | 'truck' | 'map-pin' | 'cooking-pot' | 'coins' | 'calendar-check' | 'books' | 'tray-arrow-down' | 'stack' | 'trash' | 'seal-check' | 'clipboard' | 'tray' | 'list-bullets' | 'cart' | 'globe' | 'credit-card' | 'sliders' | 'receipt-x' | 'note-pencil' | 'id-badge' | 'invoice' | 'address-book' | 'faders' | 'envelope' | 'hand-coins' | 'star' | 'wallet' | 'calendar' | 'clock' | 'airplane' | 'timer';
 
 /**
- * A staff page in the sidebar: its words, its picture, where it sits
- * (`rank`: the staff home is 0, the shell's Reports, not built yet,
+ * The apps the sidebar groups its entries under, in the order it draws them:
+ * the counter, the kitchen, the warehouse, the crew, the guests, the money,
+ * and setting the business up. Each is a heading that folds its pages away:
+ * the app of the page on screen is open until the staff member folds it, and
+ * what they fold or open is kept on the device, so each team keeps its own
+ * app open and the others shut.
+ */
+export const NAV_APPS = ['pos', 'kitchen', 'warehouse', 'people', 'guests', 'finance', 'setup'] as const;
+
+/** One of the sidebar's apps (NAV_APPS). */
+export type NavApp = (typeof NAV_APPS)[number];
+
+/**
+ * A staff page in the sidebar: its words, its picture, the app it is under
+ * (`app`; none for the staff home, drawn above every app), where it sits in
+ * that app (`rank`: the staff home is 0, the shell's Reports, not built yet,
  * 70; settings is pinned at the foot), and whom it
  * shows to (`shows`, from the session: a cashier sees no campaigns).
  */
 export interface NavDecl {
   readonly label: string;
   readonly icon: NavIcon;
+  readonly app?: NavApp;
   readonly rank: number;
   readonly shows?: (staff: SignedIn) => boolean;
   /** A short figure beside it (1,204; 3 live), read when the frame first draws for a group; null to show none. */

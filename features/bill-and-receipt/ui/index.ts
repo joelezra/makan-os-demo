@@ -21,11 +21,11 @@ export const ui = bindPages(
   },
   {
     nav: {
-      paymentAlerts: { label: t.alerts.title, icon: 'alert', rank: 55, shows: mayReadAlerts },
-      paymentSettings: { label: t.settings.title, icon: 'credit-card', rank: 56, shows: (staff) => canIssue(staff, 'bill-and-receipt', 'set-failed-payment-limit') },
-      orderSettings: { label: t.orders.title, icon: 'sliders', rank: 57, shows: (staff) => canIssue(staff, 'bill-and-receipt', 'set-orders-without-a-bowl') },
-      refunds: { label: t.refunds.title, icon: 'receipt-x', rank: 58, shows: (staff) => canIssue(staff, 'bill-and-receipt', 'record-refund') },
-      refundReasons: { label: t.refundReasons.title, icon: 'note-pencil', rank: 59, shows: (staff) => canIssue(staff, 'bill-and-receipt', 'set-refund-reasons') },
+      paymentAlerts: { label: t.alerts.title, icon: 'alert', app: 'finance', rank: 55, shows: mayReadAlerts },
+      paymentSettings: { label: t.settings.title, icon: 'credit-card', app: 'finance', rank: 56, shows: (staff) => canIssue(staff, 'bill-and-receipt', 'set-failed-payment-limit') },
+      orderSettings: { label: t.orders.title, icon: 'sliders', app: 'pos', rank: 57, shows: (staff) => canIssue(staff, 'bill-and-receipt', 'set-orders-without-a-bowl') },
+      refunds: { label: t.refunds.title, icon: 'receipt-x', app: 'finance', rank: 58, shows: (staff) => canIssue(staff, 'bill-and-receipt', 'record-refund') },
+      refundReasons: { label: t.refundReasons.title, icon: 'note-pencil', app: 'finance', rank: 59, shows: (staff) => canIssue(staff, 'bill-and-receipt', 'set-refund-reasons') },
     },
     sections: {
       'needs attention': { feature: 'bill-and-receipt', label: t.home.label, rank: 55, shows: mayReadAlerts, lines: async (props) => (await import('./alerts.ts')).attentionLines(props) },

@@ -1,4 +1,4 @@
-import { Children, useEffect, useId, useRef, type ReactNode } from 'react';
+import { Children, createContext, useContext, useEffect, useId, useRef, type ReactNode } from 'react';
 import { Image, ScrollView, StyleSheet, View, type ScrollViewInstance } from 'react-native';
 import { Text } from './text.tsx';
 import { Touch } from './touch.tsx';
@@ -25,14 +25,18 @@ import { BillAmount, BillColumnProvider } from './bill-column.tsx';
  * while a sheet is up; the screen keeps it from taking a tap then), and a
  * toast over them all.
  */
-export function KioskScreen({ header, children, footer, sheet, corner, toast }: { readonly header: ReactNode; readonly children: ReactNode; readonly footer?: ReactNode; readonly sheet?: ReactNode; readonly corner?: ReactNode; readonly toast?: ReactNode }) {
+export function KioskScreen({ header, children, footer, footTone, sheet, corner, toast }: { readonly header: ReactNode; readonly children: ReactNode; readonly footer?: ReactNode; readonly footTone?: 'brand'; readonly sheet?: ReactNode; readonly corner?: ReactNode; readonly toast?: ReactNode }) {
   const phone = usePhone();
   return (
     <View style={styles.screen}>
       {header}
       <View style={styles.main}>
         {children}
-        {footer !== undefined && <View style={[styles.foot, phone && phoneStyles.foot]}>{footer}</View>}
+        {footer !== undefined && (
+          <OnBrand.Provider value={footTone === 'brand'}>
+            <View style={[styles.foot, phone && phoneStyles.foot, footTone === 'brand' && styles.footBrand]}>{footer}</View>
+          </OnBrand.Provider>
+        )}
         {sheet}
         {corner}
         {toast}
@@ -40,6 +44,9 @@ export function KioskScreen({ header, children, footer, sheet, corner, toast }: 
     </View>
   );
 }
+
+/** True inside the order page's red foot: its button turns cream with red words, its words cream. */
+const OnBrand = createContext(false);
 
 /** The brand's logo (Joel's file of 2026-11-08, its red ground cut away, the mark untouched), at the header's size. */
 export function Wordmark() {
@@ -209,6 +216,7 @@ export function Buttons({ children, stacked = false }: { readonly children: Reac
 /** The kiosk's big button: primary (brand red, fills the row) or plain (outlined). */
 export function KioskButton({ label, onPress, primary = false, disabled = false, testID, grow }: { readonly label: string; readonly onPress: () => void; readonly primary?: boolean; readonly disabled?: boolean; readonly testID?: string; readonly grow?: boolean }) {
   const phone = usePhone();
+  const onBrand = useContext(OnBrand);
   return (
     <Touch
       testID={testID}
@@ -216,9 +224,9 @@ export function KioskButton({ label, onPress, primary = false, disabled = false,
       disabled={disabled}
       accessibilityRole="button"
       accessibilityState={{ disabled }}
-      style={({ pressed }) => [styles.btn, phone && phoneStyles.btn, primary && styles.btnPrimary, (grow ?? primary) && styles.btnGrow, disabled && styles.btnOff, pressed && !disabled && styles.btnPressed]}
+      style={({ pressed }) => [styles.btn, phone && phoneStyles.btn, primary && styles.btnPrimary, (grow ?? primary) && styles.btnGrow, disabled && styles.btnOff, onBrand && styles.btnOnBrand, onBrand && disabled && styles.btnOnBrandOff, pressed && !disabled && styles.btnPressed]}
     >
-      <Text style={[styles.btnText, phone && phoneStyles.btnText, primary && styles.btnTextPrimary, disabled && styles.btnTextOff]}>{label}</Text>
+      <Text style={[styles.btnText, phone && phoneStyles.btnText, primary && styles.btnTextPrimary, disabled && styles.btnTextOff, onBrand && styles.btnTextOnBrand, onBrand && disabled && styles.btnTextOnBrandOff]}>{label}</Text>
     </Touch>
   );
 }
@@ -320,24 +328,22 @@ export function Scroll({ children, toTop = false, tight = false }: { readonly ch
   );
 }
 
-export function Section({ title, note, first = false, pill = false, testID, children }: { readonly title: string; readonly note: string; readonly first?: boolean; readonly pill?: boolean; readonly testID?: string; readonly children: ReactNode }) {
+export function Section({ title, note, chip, lead, first = false, pill: _pill = false, testID, children }: { readonly title: string; readonly note: string; readonly chip?: string; readonly lead?: string; readonly first?: boolean; readonly pill?: boolean; readonly testID?: string; readonly children: ReactNode }) {
   const phone = usePhone();
   return (
     <View style={[styles.section, phone && phoneStyles.section]} testID={testID}>
-      <View style={[styles.sec, phone && phoneStyles.sec, first && styles.secFirst, pill && styles.secPilled]}>
-        {pill ? (
-          <View style={[styles.secPill, phone && phoneStyles.secPill]}>
-            <Text style={[styles.secPillText, phone && phoneStyles.secPillText]} accessibilityRole="header">
-              {title}
-            </Text>
+      <View style={[styles.sec, phone && phoneStyles.sec, first && styles.secFirst]}>
+        <Text style={[styles.secTitle, phone && phoneStyles.secTitle]} accessibilityRole="header">
+          {title}
+        </Text>
+        {chip !== undefined && (
+          <View style={styles.secPill}>
+            <Text style={[styles.secPillText, phone && phoneStyles.secPillText]}>{chip}</Text>
           </View>
-        ) : (
-          <Text style={[styles.secTitle, phone && phoneStyles.secTitle]} accessibilityRole="header">
-            {title}
-          </Text>
         )}
         <Text style={[styles.secNote, phone && phoneStyles.secNote]}>{note}</Text>
       </View>
+      {lead !== undefined && <Text style={[styles.secLead, phone && phoneStyles.secLead]}>{lead}</Text>}
       {children}
     </View>
   );
@@ -397,7 +403,7 @@ export function SpiceTile({ name, chillies, picked, onPress, testID }: { readonl
         </View>
       )}
       <View style={styles.pep}>{chillies === 0 ? <NoChilliIcon size={20} /> : Array.from({ length: chillies }, (_, at) => <ChilliIcon key={at} size={20} />)}</View>
-      <Text style={[styles.spiceName, phone && phoneStyles.spiceName]}>{name}</Text>
+      <Text style={[styles.spiceName, phone && phoneStyles.spiceName, picked && styles.spiceNameOn]}>{name}</Text>
     </Touch>
   );
 }
@@ -437,19 +443,20 @@ export function CountTile({ name, note, count, max, onAdd, onRemove, addLabel, r
 /** The order page's foot: the live subtotal, the action, and, when the action is off, one line saying why. */
 export function TotalBar({ label, amount, action, why }: { readonly label: string; readonly amount: string; readonly action: ReactNode; readonly why?: string }) {
   const phone = usePhone();
+  const onBrand = useContext(OnBrand);
   return (
     <>
       <View style={[styles.sum, phone && phoneStyles.sum]}>
         <View>
-          <Text style={[styles.sumLabel, phone && phoneStyles.sumLabel]}>{label}</Text>
-          <Text style={[styles.sumValue, phone && phoneStyles.sumValue]} testID="subtotal">
+          <Text style={[styles.sumLabel, phone && phoneStyles.sumLabel, onBrand && styles.onBrandText]}>{label}</Text>
+          <Text style={[styles.sumValue, phone && phoneStyles.sumValue, onBrand && styles.sumValueOnBrand]} testID="subtotal">
             {amount}
           </Text>
         </View>
         <View style={[styles.sumAction, phone && phoneStyles.sumAction]}>{action}</View>
       </View>
       {why !== undefined && (
-        <Text style={[styles.need, phone && phoneStyles.need]} testID="why-not">
+        <Text style={[styles.need, phone && phoneStyles.need, onBrand && styles.onBrandText]} testID="why-not">
           {why}
         </Text>
       )}
@@ -539,29 +546,36 @@ const styles = StyleSheet.create({
   bodyFit: { gap: space.ml },
   // Grows into the space the body has, and never shrinks under its own content.
   hero: { flexGrow: 1, flexShrink: 0, alignItems: 'center', justifyContent: 'center', gap: 22 },
-  heading: { fontFamily: face.textSemi, fontSize: type.heading, lineHeight: type.heading * 1.15, color: colour.ink, letterSpacing: -0.4 },
-  sheetHeading: { fontSize: type.sheetHeading, lineHeight: type.sheetHeading * 1.15 },
-  endHeading: { fontSize: type.endTitle, lineHeight: type.endTitle * 1.15, textAlign: 'center' },
+  heading: { fontFamily: face.display, fontSize: type.heading * 1.5, lineHeight: type.heading * 1.5, color: colour.brand, textTransform: 'uppercase', paddingTop: 6 },
+  sheetHeading: { fontSize: type.sheetHeading * 1.45, lineHeight: type.sheetHeading * 1.45 },
+  endHeading: { fontSize: type.endTitle * 1.6, lineHeight: type.endTitle * 1.6, textAlign: 'center' },
   lead: { fontFamily: face.text, fontSize: type.lead, lineHeight: type.lead * 1.45, color: colour.muted },
   leadStrong: { fontFamily: face.textBold, color: colour.ink },
   small: { fontFamily: face.text, fontSize: type.small, lineHeight: type.small * 1.45, color: colour.muted, textAlign: 'center' },
   left: { textAlign: 'left' },
   foot: { paddingTop: space.ml, paddingHorizontal: 40, paddingBottom: 36, backgroundColor: colour.surface, borderTopWidth: 1, borderTopColor: colour.line, gap: 14 },
-  lang: { flexDirection: 'row', gap: space.sm, justifyContent: 'center' },
-  langPill: { height: 64, minWidth: 150, paddingHorizontal: space.l, borderRadius: radius.pill, borderWidth: 2, borderColor: colour.line2, backgroundColor: colour.surface, alignItems: 'center', justifyContent: 'center' },
-  langPillOn: { borderColor: colour.ink, backgroundColor: colour.ink },
-  langText: { fontFamily: face.textSemi, fontSize: type.language, color: colour.ink },
-  langTextOn: { color: colour.surface },
+  footBrand: { backgroundColor: colour.brand, borderTopWidth: 0, borderTopLeftRadius: 34, borderTopRightRadius: 34, paddingTop: 24, paddingBottom: 30, gap: space.s },
+  onBrandText: { color: colour.cream },
+  sumValueOnBrand: { color: colour.cream, fontFamily: face.display, fontSize: 48, lineHeight: 52, letterSpacing: 0.5 },
+  lang: { flexDirection: 'row', gap: space.s, justifyContent: 'center' },
+  langPill: { height: 52, minWidth: 72, paddingHorizontal: space.m, borderRadius: radius.pill, borderWidth: 2, borderColor: colour.cream, backgroundColor: 'transparent', alignItems: 'center', justifyContent: 'center' },
+  langPillOn: { borderColor: colour.cream, backgroundColor: colour.cream },
+  langText: { fontFamily: face.textBold, fontSize: 17, color: colour.cream },
+  langTextOn: { color: colour.brand },
   btns: { flexDirection: 'row', gap: space.m },
   btnsStacked: { flexDirection: 'column', alignItems: 'stretch' },
-  btn: { height: 88, borderRadius: radius.button, borderWidth: 2, borderColor: colour.ink, backgroundColor: colour.surface, paddingHorizontal: 28, alignItems: 'center', justifyContent: 'center' },
+  btn: { height: 88, borderRadius: radius.button, borderWidth: 2.5, borderColor: colour.ink, backgroundColor: 'transparent', paddingHorizontal: 28, alignItems: 'center', justifyContent: 'center' },
   btnGrow: { flex: 1 },
-  btnPrimary: { backgroundColor: colour.brand, borderColor: colour.brand },
-  btnOff: { backgroundColor: colour.off, borderColor: colour.off },
+  btnPrimary: { backgroundColor: colour.brand, borderColor: colour.brand, boxShadow: `0 6px 0 ${colour.brandDeep}` },
+  btnOnBrand: { backgroundColor: colour.cream, borderColor: colour.cream, boxShadow: `0 6px 0 ${colour.brandDeep}` },
+  btnOnBrandOff: { backgroundColor: 'transparent', borderColor: 'rgba(255,244,225,0.55)', boxShadow: 'none' },
+  btnOff: { backgroundColor: colour.off, borderColor: colour.off, boxShadow: 'none' },
   btnPressed: { transform: [{ translateY: 1 }], opacity: 0.94 },
-  btnText: { fontFamily: face.textSemi, fontSize: type.button, lineHeight: type.button * 1.15, color: colour.ink, textAlign: 'center' },
+  btnText: { fontFamily: face.textBold, fontSize: type.button, lineHeight: type.button * 1.15, color: colour.ink, textAlign: 'center' },
   btnTextPrimary: { color: colour.onBrand },
   btnTextOff: { color: colour.offInk },
+  btnTextOnBrand: { color: colour.brand, fontFamily: face.display, fontSize: 30, lineHeight: 34, textTransform: 'uppercase' },
+  btnTextOnBrandOff: { color: colour.cream, fontFamily: face.textBold, fontSize: type.button * 0.85, textTransform: 'none' },
   // The drawing takes what the card's words leave, up to its full size; it is what gives when the screen is short.
   quiet: { alignSelf: 'center', minHeight: 64, justifyContent: 'center', paddingHorizontal: space.l, borderRadius: radius.pill, borderWidth: 2, borderColor: colour.line2, backgroundColor: colour.surface },
   quietPressed: { backgroundColor: colour.sunk },
@@ -571,7 +585,7 @@ const styles = StyleSheet.create({
   // A bundled picture carries its own pixel size, which an image takes as its width unless told: fill the slot (line and bar set their own).
   photoFill: { width: '100%' },
   // Beside the category rail a food tile is 282 px wide (two a row), its slot 3 by 2 like the soup and snack pictures; a drink tile is 183 px (three a row), its slot 5 by 7 like the drink pictures, so each shows whole.
-  photo_tile: { height: 188 },
+  photo_tile: { height: 200 },
   photo_drink: { height: 256 },
   photo_line: { width: 72, height: 72, borderRadius: radius.sm, gap: 4 },
   photo_bar: { width: 88, height: 88, borderRadius: radius.bar },
@@ -585,15 +599,15 @@ const styles = StyleSheet.create({
   photoTextLine: { fontSize: type.photoSmall },
   photoTextBar: { fontSize: type.photoBar },
   // On a screen too narrow for one row, the caption and the price drop to a second line rather than squeeze the caption.
-  bar: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', columnGap: 22, rowGap: 12, paddingVertical: 18, paddingHorizontal: 40, backgroundColor: colour.bar },
+  bar: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', columnGap: 22, rowGap: 12, paddingVertical: 18, paddingHorizontal: 40, backgroundColor: colour.ground, borderBottomWidth: 1, borderBottomColor: colour.line },
   // Inside the bowl's sheet: the sheet's insets, and no picture (the sheet's head shows it).
   barPlain: { paddingVertical: space.ml, paddingHorizontal: space.l },
   // The weight and the price never wrap.
-  grams: { flexShrink: 0, fontFamily: face.textSemi, fontSize: type.grams, lineHeight: type.grams, color: colour.surface, letterSpacing: -1.3, fontVariant: ['tabular-nums'] },
-  gramsUnit: { fontFamily: face.textMedium, fontSize: type.gramsUnit, color: colour.barUnit, letterSpacing: 0 },
+  grams: { flexShrink: 0, fontFamily: face.display, fontSize: type.grams * 1.5, lineHeight: type.grams * 1.5, color: colour.brand, fontVariant: ['tabular-nums'] },
+  gramsUnit: { fontFamily: face.display, fontSize: type.gramsUnit * 1.4, color: colour.brand, letterSpacing: 0 },
   barMeta: { gap: 6, flexGrow: 1, flexShrink: 1, flexBasis: 180 },
-  barMetaText: { fontFamily: face.text, fontSize: type.barMeta, color: colour.barMeta },
-  barPrice: { flexShrink: 0, marginLeft: 'auto', fontFamily: face.textSemi, fontSize: type.barPrice, color: colour.surface, fontVariant: ['tabular-nums'] },
+  barMetaText: { fontFamily: face.textSemi, fontSize: type.barMeta, color: colour.muted },
+  barPrice: { flexShrink: 0, marginLeft: 'auto', fontFamily: face.display, fontSize: type.barPrice * 1.3, color: colour.ink, fontVariant: ['tabular-nums'] },
   warn: { flexDirection: 'row', gap: space.sm, alignItems: 'center', paddingVertical: 14, paddingHorizontal: 40, backgroundColor: colour.warnSoft, borderBottomWidth: 1, borderBottomColor: colour.warnLine },
   warnBoxed: { width: '100%', maxWidth: 600, alignSelf: 'center', paddingHorizontal: space.l, borderWidth: 1, borderColor: colour.warnLine, borderRadius: radius.button },
   warnText: { flexShrink: 1, fontFamily: face.text, fontSize: type.notice, lineHeight: type.notice * 1.35, color: colour.warnInk },
@@ -602,39 +616,41 @@ const styles = StyleSheet.create({
   scroll: { paddingTop: 28, paddingHorizontal: 40, paddingBottom: 40, gap: 14 },
   scrollTight: { paddingTop: space.ml, paddingHorizontal: space.ml, paddingBottom: space.l },
   section: { gap: 14 },
-  sec: { flexDirection: 'row', alignItems: 'baseline', gap: space.sm, marginTop: 22, marginBottom: space.xxs },
+  sec: { flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', gap: space.sm, rowGap: space.xs, marginTop: 26, marginBottom: space.xxs },
   secFirst: { marginTop: 0 },
-  secTitle: { fontFamily: face.textSemi, fontSize: type.section, color: colour.ink },
-  secNote: { fontFamily: face.text, fontSize: type.sectionNote, color: colour.muted2 },
+  secTitle: { fontFamily: face.display, fontSize: 66, lineHeight: 68, color: colour.brand, textTransform: 'uppercase', paddingTop: 4 },
+  secNote: { fontFamily: face.textSemi, fontSize: type.sectionNote, color: colour.muted2 },
+  secLead: { fontFamily: face.textMedium, fontSize: 19, lineHeight: 26, color: colour.muted, marginTop: -6, marginBottom: space.s },
   secPilled: { alignItems: 'center', flexWrap: 'wrap', rowGap: space.xs },
-  secPill: { backgroundColor: colour.ok, borderRadius: radius.pill, paddingVertical: 6, paddingHorizontal: space.m },
-  secPillText: { fontFamily: face.textSemi, fontSize: 16, lineHeight: 20, color: colour.onBrand },
+  secPill: { backgroundColor: colour.ok, borderRadius: radius.pill, paddingVertical: 7, paddingHorizontal: space.m },
+  secPillText: { fontFamily: face.textBold, fontSize: 18, lineHeight: 22, color: colour.onBrand },
   gridRow: { flexDirection: 'row' },
   cell: { flex: 1, minWidth: 0 },
-  tile: { borderRadius: radius.tile, borderWidth: 2, borderColor: colour.line, backgroundColor: colour.surface, overflow: 'hidden' },
-  tilePicked: { borderColor: colour.ink, boxShadow: `0 0 0 1px ${colour.ink}` },
-  badge: { position: 'absolute', top: 10, right: 10, minWidth: 40, height: 40, borderRadius: 20, backgroundColor: colour.ink, alignItems: 'center', justifyContent: 'center', paddingHorizontal: space.s },
-  badgeText: { fontFamily: face.textBold, fontSize: type.badge, color: colour.surface },
-  tx: { paddingTop: space.sm, paddingHorizontal: space.m, paddingBottom: 14, gap: space.xxs },
-  tileName: { fontFamily: face.textSemi, fontSize: type.tileName, lineHeight: type.tileName * 1.25, color: colour.ink },
-  tileNote: { fontFamily: face.text, fontSize: type.tileNote, lineHeight: type.tileNote * 1.35, color: colour.muted },
+  tile: { borderRadius: radius.tile, borderWidth: 3, borderColor: colour.surface, backgroundColor: colour.surface, overflow: 'hidden', boxShadow: '0 2px 0 rgba(41,41,47,0.06), 0 18px 40px -18px rgba(41,41,47,0.25)' },
+  tilePicked: { borderColor: colour.ok, boxShadow: `0 0 0 2px ${colour.ok}, 0 18px 40px -18px rgba(41,41,47,0.25)` },
+  badge: { position: 'absolute', top: 10, right: 10, minWidth: 44, height: 44, borderRadius: 22, backgroundColor: colour.amber, alignItems: 'center', justifyContent: 'center', paddingHorizontal: space.s },
+  badgeText: { fontFamily: face.display, fontSize: 24, color: colour.ink },
+  tx: { paddingTop: 14, paddingHorizontal: 18, paddingBottom: 16, gap: space.xs },
+  tileName: { fontFamily: face.display, fontSize: 30, lineHeight: 32, color: colour.ink, textTransform: 'uppercase' },
+  tileNote: { fontFamily: face.textSemi, fontSize: type.tileNote, lineHeight: type.tileNote * 1.35, color: colour.muted },
   step: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: space.sm, paddingBottom: space.sm, marginTop: 'auto' },
   // A narrow tile (four a row in the drink or snack pop-up on a 750 px kiosk) narrows the steppers, never below a 44 px target.
-  sbtn: { width: 60, minWidth: 44, flexShrink: 1, height: 60, borderRadius: radius.step, borderWidth: 2, borderColor: colour.ink, backgroundColor: colour.surface, alignItems: 'center', justifyContent: 'center' },
+  sbtn: { width: 60, minWidth: 44, flexShrink: 1, height: 60, borderRadius: radius.step, borderWidth: 2.5, borderColor: colour.ink, backgroundColor: colour.surface, alignItems: 'center', justifyContent: 'center' },
   stepDrink: { paddingHorizontal: space.s },
   sbtnDrink: { width: 52, height: 52 },
   sbtnOff: { borderColor: colour.stepOffLine },
   sbtnText: { fontFamily: face.textMedium, fontSize: type.step, lineHeight: type.step, color: colour.ink },
   sbtnTextOff: { color: colour.stepOffInk },
-  q: { minWidth: 28, flexShrink: 1, textAlign: 'center', fontFamily: face.textSemi, fontSize: type.count, color: colour.ink },
+  q: { minWidth: 28, flexShrink: 1, textAlign: 'center', fontFamily: face.display, fontSize: type.count + 8, color: colour.ink },
   spice: { minHeight: 112, paddingVertical: space.sm, paddingHorizontal: space.s, borderRadius: radius.spice, borderWidth: 2, borderColor: colour.line, backgroundColor: colour.surface, alignItems: 'center', justifyContent: 'center', gap: 6 },
-  spicePicked: { borderColor: colour.ok, boxShadow: `0 0 0 1px ${colour.ok}` },
-  spiceTick: { position: 'absolute', top: 6, right: 6, width: 22, height: 22, borderRadius: 11, backgroundColor: colour.ok, alignItems: 'center', justifyContent: 'center' },
+  spicePicked: { borderColor: colour.brand, backgroundColor: colour.brand, boxShadow: `0 6px 0 ${colour.brandDeep}` },
+  spiceNameOn: { color: colour.cream },
+  spiceTick: { position: 'absolute', top: 6, right: 6, width: 22, height: 22, borderRadius: 11, backgroundColor: colour.amber, alignItems: 'center', justifyContent: 'center' },
   pep: { flexDirection: 'row', gap: 1, height: 22, alignItems: 'center' },
   spiceName: { fontFamily: face.textSemi, fontSize: type.spiceName, lineHeight: type.spiceName * 1.2, color: colour.ink, textAlign: 'center' },
   sum: { flexDirection: 'row', alignItems: 'center', gap: space.ml },
-  sumLabel: { fontFamily: face.text, fontSize: type.totalLabel, color: colour.muted },
-  sumValue: { fontFamily: face.textBold, fontSize: type.total, color: colour.ink, fontVariant: ['tabular-nums'] },
+  sumLabel: { fontFamily: face.textBold, fontSize: type.totalLabel, color: colour.muted },
+  sumValue: { fontFamily: face.display, fontSize: type.total + 6, color: colour.ink, fontVariant: ['tabular-nums'] },
   sumAction: { marginLeft: 'auto', flexBasis: 420, flexShrink: 1, flexDirection: 'row' },
   need: { fontFamily: face.textMedium, fontSize: type.need, color: colour.warnInk },
   sheetLayer: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 },
@@ -692,12 +708,13 @@ const phoneStyles = StyleSheet.create({
   scrollTight: { paddingTop: space.sm, paddingHorizontal: 10, paddingBottom: space.m },
   section: { gap: space.sm },
   sec: { flexWrap: 'wrap', columnGap: 10, rowGap: space.xxs, marginTop: space.sm },
-  secTitle: { fontSize: type.sectionPhone },
+  secTitle: { fontSize: 38, lineHeight: 40 },
   secNote: { fontSize: type.sectionNotePhone },
+  secLead: { fontSize: 15, lineHeight: 21 },
   secPill: { paddingVertical: space.xs, paddingHorizontal: space.sm },
   secPillText: { fontSize: 14, lineHeight: 18 },
   tx: { paddingTop: 10, paddingHorizontal: space.sm, paddingBottom: space.sm },
-  tileName: { fontSize: type.tileNamePhone, lineHeight: type.tileNamePhone * 1.25 },
+  tileName: { fontSize: 20, lineHeight: 22 },
   tileNote: { fontSize: type.tileNotePhone, lineHeight: type.tileNotePhone * 1.35 },
   step: { paddingHorizontal: space.s, paddingBottom: space.s },
   sbtn: { width: 44, height: 44, borderRadius: radius.sm },

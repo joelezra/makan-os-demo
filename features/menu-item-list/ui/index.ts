@@ -10,7 +10,7 @@ export const ui = bindPages(
   },
   {
     nav: {
-      items: { label: t.items.title, icon: 'list-bullets', rank: 48, shows: (staff) => canIssue(staff, MENU_ITEM_LIST.feature, 'set-menu-item-source-ids') },
+      items: { label: t.items.title, icon: 'list-bullets', app: 'pos', rank: 48, shows: (staff) => canIssue(staff, MENU_ITEM_LIST.feature, 'set-menu-item-source-ids') },
     },
   },
 );

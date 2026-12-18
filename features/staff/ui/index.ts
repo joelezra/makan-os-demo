@@ -10,7 +10,7 @@ export const ui = bindPages(
   },
   {
     nav: {
-      staff: { label: t.page.title, icon: 'id-badge', rank: 83, shows: (staff) => canList(staff, 'staff', 'staff-list') },
+      staff: { label: t.page.title, icon: 'id-badge', app: 'people', rank: 83, shows: (staff) => canList(staff, 'staff', 'staff-list') },
     },
   },
 );

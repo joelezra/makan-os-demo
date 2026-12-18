@@ -9,6 +9,7 @@
 import type { RuntimeRefusal } from '@makan/contracts';
 import type { NoAnswer } from './api.ts';
 import { byLocale } from './locale.ts';
+import type { NavApp } from './routes.tsx';
 
 export { LANGUAGE_NAMES, LANGUAGE_SHORT, LOCALES, byLocale, htmlLang, locale, switchLocale, type Locale } from './locale.ts';
 
@@ -90,6 +91,8 @@ export interface KitStrings {
     readonly kiosk: string;
     readonly kitchen: string;
     readonly reports: string;
+    /** The sidebar's app headings (routes.tsx NAV_APPS). */
+    readonly apps: { readonly [A in NavApp]: string };
     readonly settings: string;
     readonly ask: string;
     readonly askSoon: string;
@@ -100,8 +103,6 @@ export interface KitStrings {
     readonly autoCount: string;
     readonly status: string;
     readonly crumbs: string;
-    /** The menu's sections, one an app of the back office (kit/nav-sections.ts); each a button that folds its pages away. */
-    readonly sections: { readonly frontOfHouse: string; readonly kitchen: string; readonly warehouse: string; readonly people: string; readonly guests: string; readonly finance: string; readonly setup: string };
     /** The language menu's accessible name; the button shows the language in force, the menu each one in its own words (LANGUAGE_NAMES). */
     readonly switchLanguage: string;
   };
@@ -169,6 +170,7 @@ const en: KitStrings = {
     kiosk: 'Kiosk',
     kitchen: 'Kitchen',
     reports: 'Reports',
+    apps: { pos: 'POS', kitchen: 'Kitchen', warehouse: 'Warehouse', people: 'People', guests: 'Guests', finance: 'Finance', setup: 'Setup' },
     settings: 'Settings',
     ask: 'Ask or search',
     askSoon: 'Ask or search: coming soon',
@@ -179,7 +181,6 @@ const en: KitStrings = {
     autoCount: 'AutoCount sync',
     status: 'Status',
     crumbs: 'Where you are',
-    sections: { frontOfHouse: 'Front of house (POS)', kitchen: 'Kitchen (KDS)', warehouse: 'Warehouse', people: 'People', guests: 'Guests', finance: 'Finance', setup: 'Setup' },
     switchLanguage: 'Switch language',
   },
   slots: {
@@ -245,6 +246,7 @@ const zh: KitStrings = {
     kiosk: '自助点餐机',
     kitchen: '厨房',
     reports: '报表',
+    apps: { pos: 'POS', kitchen: '厨房', warehouse: '仓库', people: '员工', guests: '顾客', finance: '财务', setup: '配置' },
     settings: '设置',
     ask: '提问或搜索',
     askSoon: '提问或搜索：即将推出',
@@ -255,7 +257,6 @@ const zh: KitStrings = {
     autoCount: 'AutoCount 同步',
     status: '状态',
     crumbs: '当前位置',
-    sections: { frontOfHouse: '前台 (POS)', kitchen: '厨房 (KDS)', warehouse: '仓库', people: '员工', guests: '顾客', finance: '财务', setup: '管理' },
     switchLanguage: '切换语言',
   },
   slots: {
@@ -320,6 +321,7 @@ const ms: KitStrings = {
     kiosk: 'Kiosk',
     kitchen: 'Dapur',
     reports: 'Laporan',
+    apps: { pos: 'POS', kitchen: 'Dapur', warehouse: 'Gudang', people: 'Pekerja', guests: 'Pelanggan', finance: 'Kewangan', setup: 'Persediaan' },
     settings: 'Tetapan',
     ask: 'Tanya atau cari',
     askSoon: 'Tanya atau cari: akan datang',
@@ -330,7 +332,6 @@ const ms: KitStrings = {
     autoCount: 'Penyegerakan AutoCount',
     status: 'Status',
     crumbs: 'Lokasi anda',
-    sections: { frontOfHouse: 'Kaunter (POS)', kitchen: 'Dapur (KDS)', warehouse: 'Gudang', people: 'Kakitangan', guests: 'Pelanggan', finance: 'Kewangan', setup: 'Persediaan' },
     switchLanguage: 'Tukar bahasa',
   },
   slots: {

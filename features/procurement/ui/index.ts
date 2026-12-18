@@ -15,10 +15,10 @@ export const ui = bindPages(
   },
   {
     nav: {
-      purchaseOrders: { label: t.staff.title, icon: 'invoice', rank: 64, shows: (staff) => canList(staff, 'procurement', 'purchase-orders') },
-      supplierContacts: { label: t.contacts.title, icon: 'address-book', rank: 65, shows: (staff) => canList(staff, 'procurement', 'supplier-contacts') },
-      orderSettings: { label: t.settings.title, icon: 'faders', rank: 76, shows: (staff) => canIssue(staff, 'procurement', 'set-purchase-order-settings') },
-      supplierNotices: { label: t.messages.title, icon: 'envelope', rank: 77, shows: (staff) => canList(staff, 'procurement', 'supplier-notices') },
+      purchaseOrders: { label: t.staff.title, icon: 'invoice', app: 'warehouse', rank: 64, shows: (staff) => canList(staff, 'procurement', 'purchase-orders') },
+      supplierContacts: { label: t.contacts.title, icon: 'address-book', app: 'warehouse', rank: 65, shows: (staff) => canList(staff, 'procurement', 'supplier-contacts') },
+      orderSettings: { label: t.settings.title, icon: 'faders', app: 'warehouse', rank: 76, shows: (staff) => canIssue(staff, 'procurement', 'set-purchase-order-settings') },
+      supplierNotices: { label: t.messages.title, icon: 'envelope', app: 'warehouse', rank: 77, shows: (staff) => canList(staff, 'procurement', 'supplier-notices') },
     },
   },
 );

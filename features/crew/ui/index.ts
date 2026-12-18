@@ -14,7 +14,7 @@ export const ui = bindPages(
   },
   {
     nav: {
-      crewMembers: { label: t.members.title, icon: 'users-three', rank: 12, shows: (staff) => canList(staff, 'crew', 'crew-members') },
+      crewMembers: { label: t.members.title, icon: 'users-three', app: 'people', rank: 12, shows: (staff) => canList(staff, 'crew', 'crew-members') },
     },
   },
 );

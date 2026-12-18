@@ -23,7 +23,7 @@ export const ui = bindPages(
   },
   {
     nav: {
-      orders: { label: strings.shell.kitchen, icon: 'kitchen', rank: 60, shows: (staff) => canList(staff, 'kitchen-display', 'kitchen-queue') },
+      orders: { label: strings.shell.kitchen, icon: 'kitchen', app: 'kitchen', rank: 60, shows: (staff) => canList(staff, 'kitchen-display', 'kitchen-queue') },
     },
     sections: {
       'needs attention': { feature: 'kitchen-display', label: t.home.label, rank: 60, shows: (staff) => canList(staff, 'kitchen-display', 'kitchen-alerts'), lines: async (props) => (await import('./kitchen-alerts.ts')).attentionLines(props) },

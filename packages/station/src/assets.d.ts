@@ -13,3 +13,9 @@ declare module '*.webp' {
   const image: number | string | { readonly uri: string };
   export default image;
 }
+
+/** A font file the kit bundles (kit/fonts): an asset Expo's useFonts loads. */
+declare module '*.ttf' {
+  const font: number | string | { readonly uri: string };
+  export default font;
+}

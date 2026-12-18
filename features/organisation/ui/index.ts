@@ -34,9 +34,9 @@ export const ui = bindPages(
   {
     nav: {
       home: { label: strings.shell.home, icon: 'home', rank: 0 },
-      pictures: { label: t.pictures.title, icon: 'pictures', rank: 85, shows: (staff) => staff.role === 'owner' },
-      legalEntities: { label: t.legalEntities.title, icon: 'building', rank: 86, shows: (staff) => staff.role === 'owner' },
-      stations: { label: t.stations.title, icon: 'scan', rank: 84, shows: (staff) => canIssue(staff, ORGANISATION.feature, ORGANISATION.setStation) },
+      pictures: { label: t.pictures.title, icon: 'pictures', app: 'setup', rank: 85, shows: (staff) => staff.role === 'owner' },
+      legalEntities: { label: t.legalEntities.title, icon: 'building', app: 'setup', rank: 86, shows: (staff) => staff.role === 'owner' },
+      stations: { label: t.stations.title, icon: 'scan', app: 'setup', rank: 84, shows: (staff) => canIssue(staff, ORGANISATION.feature, ORGANISATION.setStation) },
     },
     groupFace,
     sections: {

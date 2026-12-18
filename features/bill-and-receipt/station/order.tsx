@@ -4,7 +4,6 @@ import {
   BillStatus,
   BillLines,
   BillTotal,
-  AdBanner,
   BowlBar,
   BowlSheet,
   Buttons,
@@ -13,7 +12,6 @@ import {
   KioskButton,
   KioskScreen,
   MenuCount,
-  MenuHeading,
   MenuPick,
   Notice,
   Offer,
@@ -37,10 +35,9 @@ import {
 } from '@makan/station/kit';
 import type { HeldVoucherTerms } from '../domain/index.ts';
 import { MOST_BOWLS, MOST_GRAMS, MOST_OF_ONE_ITEM, afterDiscount, bowlAmount, bowlGrams, minimumProgress, offersSpice, STATED_PER_GRAMS, statedTariff, whyNotLocked, type LockRefusal } from '../domain/values.ts';
-import { DEFAULT_ADS } from './ads.ts';
 import beverages from './categories/beverages.webp';
-import snacks from './categories/snacks.webp';
-import soup from './categories/soup.webp';
+import snacks from './categories/brand-snacks.webp';
+import soup from './categories/brand-soup.webp';
 import { DINING_WORD, WHY_NOT, copy } from './copy.ts';
 import { useOffStepScan } from './off-step-scans.ts';
 import { useDemoShop } from './demo-shop.ts';
@@ -480,6 +477,7 @@ export function Order({ go, startOver }: ScreenProps) {
   return (
     <KioskScreen
       header={null}
+      footTone="brand"
       footer={
         <TotalBar
           label={bowls.length === 0 ? say('subtotal') : bowls.length === 1 ? say('subtotalOne') : say('subtotalMany', { n: bowls.length })}
@@ -492,7 +490,6 @@ export function Order({ go, startOver }: ScreenProps) {
       {...(sheet !== undefined && { sheet })}
       {...(tracker !== undefined && !locked && { corner: tracker })}
     >
-      <AdBanner ad={DEFAULT_ADS.banner.image} label={say('adLabel')} />
       {offStep.line !== undefined && <Notice icon="alert">{say(offStep.line)}</Notice>}
       {onScale > 0 && !emptied && <Notice icon="alert">{say('bowlAdded', { n: onScale })}</Notice>}
       <RailPage
@@ -519,9 +516,8 @@ export function Order({ go, startOver }: ScreenProps) {
       >
         {/* A key per category: each starts at its top, and the bill sheet opening brings the page back to its top. */}
         <Scroll tight key={category} toTop={locked}>
-          <MenuHeading>{say('welcome')}</MenuHeading>
           {category === 'soup' && (
-            <Section first pill testID="section-soup" title={oneRate === undefined ? say('soup') : [say('soup'), rateOf(oneRate)].join(' · ')} note={say('pickOne')}>
+            <Section first pill testID="section-soup" title={say('pickSoup')} {...(oneRate !== undefined && { chip: rateOf(oneRate) })} lead={say('soupLead')} note="">
               <Grid columns={2}>
                 {order.bases.map((base) => (
                   <MenuPick

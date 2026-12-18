@@ -16,8 +16,8 @@ export const ui = bindPages(
   },
   {
     nav: {
-      settings: { label: t.nav.settings, icon: 'game-controller', rank: 70, shows: (staff) => canIssue(staff, 'bowl-weight-game', 'set-game-settings') },
-      results: { label: t.nav.results, icon: 'trophy', rank: 71, shows: (staff) => canIssue(staff, 'bowl-weight-game', 'set-game-settings') },
+      settings: { label: t.nav.settings, icon: 'game-controller', app: 'pos', rank: 70, shows: (staff) => canIssue(staff, 'bowl-weight-game', 'set-game-settings') },
+      results: { label: t.nav.results, icon: 'trophy', app: 'pos', rank: 71, shows: (staff) => canIssue(staff, 'bowl-weight-game', 'set-game-settings') },
     },
   },
 );

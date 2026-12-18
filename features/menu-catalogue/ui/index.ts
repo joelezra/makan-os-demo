@@ -12,8 +12,8 @@ export const ui = bindPages(
   },
   {
     nav: {
-      menu: { label: t.menu.title, icon: 'menu', rank: 49, shows: (staff) => canIssue(staff, MENU.feature, 'set-listing') },
-      soldOut: { label: t.soldOut.title, icon: 'sold-out', rank: 50, shows: (staff) => canList(staff, MENU.feature, MENU.soldOutItems) },
+      menu: { label: t.menu.title, icon: 'menu', app: 'pos', rank: 49, shows: (staff) => canIssue(staff, MENU.feature, 'set-listing') },
+      soldOut: { label: t.soldOut.title, icon: 'sold-out', app: 'pos', rank: 50, shows: (staff) => canList(staff, MENU.feature, MENU.soldOutItems) },
     },
   },
 );

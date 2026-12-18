@@ -12,9 +12,9 @@ export const ui = bindPages(
   },
   {
     nav: {
-      incentiveRules: { label: t.rules.title, icon: 'hand-coins', rank: 17, shows: (staff) => canIssue(staff, 'incentives', 'set-incentive-rules') },
-      googleReviews: { label: t.reviews.title, icon: 'star', rank: 18, shows: (staff) => canList(staff, 'incentives', 'google-reviews') },
-      incentiveMonths: { label: t.months.title, icon: 'wallet', rank: 19, shows: (staff) => canList(staff, 'incentives', 'incentive-months') },
+      incentiveRules: { label: t.rules.title, icon: 'hand-coins', app: 'people', rank: 17, shows: (staff) => canIssue(staff, 'incentives', 'set-incentive-rules') },
+      googleReviews: { label: t.reviews.title, icon: 'star', app: 'guests', rank: 18, shows: (staff) => canList(staff, 'incentives', 'google-reviews') },
+      incentiveMonths: { label: t.months.title, icon: 'wallet', app: 'people', rank: 19, shows: (staff) => canList(staff, 'incentives', 'incentive-months') },
     },
     sections: {
       'staff app': { feature: 'incentives', label: t.wallet.label, rank: 10, lines: async (props) => (await import('./wallet.ts')).staffAppLines(props) },

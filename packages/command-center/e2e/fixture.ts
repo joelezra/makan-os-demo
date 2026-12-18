@@ -135,18 +135,22 @@ export function journey(...ids: readonly string[]): { tag: string; annotation: {
 /** The width under which the staff frame shows the phone's tab bar (kit.css `--breakpoint-tablet`). */
 const TABLET_PX = 640;
 
+/** Opens every app heading the staff menu holds folded (POS, Kitchen, Warehouse and the rest), as a person does who wants the whole menu. */
+export async function unfoldMenu(menu: Locator): Promise<void> {
+  const folded = menu.locator('button[aria-expanded="false"]:visible');
+  while ((await folded.count()) > 0) await folded.first().click();
+}
+
 /**
  * Opens a page from the staff menu as a person does: a desk's sidebar, or on a
  * phone the tab bar's More, whose sheet holds the whole menu (the tab bar holds
- * Home, Kitchen, Kiosk and Members only).
+ * Home, Kitchen, Kiosk and Members only), each app heading opened first.
  */
 export async function openFromMenu(page: Page, name: string): Promise<void> {
   const desk = (page.viewportSize()?.width ?? TABLET_PX) >= TABLET_PX;
   if (!desk) await page.getByRole('button', { name: 'More', exact: true }).click();
-  const menu = desk ? page.getByRole('navigation', { name: 'Menu' }) : page.getByRole('dialog');
-  // The menu folds each app's pages under its section's button (kit/nav-sections.ts): open the folded ones, as a person looking for the page would; they stay open.
-  const folded = menu.getByRole('button', { expanded: false });
-  while ((await folded.count()) > 0) await folded.first().click();
+  const menu = desk ? page.getByRole('navigation') : page.getByRole('dialog');
+  await unfoldMenu(menu);
   const entry = menu.getByRole('link').filter({ has: page.getByText(name, { exact: true }) });
   // Asserted, so a menu that does not offer the page fails here as a finding, not as a click that timed out.
   await expect(entry, `the menu offers ${name}`).toBeVisible();

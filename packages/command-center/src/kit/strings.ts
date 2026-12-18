@@ -100,6 +100,8 @@ export interface KitStrings {
     readonly autoCount: string;
     readonly status: string;
     readonly crumbs: string;
+    /** The menu's sections, one an app of the back office (kit/nav-sections.ts); each a button that folds its pages away. */
+    readonly sections: { readonly frontOfHouse: string; readonly kitchen: string; readonly warehouse: string; readonly people: string; readonly guests: string; readonly finance: string; readonly setup: string };
     /** The language menu's accessible name; the button shows the language in force, the menu each one in its own words (LANGUAGE_NAMES). */
     readonly switchLanguage: string;
   };
@@ -177,6 +179,7 @@ const en: KitStrings = {
     autoCount: 'AutoCount sync',
     status: 'Status',
     crumbs: 'Where you are',
+    sections: { frontOfHouse: 'Front of house (POS)', kitchen: 'Kitchen (KDS)', warehouse: 'Warehouse', people: 'People', guests: 'Guests', finance: 'Finance', setup: 'Setup' },
     switchLanguage: 'Switch language',
   },
   slots: {
@@ -252,6 +255,7 @@ const zh: KitStrings = {
     autoCount: 'AutoCount 同步',
     status: '状态',
     crumbs: '当前位置',
+    sections: { frontOfHouse: '前台 (POS)', kitchen: '厨房 (KDS)', warehouse: '仓库', people: '员工', guests: '顾客', finance: '财务', setup: '管理' },
     switchLanguage: '切换语言',
   },
   slots: {
@@ -326,6 +330,7 @@ const ms: KitStrings = {
     autoCount: 'Penyegerakan AutoCount',
     status: 'Status',
     crumbs: 'Lokasi anda',
+    sections: { frontOfHouse: 'Kaunter (POS)', kitchen: 'Dapur (KDS)', warehouse: 'Gudang', people: 'Kakitangan', guests: 'Pelanggan', finance: 'Kewangan', setup: 'Persediaan' },
     switchLanguage: 'Tukar bahasa',
   },
   slots: {

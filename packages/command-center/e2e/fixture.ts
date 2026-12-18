@@ -143,7 +143,11 @@ const TABLET_PX = 640;
 export async function openFromMenu(page: Page, name: string): Promise<void> {
   const desk = (page.viewportSize()?.width ?? TABLET_PX) >= TABLET_PX;
   if (!desk) await page.getByRole('button', { name: 'More', exact: true }).click();
-  const entry = (desk ? page.getByRole('navigation') : page.getByRole('dialog')).getByRole('link').filter({ has: page.getByText(name, { exact: true }) });
+  const menu = desk ? page.getByRole('navigation', { name: 'Menu' }) : page.getByRole('dialog');
+  // The menu folds each app's pages under its section's button (kit/nav-sections.ts): open the folded ones, as a person looking for the page would; they stay open.
+  const folded = menu.getByRole('button', { expanded: false });
+  while ((await folded.count()) > 0) await folded.first().click();
+  const entry = menu.getByRole('link').filter({ has: page.getByText(name, { exact: true }) });
   // Asserted, so a menu that does not offer the page fails here as a finding, not as a click that timed out.
   await expect(entry, `the menu offers ${name}`).toBeVisible();
   await entry.click();

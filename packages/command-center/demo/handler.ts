@@ -3,8 +3,16 @@ import { getRequestListener } from '@hono/node-server';
 import { STAFF_COOKIE } from '../../cloud/src/auth/actor.ts';
 import { bootDemoCloud } from './boot.ts';
 
-const booted = bootDemoCloud(fileURLToPath(new URL('./static', import.meta.url)));
+/** build.ts runs this same bundle once to write the seeded snapshot (the projections' fingerprints are of the bundled code, so a snapshot made from the sources would be rebuilt on every start). */
+export { snapshotDemoCloud } from './boot.ts';
+const snapshotting = process.env['MAKAN_DEMO_SNAPSHOT'] === '1';
+
+const started = performance.now();
+const booted = snapshotting
+  ? new Promise<never>(() => undefined)
+  : bootDemoCloud(fileURLToPath(new URL('./static', import.meta.url)), fileURLToPath(new URL('.', import.meta.url)));
 const listener = booted.then(({ cloud, heldToken }) => {
+  console.log(`demo booted in ${String(Math.round(performance.now() - started))} ms`);
   cloud.dispatcher.start(2000);
   const cookieValue = new RegExp(`^${STAFF_COOKIE}=[^;]*`);
   return getRequestListener(async (request: Request) => {

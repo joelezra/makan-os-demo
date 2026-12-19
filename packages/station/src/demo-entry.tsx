@@ -85,9 +85,11 @@ function startDemo() {
   let showFull: () => void = () => undefined;
   // A laptop station on the demo relay (`?lan=relay`, a test outlet) keeps its store in this browser (kept-store.ts):
   // a reloaded kitchen display keeps its tickets and carries on from the kiosk's cursor. Every other laptop page starts empty.
-  const keptOnReload = !installedApp && binding.trading.mode === 'test' && search.get('lan') === 'relay';
+  // A side-by-side tab's room (public/side-by-side.html) keeps its pair's stores too, under the room: a reload of that tab keeps its orders.
+  const room = search.get('room');
+  const keptOnReload = !installedApp && binding.trading.mode === 'test' && (search.get('lan') === 'relay' || (search.get('lan') === 'tab' && room !== null && room !== ''));
   // The kept store is the same emulator, restored and saved around: the devices below take it as the emulator they hold.
-  const storeReady = keptOnReload && !faults.anotherStation ? (keptStore(binding.stationId) as Promise<typeof store>) : Promise.resolve(store);
+  const storeReady = keptOnReload && !faults.anotherStation ? (keptStore(room !== null && room !== '' ? `${room}/${binding.stationId}` : binding.stationId) as Promise<typeof store>) : Promise.resolve(store);
   // `?station-event-store=another-station` opens the emulator's store as another station first, so the boot is refused
   // (StoreRefused) and the store-refused screen shows; never the kept store, so a later load without it boots.
   const booting = storeReady.then(async (ready) => {
@@ -149,7 +151,7 @@ function startDemo() {
     bundled: process.env.EXPO_PUBLIC_STATION_LAN_RELAY,
     key: search.get('key'),
   });
-  if (demoLan !== null) void booting.then((station) => linkOverWire(station, demoLan.over === 'tab' ? tabWire('makan-demo-lan') : relayWire(demoLan.url, station.binding.stationId)), () => undefined);
+  if (demoLan !== null) void booting.then((station) => linkOverWire(station, demoLan.over === 'tab' ? tabWire(room !== null && room !== '' ? `makan-demo-lan/${room}` : 'makan-demo-lan') : relayWire(demoLan.url, station.binding.stationId)), () => undefined);
   /** A kitchen display alone in the laptop browser, which runs its own demo kiosk u1 in the page. */
   const kitchenDemo = binding.kind === 'kds' && laptopDemo && demoLan === null;
 

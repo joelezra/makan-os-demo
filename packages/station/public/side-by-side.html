@@ -69,14 +69,25 @@
     <main>
       <section>
         <h2>Kiosk</h2>
-        <div class="screen" id="kiosk"><iframe title="Kiosk" src="/?station=u1&amp;lan=tab" width="1440" height="1920"></iframe></div>
+        <div class="screen" id="kiosk"><iframe title="Kiosk" data-station="u1" width="1440" height="1920"></iframe></div>
       </section>
       <section>
         <h2>Kitchen display</h2>
-        <div class="screen" id="kitchen"><iframe title="Kitchen display" src="/?station=kds-1&amp;lan=tab" width="1280" height="800"></iframe></div>
+        <div class="screen" id="kitchen"><iframe title="Kitchen display" data-station="kds-1" width="1280" height="800"></iframe></div>
       </section>
     </main>
     <script>
+      // One shop per browser tab: its own LAN room, kept across a reload of this tab (sessionStorage), so a second tab
+      // of the demo is a second shop. Without it every tab's kiosk u1 and kitchen kds-1 shared one LAN, and a kitchen in
+      // another tab could take this kiosk's orders, or a second kiosk's order read as one this kitchen already held.
+      let room = sessionStorage.getItem('makan-demo-room');
+      if (room === null) {
+        room = crypto.randomUUID();
+        sessionStorage.setItem('makan-demo-room', room);
+      }
+      for (const frame of document.querySelectorAll('iframe[data-station]')) {
+        frame.src = `/?station=${frame.dataset.station}&lan=tab&room=${encodeURIComponent(room)}`;
+      }
       // The kiosk fills the window's height; the kitchen screen takes the width left beside it.
       const GAP = 16;
       const LABEL = 25;
